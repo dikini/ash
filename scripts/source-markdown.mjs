@@ -1,10 +1,12 @@
-import { readSourceConfig, repositoryWebUrl, validateSourceConfig, sha256 } from './source-config.mjs';
+import { readSourceConfig, repositoryWebUrl, sourceTag, validateSourceConfig, sha256 } from './source-config.mjs';
 import { satteri } from '@astrojs/markdown-satteri';
 
 export function expandSourceReferences(text, config = readSourceConfig().config) {
+  const checkpointLabel = sourceTag(config.repositories[config.checkpoint.source], config.checkpoint.revision) ?? config.checkpoint.revision.slice(0, 7);
   const values = {
     'checkpoint.revision': config.checkpoint.revision,
     'checkpoint.short': config.checkpoint.revision.slice(0, 7),
+    'checkpoint.label': checkpointLabel,
     'checkpoint.toolchain': config.checkpoint.toolchain,
     'checkpoint.reviewState': config.checkpoint.reviewed ? 'a reviewed snapshot' : 'a snapshot awaiting review',
     'checkpoint.reviewed': config.checkpoint.reviewed

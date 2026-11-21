@@ -3,7 +3,7 @@ title: "Documentation"
 description: "Build the tool, run a program, and find the right source for a precise answer."
 section: "Documentation"
 route: "docs"
-updated: "2026-10-19"
+updated: "2026-11-21"
 ---
 
 Use these entry points to move from an introduction to a working program or a precise language rule.
@@ -24,9 +24,8 @@ the grammar and proof trees for inference rules. Its chapters cover:
 - [Elaboration into typed Core]({{route.spec}}elaboration/)
 - [Evaluation]({{route.spec}}dynamic-semantics/)
 
-The specification is imported from ash-lang main at build time. Each page links
-to its exact source revision. It may describe a newer language than the
-[compiler checkpoint used by the tour]({{source.ash-lang}}/blob/{{checkpoint.revision}}/spec/README.md).
+The specification is imported from a pinned ash-lang revision. Each page links
+to its source. The tour uses the [{{checkpoint.label}} checkpoint]({{source.ash-lang}}/tree/{{checkpoint.revision}}).
 
 ## Command-line tool
 
@@ -35,8 +34,8 @@ output, diagnostics, locales, and failure statuses. The [tools overview]({{route
 links the available executables.
 
 The guide and specification come from the same ash-lang revision. The
-[installation instructions](/docs/install/) and tour retain their pinned compiler
-checkpoint; use the guide's source revision when exploring newer commands.
+[installation instructions](/docs/install/) give the exact compiler checkout
+for the tour.
 
 ## Design notes
 
@@ -57,7 +56,7 @@ imported ash-lang revision.
 
 ## Lessons and worked programs
 
-[Study Ash](/study/) leads to ash-doc's sequential lessons, examples, exercises, and cases. Its current study target is separate from the website's language checkpoint. Use the instructions accompanying the material you choose.
+[Study Ash](/study/) leads to ash-doc's sequential lessons, examples, exercises, and cases. The study setup gives the exact compiler target for those examples.
 
 ## Before planning a project
 

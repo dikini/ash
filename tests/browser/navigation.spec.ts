@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('article contents follows reading position and fragment navigation', async ({ page, isMobile }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/learn/tour/');
   if (isMobile) {
     await expect(page.locator('.ash-contents')).toBeHidden();

@@ -1,11 +1,14 @@
-effect Ask {
-    answer : Unit -> Int
+linear type Base = Base(Int)
+
+prepare : Base -> linear (Int -> Int)
+prepare base = fn(extra) {
+    match base {
+        Base(value) => value + extra
+    }
 }
 
-calculate : Unit -> Int ! {Ask}
-calculate () = (perform Ask.answer ()) + 2
-
 main : Unit -> Int
-main () = handle (calculate ()) with Ask {
-    answer () => resume 40
+main () = {
+    let next = prepare(Base(40))
+    next(2)
 }

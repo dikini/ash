@@ -32,6 +32,9 @@ test('source configuration separates floating docs from immutable renderer and c
   assert.equal(selectDocumentationSource(config, 'reference', {}).ref, 'main');
   assert.equal(selectDocumentationSource(config, 'study', { ASH_DOC_REF: other }).ref, other);
   assert.equal(selectDocumentationSource(config, 'reference', { ASH_SPEC_REF: sha }).ref, sha);
+  config.repositories['ash-lang'] = { ...config.repositories['ash-lang'], ref: sha, tag: 'ash-eff-base' };
+  assert.equal(selectDocumentationSource(config, 'reference', {}).tag, 'ash-eff-base');
+  assert.equal(selectDocumentationSource(config, 'reference', { ASH_SPEC_REF: other }).tag, undefined);
   assert.throws(() => selectDocumentationSource(config, 'reference', { ASH_SPEC_REF: '--upload-pack=bad' }), /ref/i);
   for (const change of [
     config => { config.checkpoint.revision = 'main'; },
@@ -57,6 +60,11 @@ test('site Markdown derives pinned links, commands and review status from source
   assert.match(html, new RegExp(`/blob/${sha}/spec/README.md`));
   assert.match(html, /18 October 2026/);
   assert.match(html, new RegExp(`git switch --detach ${sha}`));
+  const tagLink = '[{{checkpoint.label}}]({{source.ash-lang}}/tree/{{checkpoint.revision}})';
+  config.repositories['ash-lang'] = { ...config.repositories['ash-lang'], ref: sha, tag: 'ash-eff-base' };
+  assert.match(String(await render(config, tagLink)), />ash-eff-base<\/a>/);
+  config.checkpoint.revision = other;
+  assert.match(String(await render(config, tagLink)), />bbbbbbb<\/a>/);
   config.checkpoint.reviewed = null;
   assert.match(String(await render(config)), /Pending review/);
   config.reference.groups[0].route = '/language/';

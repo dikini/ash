@@ -3,8 +3,16 @@
 `sources.json` is the committed source configuration. It declares repository
 URLs and requested refs, reference directories and routes, the study route,
 renderer pins, and the compiler checkpoint used by website examples and claims.
-Imported ash-lang and ash-doc documents default to `main`. Advancing the website
-compiler checkpoint does not change those defaults or ash-doc's own Ash target.
+Each documentation import uses the ref configured for its repository. To adopt
+an upstream tag, verify it with `git ls-remote --tags`, then set `ref` to its full
+commit SHA and `tag` to its name. For annotated tags, use the peeled commit.
+The build fetches the SHA and displays the tag only for that revision. The
+website compiler checkpoint and the Ash target declared by ash-doc have their
+own pins.
+
+`reference.archivedSpec` records retired specification fragments that historical
+design notes still cite. When a listed fragment is absent from the current
+specification, the site links to it at the archived revision.
 
 The renderer archives and `vendor/renderers.json` retain evidence of packaged
 runtime files. Their revisions must match the configuration. The build checks
@@ -61,7 +69,8 @@ npm run sources:pin -- --target checkpoint --ref TAG-OR-FULL-SHA \
 Then apply it without `--dry-run`. The command resolves the ref from the
 configured ash-lang repository, stores its full commit SHA, reads the committed
 `rust-toolchain.toml`, records the reason, and clears `checkpoint.reviewed`.
-Repeating the same resolved commit makes no change. Imported docs retain `main`.
+Repeating the same resolved commit makes no change. Update the import's pin
+separately if the reference should follow the same tag.
 
 To resolve an existing local tag or commit without fetching, add
 `--checkout /path/to/ash-lang`. This reads committed blobs and leaves that
@@ -86,7 +95,7 @@ Review the Git diff and commit the configuration and any editorial changes.
 Running examples successfully does not review narrative language claims.
 
 Source references in site Markdown use explicit placeholders such as
-`{{checkpoint.revision}}`, `{{checkpoint.short}}`, `{{checkpoint.toolchain}}`,
+`{{checkpoint.revision}}`, `{{checkpoint.label}}`, `{{checkpoint.toolchain}}`,
 `{{checkpoint.reviewed}}`, `{{source.ash-lang}}`, `{{repository.ash-lang}}`, and
 `{{route.spec}}` (with corresponding keys for the other reference collections).
 They expand before Astro's native Markdown renderer runs, including in links
@@ -129,9 +138,9 @@ timestamps or output on every operating system.
 
 ## Later GitHub automation
 
-The local commands are the future workflow entry points: regenerate `main`,
-optionally propose an explicit pin change, run verification, then open a draft
-PR containing the reviewed diff and build artifacts. The refresh command does
+The local commands are the future workflow entry points: rebuild the configured
+sources, optionally propose an explicit pin change, run verification, then open
+a draft PR containing the reviewed diff and build artifacts. The refresh command does
 not create a PR, configure a remote, merge, or deploy.
 
 Publication is a separate explicit local action: `npm run publish:pages` runs
@@ -178,7 +187,7 @@ and its existing artifact-integrity checks.
 `npm run build` continues fetching upstream and preparing both publications.
 `npm run docs:refresh` and publication retain their full validation semantics.
 Routine updates reuse the last prepared upstream revisions; they do not check
-whether remote `main` moved. Use a full build/refresh when new upstream material
+whether a configured branch moved. Use a full build/refresh when new upstream material
 is intended. Explicit upstream environment overrides invalidate preparation;
 a local `ASH_SPEC_SOURCE` disables publication reuse.
 

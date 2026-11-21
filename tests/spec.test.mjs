@@ -82,6 +82,30 @@ test('design routes preserve nested indexes and cross-reference the other public
   ]);
 });
 
+test('sequent formulas keep bracketed demand intervals inside a single formula', async () => {
+  const source = 'Usage :=\n  d(e,x) = [l,h]\n  ===>\n  d(sequence(e,f),x) = [sat(l+1),sat(h+1)]';
+  const { html } = await render(`# Usage\n\n\`\`\`sequent\n${source}\n\`\`\``);
+  const { document } = parseHTML(html);
+  assert.equal(document.querySelectorAll('.sequent-premises .sequent-formula').length, 1);
+  assert.equal(document.querySelector('.sequent-premises .sequent-formula').textContent, 'd(e,x) = [l,h]');
+  assert.equal(document.querySelector('.sequent-conclusion').textContent, 'd(sequence(e,f),x) = [sat(l+1),sat(h+1)]');
+});
+
+test('historical design links can resolve to a pinned specification fragment', async () => {
+  const { renderSpecMarkdown } = await import('../scripts/spec-markdown.mjs');
+  const original = '# Research\n\n[Effects](../../spec/static-semantics.md#effects) and [Rules](../../spec/static-semantics.md#rules).';
+  const { html, markdown } = await renderSpecMarkdown(original, {
+    file: 'note.md', directory: 'docs/design', chapters: [], revision,
+    routes: { 'spec/static-semantics.md': '/spec/static-semantics/' },
+    archivedLinks: { 'spec/static-semantics.md#effects': 'https://github.com/dikini/ash-lang/blob/old/spec/static-semantics.md' },
+  });
+  const { document } = parseHTML(html);
+  assert.deepEqual([...document.querySelectorAll('a')].map(link => link.getAttribute('href')), [
+    'https://github.com/dikini/ash-lang/blob/old/spec/static-semantics.md#effects', '/spec/static-semantics/#rules',
+  ]);
+  assert.equal(markdown, original);
+});
+
 test('informative design notes retain unrenderable sequent source while specs stay strict', async () => {
   const { renderSpecMarkdown } = await import('../scripts/spec-markdown.mjs');
   const source = 'not a rule\n';
@@ -156,6 +180,8 @@ test('local snapshots read committed chapters without changing the checkout', as
     await writeFile(join(source, 'docs/design/mini-ash/README.md'), '# Mini Ash\n');
     await writeFile(join(source, 'docs/design/mini-ash/evidence.md'), '# Evidence\n');
     await writeFile(join(source, 'docs/design/mini-ash/Kernel.lean'), '-- Source only\n');
+    await mkdir(join(source, 'docs/design/macros/fixtures/header_compat'), { recursive: true });
+    await writeFile(join(source, 'docs/design/macros/fixtures/header_compat/README.md'), '# Header compatibility\n');
     await mkdir(join(source, 'docs/decisions'), { recursive: true });
     await writeFile(join(source, 'docs/decisions/README.md'), '# Architectural decisions\n');
     await writeFile(join(source, 'docs/decisions/AD-0001-environment.md'), '# Environment\n\n- Status: accepted\n');
@@ -185,7 +211,7 @@ test('local snapshots read committed chapters without changing the checkout', as
     const design = await readDesignSnapshot(source, snapshot.revision);
     assert.equal(design.revision, snapshot.revision);
     assert.equal(design.directory, 'docs/design');
-    assert.deepEqual(design.chapters.map(chapter => chapter.file), ['README.md', 'DN-0001-foundations.md', 'mini-ash/README.md', 'mini-ash/evidence.md']);
+    assert.deepEqual(design.chapters.map(chapter => chapter.file), ['README.md', 'DN-0001-foundations.md', 'macros/fixtures/header_compat/README.md', 'mini-ash/README.md', 'mini-ash/evidence.md']);
     assert.equal(design.chapters.at(-1).markdown, '# Evidence\n');
     const decisions = await readDecisionSnapshot(source, snapshot.revision);
     assert.equal(decisions.revision, snapshot.revision);

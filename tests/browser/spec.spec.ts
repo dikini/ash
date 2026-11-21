@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { readFileSync } from 'node:fs';
 
-const paths = ['/spec/', '/spec/lexical-structure/', '/spec/syntax/', '/spec/name-resolution/', '/spec/static-semantics/', '/spec/elaboration/', '/spec/dynamic-semantics/'];
+const publication = JSON.parse(readFileSync('.cache/ash-spec/publication.json', 'utf8'));
 
 test('documentation leads to rendered specs and chapter navigation', async ({ page }) => {
   await page.goto('/docs/');
@@ -41,7 +42,7 @@ test('specs reflow at 320px and their diagrams support keyboard scrolling', asyn
 
 test('all specification chapters pass automated WCAG AA checks', async ({ page }) => {
   test.setTimeout(120_000);
-  for (const path of paths) {
+  for (const { route: path } of publication.pages) {
     await page.goto(path);
     const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
     expect(result.violations, path).toEqual([]);

@@ -60,12 +60,12 @@ test("novice route reaches the rendered development study snapshot", async ({
 test("static search returns a relevant language page", async ({ page }) => {
   await page.goto("/search/");
   const input = page.getByRole("textbox", { name: /search/i });
-  await input.fill("handlers");
+  await input.fill("continuations");
   await expect(page.locator(".pagefind-ui__result-link").first()).toBeVisible({
     timeout: 15000,
   });
   await expect(page.locator(".pagefind-ui__results")).toContainText(
-    /handler/i,
+    /continuation/i,
   );
 });
 

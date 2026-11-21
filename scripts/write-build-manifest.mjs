@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseHTML } from 'linkedom';
-import { readSourceConfig, commitPattern, sha256, repositoryWebUrl } from './source-config.mjs';
+import { readSourceConfig, commitPattern, sha256, repositoryWebUrl, sourceTag } from './source-config.mjs';
 
 export async function verifyReferenceOutput(root, publication) {
   const repository = repositoryWebUrl(publication.source.repository);
@@ -37,8 +37,8 @@ export function assembleBuildManifest({ config, configHash, reference, study, re
     version: 1, generatedAt: new Date().toISOString(), site, trigger,
     inputs: { sourceConfigSha256: configHash, packageLockSha256: lockfileHash, designTokensSha256: tokenHash, node: process.version },
     sources: {
-      [config.reference.source]: { repository: reference.repository, ref: reference.ref, revision: reference.revision, mode: reference.mode, publications: config.reference.groups.map(({ id, directories, route }) => ({ id, directories, route })) },
-      [config.study.source]: { repository: study.repository, ref: study.ref, revision: study.sourceRevision, ashRevision: study.ashRevision, route: config.study.route, toolchain: study.toolchain },
+      [config.reference.source]: { repository: reference.repository, ref: reference.ref, revision: reference.revision, tag: sourceTag(config.repositories[config.reference.source], reference.revision), mode: reference.mode, publications: config.reference.groups.map(({ id, directories, route }) => ({ id, directories, route })) },
+      [config.study.source]: { repository: study.repository, ref: study.ref, revision: study.sourceRevision, tag: sourceTag(config.repositories[config.study.source], study.sourceRevision), ashRevision: study.ashRevision, route: config.study.route, toolchain: study.toolchain },
     },
     checkpoint: config.checkpoint, renderers, ...(discovery ? { discovery } : {}),
   };

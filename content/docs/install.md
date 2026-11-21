@@ -3,7 +3,7 @@ title: "Build Ash. Run a program."
 description: "Install the command-line tool from an exact source checkpoint, then evaluate your first program."
 section: "Documentation"
 route: "docs/install"
-updated: "2026-10-18"
+updated: "2026-11-21"
 ---
 
 You need Git and a Rust toolchain managed by rustup. The repository's `rust-toolchain.toml` selects Rust {{checkpoint.toolchain}}. Cargo may download the selected toolchain and dependencies during the build.
@@ -12,7 +12,7 @@ These instructions target the website's examples. For ash-doc lessons, use [that
 
 ## Get the source
 
-Clone with the public HTTPS URL, then select the exact checkpoint:
+Clone with the public HTTPS URL, then select the [{{checkpoint.label}} checkpoint]({{source.ash-lang}}/tree/{{checkpoint.revision}}).
 
 ```sh
 git clone {{repository.ash-lang}}

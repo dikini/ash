@@ -1,11 +1,9 @@
 # Ash-doc integration
 
-Updated: 2026-10-18
+Updated: 2026-11-21
 
-The user requested that every site build pull the latest ash-doc documentation
-and render it within the website. This supersedes the earlier links-only
-choice. Ash-doc remains separately maintained; the website serves its current
-development material without claiming that a published edition exists.
+The website fetches and renders the ash-doc revision selected by `sources.json`.
+The hosted HTML carries the source identity and the edition's declared Ash target.
 
 ## Ownership and rendering
 
@@ -20,7 +18,7 @@ rewrite example text. PDF and EPUB generation remain upstream.
 
 `npm run build` first runs `scripts/prepare-study.mjs`:
 
-1. Fetch `main` from `https://github.com/dikini/ash-doc.git` into the ignored,
+1. Fetch the configured ref from `https://github.com/dikini/ash-doc.git` into the ignored,
    site-owned `.cache/ash-doc/source` checkout.
 2. Resolve that fetch to one exact source revision. Read its declared compiler
    target, font checksums, and pinned Quarto manifest.
@@ -45,8 +43,8 @@ Fetch, render, or validation errors fail the build instead of silently using a
 stale snapshot. A failed preparation leaves the existing preview artifact in place.
 
 `ASH_DOC_REF=<full-commit-SHA> npm run build` explicitly reproduces an older
-snapshot. Omitting it restores the default `main` fetch. The manifest records
-the requested ref and resolved source revision. To seed a first build from an
+snapshot. Omitting it restores the configured ref. The manifest records
+the requested ref, resolved source revision, and any matching tag. To seed a first build from an
 existing archive, set `ASH_DOC_QUARTO_ARCHIVE=/path/to/archive.tar.gz`; the same
 upstream checksum is required. No sibling ash-doc checkout is needed.
 
@@ -59,10 +57,8 @@ the declared pinned tools when that requirement appears.
 
 `/study/` displays the actual snapshot metadata and learning entry points.
 `/study/latest/` contains the rendered book with its chapter navigation. Every
-chapter shows the documentation revision, Ash target, and development status.
-The latest route moves when new source is fetched. It is not an immutable
-published-edition URL. Published editions can be added later under separate,
-immutable routes and through their own publication workflow.
+chapter shows the documentation revision and Ash target. The latest route points
+to the snapshot selected for this build.
 
 Study content and informational pages can target different Ash revisions.
 Study setup and code belong to the snapshot's declared target. Search results

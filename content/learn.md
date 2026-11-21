@@ -3,14 +3,14 @@ title: "Find your starting point"
 description: "A quick introduction for experienced programmers, and a patient route for people learning to program."
 section: "Learn"
 route: "learn"
-updated: "2026-10-18"
+updated: "2026-11-21"
 ---
 
 Different readers arrive with different questions. Start with the route that matches yours, then follow the examples into deeper material.
 
 ## Already write programs?
 
-[Take the short language tour](/learn/tour/). It assumes familiarity with functions and types, then shows how Ash expresses data and effectful calculations. Each example is a complete program you can run.
+[Take the short language tour](/learn/tour/). It assumes familiarity with functions and types, then shows how Ash expresses data and continuations. Each example is a complete program you can run.
 
 Continue with [installation and first execution](/docs/install/) and the [documentation](/docs/) when you want precise instructions.
 
@@ -18,7 +18,7 @@ Continue with [installation and first execution](/docs/install/) and the [docume
 
 Start with [Study Ash](/study/), which points to the guided learning material in ash-doc. The opening lessons introduce expressions, values, functions, and running a first program. Later lessons build toward data, recursion, and abstraction.
 
-The current setup requires a text editor, a terminal, Git, and a Rust toolchain. The study edition's setup instructions cover installation; its compiler checkpoint differs from the website tour.
+The current setup requires a text editor, a terminal, Git, and a Rust toolchain. Follow the study edition’s setup instructions for the compiler it uses.
 
 When working through an example, predict its result before running it. Compare the actual result with your prediction, change one thing, and explain what changed.
 

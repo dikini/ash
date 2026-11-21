@@ -3,18 +3,18 @@ title: "Meet Ash"
 description: "A typed functional language connecting programs, behavior, and reasoning."
 section: "Discover"
 route: "discover"
-updated: "2026-10-18"
+updated: "2026-11-21"
 ---
 
-Ash starts with functions and nominal data. It adds generics, interfaces, effect rows, lexical handlers, and scoped resources. The language is under active development.
+Ash starts with functions and nominal data. It adds generics, interfaces, effect rows, and scoped resources. The language is under active development.
 
 ## Begin with a concrete program
 
-The [short language tour](/learn/tour/) develops three complete programs. You will see a value calculated by a function, a data definition handled by its cases, and a calculation whose request is answered by a surrounding handler.
+The [short language tour](/learn/tour/) develops three complete programs. They show how to calculate a value, match the cases of a data type, and express the rest of a calculation as a continuation.
 
 ## Make relationships visible
 
-An effect row records what a computation can request. A handler gives an operation meaning in a lexical context. Scoped resource checking constrains where access can travel, including access captured in functions.
+An effect row records which native calls a computation requires. A continuation is an ordinary function whose type can require the caller to use it once. Scoped resource checking constrains where access can travel, including access captured in functions.
 
 Interfaces describe required behavior. Explicit implementation selection determines the evidence supplied to constrained code. These are language mechanisms with precise rules, not promises that every program is correct.
 

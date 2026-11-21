@@ -7,6 +7,7 @@ export const commitPattern = /^[a-f0-9]{40}$/;
 const sourcePath = /^(?:[A-Za-z0-9-]+\/)*[A-Za-z0-9.-]+$/;
 export const sha256 = value => createHash('sha256').update(value).digest('hex');
 export const repositoryWebUrl = repository => repository.replace(/\.git$/, '');
+export const sourceTag = (source, revision) => source.ref === revision ? source.tag : undefined;
 
 export function validateSourceConfig(config) {
   assert.equal(config.version, 1, 'Unsupported source configuration version');
@@ -14,6 +15,7 @@ export function validateSourceConfig(config) {
     assert.match(id, /^[a-z][a-z0-9-]*$/, 'Invalid source ID');
     assert.match(source.repository, /^https:\/\/[^\s]+$/, `Invalid repository for ${id}`);
     assert.ok(source.ref === 'main' || commitPattern.test(source.ref), `Invalid source ref for ${id}`);
+    assert.ok(source.tag === undefined || (commitPattern.test(source.ref) && typeof source.tag === 'string' && /^[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(source.tag)), `Invalid source tag for ${id}`);
     assert.ok(source.publicMarkdown === undefined || typeof source.publicMarkdown === 'boolean', `Invalid publicMarkdown policy for ${id}`);
   }
   assert.ok(config.repositories[config.reference.source], 'Unknown reference source');
@@ -36,6 +38,14 @@ export function validateSourceConfig(config) {
     assert.ok(!group.allowSequentSource || group.id === 'design', 'Only design notes allow sequent source fallback');
   }
   assert.deepEqual([...ids].sort(), ['decisions', 'design', 'spec', 'tools'], 'Missing reference group');
+  if (config.reference.archivedSpec) {
+    const { revision, anchors } = config.reference.archivedSpec;
+    assert.match(revision, commitPattern, 'Invalid archived specification revision');
+    for (const [file, fragments] of Object.entries(anchors)) {
+      assert.match(file, /^[a-z0-9-]+\.md$/, 'Invalid archived specification chapter');
+      for (const fragment of fragments) assert.match(fragment, /^[a-z0-9-]+$/, 'Invalid archived specification anchor');
+    }
+  }
   assert.match(config.study.route, /^\/(?:[a-z0-9-]+\/)+$/);
   assert.ok(!routes.has(config.study.route), 'Duplicate study route');
   assert.deepEqual(Object.keys(config.renderers).sort(), ['@sequent-md/core', '@sequent-md/rehype', 'rrd-preview'], 'Require every renderer runtime mapping');
@@ -53,7 +63,7 @@ export function selectDocumentationSource(config, kind, env = process.env) {
   const source = config.repositories[id];
   const ref = env[kind === 'reference' ? 'ASH_SPEC_REF' : 'ASH_DOC_REF'] ?? source.ref;
   assert.ok(ref === 'main' || commitPattern.test(ref), 'Documentation ref must be main or a full commit SHA');
-  return { id, repository: source.repository, ref };
+  return { id, repository: source.repository, ref, tag: sourceTag(source, ref) };
 }
 
 export function referenceRoute(config, id, file) {

@@ -4,7 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { renderSpecMarkdown } from './spec-markdown.mjs';
-import { readSourceConfig, selectDocumentationSource, referenceRoute } from './source-config.mjs';
+import { readSourceConfig, selectDocumentationSource, referenceRoute, repositoryWebUrl } from './source-config.mjs';
 import { readMarkdown } from './content-metadata.mjs';
 
 const execute = promisify(execFile);
@@ -27,7 +27,7 @@ async function readSnapshot(source, ref, directories, requiredChapters, label) {
   const ordered = [...requiredChapters, ...available.filter(file => !requiredChapters.includes(file)).sort()];
   const chapters = [];
   for (const file of ordered) {
-    if (!/^(?:[a-zA-Z0-9-]+\/)*[a-zA-Z0-9-]+\.md$/.test(file)) throw new Error(`Unsupported ${label} chapter path: ${file}`);
+    if (!/^(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.md$/.test(file)) throw new Error(`Unsupported ${label} chapter path: ${file}`);
     chapters.push({ file, markdown: await git(source, ['show', `${revision}:${directory}/${file}`]) });
   }
   return { revision, directory, chapters };
@@ -80,13 +80,13 @@ async function prepareSpec() {
     });
   }
   const routes = Object.fromEntries([...groups].flatMap(([id, group]) => group.chapters.map(({ file }) => [`${group.directory}/${file}`, referenceRoute(config, id, file)])));
-  async function renderGroup(id, group) {
+  async function renderGroup(id, group, archivedLinks) {
     const pages = [];
     for (const { file, markdown } of group.chapters) {
       console.log(`Rendering ${group.directory}/${file}…`);
       const rendered = await renderSpecMarkdown(markdown, {
         file, chapters: group.chapters.map(chapter => chapter.file),
-        revision: snapshot.revision, directory: group.directory, routes,
+        revision: snapshot.revision, directory: group.directory, routes, archivedLinks,
         repository,
         allowSequentSource: Boolean(config.reference.groups.find(definition => definition.id === id).allowSequentSource),
       });
@@ -96,9 +96,19 @@ async function prepareSpec() {
     return { directory: group.directory, pages };
   }
   const publication = { revision: snapshot.revision, source: { repository, ref, revision: snapshot.revision, configHash, mode: process.env.ASH_SPEC_SOURCE ? 'local' : 'remote' } };
+  Object.assign(publication, await renderGroup('spec', snapshot));
+  const archivedLinks = {};
+  const archive = config.reference.archivedSpec;
+  if (archive) {
+    for (const page of publication.pages) {
+      const current = new Set([page.titleId, ...page.headings.map(heading => heading.slug)]);
+      for (const anchor of archive.anchors[page.file] ?? []) {
+        if (!current.has(anchor)) archivedLinks[`${snapshot.directory}/${page.file}#${anchor}`] = `${repositoryWebUrl(repository)}/blob/${archive.revision}/spec/${page.file}`;
+      }
+    }
+  }
   for (const [id, group] of groups) {
-    const rendered = await renderGroup(id, group);
-    if (id === 'spec') Object.assign(publication, rendered); else publication[id] = rendered;
+    if (id !== 'spec') publication[id] = await renderGroup(id, group, id === 'design' ? archivedLinks : undefined);
   }
   await mkdir(cache, { recursive: true });
   const staged = join(cache, `publication-${process.pid}.json`);

@@ -84,9 +84,20 @@ function renderSequents({ allowSequentSource, warnings, file }) {
   return function visit(tree) {
     tree.children = (tree.children ?? []).map(node => {
       if (node.tagName === 'pre' && hasClass(node.children?.[0], 'language-sequent')) {
-        const temporary = { type: 'root', children: [node] };
+        // The sequent tokenizer treats a spaced square bracket as a proof group.
+        // Keep interval bounds in the formula and restore the space after rendering.
+        const source = node.children[0].children[0]?.value;
+        const normalized = source?.replace(/ = (?=\[[^\[\]\n]+,[^\[\]\n]+\][ \t]*$)/gm, ' =\u2060');
+        const input = normalized === source ? node : structuredClone(node);
+        if (input !== node) input.children[0].children[0].value = normalized;
+        const temporary = { type: 'root', children: [input] };
         render(temporary);
         const rendered = temporary.children[0];
+        function restoreIntervalSpacing(part) {
+          if (part.type === 'text') part.value = part.value.replaceAll('=\u2060[', '= [');
+          for (const child of part.children ?? []) restoreIntervalSpacing(child);
+        }
+        if (input !== node) restoreIntervalSpacing(rendered);
         function diagnostic(node) {
           if (hasClass(node, 'sequent-diagnostic')) return node;
           return (node.children ?? []).map(diagnostic).find(Boolean);
@@ -107,7 +118,7 @@ function renderSequents({ allowSequentSource, warnings, file }) {
   };
 }
 
-export async function renderSpecMarkdown(markdown, { file, chapters, revision, directory, repository = readSourceConfig().config.repositories[readSourceConfig().config.reference.source].repository, allowSequentSource = false, routes = Object.fromEntries(chapters.map(chapter => [`${directory}/${chapter}`, specRoute(chapter)])) }) {
+export async function renderSpecMarkdown(markdown, { file, chapters, revision, directory, repository = readSourceConfig().config.repositories[readSourceConfig().config.reference.source].repository, allowSequentSource = false, routes = Object.fromEntries(chapters.map(chapter => [`${directory}/${chapter}`, specRoute(chapter)])), archivedLinks = {} }) {
   const source = readMarkdown(markdown);
   const sourceSha256 = sha256(markdown);
   markdown = source.markdown;
@@ -136,7 +147,10 @@ export async function renderSpecMarkdown(markdown, { file, chapters, revision, d
             const target = new URL(href, `https://source.invalid/${directory}/${file}`);
             const path = decodeURIComponent(target.pathname.slice(1));
             const route = routes[path] ?? routes[`${path.replace(/\/$/, '')}/README.md`];
-            if (route) {
+            const archived = node.tagName === 'a' && archivedLinks[`${path}${target.hash}`];
+            if (archived) {
+              node.properties[attribute] = archived + target.search + target.hash;
+            } else if (route) {
               node.properties[attribute] = route + target.search + target.hash;
             } else {
               node.properties[attribute] = node.tagName === 'img'

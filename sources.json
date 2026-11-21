@@ -1,13 +1,20 @@
 {
   "version": 1,
   "repositories": {
-    "ash-lang": { "repository": "https://github.com/dikini/ash-lang.git", "ref": "main", "publicMarkdown": true },
+    "ash-lang": { "repository": "https://github.com/dikini/ash-lang.git", "ref": "931aaebd2cf2ec874d705e8e6b61b6de6f67f814", "tag": "ash-eff-base", "publicMarkdown": true },
     "ash-doc": { "repository": "https://github.com/dikini/ash-doc.git", "ref": "main", "publicMarkdown": false },
     "railroad": { "repository": "https://github.com/dikini/railroad", "ref": "366d5eaa937e9e9fbae3bf8d44265ccc2c528067" },
     "sequent-md": { "repository": "https://github.com/dikini/sequent-md", "ref": "bb7d271cbe0d98586c31849718707898a5ac8dcd" }
   },
   "reference": {
     "source": "ash-lang",
+    "archivedSpec": {
+      "revision": "d87e1a13a7c1107ff42cdbc3e3a61d1d60840299",
+      "anchors": {
+        "static-semantics.md": ["effects", "generic-cell-foundation", "pinned-worker-networks", "scoped-cells-and-resource-dependencies", "scoped-cleanup-actions", "scoped-retained-control", "synchronous-typed-hooks"],
+        "dynamic-semantics.md": ["effect-handlers-and-completion", "forwarding-and-deep-resume-effect-001", "pinned-network-execution", "scoped-cell-execution", "scoped-cleanup-actions", "scoped-retained-control-execution", "synchronous-hook-execution", "typed-failure-reporting"]
+      }
+    },
     "groups": [
       { "id": "spec", "directories": ["spec", "docs/spec"], "required": ["README.md", "lexical-structure.md", "syntax.md", "name-resolution.md", "static-semantics.md", "elaboration.md", "dynamic-semantics.md"], "route": "/spec/" },
       { "id": "tools", "directories": ["docs/tools"], "required": ["README.md", "ash.md"], "route": "/docs/tools/" },
@@ -18,9 +25,10 @@
   "study": { "source": "ash-doc", "route": "/study/latest/" },
   "checkpoint": {
     "source": "ash-lang",
-    "revision": "bade38c635755a608695dd58c8cbef1254aace4c",
+    "revision": "931aaebd2cf2ec874d705e8e6b61b6de6f67f814",
     "toolchain": "1.97.1",
-    "reviewed": "2026-10-18"
+    "reviewed": "2026-11-21",
+    "reason": "Adopt ash-eff-base for the website examples"
   },
   "renderers": {
     "rrd-preview": "railroad",

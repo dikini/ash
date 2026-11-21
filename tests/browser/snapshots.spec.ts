@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 const cases = [
   { name: 'home', path: '/', fullPage: true },
   { name: 'tour-hero', path: '/learn/tour/', fullPage: false },
-  { name: 'tour-body', path: '/learn/tour/#effects-and-handlers', fullPage: false },
+  { name: 'tour-body', path: '/learn/tour/#continuations', fullPage: false },
   { name: 'status-hero', path: '/status/', fullPage: false },
 ];
 

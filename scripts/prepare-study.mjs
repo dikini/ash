@@ -14,7 +14,7 @@ const cache = join(root, '.cache/ash-doc');
 const source = join(cache, 'source');
 const rendered = join(cache, 'rendered');
 const { config, configHash } = readSourceConfig();
-const { repository, ref } = selectDocumentationSource(config, 'study');
+const { repository, ref, tag } = selectDocumentationSource(config, 'study');
 
 async function exists(path) { try { await access(path); return true; } catch { return false; } }
 function run(command, args, options = {}) {
@@ -80,7 +80,7 @@ assert.equal(identity.source_commit, sourceRevision, 'Rendered documentation rev
 assert.equal(identity.ash_commit, specimen.ash_commit, 'Rendered compiler target mismatch');
 const readme = await readFile(join(source, 'README.md'), 'utf8');
 const snapshot = {
-  repository, ref, sourceRevision, configHash, toolchain: { quarto: manifest.quarto },
+  repository, ref, tag, sourceRevision, configHash, toolchain: { quarto: manifest.quarto },
   ashRevision: identity.ash_commit,
   milestone: readme.match(/targets \*\*`([^`]+)`\*\*/)?.[1] ?? 'development',
   lessonCount: identity.lesson_count,

@@ -27,7 +27,7 @@ const section = {
   tools: {
     label: 'Tools', source: 'tool documentation', description: 'the Ash tool documentation',
     navigation: 'Tool documentation', pagination: 'Adjacent tool documents',
-    explanation: 'These commands describe the source revision linked above. It may be newer than the compiler used by the tour.',
+    explanation: 'These commands describe the source revision linked above.',
   },
   design: {
     label: 'Design notes', source: 'design notes', description: 'the informative Ash design notes',
@@ -52,7 +52,7 @@ const chapterTitle = (chapter: ReferencePage) => chapter.file === 'README.md' ? 
     <header class="article-heading">
       <p class="eyebrow"><a href="/docs/">Documentation</a> / {section.label}</p>
       <h1 id={page.titleId} data-pagefind-meta="title">{page.title}</h1>
-      <p class="spec-source">Development {section.source} · <a href={sourceUrl}>ash-lang <code>{revision.slice(0, 7)}</code></a></p>
+      <p class="spec-source">Development {section.source} · <a href={sourceUrl}>ash-lang <code>{project.referenceLabel(revision)}</code></a></p>
       {design && <p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href={routes.spec}>language specification</a> for current rules.</p>}
       {decisions && <p class="decision-status">Architectural decisions record non-language choices. Each document retains its recorded status and scope. Read the <a href={routes.spec}>language specification</a> for current language rules.</p>}
     </header>

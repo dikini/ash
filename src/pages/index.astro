@@ -29,10 +29,10 @@ const formatDate = (date: string) => new Date(`${date}T12:00:00Z`).toLocaleDateS
         <p class="hero-footnote">The command-line tool is currently built from source.</p>
       </div>
       <div class="hero-example">
-        <h2 class="example-caption">A request, and its handler</h2>
+        <h2 class="example-caption">A continuation used once</h2>
         <CodeExample source={source} filename="effects.ash" output="42 : Int" />
-        <p class="example-explanation"><code>calculate</code> requests a value. The handler supplies <code>40</code>, and the calculation adds <code>2</code>.</p>
-        <a class="text-link" href="/learn/tour/#effects-and-handlers">Walk through this program</a>
+        <p class="example-explanation"><code>prepare</code> returns a function holding <code>40</code>. The caller uses it once, supplying <code>2</code>.</p>
+        <a class="text-link" href="/learn/tour/#continuations">Walk through this program</a>
       </div>
     </section>
 
@@ -45,7 +45,7 @@ const formatDate = (date: string) => new Date(`${date}T12:00:00Z`).toLocaleDateS
       </div>
       <dl class="principle-list">
         <div><dt>Data types</dt><dd><p>Nominal data types define the possible cases. Generics and interfaces carry the expressiveness; local inference saves effort, and the type checker keeps it honest.</p></dd></div>
-        <div><dt>Effects and handlers</dt><dd><p>Effect rows describe what a computation can request. Lexical handlers decide how those requests are answered.</p></dd></div>
+        <div><dt>Effects and continuations</dt><dd><p>Effect rows declare native requirements. Ordinary functions express how a calculation continues and whether it can run again.</p></dd></div>
         <div><dt>Scoped resources</dt><dd><p>Resource checking constrains where access can be used, including access captured by a function.</p></dd></div>
       </dl>
     </section>
@@ -59,7 +59,7 @@ const formatDate = (date: string) => new Date(`${date}T12:00:00Z`).toLocaleDateS
       <div class="path-grid">
         <a class="path-card" href="/learn/tour/">
           <h3>Take the short tour</h3>
-          <p>Three complete programs covering functions, data, and effects. Assumes some programming experience.</p>
+          <p>Three complete programs covering functions, data, and continuations. Assumes some programming experience.</p>
           <span class="path-cta">Read the tour</span>
         </a>
         <a class="path-card" href="/study/">

@@ -37,18 +37,20 @@ test("all reader entry paths have a statically generated page", () => {
   }
 });
 
-test("study serves the latest source snapshot with explicit targets and no release claim", () => {
+test("study identifies its source snapshot and compiler target", () => {
   assert.ok(
     existsSync("dist/study/index.html"),
     "Study landing page must exist",
   );
   const html = readFileSync("dist/study/index.html", "utf8");
   assert.match(html, /github\.com\/dikini\/ash-doc\/tree\/[a-f0-9]{40}/);
-  assert.match(html, /not a published book edition/i);
+  assert.match(html, /Study snapshot/i);
   assert.match(html, /href="\/study\/latest\/"/);
   const snapshot = JSON.parse(readFileSync('dist/study/latest/snapshot.json', 'utf8'));
   assert.match(snapshot.sourceRevision, /^[a-f0-9]{40}$/);
   assert.match(snapshot.ashRevision, /^[a-f0-9]{40}$/);
+  assert.ok(html.includes(`/tree/${snapshot.ashRevision}`));
+  if (snapshot.tag) assert.ok(html.includes(`>${snapshot.tag}</a>`));
   assert.ok(snapshot.lessonCount > 0);
   assert.ok(existsSync('dist/study/latest/learn-what-is-an-ash-program.html'));
   assert.doesNotMatch(html, /href="[^"]+\.(?:pdf|epub)"/);

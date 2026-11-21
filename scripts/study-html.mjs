@@ -1,11 +1,13 @@
 import { parseHTML } from 'linkedom';
-import { readSourceConfig, repositoryWebUrl } from './source-config.mjs';
+import { readSourceConfig, repositoryWebUrl, sourceTag } from './source-config.mjs';
 
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
 export function integrateStudyHtml(html, snapshot) {
   const { config } = readSourceConfig();
-  const ashRepository = repositoryWebUrl(config.repositories[config.checkpoint.source].repository);
+  const ashSource = config.repositories[config.checkpoint.source];
+  const ashRepository = repositoryWebUrl(ashSource.repository);
+  const ashLabel = sourceTag(ashSource, snapshot.ashRevision) ?? (snapshot.milestone === 'development' ? snapshot.ashRevision.slice(0, 7) : snapshot.milestone);
   const docsRepository = repositoryWebUrl(snapshot.repository ?? config.repositories[config.study.source].repository);
   const { document } = parseHTML(html);
   if (!document.querySelector('main#quarto-document-content')) throw new Error('Upstream HTML has no supported chapter body');
@@ -13,7 +15,7 @@ export function integrateStudyHtml(html, snapshot) {
   const nav = [['Discover', '/discover/'], ['Learn', '/learn/'], ['Docs', '/docs/'], ['Status', '/status/'], ['Updates', '/updates/']];
   const links = nav.map(([label, href]) => `<a href="${href}">${label}</a>`).join('');
   const header = `<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore><a class="ash-study-brand wordmark" href="/" aria-label="Ash home">${tree}<span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation">${links}</nav><div class="header-tools"><a class="search-link" href="/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search</span></a><a class="source-link" href="${ashRepository}">Source <img src="/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16"/><path class="menu-line menu-line-mid" d="M4 12h16"/><path class="menu-line menu-line-bottom" d="M4 17h16"/></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation">${links}<a href="/study/" aria-current="true">Study Ash</a><a href="/contribute/">Contribute</a></nav></details></header>`;
-  const banner = `<aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore>Development snapshot · ${escape(snapshot.milestone)} · Ash <a href="${ashRepository}/tree/${escape(snapshot.ashRevision)}">${escape(snapshot.ashRevision.slice(0, 7))}</a> · Docs <a href="${docsRepository}/tree/${escape(snapshot.sourceRevision)}">${escape(snapshot.sourceRevision.slice(0, 7))}</a>. Not a published book edition.</aside>`;
+  const banner = `<aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore>Development snapshot · Ash <a href="${ashRepository}/tree/${escape(snapshot.ashRevision)}">${escape(ashLabel)}</a> · ash-doc <a href="${docsRepository}/tree/${escape(snapshot.sourceRevision)}">${escape(snapshot.tag ?? snapshot.sourceRevision.slice(0, 7))}</a></aside>`;
   const footer = `<footer class="ash-study-footer" data-pagefind-ignore><div class="footer-inner"><div><a class="footer-brand" href="/" aria-label="Ash home">${tree}<span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/diaries/">Developer diaries</a><a href="/study/">Study Ash</a><a href="/contribute/">Contribute</a><a href="${ashRepository}">GitHub</a><a href="/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p>${tree.replace('ash-tree-mark brand-icon', 'ash-tree-mark footer-mark')}</div></footer>`;
   // Keep upstream source bytes intact, including code, diagnostics, and relative URLs.
   const integrated = html.replace('</head>', '<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=ash-tree"><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/study-chrome.css"><link rel="stylesheet" href="/navigation.css"><script type="module" src="/navigation.js"></script>\n</head>')

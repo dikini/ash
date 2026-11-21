@@ -1,0 +1,799 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>A bounded calculus for generic continuation witnesses · Ash</title><meta name="description" content="Related: DN-0064: Logical account of Ash effects, generic support composition, evidence construction, and target and control rules."><meta name="robots" content="index, follow"><meta property="og:title" content="A bounded calculus for generic continuation witnesses · Ash"><meta property="og:description" content="Related: DN-0064: Logical account of Ash effects, generic support composition, evidence construction, and target and control rules."><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="A bounded calculus for generic continuation witnesses · Ash"><meta name="twitter:description" content="Related: DN-0064: Logical account of Ash effects, generic support composition, evidence construction, and target and control rules."><meta property="og:url" content="https://dikini.github.io/ash/docs/design/effects-logic/generic-witness-calculus/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/effects-logic/generic-witness-calculus/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/generic-witness-calculus.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"A bounded calculus for generic continuation witnesses","headline":"A bounded calculus for generic continuation witnesses","description":"Related: DN-0064: Logical account of Ash effects, generic support composition, evidence construction, and target and control rules.","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/effects-logic/generic-witness-calculus/","@id":"https://dikini.github.io/ash/docs/design/effects-logic/generic-witness-calculus/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/generic-witness-calculus.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="a-bounded-calculus-for-generic-continuation-witnesses" data-pagefind-meta="title">A bounded calculus for generic continuation witnesses</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/generic-witness-calculus.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<p>Related: <a href="/ash/docs/design/dn-0064-logical-account-of-ash-effects/">DN-0064: Logical account of Ash effects</a>,
+<a href="/ash/docs/design/effects-logic/generic-support-composition/">generic support composition</a>,
+<a href="/ash/docs/design/effects-logic/evidence-construction/">evidence construction</a>, and
+<a href="/ash/docs/design/effects-logic/target-and-rules/">target and control rules</a>.</p>
+<p>This is an exploratory reference calculus, not a proposed Ash syntax, a
+compiler implementation, or a proof of full Ash. It fixes a bounded semantics
+and constructs link certificates for two generic dependent components. Its
+proof obligations and the scope of its executable and checked evidence are
+stated below.</p>
+<p>The follow-on <a href="/ash/docs/design/effects-logic/boundary-transfer-contracts/">clause-boundary and capture-transfer contracts</a>
+make the ownership move, promised clause exit and progress obligations more
+precise. They do not discharge the component or full preservation proofs.</p>
+<h2 id="1-boundary-and-observations">1. Boundary and observations</h2>
+<p>The subject is a sequential, finite, normal-success fragment. It has strict
+values and <code>let</code>, operation requests, deep handlers, clause-local resume and
+close, an external trace operation, and generic finite support descriptors.
+A request or resume operand is a value or a variable looked up without effects
+in this fragment. Effectful
+operand evaluation, nested requests during an active clause or replay,
+recursive captures, cleanup suspension, failures and concurrent branches are
+excluded. A close action is modeled as a successful finite atomic component
+operation. These are restrictions on the runs being modeled, not properties
+proved from an effect row or totality. In particular, the full Ash semantics
+allows outward requests in running cleanup and while evaluating a resume
+operand.</p>
+<p>An exact effect instance <code>I</code> contains its static effect identity and complete
+instantiated arguments. The signature provides one operation <code>op : P -&gt; Q</code>
+for each instance in this bounded model. A handler has answer type <code>A</code>, a
+clause for <code>op</code>, saved lexical values and instantiation, and an authenticated
+admission certificate <code>hcert</code>. Distinct dynamic handler activations remain
+distinct even when their source identity and effect instance match. A handler
+body normally returns its <code>A</code> unchanged; clauses run outside the selected
+boundary. This is a one-operation restriction for the model, not an Ash rule.</p>
+<p>A configuration is <code>&lt;e, env, K, W&gt;</code>. <code>K</code> is an ordered continuation, nearest
+frame first; <code>W</code> tracks live owner identities, authority, captured capability
+ledgers and explicitly modeled component state. A handler frame is
+<code>H(h, I, clause, env_h, hcert)</code> and a clause owner is <code>C(k, state)</code>. A captured
+segment includes its selected handler frame. Source expression syntax is
+schematic; neither <code>k</code> nor a context certificate is asserted to be a source
+value in Ash.</p>
+<p>The following metasyntax uses pure atomic operands for requests and resumptions.
+<code>clause</code> is a finite expression using the capability owned by its nearest
+clause frame. <code>label</code> is an external trace label, and <code>x</code>, <code>I</code>, <code>op</code> and <code>d</code>
+are resolved identities or binders; <code>d</code> identifies a static handler
+definition, while <code>h</code> below denotes one of its fresh activations:</p>
+<div class="spec-grammar"><figure class="rrd-diagram" tabindex="0" role="region" aria-label="Railroad diagram for expression"><figcaption>expression</figcaption><svg width="768" aria-label="Railroad diagram for expression" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 768 348" height="348"><g class="librrd-vconcat librrd-vconcat-positive"><g transform="translate(12,0)"><g class="librrd-vconcat librrd-vconcat-positive"><g transform="translate(0,0)"><g class="librrd-vconcat librrd-vconcat-positive"><g transform="translate(0,0)"><g class="librrd-vconcat librrd-vconcat-positive"><g transform="translate(0,0)"><g class="librrd-vconcat librrd-vconcat-positive"><g transform="translate(0,0)"><g class="librrd-vconcat librrd-vconcat-positive"><g transform="translate(0,0)"><g class="librrd-vconcat librrd-vconcat-positive"><g transform="translate(0,0)"><g class="librrd-vconcat librrd-vconcat-positive"><g transform="translate(0,0)"><g class="librrd-vconcat librrd-vconcat-positive"><g transform="translate(0,0)"><g class="librrd-hconcat librrd-hconcat-blocked"><g transform="translate(0,0)"><g class="librrd-hconcat"><g transform="translate(0,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g><g transform="translate(8,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="331" y1="0" x1="0" /></g></g><g transform="translate(339,0)"><g class="librrd-station librrd-nonterminal"><rect height="23.200000000000003" width="50" ry="0" rx="0" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">value</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="58" y1="11.600000000000001" x1="54" /></g></g><g transform="translate(397,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="331" y1="0" x1="0" /></g></g><g transform="translate(728,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g></g></g></g></g><g transform="translate(0,35.2)"><g class="librrd-hconcat librrd-hconcat-blocked"><g transform="translate(0,0)"><g class="librrd-hconcat"><g transform="translate(0,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g><g transform="translate(8,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="347.8" y1="0" x1="0" /></g></g><g transform="translate(355.8,0)"><g class="librrd-station librrd-nonterminal"><rect height="23.200000000000003" width="16.4" ry="0" rx="0" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">x</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="24.4" y1="11.600000000000001" x1="20.4" /></g></g><g transform="translate(380.2,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="347.8" y1="0" x1="0" /></g></g><g transform="translate(728,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g></g></g></g></g></g></g><g transform="translate(0,70.4)"><g class="librrd-hconcat librrd-hconcat-blocked"><g transform="translate(0,0)"><g class="librrd-hconcat"><g transform="translate(0,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g><g transform="translate(8,0)"><g class="librrd-station librrd-terminal"><rect height="23.200000000000003" width="33.2" ry="8" rx="8" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">let</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="41.2" y1="11.600000000000001" x1="37.2" /></g></g><g transform="translate(49.2,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="79.43999999999998" y1="0" x1="0" /></g></g><g transform="translate(128.64,0)"><g class="librrd-station librrd-nonterminal"><rect height="23.200000000000003" width="16.4" ry="0" rx="0" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">x</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="24.4" y1="11.600000000000001" x1="20.4" /></g></g><g transform="translate(153.04,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="79.43999999999998" y1="0" x1="0" /></g></g><g transform="translate(232.47999999999996,0)"><g class="librrd-station librrd-terminal"><rect height="23.200000000000003" width="16.4" ry="8" rx="8" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">=</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="24.4" y1="11.600000000000001" x1="20.4" /></g></g><g transform="translate(256.87999999999994,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="79.43999999999998" y1="0" x1="0" /></g></g><g transform="translate(336.31999999999994,0)"><g class="librrd-station librrd-nonterminal"><rect height="23.200000000000003" width="92" ry="0" rx="0" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">expression</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="100" y1="11.600000000000001" x1="96" /></g></g><g transform="translate(436.31999999999994,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="79.43999999999998" y1="0" x1="0" /></g></g><g transform="translate(515.7599999999999,0)"><g class="librrd-station librrd-terminal"><rect height="23.200000000000003" width="24.799999999999997" ry="8" rx="8" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">in</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="32.8" y1="11.600000000000001" x1="28.799999999999997" /></g></g><g transform="translate(548.5599999999998,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="79.43999999999998" y1="0" x1="0" /></g></g><g transform="translate(627.9999999999998,0)"><g class="librrd-station librrd-nonterminal"><rect height="23.200000000000003" width="92" ry="0" rx="0" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">expression</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="100" y1="11.600000000000001" x1="96" /></g></g><g transform="translate(727.9999999999998,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g></g></g></g></g></g></g><g transform="translate(0,105.60000000000001)"><g class="librrd-hconcat librrd-hconcat-blocked"><g transform="translate(0,0)"><g class="librrd-hconcat"><g transform="translate(0,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g><g transform="translate(8,0)"><g class="librrd-station librrd-terminal"><rect height="23.200000000000003" width="41.6" ry="8" rx="8" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">emit</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="49.6" y1="11.600000000000001" x1="45.6" /></g></g><g transform="translate(57.6,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="612.4" y1="0" x1="0" /></g></g><g transform="translate(670,0)"><g class="librrd-station librrd-nonterminal"><rect height="23.200000000000003" width="50" ry="0" rx="0" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">label</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="58" y1="11.600000000000001" x1="54" /></g></g><g transform="translate(728,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g></g></g></g></g></g></g><g transform="translate(0,140.8)"><g class="librrd-hconcat librrd-hconcat-blocked"><g transform="translate(0,0)"><g class="librrd-hconcat"><g transform="translate(0,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g><g transform="translate(8,0)"><g class="librrd-station librrd-terminal"><rect height="23.200000000000003" width="66.8" ry="8" rx="8" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">perform</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="74.8" y1="11.600000000000001" x1="70.8" /></g></g><g transform="translate(82.8,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="128.5" y1="0" x1="0" /></g></g><g transform="translate(211.3,0)"><g class="librrd-station librrd-nonterminal"><rect height="23.200000000000003" width="16.4" ry="0" rx="0" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">I</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="24.4" y1="11.600000000000001" x1="20.4" /></g></g><g transform="translate(235.70000000000002,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="128.5" y1="0" x1="0" /></g></g><g transform="translate(364.20000000000005,0)"><g class="librrd-station librrd-terminal"><rect height="23.200000000000003" width="16.4" ry="8" rx="8" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">.</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="24.4" y1="11.600000000000001" x1="20.4" /></g></g><g transform="translate(388.6,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="128.5" y1="0" x1="0" /></g></g><g transform="translate(517.1,0)"><g class="librrd-station librrd-nonterminal"><rect height="23.200000000000003" width="24.799999999999997" ry="0" rx="0" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">op</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="32.8" y1="11.600000000000001" x1="28.799999999999997" /></g></g><g transform="translate(549.9,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="128.5" y1="0" x1="0" /></g></g><g transform="translate(678.4,0)"><g class="librrd-station librrd-nonterminal"><rect height="23.200000000000003" width="41.6" ry="0" rx="0" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">atom</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="49.6" y1="11.600000000000001" x1="45.6" /></g></g><g transform="translate(728,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g></g></g></g></g></g></g><g transform="translate(0,176)"><g class="librrd-hconcat librrd-hconcat-blocked"><g transform="translate(0,0)"><g class="librrd-hconcat"><g transform="translate(0,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g><g transform="translate(8,0)"><g class="librrd-station librrd-terminal"><rect height="23.200000000000003" width="58.400000000000006" ry="8" rx="8" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">handle</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="66.4" y1="11.600000000000001" x1="62.400000000000006" /></g></g><g transform="translate(74.4,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="159.86666666666667" y1="0" x1="0" /></g></g><g transform="translate(234.26666666666668,0)"><g class="librrd-station librrd-nonterminal"><rect height="23.200000000000003" width="92" ry="0" rx="0" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">expression</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="100" y1="11.600000000000001" x1="96" /></g></g><g transform="translate(334.26666666666665,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="159.86666666666667" y1="0" x1="0" /></g></g><g transform="translate(494.1333333333333,0)"><g class="librrd-station librrd-terminal"><rect height="23.200000000000003" width="41.6" ry="8" rx="8" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">with</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="49.6" y1="11.600000000000001" x1="45.6" /></g></g><g transform="translate(543.7333333333333,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="159.86666666666667" y1="0" x1="0" /></g></g><g transform="translate(703.6,0)"><g class="librrd-station librrd-nonterminal"><rect height="23.200000000000003" width="16.4" ry="0" rx="0" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">d</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="24.4" y1="11.600000000000001" x1="20.4" /></g></g><g transform="translate(728,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g></g></g></g></g></g></g><g transform="translate(0,211.2)"><g class="librrd-hconcat librrd-hconcat-blocked"><g transform="translate(0,0)"><g class="librrd-hconcat"><g transform="translate(0,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g><g transform="translate(8,0)"><g class="librrd-station librrd-terminal"><rect height="23.200000000000003" width="58.400000000000006" ry="8" rx="8" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">resume</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="66.4" y1="11.600000000000001" x1="62.400000000000006" /></g></g><g transform="translate(74.4,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="604" y1="0" x1="0" /></g></g><g transform="translate(678.4,0)"><g class="librrd-station librrd-nonterminal"><rect height="23.200000000000003" width="41.6" ry="0" rx="0" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">atom</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="49.6" y1="11.600000000000001" x1="45.6" /></g></g><g transform="translate(728,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g></g></g></g></g></g></g><g transform="translate(0,246.39999999999998)"><g class="librrd-hconcat librrd-hconcat-blocked"><g transform="translate(0,0)"><g class="librrd-hconcat"><g transform="translate(0,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g><g transform="translate(8,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="331" y1="0" x1="0" /></g></g><g transform="translate(339,0)"><g class="librrd-station librrd-terminal"><rect height="23.200000000000003" width="50" ry="8" rx="8" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">close</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="58" y1="11.600000000000001" x1="54" /></g></g><g transform="translate(397,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="331" y1="0" x1="0" /></g></g><g transform="translate(728,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g></g></g></g></g></g></g><g transform="translate(0,281.59999999999997)"><g class="librrd-hconcat librrd-hconcat-blocked"><g transform="translate(0,0)"><g class="librrd-hconcat"><g transform="translate(0,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g><g transform="translate(8,0)"><g class="librrd-station librrd-terminal"><rect height="23.200000000000003" width="24.799999999999997" ry="8" rx="8" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">if</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="32.8" y1="11.600000000000001" x1="28.799999999999997" /></g></g><g transform="translate(40.8,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="67.67999999999999" y1="0" x1="0" /></g></g><g transform="translate(108.47999999999999,0)"><g class="librrd-station librrd-nonterminal"><rect height="23.200000000000003" width="41.6" ry="0" rx="0" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">atom</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="49.6" y1="11.600000000000001" x1="45.6" /></g></g><g transform="translate(158.07999999999998,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="67.67999999999999" y1="0" x1="0" /></g></g><g transform="translate(225.76,0)"><g class="librrd-station librrd-terminal"><rect height="23.200000000000003" width="41.6" ry="8" rx="8" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">then</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="49.6" y1="11.600000000000001" x1="45.6" /></g></g><g transform="translate(275.36,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="67.67999999999999" y1="0" x1="0" /></g></g><g transform="translate(343.04,0)"><g class="librrd-station librrd-nonterminal"><rect height="23.200000000000003" width="92" ry="0" rx="0" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">expression</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="100" y1="11.600000000000001" x1="96" /></g></g><g transform="translate(443.04,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="67.67999999999999" y1="0" x1="0" /></g></g><g transform="translate(510.72,0)"><g class="librrd-station librrd-terminal"><rect height="23.200000000000003" width="41.6" ry="8" rx="8" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">else</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="49.6" y1="11.600000000000001" x1="45.6" /></g></g><g transform="translate(560.32,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="67.67999999999999" y1="0" x1="0" /></g></g><g transform="translate(628,0)"><g class="librrd-station librrd-nonterminal"><rect height="23.200000000000003" width="92" ry="0" rx="0" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">expression</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="100" y1="11.600000000000001" x1="96" /></g></g><g transform="translate(728,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g></g></g></g></g></g></g><g transform="translate(12,316.79999999999995)"><g class="librrd-hconcat librrd-hconcat-blocked"><g transform="translate(0,0)"><g class="librrd-hconcat"><g transform="translate(0,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g><g transform="translate(8,0)"><g class="librrd-station librrd-terminal"><rect height="23.200000000000003" width="33.2" ry="8" rx="8" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">add</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="41.2" y1="11.600000000000001" x1="37.2" /></g></g><g transform="translate(49.2,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="289.8" y1="0" x1="0" /></g></g><g transform="translate(339,0)"><g class="librrd-station librrd-nonterminal"><rect height="23.200000000000003" width="41.6" ry="0" rx="0" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">atom</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="49.6" y1="11.600000000000001" x1="45.6" /></g></g><g transform="translate(388.6,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="289.8" y1="0" x1="0" /></g></g><g transform="translate(678.4000000000001,0)"><g class="librrd-station librrd-nonterminal"><rect height="23.200000000000003" width="41.6" ry="0" rx="0" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">atom</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="49.6" y1="11.600000000000001" x1="45.6" /></g></g><g transform="translate(728.0000000000001,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g></g></g></g></g><path d="M 0,11.600000000000001  l 20,0" /><path d="M 0,11.600000000000001  l 4,0 a 8,8 0 0 1 8,8 L 12,38.800000000000004 a 8,8 0 0 0 8,8" /><path d="M 0,11.600000000000001  l 4,0 a 8,8 0 0 1 8,8 L 12,74 a 8,8 0 0 0 8,8" /><path d="M 0,11.600000000000001  l 4,0 a 8,8 0 0 1 8,8 L 12,109.20000000000002 a 8,8 0 0 0 8,8" /><path d="M 0,11.600000000000001  l 4,0 a 8,8 0 0 1 8,8 L 12,144.4 a 8,8 0 0 0 8,8" /><path d="M 0,11.600000000000001  l 4,0 a 8,8 0 0 1 8,8 L 12,179.6 a 8,8 0 0 0 8,8" /><path d="M 0,11.600000000000001  l 4,0 a 8,8 0 0 1 8,8 L 12,214.79999999999998 a 8,8 0 0 0 8,8" /><path d="M 0,11.600000000000001  l 4,0 a 8,8 0 0 1 8,8 L 12,250 a 8,8 0 0 0 8,8" /><path d="M 0,11.600000000000001  l 4,0 a 8,8 0 0 1 8,8 L 12,285.2 a 8,8 0 0 0 8,8" /><path d="M 0,11.600000000000001  l 4,0 a 8,8 0 0 1 8,8 L 12,320.4 a 8,8 0 0 0 8,8" /><path d="M 760,11.600000000000001  l -20,0" /><path d="M 760,11.600000000000001  l -4,0 a 8,8 0 0 0 -8,8 L 748,38.800000000000004 a 8,8 0 0 1 -8,8" /><path d="M 760,11.600000000000001  l -4,0 a 8,8 0 0 0 -8,8 L 748,74 a 8,8 0 0 1 -8,8" /><path d="M 760,11.600000000000001  l -4,0 a 8,8 0 0 0 -8,8 L 748,109.20000000000002 a 8,8 0 0 1 -8,8" /><path d="M 760,11.600000000000001  l -4,0 a 8,8 0 0 0 -8,8 L 748,144.4 a 8,8 0 0 1 -8,8" /><path d="M 760,11.600000000000001  l -4,0 a 8,8 0 0 0 -8,8 L 748,179.6 a 8,8 0 0 1 -8,8" /><path d="M 760,11.600000000000001  l -4,0 a 8,8 0 0 0 -8,8 L 748,214.79999999999998 a 8,8 0 0 1 -8,8" /><path d="M 760,11.600000000000001  l -4,0 a 8,8 0 0 0 -8,8 L 748,250 a 8,8 0 0 1 -8,8" /><path d="M 760,11.600000000000001  l -4,0 a 8,8 0 0 0 -8,8 L 748,285.2 a 8,8 0 0 1 -8,8" /><path d="M 760,11.600000000000001  l -4,0 a 8,8 0 0 0 -8,8 L 748,320.4 a 8,8 0 0 1 -8,8" /></g></svg></figure><figure class="rrd-diagram" tabindex="0" role="region" aria-label="Railroad diagram for atom"><figcaption>atom</figcaption><svg width="768" aria-label="Railroad diagram for atom" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 768 67" height="67"><g class="librrd-vconcat librrd-vconcat-positive"><g transform="translate(12,0)"><g class="librrd-hconcat librrd-hconcat-blocked"><g transform="translate(0,0)"><g class="librrd-hconcat"><g transform="translate(0,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g><g transform="translate(8,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="331" y1="0" x1="0" /></g></g><g transform="translate(339,0)"><g class="librrd-station librrd-nonterminal"><rect height="23.200000000000003" width="50" ry="0" rx="0" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">value</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="58" y1="11.600000000000001" x1="54" /></g></g><g transform="translate(397,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="331" y1="0" x1="0" /></g></g><g transform="translate(728,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g></g></g></g></g><g transform="translate(12,35.2)"><g class="librrd-hconcat librrd-hconcat-blocked"><g transform="translate(0,0)"><g class="librrd-hconcat"><g transform="translate(0,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g><g transform="translate(8,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="347.8" y1="0" x1="0" /></g></g><g transform="translate(355.8,0)"><g class="librrd-station librrd-nonterminal"><rect height="23.200000000000003" width="16.4" ry="0" rx="0" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">x</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="24.4" y1="11.600000000000001" x1="20.4" /></g></g><g transform="translate(380.2,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="347.8" y1="0" x1="0" /></g></g><g transform="translate(728,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g></g></g></g></g><path d="M 0,11.600000000000001  l 20,0" /><path d="M 0,11.600000000000001  l 4,0 a 8,8 0 0 1 8,8 L 12,38.800000000000004 a 8,8 0 0 0 8,8" /><path d="M 760,11.600000000000001  l -20,0" /><path d="M 760,11.600000000000001  l -4,0 a 8,8 0 0 0 -8,8 L 748,38.800000000000004 a 8,8 0 0 1 -8,8" /></g></svg></figure><details><summary>Grammar source (EBNF)</summary><pre tabindex="0"><code>expression ::= value | x | "let" x "=" expression "in" expression
+             | "emit" label | "perform" I "." op atom
+             | "handle" expression "with" d | "resume" atom | "close"
+             | "if" atom "then" expression "else" expression
+             | "add" atom atom ;
+atom ::= value | x ;
+</code></pre></details></div>
+<p>Values are <code>Unit</code>, <code>Bool</code> or <code>Int</code> in the concrete examples; component states
+and handler records are metalevel inputs. Terms and clause bodies are finite,
+with no recursion. A typing environment may still hold abstract value types;
+this does not add polymorphic source syntax to the calculus.</p>
+<p>Instrumented transitions emit <code>select(h,k,I)</code>, <code>enter(k,q)</code>, <code>return(k,a)</code>,
+<code>close(k)</code>, component-action events and <code>result(v)</code>, in execution order. A
+source-facing observation projects away internal selection, activation,
+certificate and owner identifiers, while retaining the chosen external effect
+and cleanup action labels and the final answer. A component event's dynamic
+owner identity is instrumented only; an explicitly emitted action label may
+remain observable. In the experiment, <code>A</code> and <code>B</code> on close events are such
+action labels, not exposed dynamic owner identities. A comparison may rename fresh dynamic
+identities consistently; it must preserve exact static effect identity and the
+order and meaning of visible actions. This observation is a comparison model,
+not a claim that Ash exposes the instrumented events; an Ash relation remains a
+separate obligation.</p>
+<p>The correspondence target is a forward relation preserving typed results and
+these chosen traces, up to silent steps and the permitted identity renaming.
+It does not assert contextual equivalence, full abstraction, equality of two
+replay policies or rollback of prior effects. A closed successful run is
+assumed to have the needed external interpretations and sufficient resources.</p>
+<h2 id="2-typed-context-and-use-interfaces">2. Typed context and use interfaces</h2>
+<p>For closed finite effect rows write <code>epsilon</code> as a set of exact instances. This
+is a bounded abstraction of Ash's partial row union and lacks constraints;
+open rows and specialization require later rules. The existing source/Core
+judgment is not replaced by this notation.</p>
+<p><code>J; O |- K : Q =&gt; A ! eta</code> means that the captured segment accepts a <code>Q</code>,
+returns an <code>A</code>, and respects output requirement <code>eta</code> and owner interface <code>O</code>.
+A request operation supplies <code>P</code> and expects <code>Q</code>; a handler clause and a
+returned resumption use the handler answer <code>A</code>. Closing the capture yields
+<code>Unit</code> and can have its own effect requirement <code>zeta</code>; <code>zeta</code> must be admitted
+by the enclosing clause. The frame path preserves order and the selected
+handler's <em>original</em> admission certificate. The residual context need not
+still contain the handled effect, so it is not re-admitted as a freshly typed
+source handler.</p>
+<p>A clause has a control-demand overapproximation <code>U</code> and a permitted use policy
+<code>P</code>. For the normal-success fragment use events <code>R</code> (one replay has returned),
+<code>D</code> (close has completed), and <code>F</code> (clause returns). Derivative <code>P / a</code>
+contains the suffixes allowed after <code>a</code>. The rule must check all possible
+clause paths <code>U subset-of P</code>; a nonempty immediate derivative alone does not
+prove the rest of the clause is admissible. The current bounded comparison
+includes <code>P_once = { R F, D F }</code> with a move/close interpretation. A candidate
+reusable interpretation has <code>P_many = { R^n D F | n &gt;= 0 }</code>; exactly two uses
+has <code>P_2 = { R R D F }</code>. <code>D</code> is explicit in this calculus. The candidate
+reusable policy does not change current Ash semantics, and <code>P_2</code> is a bounded
+use policy rather than unrestricted logical contraction.</p>
+<p>The use language and operational mode must also agree. In the explicit-close
+retained-template mode used for <code>P_many</code>, finishing requires the template to
+be closed after its final entry. The trace <code>R F</code> in <code>P_once</code> instead requires
+an interpretation that consumes or otherwise validly discharges the capture
+on replay. Merely showing <code>U subset-of P_once</code> does not permit choosing the
+retained-template operation and then forgetting its live template. Conversely,
+the move interpretation cannot realize a demanded second replay. A different
+policy may admit implicit discharge, but only with its own semantics and
+witness contract.</p>
+<p>The ledger for a capture is unique within <code>W</code>; all evidence references to
+that capability refer to that same ledger. A use reserves its permission before
+entering a branch and updates the residual on successful return. This bounded
+model allows no re-entry while a branch is running. A model that permits
+interleaving must define the intermediate state and reservation separately.
+For this finite fragment, policies and demand approximations are represented
+by finite automata over <code>R,D,F</code>; derivatives and language inclusion are
+decidable for that representation. A sound demand producer must still show
+that its automaton covers the actual clause paths, including the policy state
+after a returned replay. Decidability for this representation is not a result
+about all Ash clauses.</p>
+<p>The following typing rules fix the bounded effect interface. <code>J(I.op)=P -&gt; Q</code>
+uses an exact instance, and <code>External(label)</code> is the requirement of the
+bounded external trace operation. <code>delta</code> denotes clause capability
+assumptions. These are candidate judgments for this calculus, not Ash source
+rules.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">J(I.op) = P → Q</span><span class="sequent-formula">Gamma ⊢ a : P</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">T-Perform</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">J; Gamma; δ ⊢ perform I.op a : Q ! {I} &amp; outgoing δ</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">T-Emit</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">J; Gamma; δ ⊢ emit label : Unit ! {External(label)} &amp; outgoing δ</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Gamma ⊢ a_1 : Int</span><span class="sequent-formula">Gamma ⊢ a_2 : Int</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">T-Add</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">J; Gamma; δ ⊢ add a_1 a_2 : Int ! {} &amp; outgoing δ</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Gamma ⊢ a : Bool</span><span class="sequent-formula">J; Gamma; δ ⊢ e_true : A ! epsilon_true &amp; outgoing delta_out</span><span class="sequent-formula">J; Gamma; δ ⊢ e_false : A ! epsilon_false &amp; outgoing delta_out</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">T-If</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">J; Gamma; δ ⊢ if a then e_true else e_false : A ! (epsilon_true ∪ epsilon_false) &amp; outgoing delta_out</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">J; Gamma; delta_0 ⊢ e_1 : P ! epsilon_1 &amp; outgoing delta_1</span><span class="sequent-formula">J; Gamma, x:P; delta_1 ⊢ e_2 : Q ! epsilon_2 &amp; outgoing delta_2</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">T-Let</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">J; Gamma; delta_0 ⊢ let x = e_1 in e_2 : Q ! (epsilon_1 ∪ epsilon_2) &amp; outgoing delta_2</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">J(I.op) = P → Q</span><span class="sequent-formula">d is the declared handler for I &amp; clause and lexical environment Gamma</span><span class="sequent-formula">J; Gamma; δ ⊢ body : A ! epsilon_body &amp; outgoing δ</span><span class="sequent-formula">I is in epsilon_body</span><span class="sequent-formula">epsilon_body without I is a subset of η</span><span class="sequent-formula">J; Gamma, payload:P; cap(Q,A,η,P_use) ⊢ clause : A ! η &amp; admissible completion</span><span class="sequent-formula">clause demand U is a subset of P_use</span><span class="sequent-formula">U covers all normal clause use traces and completes &amp; F</span><span class="sequent-formula">hcert records these checked premises and the abstract support requirement</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">T-Handle</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">J; Gamma; δ ⊢ handle body &amp; d : A ! η &amp; outgoing δ, producing hcert</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Gamma ⊢ a : Q</span><span class="sequent-formula">cap(Q,A,η,P_use) and its support requirement admit replay &amp; its residual</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">T-Replay</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">J; Gamma; cap(Q,A,η,P_use) ⊢ resume a : A ! η &amp; outgoing cap(Q,A,η,P_use / R)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">cap(Q,A,η,P_use) and its support requirement admit close &amp; effect bound zeta</span><span class="sequent-formula">zeta is a subset of η</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">T-Close</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">J; Gamma; cap(Q,A,η,P_use) ⊢ close : Unit ! zeta &amp; outgoing closed_cap(P_use / D)</span></figcaption></figure></div></div>
+<p>In <code>T-Handle</code>, the clause is checked in the handler's lexical environment,
+extended with its payload; its <code>cap</code> does not escape as a value. Closed-row
+weakening is permitted when the inferred set is a subset of the expected set.
+<code>T-Let</code> passes capability and residual state left to right; alternatives, if
+added, must check each reachable path against the policy. <code>T-Replay</code> and
+<code>T-Close</code> are rule schemas: producing their support premises and proving that
+they match the transitions are the work below. Omitting those premises would
+not establish safe multi-shot use. While a handler definition is checked, its
+support premise can be an abstract requirement; it is not assumed that the
+future capture has already been selected. <code>Select</code> later links that
+requirement to its actual capture. The outgoing capability judgment records
+the policy-specific owner phase: after a one-use move it is consumed even
+though its residual language still admits the clause's <code>F</code>; after a reusable
+entry it retains the template and its residual support. The calculus rules
+admit only handler bodies that leave any enclosing capability state <code>delta</code>
+unchanged; nested capture of such a capability is outside this fragment.
+For readability <code>cap(Q,A,eta,P_use)</code> abbreviates a record that also retains
+the current demand automaton, support certificate and owner phase. <code>T-Replay</code>
+updates that demand to <code>U / R</code> and <code>T-Close</code> to <code>U / D</code>, with the residual
+evidence supplied by the corresponding operational contract. The finite
+typing rules require <code>U subset-of P_use</code> at each remaining clause state.
+The <code>T-If</code> rule conservatively requires both alternatives to have the same
+outgoing capability state. A richer path-sensitive rule could retain separate
+states; this bounded rule does not claim to accept all safe programs. Integers
+are mathematical in the model; it does not model Ash allocation effects.</p>
+<p>The saved frames use a separate context judgment
+<code>J; O |- K : (P ! r) =&gt; (Q ! s); O'</code>, where <code>O</code> and <code>O'</code> are owner
+interfaces at the frame input and output. The <code>F</code> judgment below is for one
+frame; <code>O</code> includes relevant capability phases. <code>hcert</code> retains the original
+handler typing and <code>body_bound</code> even if the current residual computation no
+longer requests <code>I</code>. <code>owner_contract</code> includes the normal close operation,
+its effects, and evidence that the returned value will not retain an invalid
+dependency on <code>o</code>.</p>
+<div class="spec-notation-source"><p>Inference rule source (diagram unavailable)</p><pre tabindex="0"><code>C-Hole :=
+  ===&gt;
+  J; O |- [] : (P ! r) =&gt; (P ! r); O
+
+C-Push :=
+  J; O_0 |- F : (P ! r) =&gt; (Q ! s); O_1
+  J; O_1 |- K : (Q ! s) =&gt; (A ! eta); O_2
+  ===&gt;
+  J; O_0 |- F :: K : (P ! r) =&gt; (A ! eta); O_2
+
+C-Let :=
+  saved env has typing Gamma_saved
+  J; Gamma_saved, x:P; delta_0 |- e : Q ! epsilon with outgoing delta_1
+  O_0 and O_1 agree with delta_0 and delta_1 and the saved dependencies
+  ===&gt;
+  J; O_0 |- LET(x,e,env) : (P ! r) =&gt; (Q ! (r union epsilon)); O_1
+
+C-Handler :=
+  hcert authenticates H's original body bound, answer A and output eta
+  r is a subset of hcert.body_bound
+  r without I is a subset of eta
+  ===&gt;
+  J; O |- H(h,I,clause,env,hcert) : (A ! r) =&gt; (A ! eta); O
+
+C-Owner :=
+  owner_contract(o, O_0, O_1, A, zeta) holds
+  ===&gt;
+  J; O_0 |- OWNER(o) : (A ! r) =&gt; (A ! (r union zeta)); O_1
+</code></pre></div>
+<p>These frame contracts compose the remaining strict work and normal owner
+completion; they do not themselves justify <code>close</code> of an abandoned segment.
+<code>C-Handler</code> uses the retained admission certificate rather than requiring <code>I</code>
+to occur in <code>r</code>. The frame rules are schemas subject to the owner and
+dependency contracts stated in their premises, not a proof that every runtime
+frame has such a derivation.</p>
+<h2 id="3-core-control-transitions">3. Core control transitions</h2>
+<p>The following structural rules evaluate <code>let</code> left to right, install a fresh
+handler activation, and expose only explicit external labels. <code>h</code> in
+<code>Handle-Enter</code> is fresh; its static definition and <code>hcert</code> are already checked
+in the lexical environment. <code>Done</code> is an outside result state. Other rules
+below use the same configuration shape.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">env(x) = v</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">Variable</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">&lt;x, env, K, W&gt; → &lt;v, env, K, W&gt;</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">Let-Enter</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">&lt;let x = e_1 in e_2, env, K, W&gt; →
+  &lt;e_1, env, LET(x, e_2, env) :: K, W&gt;</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">Let-Return</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">&lt;v, env_value, LET(x, e, env_saved) :: K, W&gt; →
+  &lt;e, env_saved[x := v], K, W&gt;</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">h is fresh</span><span class="sequent-formula">definition(d) = I, clause, hcert</span><span class="sequent-formula">H = H(h, I, clause, env, hcert)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">Handle-Enter</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">&lt;handle body &amp; d, env, K, W&gt; → &lt;body, env, H :: K, W&gt;</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">Handle-Return</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">&lt;v, env, H :: K, W&gt; → &lt;v, env, K, W&gt;</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">OWNER(o) is a live owner frame</span><span class="sequent-formula">close_one(o, actual_closing_context(K), W) = W_1, trace</span><span class="sequent-formula">effects(trace) are admitted by the component's certified effect bound</span><span class="sequent-formula">v has no untransferred dependency on the closing owner</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">Owner-Return</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">&lt;v, env, OWNER(o) :: K, W&gt; -[trace]→ &lt;v, env, K, W_1&gt;</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">Emit</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">&lt;emit label, env, K, W&gt; -[external(label)]→ &lt;(), env, K, W&gt;</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">eval_atom(env, a) = true</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">If-True</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">&lt;if a then e_1 else e_2, env, K, W&gt; → &lt;e_1, env, K, W&gt;</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">eval_atom(env, a) = false</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">If-False</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">&lt;if a then e_1 else e_2, env, K, W&gt; → &lt;e_2, env, K, W&gt;</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">eval_atom(env, a_1) = n_1</span><span class="sequent-formula">eval_atom(env, a_2) = n_2</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">Add</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">&lt;add a_1 a_2, env, K, W&gt; → &lt;n_1 + n_2, env, K, W&gt;</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">all capture ledgers and internally owned obligations in W are completed</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">Result</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">&lt;v, env, [], W&gt; -[result(v)]→ Done(v, W)</span></figcaption></figure></div></div>
+<p><code>LET</code> carries the original environment, so evaluation of the initializer does
+not replace the environment used by the body. The explicit <code>emit</code> is the
+bounded external interpreter; it is not a new Ash operation or an assertion
+that effects are generally observable as log entries.
+External shared owners are not owned by the completed computation and need
+not be closed for <code>Result</code>. They must satisfy every outstanding lifetime and
+result-dependency obligation.
+<code>OWNER</code> is an internal frame supplied by the already checked support
+descriptor; this fragment does not model source owner acquisition. It closes
+normally at its position, under the actual remaining stack. Its finite close
+operation may emit a trace but must finish successfully in this fragment. It
+cannot discharge an obligation merely because a non-owning reference exists.
+Its context typing contract maps <code>A ! epsilon</code> to <code>A ! (epsilon union zeta)</code>
+and transforms the owner interface by discharging this owner, provided the
+result has no dependency that would become invalid and the close action's
+requirements are interpreted at that position. This contract must be proved
+for the actual component; the frame name does not establish it.</p>
+<p>The rules below fix the operation/handler boundary. In <code>Select</code>, <code>prefix</code>
+contains no accepting handler for exact <code>I</code>; <code>inner</code> means concatenation in
+original control order. <code>fresh(k)</code> means that the new capability identity is
+absent from existing ledgers, owner-authority records, live frames and evidence
+references reachable in the configuration, not merely absent from the ledger
+map. It is not an effect identity. The handler's saved environment and
+admission certificate move with the handler; pattern binding is abbreviated
+to <code>bind</code>.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">K = prefix ++</span><span class="sequent-formula">H(h, I, clause, env_h, hcert)</span><span class="sequent-formula">++ outer</span><span class="sequent-formula">no handler in prefix accepts I</span><span class="sequent-formula">k is fresh in the whole configuration</span><span class="sequent-formula">eval_atom(env, a) = payload</span><span class="sequent-formula">captured = prefix ++</span><span class="sequent-formula">H(h, I, clause, env_h, hcert)</span><span class="sequent-formula">env_clause = bind(env_h, payload)</span><span class="sequent-formula">hcert supplies the rule witness, P and sound demand certificate U</span><span class="sequent-formula">U is a subset of P</span><span class="sequent-formula">link(k, captured, outer, env_clause, hcert, P, U, W) = S_pre</span><span class="sequent-formula">capture_transfer(captured, env_clause, k, S_pre, W) = W_cap, S_cap</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">Select</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">&lt;perform I.op a, env, K, W&gt; -[select(h,k,I)]→
+  &lt;clause, env_clause, C(k, live(captured)) :: outer,
+    W_cap + ledger(k, ready(P, U, S_cap))&gt;</span></figcaption></figure></div></div>
+<p>The selected handler and every crossed frame move out of the clause's active
+control. A same-instance request made directly by that clause can reach an
+outer matching boundary, not the removed selected one. Such a nested request is
+excluded from the first preservation fragment, but the selection convention is
+fixed for a later extension. The <code>link</code> premise is checked against this exact
+captured segment, selected handler, outside context and instantiated clause
+environment, using the finite construction below. The latter includes the
+bound payload; abstract values require complete dependency descriptions
+rather than an assumption that all values are resource-free.
+The demand certificate is bound to this instantiated clause and its possible
+normal continuations. A run is in scope only when its selected capture has
+such a certificate. Establishing this premise for every accepted Ash program
+is a producer/coverage theorem, not a consequence of this rule.
+<code>capture_transfer</code> moves the captured frames' owned obligations to the new
+clause capability without copying them; it leaves outside owners and their
+authority in place and preserves valid non-owning references. It preserves
+the capture-ledger map, so the fresh <code>k</code> still has no ledger entry; ownership
+records may refer to that fresh identity before the rule adds its entry. It
+transports the pre-transfer certificate <code>S_pre</code> to <code>S_cap</code> under the changed
+authority, rather than assuming authority-indexed evidence stays literally
+unchanged. It is an atomic, pure operation in the bounded model. Its soundness
+must follow from the descriptor and ownership contracts; writing down the
+transition does not prove that arbitrary captured control satisfies them.
+The future <code>clause_prefix</code> may differ from <code>outer</code>: a clause can install
+additional frames before replay or close. The certificate must either cover
+every clause context permitted by its demand or retain a contextual obligation
+that is checked at the actual action. The branch and close validity premises
+below use those actual stacks; selecting <code>outer</code> at capture alone does not
+prove them.</p>
+<p>The next rules describe only successful sequential replay and close, under an
+authenticated, linked support certificate <code>S</code> and policy-specific operations.
+<code>realize_M</code> either moves the capture for a one-use policy or creates a related
+branch while preserving the template when its contract permits further use.
+<code>ret(k)</code> marks where the branch answer returns to the clause. The selected
+handler and crossed frames are reinstalled in their original order.</p>
+<div class="spec-notation-source"><p>Inference rule source (diagram unavailable)</p><pre tabindex="0"><code>Replay-Enter :=
+  split_clause(K, k) = clause_prefix, C(k, live(captured)), outer
+  ledger(k) = ready(P, U, S)
+  U subset-of P
+  demand certificate U covers the current residual clause
+  exists tail such that R :: tail is in U
+  eval_atom(env, a) = q
+  realize_M(captured, S, W) = branch, S_pending, W_1
+  branch realizes the certified rho, frame order and branch owner schedule
+  branch preserves the selected handler's static identity and hcert
+  replay_interpreters_valid(S_pending, branch, clause_prefix, outer, W_1)
+  ===&gt;
+  &lt;resume a, env, K, W&gt; -[enter(k,q)]-&gt;
+    &lt;q, env, branch ++ [ret(k)] ++ clause_prefix ++ C(k, busy) :: outer,
+      W_1 with ledger(k) = running(P, U, S_pending)&gt;
+
+Replay-Return :=
+  ledger(k) = running(P, U, S_pending)
+  clause_control = clause_prefix ++ C(k, busy) :: outer
+  settle_M(S_pending, W) = owner_status, S_residual, W_1
+  P' = P / R
+  U' = U / R
+  ===&gt;
+  &lt;answer, env, ret(k) :: clause_control, W&gt; -[return(k,answer)]-&gt;
+    &lt;answer, env, clause_prefix ++ C(k, owner_status) :: outer,
+      W_1 with ledger(k) = ready(P', U', S_residual)&gt;
+
+Close-Capture :=
+  split_clause(K, k) = clause_prefix, C(k, live(captured)), outer
+  ledger(k) = ready(P, U, S)
+  U subset-of P
+  demand certificate U covers the current residual clause
+  exists tail such that D :: tail is in U
+  close_interpreters_valid(S, actual_closing_context(K), W)
+  close_M(captured, S, actual_closing_context(K), W) = S_closed, W_1, trace
+  close_M traverses the captured owned frames in certified structural order
+  effects(trace) are admitted by the certified zeta and zeta is a subset of eta
+  P' = P / D
+  U' = U / D
+  ===&gt;
+  &lt;close, env, K, W&gt; -[trace ++ close(k)]-&gt;
+    &lt;(), env, clause_prefix ++ C(k, closed) :: outer,
+      W_1 with ledger(k) = ready(P', U', S_closed)&gt;
+
+Clause-Return :=
+  ledger(k) = ready(P, U, S_final)
+  [F] is in P
+  [F] is in U
+  owner_status is consumed or closed
+  S_final has no outstanding obligations owned by k
+  ===&gt;
+  &lt;answer, env, C(k, owner_status) :: outer, W&gt; -&gt;
+    &lt;answer, env, outer, W with ledger(k) = finished&gt;
+</code></pre></div>
+<p>These rules abbreviate successful finite realization, branch settlement and
+owned close. Their contracts define whether a template remains, moves or is
+consumed. In particular <code>owner_status</code> is <code>consumed</code> after a one-use move and
+<code>live(captured')</code> when a reusable template remains. No branch or close effects
+are erased: <code>realize_M</code> and <code>settle_M</code> must be pure in this bounded calculus.
+Effectful preparation or settlement requires additional labeled transitions
+and effect bounds. Normal branch owner actions
+run through <code>Owner-Return</code> before <code>ret(k)</code> is reached; <code>settle_M</code> checks their
+accounting and produces the residual support. The close rule's <code>trace</code> lists
+template close actions in order. For each action, <code>close_M</code> combines the actual
+outside/clause control with the still-enclosing owned component contexts at
+that position; the surrounding clause control is <code>clause_prefix ++ C(k, closed) :: outer</code>, without the captured source-handler frames. It does
+not restore those frames. A later model
+must give intermediate states and account for failures and effectful
+preparation. <code>Replay-Return</code> is reached only after the
+reinstated branch returns; it does not itself run abandoned suffixes. The
+clause may return only when <code>F</code> is permitted and the policy-specific obligations
+have been discharged. <code>P / R</code> or <code>P / D</code> must be the nonempty residual
+established by the clause-demand derivation. A pure atomic operand is assumed;
+this calculus does not reproduce Ash's effectful <code>E-Resume-Operand</code>
+intermediate step.
+The <code>realize_M</code> contract must establish the stated relation for the
+<em>actual returned branch</em>, not just for a predicted list of frames. It also
+preserves dynamic activation relationships required by the selected policy.
+Whether a particular runtime construction meets that contract remains a proof
+obligation.</p>
+<h2 id="4-concrete-open-support-and-certificate-construction">4. Concrete open support and certificate construction</h2>
+<p>A finite capture descriptor is an ordered list of frame fragments. Each
+fragment supplies finite ports, actual-referent identities, owned obligations,
+reference/access edges, and dependencies on handlers or owner lifetimes.
+Multiple ports may refer to the same actual subject. Fragment extraction emits
+unresolved ports; linking resolves them without assuming unknown equalities or
+disequalities. This calculus takes the finite descriptor as part of the model
+input. Proving extraction from an arbitrary Ash capture is separate work.</p>
+<p>For this bounded machine, define extraction over the explicit model frames:</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Frame</th>
+<th>Fragment emitted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LET(x,e,env)</code></td>
+<td>An ordered frame node and a port for each saved environment atom; retain the remaining expression and its authenticated type/effect contract.</td>
+</tr>
+<tr>
+<td><code>H(h,I,clause,env,hcert)</code></td>
+<td>An ordered handler node with exact <code>I</code>, dynamic activation <code>h</code>, saved clause/environment ports and the original <code>hcert</code>.</td>
+</tr>
+<tr>
+<td><code>OWNER(o)</code></td>
+<td>An ordered owner node with its authenticated component contract, current phase, access ports and declared dependency edges.</td>
+</tr>
+</tbody>
+</table>
+<p>The concrete model's ordinary values are atoms. An abstract component or
+opaque atom enters the machine only with a finite authenticated descriptor of
+its relevant ports; treating that descriptor as complete is an explicit model
+assumption. It is not a result about arbitrary Ash closure environments.
+<code>C</code> and <code>ret</code> frames cannot occur inside the selected segment in this fragment
+because nested capture and re-entry are excluded. Unrecognized frames or
+inconsistent duplicate owner records reject rather than becoming empty
+fragments.</p>
+<p>Let <code>fragment(F,W)</code> perform the row above, producing a finite fragment or
+rejecting. Define <code>extract([],W)=empty</code> and
+<code>extract(F :: K,W)=merge(fragment(F,W),extract(K,W))</code>. <code>merge</code> prepends the
+frame occurrence, joins authenticated equal subject identities without
+duplicating their owner obligation, retains all reference occurrences and
+edges, and leaves missing endpoints as open ports. Inconsistent concrete
+identity or owner-phase facts reject. For finite input frames and finite
+component descriptors, this procedure terminates by induction on frame-list
+length and finite merging; it does not decide the truth of arbitrary component
+contracts. The Python experiment below takes a manually supplied descriptor
+and does not implement this extraction function.</p>
+<p>Each authenticated component contract supplies its subject and authority,
+permitted realization/close operations, preconditions and guarantees, external
+requirements, and a rely condition under which its guarantees remain valid.
+For the finite successful fragment, the certificates below use a small trusted
+vocabulary: a fresh independent owner, an external shared owner, or a pure
+frame. Their operational laws are assumptions of the model. They are not
+proved merely by an interface name or a method type. A different resource may
+need a joint witness and a different contract.</p>
+<p>The finite linking construction takes the capture descriptor, complete
+dependency descriptions for the instantiated clause environment and relevant
+outside roots, a policy-specific proposed realization and local contracts,
+and checks the following decidable <em>data</em> conditions:</p>
+<ol>
+<li>Normalize the explicit equalities on ports; reject a required disequality
+in the same class. Distinct port names alone do not imply distinct owners.</li>
+<li>For each identity class, check that all reference occurrences have the
+same required branch realization. Check any policy-required separation and
+freshness, and identify outside-shared subjects with their outside identity.</li>
+<li>Account once for every owned obligation, retain non-owning references as
+accesses, and check that the actual phase and authority match the contracts.</li>
+<li>Check each dependency against the proposed preparation and completion
+schedule. The branch completion schedule must equal the actual <code>OWNER</code>
+frame traversal after realization; the template close schedule must equal
+the owned-frame traversal of the capture used by <code>close_M</code>. A merely
+convenient topological ordering is not sufficient. This bounded
+constructor accepts an explicit finite acyclic ordering, with every
+dependency available at its use and close point.
+It rejects an unsupported cycle; a joint cyclic protocol is not ruled out
+by the generic witness design.</li>
+<li>Check the <em>separate</em> branch and close interpreter contexts and exact
+required activation for every action. A handler restored for replay is not
+automatically present during template close.</li>
+<li>Check that the contracts' declared reads/writes and outside rely conditions
+are compatible with the chosen sequential schedule. This finite vocabulary
+only admits noninterference or an explicitly modeled shared protocol; it
+does not infer arbitrary semantic laws from the descriptors.</li>
+<li>Check <code>U subset-of P</code>, verify eligibility for one ledger at the actual
+fresh <code>k</code>, and bind the local evidence, realization, schedule and
+assumptions to that subject. <code>Select</code> installs the ledger after transfer.
+Check that the rule witness's operational mode can realize the admitted
+traces and discharge the obligations at <code>F</code>; demand inclusion alone is
+insufficient. The completion contract must also supply the owner interface
+required by the outside context, including valid result dependencies.</li>
+</ol>
+<p>A successful <code>link</code> returns the resulting descriptor, coherent realization,
+local witnesses, interpreter facts, schedule, remaining policy and explicit
+assumptions. The data checks are finite for the given finite descriptor and
+policy representation; this does not establish a terminating or complete
+producer for arbitrary Ash, higher-order code or semantic contracts. The
+initial creation of a unique ledger is authenticated by the machine; a second
+certificate for <code>k</code> must reference that ledger rather than issue a new budget.
+For example, <code>OWNER(A) :: OWNER(B) :: H</code> would traverse <code>A</code> before <code>B</code>.
+If <code>B</code> needs <code>A</code> to remain live, proposing <code>[B,A]</code> satisfies the dependency
+order but does not match that stack, so the link rejects it. The valid example
+below has <code>B</code> structurally inside <code>A</code>, producing <code>[B,A]</code> in both views.</p>
+<p>The construction is expressed by the following judgment. <code>rho</code> is the
+policy's proposed realization, <code>Sigma</code> is its authenticated set of local
+contracts, <code>A_ext</code> is the collection of outside assumptions, and <code>L</code> is the
+checked preparation/close schedule. <code>U</code> and <code>P</code> use the finite-automaton
+representation fixed above. The checks are the seven numbered conditions;
+the conclusion does not erase their assumptions or prove the local contracts.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">extract(K, W) = chi, open_ports</span><span class="sequent-formula">describe_dependencies(env_clause, outer) = external_roots</span><span class="sequent-formula">check_capture_clause_and_outside_dependencies(chi, external_roots, Sigma)</span><span class="sequent-formula">authenticate(Sigma, chi, rule_id, M)</span><span class="sequent-formula">normalize_and_resolve(open_ports, ρ, A_ext) = port_classes</span><span class="sequent-formula">check_identity_authority_phase(chi, port_classes, ρ, Sigma)</span><span class="sequent-formula">check_dependency_schedule_interference(chi, ρ, L, Sigma, A_ext)</span><span class="sequent-formula">check_schedule_matches_realized_owner_frames(K, ρ, L)</span><span class="sequent-formula">check_interpreter_obligations(chi, ρ, L, outer, Sigma, A_ext)</span><span class="sequent-formula">hcert authenticates the selected handler and instantiated clause_control</span><span class="sequent-formula">demand_certificate(clause_control) = U</span><span class="sequent-formula">U covers the normal use traces of clause_control</span><span class="sequent-formula">automaton_inclusion(U, P)</span><span class="sequent-formula">witness_mode_realizes(P, M, Sigma) including completion obligations</span><span class="sequent-formula">completion_contract(Sigma, ρ, outer) supplies outer's owner interface</span><span class="sequent-formula">fresh_in_entire_selection_configuration(k)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">Link-Finite</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">J; W ⊢ link(k, K, outer, env_clause, hcert, P, U) : Support(chi, ρ, L, Sigma, A_ext)</span></figcaption></figure></div></div>
+<p>An open interpreter obligation may be retained in <code>A_ext</code> if later clause
+control determines its actual interpreter; the action rule must discharge it
+at that position. The finite checks have access only to the descriptor and the
+authenticated contracts they are given. They do not establish that an opaque
+closure has no omitted ports or that a claimed external-resource law holds.</p>
+<h2 id="5-one-derivation-two-owner-policies">5. One derivation, two owner policies</h2>
+<p>Use two <em>abstract</em> components. Provider <code>A</code> supplies an access port; dependent
+<code>B</code> owns a close action that refers to <code>A</code>. A pending frame has port <code>p</code> and
+<code>B</code> has a saved port <code>q</code>; both name the same actual provider <code>a</code>. The dependency
+is <code>close(B)</code> requires <code>A</code> live, so <code>B</code> must close before an owned <code>A</code>. The
+primitive <code>B</code> witness guarantees fresh branch obligations and that its saved
+reference follows the chosen realization. It is an assumed contract, not an
+inference from the name <code>B</code>.</p>
+<ul>
+<li><strong>Independent:</strong> both <code>A</code> and <code>B</code> are captured owners. A <code>fresh</code> witness for
+<code>A</code> and the <code>B</code> witness realize branch <code>j &gt;= 1</code> as fresh <code>a_j</code> and <code>b_j</code>.
+Link unifies <code>p</code> and <code>q</code>, then maps both to <code>a_j</code>. Prepare <code>A_j</code> before
+<code>B_j</code> when <code>B_j</code> needs its identity; close <code>B_j</code> before <code>A_j</code>. The template
+retains <code>a_0,b_0</code> and closes <code>b_0</code> before <code>a_0</code>. The names are dynamic
+activations, distinct from static type/effect identities.</li>
+<li><strong>Shared outside:</strong> <code>A</code> is an outside owner; <code>B</code> is captured. The <code>A</code>
+witness supplies non-owning shared access, lifetime and interference
+assumptions, while the <code>B</code> witness creates each branch obligation. Link
+maps both <code>p</code> and <code>q</code> to the same outside <code>a</code>; it closes each <code>B</code> and the
+template's <code>B</code> without closing <code>a</code>. This policy shares any visible state
+unless an additional contract specifies otherwise.</li>
+</ul>
+<p>Both derivations use the same extraction and <code>link</code> construction; only the
+component witnesses and relation change. In either policy, a candidate that
+maps <code>p</code> and <code>q</code> to different identities fails check 2 before execution.
+Missing close interpreter fails check 5 even if replay has an interpreter; a
+third <code>R</code> under <code>P_2</code> fails the policy check. Local witness validity alone
+cannot repair an incompatible mapping or prove a shared outside rely condition.
+These are reference derivations for the defined model, not proof that an Ash
+resource implements either witness.</p>
+<p>More explicitly, write <code>pi</code> for the equivalence class containing <code>p</code> and <code>q</code>,
+and let <code>w_A</code>, <code>w_B</code> be authenticated contracts with the dependency above.
+For the independent case, the link premises receive
+<code>rho_j(pi)=a_j</code>, <code>L_prepare=[A_j,B_j]</code>, and <code>L_close=[B_j,A_j]</code>, together
+with fresh <code>a_j,b_j</code> and a retained template-close schedule <code>[B_0,A_0]</code>.
+For the shared case, they receive <code>rho_j(pi)=a</code>, a live outside <code>a</code>,
+<code>L_prepare=[check-live(A),B_j]</code>, and <code>L_close=[B_j]</code>. In both cases the
+normalizer produces the same single class <code>pi</code>; <code>w_B</code> uses <code>rho_j(pi)</code> for
+its saved port. A link derivation additionally needs the respective interpreter,
+interference and effect-row premises. It does not follow from these schedules
+alone.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Finite check</th>
+<th>Independent instance</th>
+<th>Shared instance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port normalization</td>
+<td><code>p=q=a_0</code>, one class <code>pi</code></td>
+<td><code>p=q=a</code>, one class <code>pi</code></td>
+</tr>
+<tr>
+<td>Branch port targets</td>
+<td><code>p,q -&gt; a_j</code></td>
+<td><code>p,q -&gt; a</code></td>
+</tr>
+<tr>
+<td>Owned branch obligations</td>
+<td>fresh <code>A_j</code> and <code>B_j</code></td>
+<td>fresh <code>B_j</code>; <code>A</code> is outside access</td>
+</tr>
+<tr>
+<td>Actual branch owner traversal</td>
+<td><code>B_j, A_j</code></td>
+<td><code>B_j</code></td>
+</tr>
+<tr>
+<td>Actual template owner traversal</td>
+<td><code>B_0, A_0</code></td>
+<td><code>B_0</code></td>
+</tr>
+<tr>
+<td>Dependency</td>
+<td>close <code>B</code> while its corresponding <code>A</code> is live</td>
+<td>close <code>B</code> while outside <code>A</code> is live</td>
+</tr>
+<tr>
+<td>Clause demand and policy</td>
+<td><code>U_2=P_2={R R D F}</code></td>
+<td>same</td>
+</tr>
+</tbody>
+</table>
+<p>The identity, phase and freshness entries are checked against the actual
+finite world and proposed branch, not inferred from the component names. The
+outside lifetime and interference premise is part of the shared contract;
+the table cannot prove it merely by inspecting a port.</p>
+<p>The following two rule instances expose those remaining premises. <code>I_ok</code>
+states that the action's required interpreter is selected at its actual
+branch and close positions; <code>R_ok</code> is the respective interference and
+lifetime contract. <code>typed_hcert</code> contains the original handler, the clause
+and its sound exact-two demand. <code>fresh_j</code> supplies fresh branch identities,
+and <code>live(a)</code> is the outside provider assumption. <code>roots_ok</code> describes and
+checks the clause and outside roots, including any references to the provider.
+For each case <code>K</code> is the
+actual selected segment, with <code>OWNER(B) :: OWNER(A)</code> in the independent case
+and <code>OWNER(B)</code> plus open provider port <code>a</code> in the shared case.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">extract(K_ind, W_ind) = chi_ind, ports(p,q)</span><span class="sequent-formula">p and q authenticate as references to the same a_0</span><span class="sequent-formula">w_A:FreshOwner(a_0) and w_B:DependentOwner(b_0,a_0)</span><span class="sequent-formula">fresh_j and I_ok_ind and R_ok_ind and typed_hcert and roots_ok</span><span class="sequent-formula">rho_ind, L_ind satisfy all Link-Finite checks for chi_ind</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">Derive-Independent</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">J; W_ind ⊢ link(k,K_ind,outer,env_clause,hcert,P_2,U_2) : Support(chi_ind,rho_ind,L_ind,{w_A,w_B})</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">extract(K_shared, W_shared) = chi_shared, ports(p,q)</span><span class="sequent-formula">p and q authenticate as references to the same outside a</span><span class="sequent-formula">w_A:SharedAccess(a) and w_B:DependentOwner(b_0,a)</span><span class="sequent-formula">live(a) and I_ok_shared and R_ok_shared and typed_hcert and roots_ok</span><span class="sequent-formula">rho_shared, L_shared satisfy all Link-Finite checks for chi_shared</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">Derive-Shared</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">J; W_shared ⊢ link(k,K_shared,outer,env_clause,hcert,P_2,U_2) : Support(chi_shared,rho_shared,L_shared,{w_A,w_B})</span></figcaption></figure></div></div>
+<p>Here <code>U_2=P_2={R R D F}</code> and the rule instances are applications of the same
+<code>Link-Finite</code>, with the concrete schedules and realization above. The
+finite equality, phase, port, schedule and demand checks can be evaluated
+from the given descriptors. <code>I_ok</code>, <code>R_ok</code>, the fresh-owner semantics and
+the dependent-owner semantics are separate contractual premises; neither
+the finite check nor these derivations independently proves them. A split
+target for <code>p,q</code>, or a close order that differs from the actual frame order,
+cannot satisfy <code>Link-Finite</code> even if all local witnesses are valid.</p>
+<p>With an exact-two demand and successful component operations, the symbolic
+normal trace contains branch <code>B_1</code> then <code>A_1</code>, branch <code>B_2</code> then <code>A_2</code>, and
+finally template <code>B_0</code> then <code>A_0</code> for independent owners. For the shared
+policy it contains <code>B_1, B_2, B_0</code>; outside <code>A</code> remains live. These are the
+instrumented completion orders, assuming the component close actions emit
+those labels. Their effects must fit the appropriate branch and template
+rows, and any preceding external branch events remain ordered before them.</p>
+<h2 id="6-evidence-experiment-and-retention">6. Evidence experiment and retention</h2>
+<p>Question: can the bounded selection and certificate construction above be
+exercised without relying on a resource-specific typing rule? A retained
+experiment must check ordered nearest handler selection and deep restoration,
+construct links for both dependent-component policies from the same validation
+procedure, reject a split alias and an absent close interpreter before use,
+track the residual <code>P_2</code> ledger including evidence aliases, and compare the
+observable answer and ordered trace for two normal branches and close. A
+deliberately shallow restoration or incoherent map must be discriminated by a
+negative check. A finite executable model is evidence only for its cases; a
+Lean result is claimed only for its exact proved definitions. Retain any
+experimental file only if its named checks pass. No experiment here is product
+code or establishes Ash-to-model simulation.</p>
+<p><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/generic_witness_calculus_experiment.py">generic_witness_calculus_experiment.py</a>
+passes the stated positive and negative comparisons. It checks nearest exact
+handler selection and restoration order, then uses the same finite link
+function for independent and shared outside owners. Both runs produce the
+expected example answer <code>3</code> and their respective ordered component traces;
+split alias, missing or wrong interpreter, incorrect close order, wrong capture
+and exhausted residual are rejected. A shallow certificate alias shares the
+same ledger. The experiment treats the host-supplied answer as its example
+result; it does not evaluate this note's expression language. It uses one
+supplied singleton demand trace, not a demand producer or general automaton
+inclusion. It derives the owner schedule from the supplied capture and checks
+the branch interpreter against the stack outside each owner frame. Its
+template close uses the supplied outside stack, and owner returns are
+abstracted in one sequential helper; it is not a general evaluator of
+<code>Owner-Return</code> or of changes to the closing context while an action runs.
+Component laws and fresh
+allocation are trusted, and Python objects are not an unforgeable authority
+boundary. Therefore its result is a finite design check, not an execution of
+the full displayed machine or a validation of all seven link conditions.</p>
+<p><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/GenericLink.lean">GenericLink.lean</a> proves <code>check_iff_coherent</code> for every
+finite supplied list of ports over arbitrary decidable source and target
+identities. It also proves <code>derivative_mono</code> and
+<code>derivative_nonempty_of_demand</code> for arbitrary finite trace lists, extends
+coverage to every finite event prefix with <code>residual_mono</code>, and checks the
+exact-two derivatives and both consistent and split alias examples. These
+are proofs of the two sublemmas below for their specific representations;
+they are not proofs of arbitrary finite-automaton language inclusion, component
+contracts, machine preservation or Ash extraction.</p>
+<p><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/GenericSchedule.lean">GenericSchedule.lean</a> proves <code>check_iff_valid</code> for
+arbitrary finite supplied frame, schedule and dependency lists. Its validity
+predicate requires the schedule to equal actual owner-frame traversal, contain
+no duplicate owner, and place both endpoints of every strict dependency in
+the required order. Checked examples reject a mismatch between proposed and
+actual order, a dependency violation, a missing or duplicate owner, and a
+cycle. This proves properties of the supplied lists, not that Ash extraction
+supplied all owners or that their component contracts are valid. The cycle
+rejection is a limit of this strict-order fragment, not a rejection of every
+possible joint cyclic protocol.</p>
+<p><code>GenericLink.lean</code> also defines a policy-only transition relation with ready,
+running, move-running, consumed, closed and done phases. It proves
+<code>policy_step_preserves_coverage</code> and
+<code>policy_path_preserves_coverage</code> from an incoming demand-inclusion invariant,
+and constructs <code>exact_two_policy_path</code>, <code>one_shot_move_path</code> and
+<code>one_shot_close_path</code>. The move case requires every demanded replay suffix to
+be <code>[F]</code>. No transition has inclusion as a postcondition assumption: replay
+return and close compute both derivatives. The file also proves
+<code>done_has_no_policy_step</code> and that a consumed policy state can only finish.
+This does not establish actual owner consumption or discharge, arbitrary
+automata, progress or transitions of the complete calculus.</p>
+<p>The policy-only relation deliberately permits a retained entry without checking
+the realization mode. <code>one_shot_retained_path</code> and
+<code>one_shot_retained_ready_stuck</code> show that choosing that entry for <code>P_once</code>
+can reach a state demanding only <code>F</code> with no available transition. Demand
+coverage is preserved in that stuck state. This is not a counterexample to the
+candidate <code>Link-Finite</code>, whose mode premise is intended to exclude it; it is
+evidence that coverage and the policy invariant alone do not establish
+progress or the missing mode-link property.</p>
+<p>The file also checks a finite supplied policy against the candidate mode
+grammars: move permits <code>RF</code> or <code>DF</code>, while retained permits <code>R^n DF</code> for any
+finite <code>n</code>. <code>check_mode_correct</code> proves the checker accepts exactly when
+every supplied trace has the corresponding shape. It accepts the empty
+policy vacuously, so it must be combined with a separate demand obligation.
+For finite supplied languages, <code>move_compatibility_supplies_guard</code> uses mode
+acceptance and demand inclusion to establish the suffix guard of the existing
+move-entry rule; <code>move_compatible_policy_entry</code> constructs that policy step
+when replay is demanded. The retained-mode lemmas show that replay preserves
+the retained trace shape and that <code>RF</code> cannot be demanded. The permissive
+retained-entry rule in this experiment is still unguarded, so its earlier
+counterexample remains. These results do not establish the component's
+realization contract or preservation and progress of the complete machine.</p>
+<p>Reproduce these checks with:</p>
+<pre tabindex="0"><code class="language-sh">python3 docs/design/effects-logic/generic_witness_calculus_experiment.py
+cd docs/design/retained-control
+lean -DwarningAsError=true ../effects-logic/GenericLink.lean
+lean -DwarningAsError=true ../effects-logic/GenericSchedule.lean
+</code></pre>
+<h2 id="7-preservation-obligations">7. Preservation obligations</h2>
+<p>For the bounded machine, a useful configuration invariant requires: typed
+control and ordered handler frames; original handler admission retained in
+each capture; one authoritative ledger per capability; support and realization
+linked to the actual subject; valid component authority, phases, dependencies
+and interpreter contexts; and policy demand contained in the remaining use
+language. The transition proof must establish the invariant after each
+successful <code>Select</code>, replay entry, replay return and close, including all
+modeled component effects. The clause-demand and component-contract
+assumptions must be preserved rather than merely reasserted.</p>
+<p>Subject to those premises, a one-step preservation result would give finite
+run preservation by induction. A correspondence with current Ash additionally
+requires an extraction and simulation proof for its admitted states. Neither
+the above rule shapes nor a passing finite experiment establishes either
+result by itself. Failure, re-entry, unknown aliasing, generic substitutions,
+open rows, separately checked callers and component-contract validity are
+outside this first transition theorem and require explicit extensions.</p>
+<h3 id="established-sublemmas">Established sublemmas</h3>
+<p>The residual part has a small general proof. Given <code>U subset-of P</code>, for every
+event <code>a</code>, <code>U / a subset-of P / a</code>: take a suffix <code>t</code> in <code>U / a</code>; by
+definition <code>a :: t</code> is in <code>U</code>, and hence in <code>P</code>, so <code>t</code> is in <code>P / a</code>.
+If the actual next event is represented by <code>a :: t</code> in <code>U</code>, this also proves
+that <code>P / a</code> is nonempty. This does not establish that <code>U</code> covers a particular
+clause; that remains the demand producer's obligation. Nor does it imply
+termination or safety of the component operation.</p>
+<p>The earlier <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/Selection.lean">Selection.lean</a> proves soundness, completeness
+and uniqueness of nearest selection for a supplied finite list and acceptance
+predicate. <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/TypedCut.lean">TypedCut.lean</a> proves that a typed abstract frame
+path can be split at a handler and reconstructed with its retained certificate
+under its stated validity and weakening assumptions. These results support
+parts of <code>Select</code> and restoration, but neither has yet been connected to the
+new support graph or proved to describe every bounded Ash configuration.</p>
+<p>For the finite independent-realization link check, if every pair of supplied
+ports with equal source identity has equal target identity, no such pair can
+be split between two branch targets. Conversely, if a finite check compares
+every pair and each comparison passes exactly when equal sources have equal
+targets, the check accepts exactly the coherent supplied lists. This property
+does not validate omitted ports, required disequalities, owner authority or a
+shared/reconstruction relation with different observational laws.</p>
+<p>For the finite strict-order fragment, the schedule checker also establishes
+that every declared dependency is ordered in the <em>actual supplied frame
+traversal</em>. It first requires the proposed schedule to equal that traversal,
+requires distinct owner identities, and then checks both endpoints and their
+positions. This justifies that one part of <code>Link-Finite</code> for the supplied
+descriptor; it does not justify arbitrary cyclic protocols or interpreter and
+resource laws.</p>
+<h3 id="conditional-selection-case">Conditional selection case</h3>
+<p>The following argument identifies what a preservation proof for <code>Select</code>
+must supply. It is conditional: the complete configuration judgment and the
+new boundary and transfer lemmas have not been formalized.</p>
+<p>Assume a well-typed preconfiguration satisfying the invariant above, with a
+request and stack decomposed as in <code>Select</code>. Also assume:</p>
+<ol>
+<li>Atom evaluation produces a payload of the operation's declared type.
+The saved handler environment is well typed, and binding the payload
+preserves its typing, authority and lifetime requirements after transfer.</li>
+<li>The actual typed frame path can be cut at the selected handler. Its inner
+segment accepts a reply of type <code>Q</code> and delivers the handler body's
+<code>A</code>-typed answer within the retained <code>hcert</code> bound; the selected handler
+delivers <code>A ! eta</code> to the typed outside path. The operation-to-reply
+bridge and any row weakening needed to insert a pure reply are valid.</li>
+<li><code>link</code> authenticates this exact capture, handler, clause and outside
+context. Its demand certificate is sound and included in <code>P</code>; its
+completion contract supplies the owner interface required by the outside
+path. Open action-time obligations remain recorded.</li>
+<li><code>capture_transfer</code> moves each captured obligation once, preserves owner
+identities, phases and aliases, and leaves outside authority and the
+ledger map intact. It transports the linked certificate to the new
+authority, and preserves the validity of non-owning references and all
+dependencies needed by the clause environment and payload. It preserves
+the fragment's exclusion of nested live clauses.</li>
+<li>A clause-boundary typing rule can consume the checked clause's <code>A ! eta</code>
+result and connect it to the outside path. Its premises bind the fresh
+capability to the ready ledger and support, require admissible clause
+completion, and guarantee the outside owner interface and valid result
+dependencies at clause return.</li>
+</ol>
+<p>Given these premises, the frame cut identifies the exact captured
+reply-to-answer context and the outside continuation. The retained <code>hcert</code>
+types the selected clause in its saved environment; typed binding supplies
+the payload. The transfer law reassigns the captured obligations without
+invalidating the outside context. Freshness and preservation of the ledger map
+allow the rule to introduce exactly one ready ledger for <code>k</code>. Finally, the
+clause-boundary rule connects the typed clause and its linked capability to
+the typed outside continuation, establishing the postconfiguration invariant
+for this case. Selection emits no external action; the instrumented <code>select</code>
+label records the boundary for the comparison defined above.</p>
+<p>This argument does not prove that <code>link</code> can be constructed for every
+well-typed request, that transfer satisfies its law, or that the required
+clause-boundary rule is sound. <code>Selection.lean</code> and <code>TypedCut.lean</code> establish
+the finite selection and abstract cut facts under their own assumptions;
+they do not yet establish the environment, operation-to-reply, ownership or
+configuration premises used here. In particular, the captured handler's
+original admission certificate is retained; no fresh source-handler
+admission is inferred from the residual computation.</p>
+<h3 id="ledger-preservation-conditional-on-component-framing">Ledger preservation, conditional on component framing</h3>
+<p>The calculus also admits the following paper argument for the bounded
+fragment. Assume (1) the initial world has one map entry and at most one
+active clause-owner frame per <code>k</code>; (2) <code>fresh(k)</code> rejects existing identities
+in the whole configuration;
+(3) the authenticated component operations do not create, copy or remove
+clause frames or mutate the capture-ledger map; and (4) captured segments do
+not contain a live nested clause, as required by the fragment boundary.
+Then each displayed transition preserves uniqueness of the ledger and active
+clause owner. <code>Select</code> introduces one fresh pair; replay changes that one
+owner from live to busy and then to its policy-specific residual phase;
+close changes it to closed; clause return removes it and marks the ledger
+finished. Ordinary, owner and handler transitions leave the capability frames
+and ledger untouched by assumption. Aliases to evidence can reference the
+same ledger but cannot create another independently spendable entry under
+these transition rules.</p>
+<p>This is conditional preservation of a structural invariant, not a theorem
+that component operations really satisfy the frame law or that the proposed
+machine preserves all typing and support. In particular, admitting nested
+clause captures, effectful preparation, re-entry or failure requires new cases
+and potentially different ownership conditions.</p></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#1-boundary-and-observations">1. Boundary and observations</a><a href="#2-typed-context-and-use-interfaces">2. Typed context and use interfaces</a><a href="#3-core-control-transitions">3. Core control transitions</a><a href="#4-concrete-open-support-and-certificate-construction">4. Concrete open support and certificate construction</a><a href="#5-one-derivation-two-owner-policies">5. One derivation, two owner policies</a><a href="#6-evidence-experiment-and-retention">6. Evidence experiment and retention</a><a href="#7-preservation-obligations">7. Preservation obligations</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

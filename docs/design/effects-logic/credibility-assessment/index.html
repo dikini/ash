@@ -1,0 +1,160 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>Credibility assessment for the effect correspondence · Ash</title><meta name="description" content="This assessment belongs to DN-0064. It considers the candidate reading of Ash computations as effect-indexed judgments with explicitly delimited handler contexts. It is exploratory, not a proposal to change Ash or a…"><meta name="robots" content="index, follow"><meta property="og:title" content="Credibility assessment for the effect correspondence · Ash"><meta property="og:description" content="This assessment belongs to DN-0064. It considers the candidate reading of Ash computations as effect-indexed judgments with explicitly delimited handler contexts. It is exploratory, not a proposal to change Ash or a…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Credibility assessment for the effect correspondence · Ash"><meta name="twitter:description" content="This assessment belongs to DN-0064. It considers the candidate reading of Ash computations as effect-indexed judgments with explicitly delimited handler contexts. It is exploratory, not a proposal to change Ash or a…"><meta property="og:url" content="https://dikini.github.io/ash/docs/design/effects-logic/credibility-assessment/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/effects-logic/credibility-assessment/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/credibility-assessment.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Credibility assessment for the effect correspondence","headline":"Credibility assessment for the effect correspondence","description":"This assessment belongs to DN-0064. It considers the candidate reading of Ash computations as effect-indexed judgments with explicitly delimited handler contexts. It is exploratory, not a proposal to change Ash or a…","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/effects-logic/credibility-assessment/","@id":"https://dikini.github.io/ash/docs/design/effects-logic/credibility-assessment/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/credibility-assessment.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="credibility-assessment-for-the-effect-correspondence" data-pagefind-meta="title">Credibility assessment for the effect correspondence</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/credibility-assessment.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<p>This assessment belongs to <a href="/ash/docs/design/dn-0064-logical-account-of-ash-effects/">DN-0064</a>.
+It considers the candidate reading of Ash computations as effect-indexed
+judgments with explicitly delimited handler contexts. It is exploratory, not
+a proposal to change Ash or a claim of complete compiler correctness. The
+<a href="/ash/spec/">specification</a> remains authoritative.</p>
+<h2 id="question-and-criteria">Question and criteria</h2>
+<p>Is the candidate sufficiently supported to guide further language-design
+conversation? The assessment compares its rule shapes and predictions with
+current Ash behavior, existing checked control results, and the documented
+module, polymorphism and cleanup boundaries. A credible account must explain
+all the named test cases without silently changing source admission, exact
+instance identity, clause scope or resumption order. Its unproved claims and
+cross-boundary assumptions must remain visible. Credibility for discussion is
+not acceptance of a calculus, a compiler simplification, or a complete
+Curry–Howard theorem.</p>
+<h2 id="bounded-executable-experiment">Bounded executable experiment</h2>
+<p>Question: can the operation-tree reading in DN-0064 reproduce the observed
+results of its resource-free handler examples, including direct clause effects,
+deep resumption, forwarding, distinct exact instances and discard? Compare an
+independent, manually transcribed model with the complete Ash programs in
+DN-0064 and the six-point investigation. The experiment checks returned values,
+not equality of internal event traces or a typed translation. The programs and
+their model cases are independently written, so agreement is evidence for the
+particular cases only.</p>
+<p>The model deliberately excludes cleanup, resources, native interpretation,
+allocation, effect rows, recursive owned clause captures and the source
+capability checker. It represents the reply continuation using host functions;
+this is a mathematical executable, not an Ash encoding. Retain the script if
+it produces the expected outcomes and matches all selected current Ash runs;
+otherwise record and investigate the discrepancy. Neither outcome authorizes
+implementation changes or changes specification authority.</p>
+<h2 id="assessment">Assessment</h2>
+<p><strong>Verdict: credible as a working account of the current one-shot fragment.</strong>
+The proposed split between effect requirements and delimited control explains
+the specified handler shapes and survives the concrete counterexamples below.
+It gives a way to ask what a handler witnesses and what evidence a context
+boundary needs. The intended account must also cover a full spectrum of
+continuation uses, including multi-shot backtracking; this assessment alone
+does not establish that broader account. See the
+<a href="/ash/docs/design/effects-logic/multiplicity-and-witnesses/">multiplicity and witness analysis</a>.</p>
+<p>This is a narrower verdict than the stronger readiness bar previously suggested:
+the exact proposed effect-and-context calculus has not yet received its own
+complete preservation and progress proof, nor a general Ash-to-calculus
+simulation. The existing one-shot calculus has preservation and finite-run
+results under its own admission and invariant; that is related evidence, not a
+completed proof for this candidate. On that stronger bar the answer is <strong>not
+yet established</strong>. Neither verdict establishes that a generic evidence
+mechanism would reduce compiler size or that an Ash extension is sound.</p>
+<h3 id="results-against-the-criteria">Results against the criteria</h3>
+<ul>
+<li><strong>Effect and context judgments:</strong> current rows, exact instances and handler
+clauses map to the separate computation and context rules in
+<a href="/ash/docs/design/effects-logic/target-and-rules/">target and rules</a>. The candidate captures the needed
+distinctions; its full typing theorem remains open.</li>
+<li><strong>Control behavior:</strong> <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/operation_tree_experiment.py">operation_tree_experiment.py</a>
+matches seven Ash results, including deep resume, direct clause effects,
+forwarding, discard, differing reply and answer types, exact instances and
+two checked modules. The model is untyped and does not compare internal Ash
+traces or cover the full language.</li>
+<li><strong>Discriminating power:</strong> a deliberately shallow resume produces <code>24</code>, rather
+than <code>25</code>; dropping a crossed handler leaves <code>B</code> unhandled. The examples
+reject two concrete incorrect control interpretations.</li>
+<li><strong>Preservation and progress:</strong> <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/TypedCut.lean">TypedCut.lean</a> proves an
+abstract typed cut, including weakening under stated properties. The
+<a href="/ash/docs/design/direct-effects/one-shot/#current-proof-status">one-shot model</a>
+proves broader results for its own annotated state and admission. Neither is
+a complete proof for the proposed calculus or a general translation from
+validated Ash Core.</li>
+<li><strong>Polymorphism and rows:</strong> exact <code>Ask&lt;Int&gt;</code> and <code>Ask&lt;Bool&gt;</code> differ; a separate
+generic example accepts coincident instances after substitution. Focused
+tests exercise partial union and generic local discard. These cases require
+exact lexical instantiation and existing lacks facts. The experiment does
+not check row inference, open-row substitution or a general translation.</li>
+<li><strong>Checked calls:</strong> two functions with the same public type and row produce
+different outcomes under discard. Current linked checking retains and
+revisits control facts. A row-only exact-capture account is insufficient;
+a conservative compositional contract might work, but its producer and
+independent validation are not established.</li>
+<li><strong>Cleanup and resources:</strong> a surviving cleanup interpreter gives <code>107</code>; a
+removed necessary interpreter is rejected. A closure retaining a scoped cell
+is rejected even with an ordinary arrow. A full account needs actual owner,
+dependency and interpreter-context facts. The resource-free experiment cannot
+decide that extension.</li>
+</ul>
+<p>The seven result comparisons and two negative controls can be reproduced with:</p>
+<pre tabindex="0"><code class="language-sh">python3 docs/design/effects-logic/operation_tree_experiment.py
+</code></pre>
+<p>The experiment reads its Ash examples from the referenced notes and manually
+constructs the corresponding operation trees. It checks each model result and
+each interpreter result against a fixed expected value; it does not compare
+intermediate traces. It assumes one operation per modeled effect instance,
+successful allocation and the absence of external interpretation. Its
+one-shot host callback rejects a second completion, but the experiment does
+not implement Ash's structural capability-admission or recursive close rules.</p>
+<p>The model's direct effect from a handler clause stays outside that handler.
+Only the saved continuation passed to <code>resume</code> is rewrapped with the handler.
+A forwarded request carries a continuation that reinstalls each crossed
+handler. This explains the tested <code>25</code> and <code>111</code> results using one general
+handling operation; it does not establish that Ash can express the model as a
+source library or that all Ash computations translate into it.</p>
+<h3 id="what-the-candidate-does-and-does-not-identify">What the candidate does and does not identify</h3>
+<p>The supported logical reading is: an effect row bounds a computation's
+requirements; an operation declaration supplies a signature; and a handler
+provides an interpretation of an exact instance over a particular delimited
+context. This does not by itself make an effect row a proposition, make a
+handler a proof of arbitrary rules, or identify row weakening with weakening
+of value assumptions.</p>
+<p>A contextual-modal account is a relevant comparison: <a href="https://arxiv.org/abs/2103.02976">Contextual Modal Types
+for Algebraic Effects and Handlers</a> develops
+one calculus with modal computation types and explicit handler contexts. Ash's
+row judgment and handler admission are different, so that result is not an
+Ash translation. <a href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.FSCD.2019.30">Typed Equivalence of Effect Handlers and Delimited
+Control</a>
+shows typed relationships for the calculi and polymorphism it defines; it
+also does not establish a translation for Ash. Both provide plausible formal
+neighbors. Neither forces a choice between a modal presentation and delimited
+continuations, and neither establishes that adding either to Ash would be a
+simplification.</p>
+<h3 id="contrary-evidence-and-limits">Contrary evidence and limits</h3>
+<p>The <a href="/ash/docs/design/direct-effects/one-shot/kernel/#current-core-correspondence-status">Core correspondence assessment</a>
+records a direct effectful resume operand inside a nested handler that fails
+Core construction. Rechecking its current fixture for this assessment produced
+<code>internal.core-build</code> and exit 2. The related bound-operand fixture returns
+<code>17 : Int</code>, and the unsafe-discard fixture is rejected. The failure is a
+compiler limitation for this example, not a proof that the logical account is
+wrong; it prevents using that program as a successful runtime comparison.</p>
+<p>The operation-tree script is not a totality proof, a typing derivation, or a
+proof of observational equivalence. The assumption of total programs remains
+external. Default allocation is hidden only for successful runs in this
+experiment, not removed from Ash's static rows. No conclusion about modal
+laws, general contraction or weakening, interface witnesses, or compiler
+implementation size follows from the comparisons.</p>
+<h2 id="evidence-checked">Evidence checked</h2>
+<p>At checkout <code>23cd78480942</code>, all seven script comparisons and both negative
+controls passed. The cleanup and resource programs in the six-point
+investigation produced <code>107 : Int</code>, <code>effect.cleanup-context</code>, and
+<code>type.resource-escape</code> as described there. The generic coincident-instance
+example returned <code>() : Unit</code>. The checked Lean selection and typed-cut models
+compiled with warnings treated as errors. The current open-owner resume fixture
+returned <code>17 : Int</code>; unsafe discard was rejected and the direct-operand fixture
+failed Core construction as described above. The focused tests
+<code>open_row_union_requires_an_existing_lacks_fact</code> and
+<code>generic_local_discard_closes_owned_clauses_when_type_parameters_coincide</code>
+passed.</p></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#question-and-criteria">Question and criteria</a><a href="#bounded-executable-experiment">Bounded executable experiment</a><a href="#assessment">Assessment</a><a href="#evidence-checked">Evidence checked</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

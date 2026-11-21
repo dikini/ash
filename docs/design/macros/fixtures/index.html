@@ -1,0 +1,138 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>Initial declaration and derive integration corpus · Ash</title><meta name="description" content="These source graphs define the fixed initial corpus for historical CP-0034. TASK-0068 records the delivery evidence and remaining gates. Handwritten controls and earlier stand-in checks are identified by each fixture…"><meta name="robots" content="index, follow"><meta property="og:title" content="Initial declaration and derive integration corpus · Ash"><meta property="og:description" content="These source graphs define the fixed initial corpus for historical CP-0034. TASK-0068 records the delivery evidence and remaining gates. Handwritten controls and earlier stand-in checks are identified by each fixture…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Initial declaration and derive integration corpus · Ash"><meta name="twitter:description" content="These source graphs define the fixed initial corpus for historical CP-0034. TASK-0068 records the delivery evidence and remaining gates. Handwritten controls and earlier stand-in checks are identified by each fixture…"><meta property="og:url" content="https://dikini.github.io/ash/docs/design/macros/fixtures/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/macros/fixtures/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/macros/fixtures/README.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Initial declaration and derive integration corpus","headline":"Initial declaration and derive integration corpus","description":"These source graphs define the fixed initial corpus for historical CP-0034. TASK-0068 records the delivery evidence and remaining gates. Handwritten controls and earlier stand-in checks are identified by each fixture…","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/macros/fixtures/","@id":"https://dikini.github.io/ash/docs/design/macros/fixtures/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/macros/fixtures/README.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="initial-declaration-and-derive-integration-corpus" data-pagefind-meta="title">Initial declaration and derive integration corpus</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/macros/fixtures/README.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<p>These source graphs define the fixed initial corpus for historical
+<a href="https://github.com/dikini/ash-lang/blob/79c2d0723baa218a127640903f522694580bfc1e/docs/proposals/CP-0034-top-level-declaration-macros.md">CP-0034</a>.
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/tasks/TASK-0068-top-level-declaration-macros.md">TASK-0068</a> records
+the delivery evidence and remaining gates. Handwritten controls and earlier
+stand-in checks are identified by each fixture README. Each entry file is
+compiled independently from its directory;
+the named module files form its fixed import graph. Negative variants described
+as a single edit start from a fresh copy of that graph.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>ID</th>
+<th>Fixed input and assertions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I01</td>
+<td><a href="/ash/docs/design/macros/fixtures/declarations/">Declarations</a>: <code>case_01.ash</code> returns 42; its duplicate invocation rejects. <code>control_01.ash</code> is the handwritten target.</td>
+</tr>
+<tr>
+<td>I02</td>
+<td>Declarations: <code>case_02.ash</code> returns 42. <code>mismatched_newtype.ash</code> rejects the distinct constructor spelling; the control establishes the ordinary cause.</td>
+</tr>
+<tr>
+<td>I03</td>
+<td>Declarations: <code>case_03.ash</code>, <code>methods.ash</code>, <code>relation.ash</code>, and <code>higher.ash</code> return 42. <code>duplicate_methods.ash</code> rejects; the controls exercise the ordinary targets.</td>
+</tr>
+<tr>
+<td>I04</td>
+<td>Declarations: <code>case_04.ash</code> and <code>constrained_impl.ash</code> return 42. Adding the handwritten duplicate implementation to <code>case_04.ash</code> rejects.</td>
+</tr>
+<tr>
+<td>I06</td>
+<td>Declarations: <code>case_06.ash</code> returns 42 without calling native code. The README fixes missing and duplicate-profile negative variants.</td>
+</tr>
+<tr>
+<td>I07</td>
+<td>Declarations: <code>case_07.ash</code> returns 42. The missing type-capture variant rejects at the invocation.</td>
+</tr>
+<tr>
+<td>I08</td>
+<td>Declarations: <code>generic.ash</code> and <code>opaque.ash</code> return 42; <code>duplicate_constructors.ash</code>, <code>opaque_hidden.ash</code>, and <code>opaque_sum_hidden.ash</code> reject. The generic, opacity and duplicate controls define ordinary behavior.</td>
+</tr>
+<tr>
+<td>I09</td>
+<td><a href="/ash/docs/design/macros/fixtures/derives/">Derives</a>: <code>main.ash</code>, <code>renamed.ash</code>, <code>generic.ash</code>, and <code>opaque.ash</code> return 42. The duplicate, empty, unimported, unsupported, wrong-kind and opaque-constructor graphs reject. <code>nested.ash</code> returns 42 and checks generated-subject expansion; <code>ordered_first.ash</code>, <code>ordered_second.ash</code>, <code>generated_failure.ash</code> and <code>generated_order.ash</code> reject in the specified derive order with origins.</td>
+</tr>
+<tr>
+<td>I10</td>
+<td><a href="/ash/docs/design/macros/fixtures/indexed/">Indexed</a>: <code>main.ash</code> returns 42 after traversing two constructors; <code>payload.ash</code> returns the authored rejection with the specified origins.</td>
+</tr>
+<tr>
+<td>I11</td>
+<td>Indexed: <code>one.ash</code> and <code>three.ash</code> return 42 with one and three generated equations, respectively; the corresponding handwritten controls also return 42.</td>
+</tr>
+<tr>
+<td>I12</td>
+<td><a href="/ash/docs/design/macros/fixtures/hygiene/">Hygiene</a>: <code>main.ash</code> returns 252, <code>nominal_main.ash</code> returns 42, and <code>private_types.ash</code> and <code>literal_public_main.ash</code> return 84. Distinct caller-selected private names work; duplicate generated and handwritten names reject downstream with source origins; the independently typed caller-helper variant still returns 252.</td>
+</tr>
+<tr>
+<td>I13</td>
+<td>Hygiene: <code>main.ash</code> resolves the definition-private helper and renamed facade dependency despite caller shadowing; direct import of the private helper rejects.</td>
+</tr>
+<tr>
+<td>I14</td>
+<td><a href="/ash/docs/design/macros/fixtures/diagnostics/">Diagnostics</a>: <code>unused_bad.ash</code>, <code>unused_bad_derive.ash</code>, <code>forbidden_import.ash</code>, and <code>category.ash</code> reject with definition, forbidden-output and category causes, respectively, and publish no partial result.</td>
+</tr>
+<tr>
+<td>I15</td>
+<td>Diagnostics: <code>type_error.ash</code>, <code>missing.ash</code>, <code>invoked_free.ash</code>, and <code>recursive.ash</code> reject with ordinary type, matcher, ordinary unresolved-name and expansion-bound causes. <code>unused_free.ash</code> and <code>unused_free_derive.ash</code> return 42; <code>invoked_free_derive.ash</code> rejects through ordinary resolution. Check human and JSON source roles; indexed <code>payload.ash</code> supplies an authored rejection.</td>
+</tr>
+<tr>
+<td>I16</td>
+<td>Hygiene <code>main.ash</code> returns 252 through the public driver; indexed <code>integrated.ash</code> returns 42 after a checked procedural derive's host root closes. Exercise both interpreter and supported build/image execution, independent Core validation and the mutations specified below. A <a href="/ash/docs/design/macros/fixtures/procedural_declaration/">supplemental procedural declaration graph</a> supplies the earlier S4 host/driver gate without replacing I16.</td>
+</tr>
+<tr>
+<td>I17</td>
+<td><a href="/ash/docs/design/macros/fixtures/generators/">Generators</a>: subtemplate and quote-backed procedural graphs use fragment-returning steps. Inline and imported seeds return 310; global, reset and mixed-depth cases return 3210, 1010 and 546210. Caller-global seed, wrong type, invalid fragment and duplicate binding reject.</td>
+</tr>
+<tr>
+<td>I18</td>
+<td><a href="/ash/docs/design/macros/fixtures/migration/">Migration</a>: the old expression macro returns 42 under CP-0033 and fails exhaustive coverage against the extended sum; the explicit migration and appropriate fallback return 42 under CP-0034.</td>
+</tr>
+<tr>
+<td>I19</td>
+<td><a href="/ash/docs/design/macros/fixtures/captures/">Captures</a>: <code>main.ash</code> returns 128; <code>counts.ash</code> and <code>binder.ash</code> return 42. <code>empty_plus.ash</code>, <code>mismatched.ash</code>, <code>trailing_separator.ash</code>, <code>ambiguous_definition.ash</code> and <code>missing_driver_definition.ash</code> reject for their specified syntax causes. Generator graphs exercise nested repetitions and shared iteration values.</td>
+</tr>
+<tr>
+<td>I20</td>
+<td><a href="/ash/docs/design/macros/fixtures/nested/">Nested declaration syntax</a>: <code>main.ash</code> returns 42 using definition-context lookup despite the caller's same-named syntax. <code>forward.ash</code> returns 42 with generated mutually recursive functions. Diagnostics <code>recursive.ash</code> exercises caller-context recursion and its bound. <code>derive_first.ash</code> and <code>declaration_first.ash</code> report their first authored expansion failure in source order.</td>
+</tr>
+<tr>
+<td>I21</td>
+<td><a href="/ash/docs/design/macros/fixtures/header_compat/">Header compatibility</a>: <code>compat.ash</code> and <code>derive_compat.ash</code> return 42 under CP-0033; <code>both.ash</code> and <code>renamed.ash</code> return 42 under CP-0034. <code>collision.ash</code> and <code>own_definition.ash</code> reject.</td>
+</tr>
+<tr>
+<td>I22</td>
+<td><a href="/ash/docs/design/macros/fixtures/escapes/">Escapes</a>: capture categories, nested subtemplates, repetition and hygiene return 246, 44, 44 and 205; a quoted-expression service round trip returns 42. Invalid escapes, fragment positions, repetition scope, unbound names, bounded failure and reserved identifiers reject as specified.</td>
+</tr>
+</tbody>
+</table>
+<p>For I16, run these additional boundary controls against the same successful
+graphs in a test harness that can mutate compiler-owned intermediate data:</p>
+<ol>
+<li>Before output transfer, substitute a syntax handle issued by a different
+compilation for the indexed transformer's captured identifier. Admission
+must reject the handle and the generated module must not be published.</li>
+<li>In the independently validated Core for the indexed graph, replace the
+selected <code>Indexed&lt;Color&gt;</code> implementation identity with an unrelated
+implementation identity. Independent Core validation must reject the
+mutated artifact. The unmodified graph must validate and execute.</li>
+</ol>
+<p>Check the source-level private-helper, opaque-constructor, caller-shadowing and
+dependency-visibility cases through ordinary resolution and linking. Do not
+introduce a separate per-reference grant or a grant-removal test. The slice 1
+delivery found that an arbitrary same-typed unchecked Core retargeting is not by
+itself evidence of an Ash source access bypass; do not require universal
+source-to-Core correspondence from this corpus.</p>
+<p>The mutation harness and build/image checks are implementation evidence to be
+supplied by the owning task. These assertions do not claim a particular current
+test hook or compiler representation.</p></article><aside class="article-aside"><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

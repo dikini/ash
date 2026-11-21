@@ -93,10 +93,10 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles/ash-tokens.css">
 <link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/study-chrome.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script>
-<title>Preserving callback effects · Ash</title><meta name="description" content="A function such as apply_twice does not need to know what calculation its argument performs. It calls the supplied function twice. But its signature still has to account for any effects those calls require."><meta name="robots" content="index, follow"><meta property="og:title" content="Preserving callback effects · Ash"><meta property="og:description" content="A function such as apply_twice does not need to know what calculation its argument performs. It calls the supplied function twice. But its signature still has to account for any effects those calls require."><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Preserving callback effects · Ash"><meta name="twitter:description" content="A function such as apply_twice does not need to know what calculation its argument performs. It calls the supplied function twice. But its signature still has to account for any effects those calls require."><meta property="og:url" content="https://dikini.github.io/ash/study/latest/effects-preserving-callback-effects.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/effects-preserving-callback-effects.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Preserving callback effects","headline":"Preserving callback effects","description":"A function such as apply_twice does not need to know what calculation its argument performs. It calls the supplied function twice. But its signature still has to account for any effects those calls require.","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/effects-preserving-callback-effects.html","@id":"https://dikini.github.io/ash/study/latest/effects-preserving-callback-effects.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/content/effects/preserving-callback-effects/README.md","version":"c7884d38a8f839fe155eb2a89da5121543808117"}</script></head>
+<title>Preserving callback effects · Ash</title><meta name="description" content="A common scoring helper adds the bonus returned by a supplied function. At one call site the bonus may be a constant. At another it may depend on a native reply. The helper runs the supplied function in either case.…"><meta name="robots" content="index, follow"><meta property="og:title" content="Preserving callback effects · Ash"><meta property="og:description" content="A common scoring helper adds the bonus returned by a supplied function. At one call site the bonus may be a constant. At another it may depend on a native reply. The helper runs the supplied function in either case.…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Preserving callback effects · Ash"><meta name="twitter:description" content="A common scoring helper adds the bonus returned by a supplied function. At one call site the bonus may be a constant. At another it may depend on a native reply. The helper runs the supplied function in either case.…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/effects-preserving-callback-effects.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/effects-preserving-callback-effects.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Preserving callback effects","headline":"Preserving callback effects","description":"A common scoring helper adds the bonus returned by a supplied function. At one call site the bonus may be a constant. At another it may depend on a native reply. The helper runs the supplied function in either case.…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/effects-preserving-callback-effects.html","@id":"https://dikini.github.io/ash/study/latest/effects-preserving-callback-effects.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/effects/preserving-callback-effects/README.md","version":"54455c88bc20e647604b4408a359a64e2105da11"}</script></head>
 
 <body class="nav-sidebar floating quarto-light">
-<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · ffi-base · Ash <a href="https://github.com/dikini/ash-lang/tree/354c76b391fe4af665cf6a03479a9874a57cb3e3">354c76b</a> · Docs <a href="https://github.com/dikini/ash-doc/tree/c7884d38a8f839fe155eb2a89da5121543808117">c7884d3</a>. Not a published book edition.</aside>
+<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · Ash <a href="https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814">ash-eff-base</a> · ash-doc <a href="https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11">54455c8</a></aside>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -313,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a value</span></a>
+  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a native reply</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -328,12 +328,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing a handler</span></a>
+  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selecting an exact native requirement</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Resuming a calculation</span></a>
+  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuing a calculation once</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -343,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Counting with a cell</span></a>
+  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Threading a scoped counter</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -353,22 +353,22 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running cleanup</span></a>
+  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Settling completion explicitly</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transforming publications</span></a>
+  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Composing transformations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Acquiring a buffer</span></a>
+  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Building and reading managed Bytes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combining effects and scopes</span></a>
+  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Scoring with scoped state</span></a>
   </div>
 </li>
       </ul>
@@ -479,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a hook pipeline</span></a>
+  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a request pipeline</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -504,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redact before publication</span></a>
+  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redacting before publication</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -519,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-trip a tagged frame</span></a>
+  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-tripping a tagged frame</span></a>
   </div>
 </li>
       </ul>
@@ -531,12 +531,10 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#start-with-a-pure-callback" id="toc-start-with-a-pure-callback" class="nav-link active" data-scroll-target="#start-with-a-pure-callback">Start with a pure callback</a></li>
-  <li><a href="#an-effectful-callback-needs-a-different-contract" id="toc-an-effectful-callback-needs-a-different-contract" class="nav-link" data-scroll-target="#an-effectful-callback-needs-a-different-contract">An effectful callback needs a different contract</a></li>
-  <li><a href="#give-the-row-a-parameter" id="toc-give-the-row-a-parameter" class="nav-link" data-scroll-target="#give-the-row-a-parameter">Give the row a parameter</a></li>
-  <li><a href="#add-a-known-effect-to-the-callbacks-row" id="toc-add-a-known-effect-to-the-callbacks-row" class="nav-link" data-scroll-target="#add-a-known-effect-to-the-callbacks-row">Add a known effect to the callback’s row</a></li>
-  <li><a href="#do-not-guess-what-an-unknown-tail-contains" id="toc-do-not-guess-what-an-unknown-tail-contains" class="nav-link" data-scroll-target="#do-not-guess-what-an-unknown-tail-contains">Do not guess what an unknown tail contains</a></li>
-  <li><a href="#respect-the-tails-exclusion-at-a-call" id="toc-respect-the-tails-exclusion-at-a-call" class="nav-link" data-scroll-target="#respect-the-tails-exclusion-at-a-call">Respect the tail’s exclusion at a call</a></li>
-  <li><a href="#practice-preserve-the-callbacks-contract" id="toc-practice-preserve-the-callbacks-contract" class="nav-link" data-scroll-target="#practice-preserve-the-callbacks-contract">Practice: preserve the callback’s contract</a></li>
+  <li><a href="#carry-the-callbacks-row-forward" id="toc-carry-the-callbacks-row-forward" class="nav-link" data-scroll-target="#carry-the-callbacks-row-forward">Carry the callback’s row forward</a></li>
+  <li><a href="#establish-absence-before-adding-a-known-member" id="toc-establish-absence-before-adding-a-known-member" class="nav-link" data-scroll-target="#establish-absence-before-adding-a-known-member">Establish absence before adding a known member</a></li>
+  <li><a href="#keep-an-excluded-requirement-out-of-the-tail" id="toc-keep-an-excluded-requirement-out-of-the-tail" class="nav-link" data-scroll-target="#keep-an-excluded-requirement-out-of-the-tail">Keep an excluded requirement out of the tail</a></li>
+  <li><a href="#change-the-constant-bonus" id="toc-change-the-constant-bonus" class="nav-link" data-scroll-target="#change-the-constant-bonus">Change the constant bonus</a></li>
   </ul>
 </nav>
 </nav>
@@ -566,184 +564,159 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>A function such as <code>apply_twice</code> does not need to know what calculation its argument performs. It calls the supplied function twice. But its signature still has to account for any effects those calls require.</p>
-<p>We will start with a pure callback, then pass the bonus calculation from the previous lessons. This creates a reason to make the effect row a parameter, just as Learn made an element type a parameter of a reusable definition.</p>
+<p>A common scoring helper adds the bonus returned by a supplied function. At one call site the bonus may be a constant. At another it may depend on a native reply. The helper runs the supplied function in either case. How can its signature describe both calls precisely?</p>
 <section id="start-with-a-pure-callback" class="level2">
 <h2 class="anchored" data-anchor-id="start-with-a-pure-callback">Start with a pure callback</h2>
-<p>A <em>callback</em> is an ordinary function passed to another function to be called there. In <code>01-pure-callback.ash</code>, <code>increment</code> is the callback:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>apply_twice : (Int -&gt; Int, Int) -&gt; Int
-apply_twice (function, value) = function (function value)
+<p><code>score</code> takes a function with an empty row. Run <code>ash 01-pure.ash</code> to observe <code>42 : Int</code>.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>score : (Int, Unit -&gt; Int) -&gt; Int
+score (base, bonus) = base + bonus(())
 
-increment : Int -&gt; Int
-increment value = value + 1
-
-main : Unit -&gt; Int
-main () = apply_twice (increment, 40)</code></pre>
-<p>Start with the inner call, <code>function value</code>, and use its result as the input to the outer call. Predict what applying <code>increment</code> twice does to the starting value, then run the file from this lesson’s <code>src</code> directory:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 01-pure-callback.ash
-42 : Int</code></pre>
-<p>The first call turns <code>40</code> into <code>41</code>. The second uses that result and produces <code>42</code>. Neither call requests an effect.</p>
-<p>The tuple parameter contains a pure function of type <code>Int -&gt; Int</code> and its starting integer. <code>apply_twice</code> also promises a pure result computation. Those promises agree with <code>increment</code>.</p>
-</section>
-<section id="an-effectful-callback-needs-a-different-contract" class="level2">
-<h2 class="anchored" data-anchor-id="an-effectful-callback-needs-a-different-contract">An effectful callback needs a different contract</h2>
-<p>Now try supplying <code>score</code>. <code>02-pure-contract.ash</code> installs a handler around the call, but leaves the pure signature of <code>apply_twice</code> unchanged:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Bonus {
-    amount : Unit -&gt; Int
-}
-
-score : Int -&gt; Int ! {Bonus}
-score points = points + (perform Bonus.amount ())
-
-apply_twice : (Int -&gt; Int, Int) -&gt; Int
-apply_twice (function, value) = function (function value)
+constant_bonus : Unit -&gt; Int
+constant_bonus () = 2
 
 main : Unit -&gt; Int
-main () = handle (apply_twice (score, 40)) with Bonus {
-    amount ignored =&gt; resume 2
-}</code></pre>
-<p>Compare <code>score</code>’s signature with the function component of <code>apply_twice</code>’s tuple parameter. Which requirement does each row describe? Keep the outer handler in view as you check whether the supplied function fits that parameter:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 02-pure-contract.ash
-This function argument must have type `(Int -&gt; Int, Int)`, but has type `(Int -&gt; Int ! {Bonus}, Int)`.
-  --&gt; /path/to/ash-doc/content/effects/preserving-callback-effects/src/02-pure-contract.ash:12:31
-12 | main () = handle (apply_twice (score, 40)) with Bonus {
-   |                               ^ This has type `(Int -&gt; Int ! {Bonus}, Int)`.
-  --&gt; /path/to/ash-doc/content/effects/preserving-callback-effects/src/02-pure-contract.ash:8:15
-8 | apply_twice : (Int -&gt; Int, Int) -&gt; Int
-  |               ^ This function requires an argument of type `(Int -&gt; Int, Int)`.
-  --&gt; /path/to/ash-doc/content/effects/preserving-callback-effects/src/02-pure-contract.ash:12:18
-12 | main () = handle (apply_twice (score, 40)) with Bonus {
-   |                  ^ This is the containing function application.
-reason: type.argument</code></pre>
-<p>The first label identifies the supplied argument. The second points back to the tuple parameter in <code>apply_twice</code>’s signature, and the third identifies the whole call. Together they show where the effectful function meets a pure function requirement.</p>
-<p><code>score</code> has type <code>Int -&gt; Int ! {Bonus}</code>, while the helper requires <code>Int -&gt; Int</code>. The outer handler can answer a request made during a valid calculation; it does not change <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#functions-and-application">the helper’s required argument type</a>. The callback contract has to describe the function being supplied.</p>
-<p>The message names <code>Bonus</code> in the supplied function’s nonempty row. The callback may request a bonus; the helper’s pure callback contract permits no such request.</p>
-<p>We could specialize <code>apply_twice</code> to <code>Bonus</code>. Instead, its body gives us a more useful contract: it needs whatever effects the supplied function needs.</p>
-</section>
-<section id="give-the-row-a-parameter" class="level2">
-<h2 class="anchored" data-anchor-id="give-the-row-a-parameter">Give the row a parameter</h2>
-<p><code>03-open-row.ash</code> makes both the value type and the effect row parameters:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Bonus {
-    amount : Unit -&gt; Int
-}
+main () = score((40, constant_bonus))</code></pre>
+<p>The native variant uses the bonus fixture again.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.foreign as F
 
-score : Int -&gt; Int ! {Bonus}
-score points = points + (perform Bonus.amount ())
-
-apply_twice&lt;A : Type, R : EffectRow&gt; : (A -&gt; A ! {| R}, A) -&gt; A ! {| R}
-apply_twice (function, value) = function (function value)
-
-increment : Int -&gt; Int
-increment value = value + 1
-
-main : Unit -&gt; (Int, Int)
-main () = {
-    let pure_score = apply_twice (increment, 40)
-    let bonus_score = handle (apply_twice (score, 40)) with Bonus {
-        amount ignored =&gt; resume 2
+pub foreign library BonusFixture {
+    profile "x86_64-unknown-linux-gnu"
+    symbol Standard : Unit -&gt; F.Address {
+        name "ash_doc_bonus_standard"
+        callable standard
     }
-    (pure_score, bonus_score)
+    symbol Guest : Unit -&gt; F.Address {
+        name "ash_doc_bonus_guest"
+        callable guest
+    }
 }</code></pre>
-<p><code>A : Type</code> says that <code>A</code> stands for an ordinary value type. <code>R : EffectRow</code> says that <code>R</code> stands for an effect row. A row parameter is not an integer, a handler, or an ordinary type parameter. It describes which effects a computation may require.</p>
-<p>The notation <code>{| R}</code> is an <em>open row</em>: it has no explicitly listed effect instances and has the tail <code>R</code>. Both occurrences of <code>{| R}</code> in the signature refer to the same parameter. The callback may require <code>R</code>, so calling <code>apply_twice</code> may require <code>R</code> too. The helper calls the callback without installing a handler or adding a separate effect.</p>
-<p>Each use of this signed global definition instantiates its parameters. For each call in <code>main</code>, identify <code>A</code> from the callback’s input and result types, and <code>R</code> from its effect row. Use those substitutions to trace the callback’s two calls, then predict both results:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 03-open-row.ash
-(42, 44) : (Int, Int)</code></pre>
-<p>In the call with <code>increment</code>, <code>A</code> is <code>Int</code> and <code>R</code> is the empty row. In the call with <code>score</code>, <code>A</code> is again <code>Int</code> and <code>R</code> is <code>{Bonus}</code>. Each call gets the contract its callback needs. The second call is handled; the first needs no handler.</p>
-<p>The effectful calculation adds two to <code>40</code>, then adds two to <code>42</code>. Calling the callback twice still requires the row <code>{Bonus}</code>, not two entries for <code>Bonus</code>. A row records effect requirements, not request counts or execution order. The inner call in <code>function (function value)</code> finishes before its result is passed to the outer call; the expression determines that order.</p>
-<p>Compare the body of <code>apply_twice</code> with the earlier version. Only its signature needed to change. The row parameter lets that same body describe both uses. All the polymorphic helpers here have global signatures; this explanation does not depend on generalizing local function bindings.</p>
-</section>
-<section id="add-a-known-effect-to-the-callbacks-row" class="level2">
-<h2 class="anchored" data-anchor-id="add-a-known-effect-to-the-callbacks-row">Add a known effect to the callback’s row</h2>
-<p>A different helper might call its callback once and then request a bonus of its own. Its result must include both requirements. In <code>04-known-effect.ash</code>, <code>add_bonus</code> writes the known effect beside the tail:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Bonus {
-    amount : Unit -&gt; Int
+<p>The following attempt passes a callback that needs <code>Bonus.Standard</code> to a slot expecting a pure function.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.foreign as F
+import bonuses as Bonus
+
+score : (Int, Unit -&gt; Int) -&gt; Int
+score (base, bonus) = base + bonus(())
+
+native_bonus : Unit -&gt; Int ! {Bonus.Standard}
+native_bonus () = match F.is_null(Bonus.standard(())) {
+    true =&gt; 0
+    false =&gt; 4
 }
 
-add_bonus&lt;R : EffectRow&gt; : (Int -&gt; Int ! {| R}, Int) -&gt; Int ! {Bonus | R}
-add_bonus (function, value) = (function value) + (perform Bonus.amount ())
-
-increment : Int -&gt; Int
-increment value = value + 1
-
-main : Unit -&gt; Int
-main () = handle (add_bonus (increment, 40)) with Bonus {
-    amount ignored =&gt; resume 2
-}</code></pre>
-<p>The callback has row <code>{| R}</code>. The helper’s result has row <code>{Bonus | R}</code>: the known <code>Bonus</code> instance together with the remaining effects represented by <code>R</code>. This notation also records that <code>R</code> excludes that exact <code>Bonus</code> instance. The tail is the remainder, not an unknown row that might duplicate the known member.</p>
-<p>The addition uses the callback’s result and the helper’s own requested bonus. Follow the callback first and the request second, then predict their sum:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 04-known-effect.ash
-43 : Int</code></pre>
-<p>Here the callback is pure, so <code>R</code> becomes empty. <code>increment 40</code> produces <code>41</code>, and the handler supplies <code>2</code> for the helper’s request. Adding them produces <code>43</code>; only the helper introduces a <code>Bonus</code> requirement.</p>
-<p>The tail’s exclusion also limits which callbacks this helper accepts. A callback that itself requests <code>Bonus</code> cannot supply that tail. We will examine that call after checking why the known member is needed in the result row.</p>
+main : Unit -&gt; Int ! {Bonus.Standard}
+main () = score((40, native_bonus))</code></pre>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 02-pure-contract.ash
+This function argument must have type `(Int, Unit -&gt; Int)`, but has type `(Int, Unit -&gt; Int ! {Standard})`.
+  --&gt; /path/to/ash-doc/content/effects/preserving-callback-effects/src/02-pure-contract.ash:14:16
+14 | main () = score((40, native_bonus))
+   |                ^ This has type `(Int, Unit -&gt; Int ! {Standard})`.
+  --&gt; /path/to/ash-doc/content/effects/preserving-callback-effects/src/02-pure-contract.ash:4:9
+4 | score : (Int, Unit -&gt; Int) -&gt; Int
+  |         ^ This function requires an argument of type `(Int, Unit -&gt; Int)`.
+  --&gt; /path/to/ash-doc/content/effects/preserving-callback-effects/src/02-pure-contract.ash:14:11
+14 | main () = score((40, native_bonus))
+   |           ^ This is the containing function application.
+reason: type.argument</code></pre>
+<p>The message concerns the callback’s type. A call to that supplied value can make a native request, so it cannot fill a pure function slot.</p>
 </section>
-<section id="do-not-guess-what-an-unknown-tail-contains" class="level2">
-<h2 class="anchored" data-anchor-id="do-not-guess-what-an-unknown-tail-contains">Do not guess what an unknown tail contains</h2>
-<p><code>05-unknown-union.ash</code> drops the known member from the result row:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Bonus {
-    amount : Unit -&gt; Int
+<section id="carry-the-callbacks-row-forward" class="level2">
+<h2 class="anchored" data-anchor-id="carry-the-callbacks-row-forward">Carry the callback’s row forward</h2>
+<p>The type parameter <code>R : EffectRow</code> stands for the requirements left over after the known members. The row <code>{| R}</code> has no written members and leaves the entire row to that parameter. The same <code>R</code> on the callback and the enclosing arrow connects the request to its caller.</p>
+<p>When the enclosing function also needs <code>Bonus.Guest</code>, write that member beside the same tail on the enclosing row. Giving the callback the bound <code>{Bonus.Guest | R}</code> establishes that the tail excludes that known member. A callback with an empty least row can be checked against this allowed row by <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#computation-types-and-effect-rows">effect weakening</a>. The signature of <code>zero</code> uses that rule when checking its body.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.foreign as F
+import bonuses as Bonus
+
+score&lt;R: EffectRow&gt; : (Int, Unit -&gt; Int ! {| R}) -&gt; Int ! {| R}
+score (base, bonus) = base + bonus(())
+
+score_with_guest&lt;R: EffectRow&gt; : (
+    Int, Unit -&gt; Int ! {Bonus.Guest | R}
+) -&gt; Int ! {Bonus.Guest | R}
+score_with_guest (base, bonus) = {
+    let guest = match F.is_null(Bonus.guest(())) {
+        true =&gt; 3
+        false =&gt; 0
+    }
+    base + guest + bonus(())
 }
 
-add_bonus&lt;R : EffectRow&gt; : (Int -&gt; Int ! {| R}, Int) -&gt; Int ! {| R}
-add_bonus (function, value) = (function value) + (perform Bonus.amount ())
+native_bonus : Unit -&gt; Int ! {Bonus.Standard}
+native_bonus () = match F.is_null(Bonus.standard(())) {
+    true =&gt; 0
+    false =&gt; 4
+}
 
-increment : Int -&gt; Int
-increment value = value + 1
+constant_bonus : Unit -&gt; Int
+constant_bonus () = 2
 
-main : Unit -&gt; Int
-main () = handle (add_bonus (increment, 40)) with Bonus {
-    amount ignored =&gt; resume 2
-}</code></pre>
-<p>The body still combines the callback’s unknown row with a <code>Bonus</code> request. Compare the result signature with the preceding version. Does it establish that the tail excludes the known effect being added? Inspect the rejected expression:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 05-unknown-union.ash
+zero : Unit -&gt; Int ! {Bonus.Guest}
+zero () = 0
+
+main : Unit -&gt; (Int, Int, Int) ! {Bonus.Standard, Bonus.Guest}
+main () = (
+    score((40, constant_bonus)),
+    score((40, native_bonus)),
+    score_with_guest((40, zero))
+)</code></pre>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>ash build --cargo-target-dir "$ASH_NATIVE_CACHE" \
+    --native-static "$ASH_EFFECTS_ARCHIVE" --output ./callback 03-open-row.ash
+./callback</code></pre>
+<p>The host prints <code>(42, 44, 43)</code>. The pure callback adds two to 40. The standard native callback adds four to 40. The last call adds three from the guest reply and zero from the supplied callback.</p>
+</section>
+<section id="establish-absence-before-adding-a-known-member" class="level2">
+<h2 class="anchored" data-anchor-id="establish-absence-before-adding-a-known-member">Establish absence before adding a known member</h2>
+<p>The following signature tries to add <code>Bonus.Guest</code> to an otherwise unknown callback row without accounting for the new member in the result row.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import bonuses as Bonus
+
+both&lt;R: EffectRow&gt; : (Unit -&gt; Unit ! {| R}) -&gt; Unit ! {| R}
+both callback = {
+    let ignored = Bonus.guest(())
+    callback(())
+}
+
+main : Unit -&gt; Unit
+main () = ()</code></pre>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 04-unknown-union.ash
 This expression combines effect rows that have no most general union.
-  --&gt; /path/to/ash-doc/content/effects/preserving-callback-effects/src/05-unknown-union.ash:6:31
-6 | add_bonus (function, value) = (function value) + (perform Bonus.amount ())
-  |                               ^ This expression combines effect rows that have no most general union.
+  --&gt; /path/to/ash-doc/content/effects/preserving-callback-effects/src/04-unknown-union.ash:5:5
+5 |     let ignored = Bonus.guest(())
+  |     ^ This expression combines effect rows that have no most general union.
 reason: effect.row-union-ambiguous</code></pre>
-<p>The label identifies the expression combining the two requirements. This message uses the same reason code seen for the incorrect closed contract in the preceding lesson, but its explanation concerns an unknown row union. The signature neither includes <code>Bonus</code> explicitly nor establishes that <code>R</code> excludes it. Ash does not invent that exclusion to make the union work. Restore <code>{Bonus | R}</code> in the result signature, as in <code>04-known-effect.ash</code>. That states the known requirement and the restriction on the remaining tail.</p>
-<p>The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#computation-types-and-effect-rows">effect-row rules</a> govern these unions and exclusions. Known members form an unordered set: their written order does not select handlers or order requests. The type checker also needs enough information about open tails; it cannot assume facts about an unconstrained tail merely because one particular call uses a pure callback.</p>
+<p>The checker needs to combine the known request with the callback’s requirements. The signature writes only the unknown tail. That tail provides neither a known position for <code>Bonus.Guest</code> nor a guarantee that it excludes that member. Give the known requirement an explicit position, as in <code>score_with_guest</code>.</p>
 </section>
-<section id="respect-the-tails-exclusion-at-a-call" class="level2">
-<h2 class="anchored" data-anchor-id="respect-the-tails-exclusion-at-a-call">Respect the tail’s exclusion at a call</h2>
-<p>Now try the bonus-requesting <code>score</code> as the callback to <code>add_bonus</code>. <code>06-excluded-callback.ash</code> retains the known member beside the result tail and passes <code>score</code> to the helper:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Bonus {
-    amount : Unit -&gt; Int
+<section id="keep-an-excluded-requirement-out-of-the-tail" class="level2">
+<h2 class="anchored" data-anchor-id="keep-an-excluded-requirement-out-of-the-tail">Keep an excluded requirement out of the tail</h2>
+<p>You can also put the known member only on the result row, as <code>both</code> does below. The written <code>{Bonus.Guest | R}</code> excludes the guest requirement from <code>R</code>. That excludes it from the row of the callback in this signature, even though the combined call may make it.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import bonuses as Bonus
+
+both&lt;R: EffectRow&gt; : (Unit -&gt; Unit ! {| R}) -&gt; Unit ! {Bonus.Guest | R}
+both callback = {
+    let ignored = Bonus.guest(())
+    callback(())
 }
 
-add_bonus&lt;R : EffectRow&gt; : (Int -&gt; Int ! {| R}, Int) -&gt; Int ! {Bonus | R}
-add_bonus (function, value) = (function value) + (perform Bonus.amount ())
+guest : Unit -&gt; Unit ! {Bonus.Guest}
+guest () = {
+    let ignored = Bonus.guest(())
+    ()
+}
 
-score : Int -&gt; Int ! {Bonus}
-score points = points + (perform Bonus.amount ())
-
-main : Unit -&gt; Int
-main () = handle (add_bonus (score, 40)) with Bonus {
-    amount ignored =&gt; resume 2
-}</code></pre>
-<p>Read the row in <code>score</code>’s signature, then substitute it for <code>R</code> in the helper’s callback type. Can that substitution satisfy the exclusion recorded by <code>{Bonus | R}</code>? Run the file to inspect the call boundary:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 06-excluded-callback.ash
+main : Unit -&gt; Unit ! {Bonus.Guest}
+main () = both(guest)</code></pre>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 05-excluded-callback.ash
 This computation requires an effect excluded from the row tail. An effect written before a row tail cannot also occur in that tail with the same type arguments.
-  --&gt; /path/to/ash-doc/content/effects/preserving-callback-effects/src/06-excluded-callback.ash:12:29
-12 | main () = handle (add_bonus (score, 40)) with Bonus {
-   |                             ^ This computation requires an effect excluded from the row tail. An effect written before a row tail cannot also occur in that tail with the same type arguments.
-  --&gt; /path/to/ash-doc/content/effects/preserving-callback-effects/src/06-excluded-callback.ash:5:28
-5 | add_bonus&lt;R : EffectRow&gt; : (Int -&gt; Int ! {| R}, Int) -&gt; Int ! {Bonus | R}
-  |                            ^ This type is required here.
+  --&gt; /path/to/ash-doc/content/effects/preserving-callback-effects/src/05-excluded-callback.ash:16:15
+16 | main () = both(guest)
+   |               ^ This computation requires an effect excluded from the row tail. An effect written before a row tail cannot also occur in that tail with the same type arguments.
+  --&gt; /path/to/ash-doc/content/effects/preserving-callback-effects/src/05-excluded-callback.ash:3:22
+3 | both&lt;R: EffectRow&gt; : (Unit -&gt; Unit ! {| R}) -&gt; Unit ! {Bonus.Guest | R}
+  |                      ^ This type is required here.
 reason: effect.row-exclusion</code></pre>
-<p>The first label points at the supplied callback and its starting value. The related label points at the helper’s required callback type. The message explains why matching them fails: the known effect cannot also occur in the tail with the same type arguments.</p>
-<p><code>score</code> requires <code>{Bonus}</code>. Matching that callback against <code>Int -&gt; Int ! {| R}</code> would put <code>Bonus</code> into <code>R</code>. The helper’s result row <code>{Bonus | R}</code> requires that <code>R</code> exclude that same instance, so this substitution cannot satisfy the contract.</p>
-<p>Use the pure <code>increment</code> callback from <code>04-known-effect.ash</code> to satisfy this contract. Its empty row fits <code>R</code>, leaving only the helper’s own <code>Bonus</code> request. If the helper is intended to share <code>Bonus</code> with its callback, its callback contract must include that known effect explicitly as well.</p>
-<p>This is a restriction on substituting a row into a contract. It does not mean that a calculation can request a given effect only once: <code>apply_twice</code> already requested the bonus twice using one effect-row member.</p>
+<p>The first label identifies the argument with the excluded requirement. The parameter type supplies the second label. A pure callback, or one whose requirements omit <code>Bonus.Guest</code>, can supply the callback row.</p>
 </section>
-<section id="practice-preserve-the-callbacks-contract" class="level2">
-<h2 class="anchored" data-anchor-id="practice-preserve-the-callbacks-contract">Practice: preserve the callback’s contract</h2>
-<p>Use a fresh copy of <code>03-open-row.ash</code> for each of the first two tasks, and a fresh copy of <code>04-known-effect.ash</code> for the third. Keep the copies in this lesson’s <code>src</code> directory.</p>
-<p>Rename <code>apply_twice</code> to <code>apply_three_times</code> and make it call its callback three times. Predict both results before running. Does the row need to change?</p>
-<p>Now add a pure Boolean callback that exchanges <code>true</code> and <code>false</code>, and use the same <code>apply_twice</code> definition with it. Which value-type and row arguments does this use supply? Run it to check.</p>
-<p>In <code>04-known-effect.ash</code>, change the handler’s bonus and the initial points. Trace the callback first and the helper’s request second; predict the result without changing either function’s contract.</p>
-<p>A reusable helper can leave its value type and its effect requirements open. The repeated row parameter connects what the callback needs to what the helper needs. A known member beside that tail adds a requirement and makes an exclusion explicit.</p>
-<p>So far each successful effectful calculation has used one handler for <code>Bonus</code>. Next we can ask which handler receives a request when handlers are nested or when a program uses different effect instances.</p>
+<section id="change-the-constant-bonus" class="level2">
+<h2 class="anchored" data-anchor-id="change-the-constant-bonus">Change the constant bonus</h2>
+<p>Give the callback in the final call a different constant result. Predict the score and explain why its replacement needs no new row member.</p>
 
 
 </section>
@@ -1118,8 +1091,8 @@ document.addEventListener('DOMContentLoaded', () => {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./effects-choosing-a-handler.html" class="pagination-link" aria-label="Choosing a handler">
-        <span class="nav-page-text"><span class="chapter-title">Choosing a handler</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./effects-choosing-a-handler.html" class="pagination-link" aria-label="Selecting an exact native requirement">
+        <span class="nav-page-text"><span class="chapter-title">Selecting an exact native requirement</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

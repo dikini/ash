@@ -1,0 +1,298 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>Speculative effect interfaces and continuation witnesses · Ash</title><meta name="description" content="Related: DN-0064: Logical account of Ash effects, DN-0059: subject-indexed proposition facts, continuation multiplicity, replay support and interpreter contexts, and the effect-interface elaboration exploration."><meta name="robots" content="index, follow"><meta property="og:title" content="Speculative effect interfaces and continuation witnesses · Ash"><meta property="og:description" content="Related: DN-0064: Logical account of Ash effects, DN-0059: subject-indexed proposition facts, continuation multiplicity, replay support and interpreter contexts, and the effect-interface elaboration exploration."><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Speculative effect interfaces and continuation witnesses · Ash"><meta name="twitter:description" content="Related: DN-0064: Logical account of Ash effects, DN-0059: subject-indexed proposition facts, continuation multiplicity, replay support and interpreter contexts, and the effect-interface elaboration exploration."><meta property="og:url" content="https://dikini.github.io/ash/docs/design/effects-logic/interface-witness-examples/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/effects-logic/interface-witness-examples/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/interface-witness-examples.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Speculative effect interfaces and continuation witnesses","headline":"Speculative effect interfaces and continuation witnesses","description":"Related: DN-0064: Logical account of Ash effects, DN-0059: subject-indexed proposition facts, continuation multiplicity, replay support and interpreter contexts, and the effect-interface elaboration exploration.","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/effects-logic/interface-witness-examples/","@id":"https://dikini.github.io/ash/docs/design/effects-logic/interface-witness-examples/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/interface-witness-examples.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="speculative-effect-interfaces-and-continuation-witnesses" data-pagefind-meta="title">Speculative effect interfaces and continuation witnesses</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/interface-witness-examples.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<p>Related: <a href="/ash/docs/design/dn-0064-logical-account-of-ash-effects/">DN-0064: Logical account of Ash effects</a>,
+<a href="/ash/docs/design/dn-0059-compositional-contracts-and-evidence/#subject-indexed-proposition-facts">DN-0059: subject-indexed proposition facts</a>,
+<a href="/ash/docs/design/effects-logic/multiplicity-and-witnesses/">continuation multiplicity</a>,
+<a href="/ash/docs/design/effects-logic/replay-support-and-interpreters/">replay support and interpreter contexts</a>, and
+the <a href="/ash/docs/design/effects-resources/effect-interface-elaboration-proposal/">effect-interface elaboration exploration</a>.</p>
+<p>These are hypothetical Ash-shaped examples, not complete programs accepted by
+current Ash. Current Ash declares effects separately from interfaces and gives
+an ordinary handler a structural, nonescaping, once-consumed continuation
+capability. The current compiler rejects a second <code>resume</code> for that capability.
+Subject-indexed facts, the explicit continuation type and primitives, and
+retained multi-shot use below are exploratory. The examples expose checking
+obligations without selecting fact-registration syntax or a compiler design.</p>
+<h2 id="facts-and-the-subject-of-an-interface">Facts and the subject of an interface</h2>
+<p>The current direction treats a witness as a proposition fact about an
+identified compiler-known subject, as described in
+<a href="/ash/docs/design/dn-0059-compositional-contracts-and-evidence/#subject-indexed-proposition-facts">DN-0059</a>.
+A fact such as <code>P(subject) = true</code> carries no methods or runtime payload. Its
+meaning and the contracts used by a compiler rule belong to the compiler.
+How a user establishes an admissible fact remains open; a declaration cannot
+certify its own law. The compiler may derive facts under defined rules.</p>
+<p>An effect interface is a subject-indexed evidence requirement. For a
+hypothetical <code>Ask&lt;E&gt;</code> with <code>E</code> as its effect subject, an additional proposed
+effect contract could require every implementation realizing that effect to
+satisfy <code>Ask&lt;E&gt;</code> and its stated facts and requirements. That requirement does
+not follow from declaring the interface or from reversing its witness
+implication. A parameterless <code>interface Ask { ask : Unit -&gt; Int }</code>
+does not identify such a subject. Its ordinary method type contributes a
+function implication; it does not itself denote an effect, delimit a
+continuation or select an implementing handler. Handler operations must come
+from the effect interface under an explicit control and selection rule.</p>
+<p>The worked example uses another possible indexing: <code>Choose&lt;H&gt;</code>, where <code>H</code>
+is the implementation-object type. Both implementations serve one fixed exact
+effect identity <code>E</code>; choosing a handler value does not create a different
+effect. The association of <code>E</code> with a selected implementation and its operation
+is an explicit assumption of this sketch. Whether the eventual interface
+should be indexed by the effect, the implementation object, or both remains
+open. Neither ordinary interface resolution nor the operation's bare function
+type supplies that association or the control behavior.</p>
+<h2 id="assumptions-of-the-sketch">Assumptions of the sketch</h2>
+<p>The hypothetical checker understands a nonescaping capability
+<code>Continuation&lt;Q, A&gt;</code>, with reply type <code>Q</code> and handler answer type <code>A</code>. It is
+an explicit compiler-controlled capability, not an ordinary duplicable arrow.
+Each capture has an authenticated subject identity and one authoritative use
+state. If aliases are admitted, they share that state and budget. Its type
+arguments alone do not describe the actual captured support.</p>
+<p>Fix the compiler-known effect subject <code>E</code> with operation
+<code>E.pick : Unit -&gt; Bool</code>. For this sketch, the compiler-defined proposition
+<code>core.implements_choice(H, E)</code> states that <code>H</code> is an admitted
+implementation-object type for that effect API. Use the following hypothetical
+interface witness, fixing the answer to <code>Int</code>:</p>
+<pre tabindex="0"><code class="language-ash">interface Choose&lt;H&gt;
+    witnesses core.implements_choice(H, E) is true {
+    choose : (H, Unit, Continuation&lt;Bool, Int&gt;) -&gt; Int
+}
+</code></pre>
+<p><code>H</code> is the proposition's subject; <code>E</code> is its fixed effect parameter. Once the
+applicable <code>Choose&lt;OnceChoice&gt;</code> or <code>Choose&lt;ManyChoice&gt;</code> implementation evidence
+and any prerequisites are established, the interface implication yields
+<code>core.implements_choice(OnceChoice, E) = true</code> or
+<code>core.implements_choice(ManyChoice, E) = true</code>, respectively. The converse
+does not hold. The example assumes acceptance of both monomorphic
+implementations below; their fact validity is still conditional on a future
+validation rule, not proved by the annotations.</p>
+<p>The first method argument is a runtime object of type <code>H</code>. Assume this
+additional compiler mapping: a request for fixed <code>E.pick</code> selects a handler
+object <code>h : H</code> and applicable <code>Choose&lt;H&gt;</code> evidence, delimits the <code>Bool</code>-reply,
+<code>Int</code>-answer continuation <code>k</code>, and invokes that implementation's
+<code>choose(h, (), k)</code>. Its result is the handler's <code>Int</code> answer; the stated
+capability contracts govern <code>k</code>. The common fact is a required static premise
+for this mapping, not an algorithm for dynamically selecting <code>h</code>. The mapping
+is proposed,
+not a consequence of the bare method type or ordinary interface resolution.
+This fixed-answer sketch does not solve source answer polymorphism.</p>
+<p>A type-level fact would apply to a runtime object only under a defined
+propagation rule. Here the use policies are attached directly to distinct
+operation subjects <code>op_once</code> and <code>op_many</code>. These schematic names refer to
+compiler-assigned identities of the corresponding <code>choose</code> bodies below,
+not runtime variables. The hypothetical implementation witness clauses below
+illustrate one way to supply the separate facts; the table records their
+consequences rather than additional fact-registration syntax:</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Operation subject</th>
+<th>Proposition fact</th>
+<th>Permitted traces <code>P</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>op_once</code></td>
+<td><code>core.at_most_once(op_once) = true</code></td>
+<td><code>RF</code> or <code>DF</code></td>
+</tr>
+<tr>
+<td><code>op_many</code></td>
+<td><code>core.sequential_retained(op_many) = true</code></td>
+<td><code>R^n D F</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>R</code> is one completed resumption, <code>D</code> explicitly closes the live capture, and
+<code>F</code> finishes the clause; <code>n</code> is any finite nonnegative count. In the once
+policy, <code>R</code> transfers and consumes the capture; <code>D</code> closes it without resuming.
+At most one resumption includes zero, but zero does not waive completion:
+this example requires <code>D</code> on that path.
+In the retained policy, each <code>R</code> returns with the template available, and a
+final <code>D</code> consumes it. These completion choices are explicit assumptions,
+not consequences of a missing witness or defaults selected for Ash.</p>
+<p>The checker derives an upper bound <code>U</code> on the body's actual use traces and
+checks <code>U subset-of P</code>. It also checks support for the actual capture. Use
+the earlier conservative guarded contract here: support must cover every
+trace permitted by <code>P</code>, not only the traces exercised by this example. A
+future rule could investigate a narrower demand-based contract, but must state
+that change. Permission alone proves neither the body's demand nor support;
+a policy allowing many resumptions does not require a body to resume twice.</p>
+<p>The retained contract covers entry, branch execution and settlement, and
+re-establishes the linked replay-and-close obligations for the actual residual
+support after each successful replay. Final close consumes the retained
+template and its completion obligation. This permits induction over finite
+successful sequential replays under those premises. It does not establish
+termination, overlapping branches, rollback, or automatic copying of resources.
+Closing can have effects and is not automatically logical weakening.</p>
+<p>For the positive examples, assume only an immutable integer and the required
+control and handler frames are captured, with no live user resource, escaped
+reference or additional modeled effect. Assume the checker can establish the
+complete capture's support for the selected policy, preserve the applicable
+nearest-handler and deep-resumption behavior, and admit all construction and
+cleanup. As in the earlier sketch, allocation and internal capacity are
+abstracted from rather than proved absent. Current source arrows include the
+default allocation requirement even with an empty written row.</p>
+<h2 id="two-implementations-for-the-same-effect">Two implementations for the same effect</h2>
+<p>The following distinct nominal implementation-object types avoid overlapping
+implementations of one complete interface application:</p>
+<pre tabindex="0"><code class="language-ash">newtype OnceChoice = OnceChoice(Unit)
+newtype ManyChoice = ManyChoice(Unit)
+
+impl Choose&lt;OnceChoice&gt;
+    witnesses core.at_most_once(op_once) is true {
+    choose (handler, ignored, k) = core.resume_once(k, true)
+}
+
+impl Choose&lt;ManyChoice&gt;
+    witnesses core.sequential_retained(op_many) is true {
+    choose (handler, ignored, k) = {
+        let yes = core.resume_retained(k, true)
+        let no = core.resume_retained(k, false)
+        let _ = core.close_capture(k)
+        yes + no
+    }
+}
+</code></pre>
+<p>The first <code>choose</code> body supplies <code>op_once</code>; the second supplies <code>op_many</code>.
+The <code>core</code> operations are hypothetical compiler primitives with the capability
+contracts above. They are not methods carried by a witness and cannot be
+implemented by arbitrary ordinary calls. No hook mechanism is used here.</p>
+<p>At one delimited request for <code>E</code>, let the saved remainder have the following
+shape; this is a control sketch, not an ordinary function representation:</p>
+<pre tabindex="0"><code class="language-text">prefix: n := 10
+request E.pick(())
+remainder(reply): if reply then n else n + 1
+</code></pre>
+<p>A separately supplied value fact could contribute one support premise:</p>
+<pre tabindex="0"><code class="language-text">witness core.immutable_value(n) is true
+</code></pre>
+<p>This illustrative declaration requires admissible justification for every
+runtime instance admitted for the static binding <code>n</code>. Under a compiler rule
+that uses this predicate, it establishes only that component's immutability.
+Storage and lifetime, other captured values, control frames, replay
+preservation and close still need their own premises. It does not establish
+that every capture supports replay.</p>
+<p>With a <code>OnceChoice</code> object selected for that request, the operation resumes
+once with <code>true</code>, obtains <code>10</code>, and returns it. Its demand is <code>U = {RF}</code>,
+which fits the stated once policy. With a <code>ManyChoice</code> object selected for the
+same effect, the two replays return <code>10</code> and <code>11</code>, close consumes the retained
+template, and the operation returns <code>21</code>. Its demand is <code>U = {RRDF}</code>, which
+fits the retained policy. Both demands must be checked from the bodies, not
+accepted from a user-written claim about them.</p>
+<p>These operation facts concern different subjects. The common <code>Choose&lt;H&gt;</code>
+declaration above imposes no uniform multiplicity fact. If it also witnessed
+a multiplicity property <code>P(H) = true</code>, every accepted implementation would
+have to satisfy that statement for its <code>H</code>; a conflicting
+<code>P(ManyChoice) = false</code> could not
+override it. A fact about <code>op_many</code> is about another subject and can affect
+that requirement only through a defined relationship. A fact about a static
+handler parameter must hold for all runtime objects admitted for it, not just
+the object chosen on one execution.</p>
+<p>This conditional acceptance establishes neither a general handler-installation
+rule nor support for every capture. Separate checking still needs a way to
+propagate capture requirements and discharge them at actual requests.</p>
+<h2 id="rejection-contradictory-facts-for-the-same-subject">Rejection: contradictory facts for the same subject</h2>
+<p>Once the <code>Choose&lt;ManyChoice&gt;</code> evidence is established, the common interface
+witness implies <code>core.implements_choice(ManyChoice, E) = true</code>. If a separate
+source supplies <code>core.implements_choice(ManyChoice, E) = false</code>, the compiler
+rejects the disagreement on the same subject and instantiated property. The
+direct fact cannot override the interface consequence. The different
+<code>op_once</code> and <code>op_many</code> policy subjects above create no such contradiction.</p>
+<h2 id="rejection-two-resumes-under-an-at-most-once-policy">Rejection: two resumes under an at-most-once policy</h2>
+<p>Replace only the <code>OnceChoice</code> body with:</p>
+<pre tabindex="0"><code class="language-ash">impl Choose&lt;OnceChoice&gt;
+    witnesses core.at_most_once(op_once) is true {
+    choose (handler, ignored, k) = {
+        let yes = core.resume_once(k, true)
+        let no = core.resume_once(k, false)  // reject: k was consumed
+        yes + no
+    }
+}
+</code></pre>
+<p>The demand contains two sequential resumptions and fails the once policy;
+the first call has also consumed the capability. This is a policy and usage
+failure even if the captured data could physically support replay. Support
+evidence cannot override the selected operation's restriction. The candidate
+is a replacement in a separate program, not an overlapping implementation.</p>
+<h2 id="rejection-permitted-replay-with-unsupported-capture">Rejection: permitted replay with unsupported capture</h2>
+<p>Suppose an external primitive gives <code>UniquePermit</code> an irreversible,
+single-consumption contract. The permit cannot be copied, recreated, rolled
+back or returned live after consumption. Select the <code>ManyChoice</code> operation
+for this request instead:</p>
+<pre tabindex="0"><code class="language-text">prefix: permit := acquire_unique_permit()
+request E.pick(())
+remainder(reply): consume_once(permit, reply); return 0
+</code></pre>
+<p>The permit is live in the captured remainder. After the first replay returns,
+its contract supplies no permit for a second replay. The operation's retained
+policy and a body satisfying <code>U subset-of P</code> do not establish support for
+this capture. Under the conservative compiler check assumed here, admission
+fails when that support cannot be established. Unknown support is not a
+proof that the capture is intrinsically unreplayable; it is an undischarged
+requirement.</p>
+<p>The permit operations also need admitted effect and lifetime contracts. Even
+if their rows fit, that alone does not restore a consumed permit. A different
+exclusive resource with an established lending or restoration contract might
+support sequential replay. Merely writing a positive witness for a wrapper
+around this unsupported capture does not establish that relationship.</p>
+<h2 id="bounded-lean-audit">Bounded Lean audit</h2>
+<p><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/SubjectFactAudit.lean">SubjectFactAudit.lean</a> checks a small subject-indexed
+fact model. It proves soundness of its derivations assuming valid input facts
+and rules, and gives countermodels for an unmet generic prerequisite, the
+converse from a property to interface evidence, and replay permission without
+capture support. Its canonical identity resolution is assumed. Its retained
+replay model checks a fixed reply and initial world; close is pure, total and
+world-preserving.</p>
+<p><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/WorkedChoiceExample.lean">WorkedChoiceExample.lean</a> separately checks the
+<code>true</code> and <code>false</code> replies, results <code>10</code> and <code>11</code>, result <code>21</code>, and rejection
+of finish without close in a resource-free interpreter. It does not prove that
+Ash elaborates the example to that interpreter. Neither model establishes a
+compiler admission algorithm, fact validation, general cleanup, metadata
+erasure, or an Ash simulation.</p>
+<p>To check the two modules with the pinned Lean toolchain, from
+<code>docs/design/retained-control</code> run:</p>
+<pre tabindex="0"><code class="language-sh">set -e
+ash_audit_dir=$(mktemp -d)
+LEAN_PATH="$ash_audit_dir" lean -DwarningAsError=true -R ../effects-logic \
+    -o "$ash_audit_dir/GenericMode.olean" ../effects-logic/GenericMode.lean
+LEAN_PATH="$ash_audit_dir" lean -DwarningAsError=true -R ../effects-logic \
+    -o "$ash_audit_dir/GenericRegularPolicy.olean" \
+    ../effects-logic/GenericRegularPolicy.lean
+LEAN_PATH="$ash_audit_dir" lean -DwarningAsError=true -R ../effects-logic \
+    -o "$ash_audit_dir/MultiShotWitness.olean" \
+    ../effects-logic/MultiShotWitness.lean
+LEAN_PATH="$ash_audit_dir" lean -DwarningAsError=true -R ../effects-logic \
+    ../effects-logic/SubjectFactAudit.lean
+LEAN_PATH="$ash_audit_dir" lean -DwarningAsError=true -R ../effects-logic \
+    ../effects-logic/WorkedChoiceExample.lean
+</code></pre>
+<h2 id="earlier-alternative-and-remaining-questions">Earlier alternative and remaining questions</h2>
+<p>The earlier version packaged replay and close as methods of <code>ReplayClose</code>
+and split caller-facing <code>Choose</code> from <code>HandleChoose</code> using <code>handles</code>
+metadata. That was a method-bearing witness alternative, not current Ash.
+The current direction separates proposition facts from operations and takes
+handler operations from the effect interface; it does not retain those extra
+interfaces as required machinery. The older
+<a href="/ash/docs/design/effects-resources/effect-interface-elaboration-proposal/">manual CPS exploration</a>
+remains bounded composition evidence for its ordinary function examples.</p>
+<p>Stable static subjects and proposition metadata are intended to erase by
+default, without runtime witness tables. The runtime must still implement
+selection, captured control, use state, replay, settlement and close; erasing
+metadata does not erase those operations. Actual erasure, fact validity and
+registration, generic capture requirements, effect/handler association,
+answer polymorphism, and general effectful replay remain open. These examples
+are conditional design cases, not a soundness or completeness proof, an Ash
+implementation, or evidence that arbitrary user assertions are verified.</p></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#facts-and-the-subject-of-an-interface">Facts and the subject of an interface</a><a href="#assumptions-of-the-sketch">Assumptions of the sketch</a><a href="#two-implementations-for-the-same-effect">Two implementations for the same effect</a><a href="#rejection-contradictory-facts-for-the-same-subject">Rejection: contradictory facts for the same subject</a><a href="#rejection-two-resumes-under-an-at-most-once-policy">Rejection: two resumes under an at-most-once policy</a><a href="#rejection-permitted-replay-with-unsupported-capture">Rejection: permitted replay with unsupported capture</a><a href="#bounded-lean-audit">Bounded Lean audit</a><a href="#earlier-alternative-and-remaining-questions">Earlier alternative and remaining questions</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>First Slice: Facts at Normal Return · Ash</title><meta name="description" content="This record refines normal_fits in the request and sequencing judgments. The same relation applies to an ordinary binding's initializer and to a perform operand. It is a candidate type-system judgment, not current…"><meta name="robots" content="index, follow"><meta property="og:title" content="First Slice: Facts at Normal Return · Ash"><meta property="og:description" content="This record refines normal_fits in the request and sequencing judgments. The same relation applies to an ordinary binding's initializer and to a perform operand. It is a candidate type-system judgment, not current…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="First Slice: Facts at Normal Return · Ash"><meta name="twitter:description" content="This record refines normal_fits in the request and sequencing judgments. The same relation applies to an ordinary binding's initializer and to a perform operand. It is a candidate type-system judgment, not current…"><meta property="og:url" content="https://dikini.github.io/ash/docs/design/effects-resources/first-slice-normal-return-judgments/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/effects-resources/first-slice-normal-return-judgments/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/first-slice-normal-return-judgments.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"First Slice: Facts at Normal Return","headline":"First Slice: Facts at Normal Return","description":"This record refines normal_fits in the request and sequencing judgments. The same relation applies to an ordinary binding's initializer and to a perform operand. It is a candidate type-system judgment, not current…","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/effects-resources/first-slice-normal-return-judgments/","@id":"https://dikini.github.io/ash/docs/design/effects-resources/first-slice-normal-return-judgments/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/first-slice-normal-return-judgments.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="first-slice-facts-at-normal-return" data-pagefind-meta="title">First Slice: Facts at Normal Return</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/first-slice-normal-return-judgments.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<p>This record refines <code>normal_fits</code> in the
+<a href="/ash/docs/design/effects-resources/first-slice-request-sequencing-judgments/#candidate-rule-a-binding">request and sequencing judgments</a>.
+The same relation applies to an ordinary binding's initializer and to a
+<code>perform</code> operand. It is a candidate type-system judgment, not current Ash
+syntax, an implemented certificate or a completed soundness proof. The
+<a href="/ash/spec/">specification</a> remains authoritative for current
+behavior.</p>
+<h2 id="the-question">The question</h2>
+<p>Suppose a checked computation <code>e</code> may return a value to a following
+computation <code>s</code>. The judgment for <code>s</code> can be checked once under symbolic
+assumptions about that value and the state in which it is received. The new
+composition must establish that <strong>every relevant normal return</strong> of <code>e</code>
+provides those assumptions. It uses the established judgment of <code>e</code>; it does
+not check <code>e</code> again.</p>
+<p>For <code>perform</code>, the same question applies to the operand: every relevant
+normal result must satisfy the primitive request contract's assumptions.
+Operation identity, the saved lexical instantiation, type, row and later
+interpreter checks remain separate premises. This is one normal-return
+compatibility relation with different consumers, not a second analysis for
+request operands.</p>
+<p>The <a href="/ash/spec/dynamic-semantics/#bindings">binding semantics</a> enter the
+remainder only after the initializer returns normally. An operation reply can
+first enter a residual computation that performs more work; it is the
+initializer's eventual result, not necessarily that reply, that the binding
+receives. Abandoning the pending binding frame does not supply a normal result.</p>
+<h2 id="what-a-return-case-must-say">What a return case must say</h2>
+<p>The behavioral judgment of <code>e</code> needs a certified <strong>cover</strong> of its possible
+normal returns. A return case is a relation containing, as relevant:</p>
+<ul>
+<li>the entry and activation to which it applies, with its guard and assumptions;</li>
+<li>the particular returned value and its ordinary type;</li>
+<li>that value's relevant dependency facts;</li>
+<li>the resulting owner, control and completion facts; and</li>
+<li>any locally scoped witnesses needed to justify those facts.</li>
+</ul>
+<p>These fields describe one correlated case: a value from one possible return
+cannot be combined with the dependency or owner state of another as if the
+combination were an established exact fact. A deliberately coarser cover may
+include additional combinations, but it must be treated as an upper bound and
+must not justify a stronger conclusion than its facts prove. Two executions of
+one lexical acquisition are not automatically one activation.</p>
+<p>A listed case does not assert that the case occurs. The cover must include
+every relevant concrete normal return; an unknown behavior must include a
+suitable unknown-return possibility or leave coverage unproved. It is not an
+empty set merely because no result is known. Conversely, a complete
+certificate establishing that no normal return is possible makes the normal
+return obligation vacuous; ordinary checking of the remainder and other
+applicable rules still apply. This is not a claim that the checker can decide
+termination.</p>
+<p>Entry and return are different points. A fact such as “owner <code>a</code> is
+available” at entry does not imply that it is available at return. An entry
+fact may be retained as a historical fact about the entry state; only a
+proved postcondition may be used as a fact about the resulting state. Stable
+lexical assumptions <code>L</code> are reused where their stability has been established.</p>
+<h2 id="candidate-entailment-rule">Candidate entailment rule</h2>
+<p>Let <code>return_cover(B_e, Cases)</code> mean that the already certified behavioral
+judgment <code>B_e</code> supplies a sound cover of normal-return cases. Let
+<code>case_i(s0, v, s1, d, w)</code> describe one case's condition and facts for entry
+<code>s0</code>, returned value <code>v</code>, post-state <code>s1</code>, dependencies <code>d</code> and locally scoped
+witnesses <code>w</code>. The relation between them comes from the same case and
+activation. <code>psi(s0, v, s1, d)</code> is the following computation's stated
+post-return requirement; it may refer to the same entry as a historical index.
+An entry-independent requirement simply ignores <code>s0</code>.</p>
+<p>The following is a candidate logical rule. The variables in each case premise
+are fresh symbolic variables: the premise establishes the implication for all
+values and worlds represented by that case, rather than checking the
+initializer separately for each execution. <code>entry(s0)</code> describes the entry
+point; it is not an assertion that entry-state facts still hold at <code>s1</code>.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, entry ⊢ return_cover(B_e, Cases)</span><span class="sequent-formula">Γ ⊢ psi is well scoped for the entry, returned value, state and dependencies</span><span class="sequent-formula">for each case_i in Cases,
+  Γ, s0, v : A, s1, d, w_i; L, entry(s0), case_i(s0, v, s1, d, w_i) ⊢ psi(s0, v, s1, d)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Normal-Fits</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, entry ⊢ normal_fits(B_e, psi)</span></figcaption></figure></div></div>
+<p>The rule can be applied only after its premises are established. A case's
+guard is an assumption <strong>for that case</strong>, not a fact that the case occurs or a
+globally true proposition. An outcome may be omitted from the proof only when
+its infeasibility is established. If one case represents several concrete
+returns, its implication must cover all of them. Hidden witnesses are local to
+their case: <code>psi</code> and the enclosing conclusion cannot expose them unless an
+independently valid scoped interface permits it.</p>
+<p>The rule is schematic. It does not choose a finite case representation,
+require enumerating every runtime value, or claim that Ash can decide all
+implications. A missing cover, an unknown case that does not establish <code>psi</code>,
+or an unproved implication leaves an obligation. It cannot justify the
+unconditional conclusion. The exact form for transporting an open obligation
+is not selected here.</p>
+<p>For a request operand, the same rule establishes
+<code>normal_fits(B_operand, psi_request)</code>, where <code>psi_request</code> is the established
+primitive request contract's payload and post-state requirement. The
+<a href="/ash/docs/design/effects-resources/first-slice-request-sequencing-judgments/#candidate-rule-introduce-a-request">perform rule</a>
+uses the same symbolic entry in the cover and in the requirement, preserving
+the lexical instantiation saved at that request's entry. The return entailment
+does not infer it from the post-operand environment or prove that a named owner
+is still live.</p>
+<h2 id="example-a-consumed-capability">Example: a consumed capability</h2>
+<p>Inside a clause whose owner <code>a</code> is available, consider an initializer
+<code>resume ()</code>. On any normal return from that initializer, the applicable
+<a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/static-semantics.md#effects">one-shot rule</a> says <code>a</code> is
+consumed. A following computation can use that established post-return fact;
+it cannot reuse the entry fact that <code>a</code> was available.</p>
+<p>For example, assume the operation reply and handler answer both have type
+<code>Unit</code>. In the following schematic clause, the second resume needs <code>a</code> to be
+available, but the initializer's normal-return case supplies <code>a</code> consumed:</p>
+<pre tabindex="0"><code class="language-ash">ask ignored =&gt; {
+    let _ = resume ()
+    resume ()
+}
+</code></pre>
+<p>If a normal return from the first resume is possible, the implication required
+by <code>normal_fits</code> does not hold. The current
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L30759">structural usage check</a> rejects the
+corresponding double-use case as <code>effect.resume-already-consumed</code>, even when
+the first resume cannot return normally; the
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/effect_diagnostics.rs#L461">existing diagnostic test</a> covers
+that shape. If the first resume cannot return normally and this is established,
+the normal-return obligation is vacuous. The binding's separate structural
+usage premise still requires the remainder to accept the first resume's
+outgoing <code>consumed</code> state. Since the second resume requires <code>available</code>, the
+composition is rejected without deciding whether the first resume returns.
+The premise composes established usage judgments; it does not check either
+constituent again. This candidate account does not claim that current Core
+already carries this proof.</p>
+<h2 id="example-same-ordinary-type-different-dependency-facts">Example: same ordinary type, different dependency facts</h2>
+<p>A resource-dependent closure and an independent closure can both have type
+<code>Unit -&gt; Int</code>. If a following boundary needs to establish that the returned
+closure does not depend on a particular closing owner, the ordinary type alone
+cannot prove its assumption. A complete return case for the independent
+closure can establish the needed fact; a feasible dependent case does not.
+An unknown case remains an obligation unless its own facts establish
+independence or its infeasibility is proved.</p>
+<p>The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/resource_scope_typing.rs#L1614">generic-cell snapshot case</a>
+illustrates this distinction. An earlier read returns an independent closure;
+a later replacement retains the outer cell, so a later read can return a
+dependent closure of the same ordinary type. The earlier snapshot's fact is
+not changed by the replacement, and it cannot be substituted for the later
+read's fact. The relevant
+<a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/static-semantics.md#generic-cell-foundation">resource rules</a>
+concern the actual returned value and activation.</p>
+<h2 id="before-and-after">Before and after</h2>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Existing producer or consumer</th>
+<th>Fact needed at the boundary</th>
+<th>Candidate disposition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L30759">Source continuation usage</a> and <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/validate.rs#L12690">Core scope analysis</a></td>
+<td>A capability's incoming and outgoing usage, including sequencing and paths.</td>
+<td>Reuse the initializer's established usage facts to establish the remainder's incoming assumptions; compose the remainder's established outgoing usage separately. The current source and Core checks are distinct paths; no individual check is yet shown removable.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/value.rs#L7303">Value dependency analysis</a> and <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/value.rs#L6184">resource result checking</a></td>
+<td>Dependencies of a particular possible result relative to the owner it crosses or closes.</td>
+<td>Supply established, appropriately scoped return facts and prove the new boundary's independence premise. The full mapping of unknown behavior and every consumer remains open.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/value.rs#L5120">Request and reply analysis</a></td>
+<td>Actual reply facts feed the suspended request, which may subsequently produce a different result.</td>
+<td>Preserve the established reply, residual and eventual-return relationships; apply the same normal-return entailment only when the operand or initializer actually returns.</td>
+</tr>
+</tbody>
+</table>
+<p>The current graph and Core validator have other consumers and remain in force.
+These candidate judgments do not yet decide their representation or prove
+which checks can be retired. The existing tests cited above were inspected,
+not run for this record. Soundness of the return cover, entailment,
+substitution and sequencing against the operational semantics requires
+separate system-level justification; successful type checking must then be
+strong enough, with the other slice rules and stated premises, for the narrow
+program-correctness guarantee.</p></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#the-question">The question</a><a href="#what-a-return-case-must-say">What a return case must say</a><a href="#candidate-entailment-rule">Candidate entailment rule</a><a href="#example-a-consumed-capability">Example: a consumed capability</a><a href="#example-same-ordinary-type-different-dependency-facts">Example: same ordinary type, different dependency facts</a><a href="#before-and-after">Before and after</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

@@ -1,0 +1,417 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>Ash effects and resources: updated design and implementation report · Ash</title><meta name="description" content="Snapshot: 2026-11-13 local main integration accepted at 5d27791c on codex/explicit-linear-tokens; foreign Scope summary repair is implemented. This is a non-normative worktree report. The initial report was prepared…"><meta name="robots" content="index, follow"><meta property="og:title" content="Ash effects and resources: updated design and implementation report · Ash"><meta property="og:description" content="Snapshot: 2026-11-13 local main integration accepted at 5d27791c on codex/explicit-linear-tokens; foreign Scope summary repair is implemented. This is a non-normative worktree report. The initial report was prepared…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Ash effects and resources: updated design and implementation report · Ash"><meta name="twitter:description" content="Snapshot: 2026-11-13 local main integration accepted at 5d27791c on codex/explicit-linear-tokens; foreign Scope summary repair is implemented. This is a non-normative worktree report. The initial report was prepared…"><meta property="og:url" content="https://dikini.github.io/ash/docs/design/effects-logic/design-and-implementation-report/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/effects-logic/design-and-implementation-report/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/design-and-implementation-report.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Ash effects and resources: updated design and implementation report","headline":"Ash effects and resources: updated design and implementation report","description":"Snapshot: 2026-11-13 local main integration accepted at 5d27791c on codex/explicit-linear-tokens; foreign Scope summary repair is implemented. This is a non-normative worktree report. The initial report was prepared…","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/effects-logic/design-and-implementation-report/","@id":"https://dikini.github.io/ash/docs/design/effects-logic/design-and-implementation-report/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/design-and-implementation-report.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="ash-effects-and-resources-updated-design-and-implementation-report" data-pagefind-meta="title">Ash effects and resources: updated design and implementation report</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/design-and-implementation-report.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<p><strong>Snapshot:</strong> 2026-11-13 local main integration accepted at <code>5d27791c</code> on
+<code>codex/explicit-linear-tokens</code>; foreign Scope summary repair is implemented. This is a
+non-normative worktree report. The initial report was prepared by Luna
+(<code>gpt-6-luna</code>, <code>max</code> effort), then updated by the implementation agent and
+reviewed against the linked receipts. Luna 6.1 was requested but unavailable in
+this session.</p>
+<p>The generic-capture/sequential-coroutine milestone has
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/target/codex-generic-capture/verification/acceptance/final-acceptance.md">bounded local acceptance</a>:
+seven fresh stages, 124 targets and 4,187 passing tests. The checkpoint preserves
+its exact 9,974-input tree. The user then authorized merging main's completed
+declaration-macro implementation before further foundation work. The retained
+merge preserves both features across parser, provenance, image, evaluator and
+architecture boundaries, including auto-merged consumers. Its
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/target/codex-main-integration/verification/acceptance/final-acceptance.md">integration acceptance</a>
+records seven fresh stages, 146 targets, 4,761 passing tests and independent
+review. Nothing was pushed and local main was unchanged. The following
+generic-capture checkpoints describe the pre-integration implementation and
+its separate evidence.</p>
+<p>The retained integration preserves declaration/derive macros and qualified
+capture/Scope metadata across syntax traversal, source provenance and image
+reconstruction. Checked Scope Method admission requires exact declaration
+authority; unchecked restoration still refuses Method-local formals. Concrete
+MethodEvidence uses checked restoration and execution. The
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/tasks/TASK-0065-effects-through-ordinary-interface-composition.md#main-integration-2026-11-13">integration findings</a>
+record three measured limits at that merge. The subsequent
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/tasks/TASK-0065-effects-through-ordinary-interface-composition.md#foreign-scope-summary-repair-2026-11-13">foreign Scope summary repair</a>
+retains nominal dependency roots from stored canonical representations before
+hidden-fact filtering. Bare declarations, private factories and opaque imports
+now pass without an incidental public helper. Focused verification passes
+2,558 tests across ten targets, including actual native regression execution;
+the <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/target/codex-foreign-scope-summary/verification/final-acceptance.md">repair outcome</a>
+records final review and retention separately from the earlier full gate.
+Raw foreign-coordinate reparsing without selected macro context and runtime
+retention of compiler-private Syntax hosts remain open. A separate isolated
+summary-header support consistency gap is recorded in the repair findings;
+Source/Core correspondence and checked-image expectations retain their own
+checks. This repair introduces no language restriction or new type form.</p>
+<p>The preceding sequential continuation-control slice passed its
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/target/codex-continuation-control/verification/run-1794547689705180306-3.json">frozen seven-stage gate</a>:
+123 targets, 4,117 passing tests and 9,947 repository inputs. Its
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/target/codex-continuation-control/verification/acceptance/final-acceptance.md">bounded local acceptance</a>
+does not verify the new generic-capture delta. The current
+<a href="/ash/docs/design/effects-logic/generic-capture-and-coroutines/">contract</a> and
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/tasks/TASK-0065-effects-through-ordinary-interface-composition.md#archived-execution-plans">plan</a> compare written and
+inferred closures against ordinary nominal environments before selecting a
+compiler rule. Before the repair, the 16-case checkpoint shows that generic
+environment transport works while raw generic captures reject. Supported
+View/aggregate
+comparisons check latent bodies; they are not native execution evidence.</p>
+<p>The repair retains actual support and full type carriers for lexical Names,
+and reconstructs latent validity from actual captures and the argument at each
+invocation. The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/target/codex-generic-capture/verification/source-projection-green-14.log">19-test Source checkpoint</a>
+passes published raw factories, contextual projected callbacks, concrete
+data/newtype payloads, method publication and projected requirements through
+ordinary generic implementation heads. All 12 direct Core controls pass in the
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/target/codex-generic-capture/verification/workspace-diagnostic-3.json">library portion of the recorded workspace diagnostic</a>,
+including actual nominal/aggregate substitution, generated binders, transforms,
+metadata refusal and work budgets. This is component evidence, not the full gate.
+The scalar coroutine checkpoint observes replies, repeated yield, delegation,
+two interleaved activations and linear-use refusals.
+The standalone native probe passes its exact 20-event schedule and nine oracle
+violations under address/undefined-behavior sanitizers. The connected transformed,
+independently revalidated Ash/native path executes after Source/image removal
+to <code>(151,140,160,135,true)</code>. Its schedule is a fixture oracle, not a language
+prohibition on other valid orders. Earlier diagnostics exposed five bare
+generic callback headers.
+The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/proposals/CP-0032-row-indexed-handler-contexts.md#selected-support-projection-spelling">selected support(T) spelling</a>
+preserves a generic raw-callback row-inference test; void-returning fixtures use
+honest concrete contracts or full actual carriers. The private inference,
+publication retry and provenance <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/target/codex-generic-capture/verification/projection-lifecycle-green-10.log">focused batch passes 17 tests</a>.
+That recorded library checkpoint refreshes all three transformed/source-removed
+native controls, including concrete View/aggregate raw factories, and the
+unchanged 8,000-member/256 KiB stack stress. All 2,045 tests pass, including the
+ordinary projected-requirement identity/folding transform control. The
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/target/codex-generic-capture/verification/row-projection-zonk-green-1.log">five row-normalization controls pass</a>,
+including cumulative-budget refusal and retry. The reviewed direct
+function-check dispatch removes a retained dispatcher frame with the same
+stack/work limits. The workspace diagnostic also passes 20 main and 47
+architecture tests; its first cleanup failure has a reviewed contract repair
+that preserves generic Int/Bool row instantiation and result 14.</p>
+<p>The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/target/codex-generic-capture/verification/integration-diagnostic-1.json">complete integration-only diagnostic</a>
+covers all 121 selected targets. Eleven of its twelve failing tests now pass
+their affected suites: <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/target/codex-generic-capture/verification/integration-repairs-1.json">72 tests across five targets</a>
+and <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/target/codex-generic-capture/verification/integration-repairs-2.json">158 across three resource/publication targets</a>.
+The repairs preserve generic row, evidence, actual payload dependencies,
+independent Core and transform oracles; original capture refusals remain
+recorded. The plain nested-function case exposed a compiler sequencing
+gap, even without an explicit qualified declaration. Its generalized inner
+type contains support(A), while the expected root was committed to a bare
+arrow too early. The selected
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/proposals/CP-0032-row-indexed-handler-contexts.md#completion-of-inferred-callable-metadata">delayed completion contract</a>
+uses ordinary unification with the complete callable. The exact original
+nested-function test now passes unchanged. Its
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/target/codex-generic-capture/verification/k-capture-probe/private-kind-source-5.json">44-test suite</a>
+also checks generic Int/Bool reuse, bound support(A), the full A carrier, both
+independently validated transforms, and delayed L/A and projection-only Names
+refusals. Nineteen private-kind, six row-dependency and seven completion
+controls pass. Source occurs checking now follows authenticated latent row
+solutions as well as type dependencies. The pre-Core producer assertion covers
+reachable node types; mandatory whole-arena normalization remains separate.
+The same reviewer has cleared these focused results. No broader body-checking
+queue or canonical kind waiver is selected.</p>
+<p>The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/target/codex-generic-capture/verification/workspace-diagnostic-4.json">full current-input diagnostic</a>
+now completes all 124 target processes in 631.67 seconds with 4,186 passing
+tests and one architecture failure, excluding eight nested child summaries.
+All 9,974 repository inputs remain unchanged. All 2,059 library tests, all
+functional integration suites and all three native controls pass. The sole
+failure is four stale manifest paths after renaming the occurs helper; the
+reviewer confirms their borrowed ownership classification is unchanged. The
+four-path repair passes all 47 architecture checks. Final formatting and
+all-target/all-feature Clippy pass with warnings denied. The seven fresh stages
+and final input/receipt audit remain required; the
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/target/codex-generic-capture/verification/acceptance/final-acceptance.md">local outcome record</a>
+determines acceptance for the final frozen inputs.</p>
+<p>The new <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/GenericCaptureSubstitution.lean">generic substitution proof</a> has
+independent <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/target/codex-generic-capture/verification/proof/receipt.json">evidence</a>:
+45 new theorems, 236 across seven files, Lean 4.33.1 with warnings denied and
+standard axioms only. It proves typed environment closing, support substitution,
+independent Names carriers and current-rho capture validity for a fixed-U
+identity grammar. Its Body grammar contains no lambda invocation, effect or
+phase operation; a separate bridge reuses inherited settlement. It does not
+prove the compiler or coroutine protocol. The inherited
+191-theorem chain is unchanged. The
+<a href="/ash/docs/design/effects-logic/legacy-resource-removal-catalogue/">legacy-resource deletion catalogue</a>
+prepares wholesale retirement with no successor resource API requirement;
+deletion is separate work.</p>
+<p>The following sequential implementation results belong to the preceding
+accepted slice.</p>
+<p>The user authorized the <a href="/ash/docs/design/effects-logic/ordinary-continuation-control/">ordinary continuation-control slice</a>
+under its <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/tasks/TASK-0065-effects-through-ordinary-interface-composition.md#archived-execution-plans">task-owned plan</a>. Existing
+Amb and minimax fixtures are now baseline controls; native suspended-state,
+owned replay and pruning use the same qualified contracts. The first fixture
+checkpoint exposed incomplete qualified interface equality and generic
+call-result validity, recorded in the contract's gap table. Both repairs now
+pass focused state and Source controls. The connected opaque receiver also
+passes source-removed image/native execution, returning <code>(231,20,true)</code> with
+exact prefix/yield/replay/completion/release observations. The 15-test Source
+suite also passes ownership/retirement refusals and discriminating BFS cases.
+Four direct pure/row Core controls pass result-provenance and transformed
+validation. The all-features library run passes 2,009 tests, including actual
+execution of the folded, independently revalidated owned native program after
+Source/image/facts removal. Final acceptance requires the frozen full gate and
+independent review recorded below. New receipts are retained under
+<code>target/codex-continuation-control/verification</code>; the earlier gate is scoped to
+its frozen inputs. The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/target/codex-continuation-control/verification/acceptance/final-acceptance.md">local acceptance record</a>
+records the final gate and review outcome for this delta.</p>
+<p>The new <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/OrdinaryContinuationControl.lean">ordinary continuation Lean kernel</a>
+has independent <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/target/codex-continuation-control/verification/proof-root-audit/receipt-final.json">proof evidence</a>:
+all 191 named theorems across six files, including 34 new theorems, check under
+Lean 4.33.1 with warnings denied and only the three standard audited axioms.
+Its constructed one-read prefix, arbitrary finite replay and saved-action
+settlement form one valid run. This is finite normal-return ownership evidence,
+not general Ash value substitution or source/Core/native correspondence. The
+model returns Scalar10 independently of Bool reply contents and has no theorem
+for arbitrary callback identity.</p>
+<p>The current <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/fixtures/continuation-control/modes.ash">fixed-permission methods</a>
+return <code>(111,121,7,131)</code>: L entry, A entry, A omission and U repeated entry,
+each with distinct Bool reply/Int answer and observable method suffix. The
+delayed <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/fixtures/recursion-schemes/minimax_pruned.ash">minimax traversal</a>
+preserves the existing score oracle while observing exactly four versus three
+visited leaves. Its U captures permit omitted work; it does not claim an
+existential owned-job scheduler or permission-polymorphic receiver.</p>
+<p>The connected resource publishes ordinary opaque state and methods. These
+signatures are copied from the checked <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/fixtures/continuation-control/owned.ash">fixture</a>:</p>
+<pre tabindex="0"><code class="language-ash">pub interface Control&lt;H&gt; {
+    enter&lt;S: Scope&gt; : H -&gt; ((Template&lt;S&gt;, Bool) -&gt; (Template&lt;S&gt;, Int) ! {Raw.Read&lt;S&gt;} state {S: Live -&gt; Live})
+    close&lt;S: Scope&gt; : H -&gt; (Template&lt;S&gt; -&gt; F.Address ! {Raw.Read&lt;S&gt;, Raw.Release&lt;S&gt;} state {S: Live -&gt; Closed})
+}
+</code></pre>
+<p><code>Template&lt;S&gt;</code> is linear. Entry consumes it and returns its successor plus an
+independent answer; close consumes the successor and invokes its actual saved
+L action through the existing completion interface. Method dictionaries retain
+code, not another copy of the receiver. No dedicated continuation form is added.</p>
+<p>The 2026-11-12 component results below are historical records. The continuation found run <code>1794516310665146225-3</code> interrupted during test compilation after five successful stages, with no test result or successful aggregate receipt. Its stage records survive under <code>target/codex-qualified-capture/verification</code>; the earlier <code>/tmp</code> component logs are no longer available. The five reviewed repair-file hashes still match. Local acceptance therefore requires a new complete run, with receipts retained in that persistent directory, plus refreshed <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/target/codex-qualified-capture/verification/proof-and-native/refresh-2026-11-13/receipt.json">Lean and native evidence</a>. These checks do not extend the bounded implementation's semantics.</p>
+<p>Run <code>1794539076335105808-3</code> then passed five stages, all 1,989 library tests and 47 architecture checks, but four corpus CLI invocations failed before execution because a cached test binary embedded the former temporary target path. Four path-sensitive test executables require rebuilding at the persistent target. This cache repair changes no source or assertions; another complete fresh gate remains required. The retaining receipt above determines the final outcome.</p>
+<h2 id="status-and-authority">Status and authority</h2>
+<p>The destination is a type-system account of effects and resources: every retained source-level safety guarantee should follow from ordinary value, callable, scope, evidence, and computation judgments. The type system here includes context splitting, usage, lexical validity, support, and checked transitions; it is broader than annotations alone. Native code remains an explicit trust boundary: Ash can check an authenticated foreign contract and check wrappers that preserve its values, but cannot prove that C allocates, associates, or releases memory correctly.</p>
+<p><code>spec/</code> remains the normative description of implemented Ash. At this branch’s checked-in base, Ash already has exact effect rows and lexical <code>perform</code>/<code>handle</code> with a dedicated once-consumed non-escaping clause capability; resource behavior also has dedicated APIs and checks for regions, cells, cleanup, retained control and workers (<a href="/ash/spec/">current specification</a>, <a href="/ash/spec/static-semantics/">static semantics</a>). The local spec diff now documents the bounded nominal-usage and qualified capture/fresh authority slices. The connected resource passes Source, independent Core, private image and native execution; local acceptance requires all seven fresh successful stages in the retaining verification receipt. These local changes are not integrated into <code>main</code>.</p>
+<p><a href="/ash/docs/design/dn-0063-resources-through-typed-capabilities-and-handlers/">DN-0063</a> and <a href="/ash/docs/design/dn-0064-logical-account-of-ash-effects/">DN-0064</a> are exploratory. <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/proposals/CP-0032-row-indexed-handler-contexts.md">CP-0032</a> authorizes nominal usage, qualified capture/fresh authority, sequential continuation-control and generic-capture/coroutine slices; the broader foundation remains proposed. <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/tasks/TASK-0065-effects-through-ordinary-interface-composition.md">TASK-0065</a> is active. Syntax sugar is a separate later task, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/tasks/TASK-0066-effects-resources-syntax-and-dx.md">TASK-0066</a>. The prior worker/<code>Comp</code>/<code>bind</code>/<code>run</code> representation is withdrawn. CP-0032 authorizes no new recursive Core expression form and gives no compiler authority to a resource, owner, or token name.</p>
+<p>The current built-in resource APIs remain in the implementation; removing them is separate outstanding work. Their eventual removal is a design target with no successor resource API requirement: user code should express policy with ordinary values, types, interfaces, and implementations, using only the necessary general FFI/runtime boundary. This slice does not perform that retirement.</p>
+<p>The <a href="/ash/docs/design/effects-logic/redesign-catalogue-and-proof-plan/">concept and proof catalogue</a> indexes the earlier studies and experiments. The <a href="/ash/docs/design/effects-logic/qualified-capture-and-fresh-authority/">selected rule record</a> and <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/tasks/TASK-0065-effects-through-ordinary-interface-composition.md#archived-execution-plans">connected implementation plan</a> give the current bounded contract and delivery path.</p>
+<h2 id="the-contract-model">The contract model</h2>
+<p>The design keeps five facts separate. <code>q</code> is a value’s use permission: linear (<code>L</code>) requires exactly one use, affine (<code>A</code>) allows zero or one, and unrestricted (<code>U</code>) allows repetition and omission. Callable-value permission is independent of its argument’s permission. <code>rho</code> is the lexical support retained by an actual value, including captured fields, evidence, and backing. <code>Names(tau)</code> is every scope name appearing anywhere in a type or contract; name formation and escape rules use it even when <code>rho</code> is empty. The effect row is the set of operation requirements. The selected <code>chi</code> contract records checked scope-phase preconditions and transitions, such as <code>Live -&gt; Closed</code>; it is distinct from both <code>rho</code> and the effect row.</p>
+<p><code>Scope</code> is an index kind for lifetime identities, not a resource kind. <code>Ready&lt;S&gt;</code>, <code>View&lt;S&gt;</code>, and <code>Pending&lt;S&gt;</code> are ordinary types; their names carry no compiler privilege.</p>
+<p>For example, a closed reusable function can mention formal scope <code>S</code> in its argument type while retaining no <code>S</code>-backed value. It still needs <code>S</code> in lexical type formation (<code>Names</code>), but does not have retained support <code>{S}</code> (<code>rho</code>). Conversely, an unrestricted <code>View&lt;S&gt;</code> can retain <code>{S}</code>. A row <code>{Read&lt;S&gt;}</code> says what operation the call requires; it does not say which handler is installed or when a read occurs. <code>chi</code> says which phase transition the checked body makes; it does not prove that external native code realizes that transition.</p>
+<p>A linear nominal wrapper over unrestricted <code>F.Address</code> cannot establish native ownership by itself. Its defining module can unpack once, copy the address, and construct two wrappers, each used once; it can also discard the bits without calling native release. Opaqueness restricts clients, not that implementation. The selected foreign-abstract boundary prevents Ash construction and elimination and requires an authenticated native contract; native freshness, association, isolation and physical release remain explicit assumptions.</p>
+<p>The qualified-capture rule derives callable permission from actual captured fields and transfers restricted captures once when constructing the closure. It checks the latent body separately for every invocation. Thus a reusable function can take a linear argument and consume a fresh argument on each call. In a written arrow annotation, omitted callable permission defaults to U; an unannotated closure’s permission is inferred from its actual captures and can be L. A written annotation may restrict inferred permission or widen support, but cannot manufacture permission or erase a dependency. General support projections for type arguments and selected evidence are needed because the interface head alone may not reveal what evidence retains. Unsupported cases must reject instead of dropping support.</p>
+<p>Source inference now derives permission, support and a candidate <code>chi</code> for supported closures. The candidate records preconditions, sequential phase changes and apartness; independent framed checking still verifies body use, held values and lexical validity. The public Source test covers an annotated and an unannotated closure retaining a supported value under <code>Live -&gt; Live</code>. This bounded result does not establish inference for arbitrary control. The connected <code>finish</code> example below states its full contract explicitly.</p>
+<p>The bounded implementation uses <code>scope&lt;S&gt; { ... }</code> as a constructorless lexical opening. Each execution gets a fresh activation, initially <code>Unissued</code>; acquisition makes it <code>Live</code>, release makes it <code>Closed</code>, and exit accepts only <code>Unissued</code> or <code>Closed</code>. Scope substitution is not assumed injective: distinct formal names <code>S</code> and <code>T</code> do not prove apartness. A callable must publish and recheck apartness obligations through substitutions and opaque interfaces. The bounded repair for a lexical <code>Hidden</code> type that conceals a scope name is refusal when actuals/authenticated support cannot expose that name; this is not a general nominal <code>Names</code> transformer. The connected example passes Source, independent Core and native execution; this does not establish general continuation control.</p>
+<p>The closure opening rule also distinguishes moved captured values from active storage backing. Transferred linear fields enter the body and may be consumed there; only backing still needed by the executing closure remains protected through the call. Protecting every original capture until return would forbid consuming a captured owner to close its scope. Protecting nothing could free the executing closure’s storage. Application also holds the already evaluated callee live while the argument is evaluated, so an argument cannot close support the callee still needs.</p>
+<p>One-shot, multi-shot, and discardable continuations are considered from the start, though this implementation slice is narrower. A linear captured continuation requires exactly one consuming use; that use may transfer it or perform checked settlement and need not enter the abandoned continuation body. Settlement must account for mandatory captured fields. An affine continuation may be discarded or consumed once where its obligations permit. An unrestricted continuation may be replayed or discarded only when its actual captures permit those uses and support remains live. In the selected <code>Pending</code> example, the L action is invoked before release, and its scope support and authority domain make that order checkable. Linear use counts alone do not prove finalization or control correctness. Sequential replay does not establish stack cloning, rollback, concurrency, or general multi-shot handler semantics. The normal-return model makes no guarantee for cleanup on exception, cancellation, suspension, engine abort, or other abnormal outcome.</p>
+<h2 id="syntax-examples-and-evidence-labels">Syntax examples and evidence labels</h2>
+<p>The selected generic raw factory spells the existing support projection:</p>
+<pre tabindex="0"><code class="language-ash">pub make&lt;A&gt; : A -&gt; ((Unit -&gt; A) @ {support(A)})
+make value = fn(()) {
+    value
+}
+</code></pre>
+<p>The returned callable retains A's actual support and its full result type A
+retains lexical Names that support alone may omit. A is fixed-U; this is not
+permission polymorphism. The raw factory now passes Source transport controls
+for live View/aggregate actuals, repeated entry, stale-use refusal and latent
+Names. Inference lifecycle and the complete gate remain under verification.
+The projection spelling does not make a bare
+arrow or a void-returning callback retain the missing contract.</p>
+<p>The original local inference regression now passes without a callback annotation:</p>
+<pre tabindex="0"><code class="language-ash">main : Unit -&gt; Int
+main () = {
+    let first = fn(left) {
+        fn(right) {
+            left
+        }
+    }
+    first(42)(false)
+}
+</code></pre>
+<p>This is the exact program in
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/polymorphism.rs">the nested-codomain test</a>, with layout applied.
+The inner inferred contract retains support(A) and the full A result carrier;
+the later call returns 42. Source delays the unknown expected root's solution
+until that complete callable is available. Written bounds and row inference
+retain their existing rules. The linked polymorphism suite also checks Int/Bool
+reuse, and the occurs/producer adversaries have focused evidence. These results
+do not replace the full current-input refresh or final gate.</p>
+<p>The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/fixtures/generic-capture/coroutine.ash">native generic coroutine</a>
+already executes with actual View and aggregate instantiations. It separates
+generic data transfer from fixed settlement:</p>
+<pre tabindex="0"><code class="language-ash">pub finish&lt;S: Scope, A&gt; : Coroutine&lt;S, A&gt; -&gt; (A, Settlement&lt;S&gt;) state {S: Live -&gt; Live}
+pub close&lt;S: Scope&gt; : Settlement&lt;S&gt; -&gt; F.Address ! {Raw.Read&lt;S&gt;, Raw.Release&lt;S&gt;} state {S: Live -&gt; Closed}
+</code></pre>
+<p>These are excerpts from the checked fixture. Finish transfers the actual linear
+carrier into an A-free packet. The concrete caller consumes or omits A while
+valid, then close invokes the actual saved action and releases authority. The
+native successor/stage API does not enforce exactly two resumptions; its exact
+20-event schedule is the selected fixture oracle. The separate scalar <code>Step</code>
+fixture supplies an ordinary Done/Yield sum and delegation trace.</p>
+<p>These examples are copied from parser probes or current fixtures. “Parsed” means the parser/CST/surface gate recognizes the spelling; it does not mean source typing or end-to-end execution passed.</p>
+<p><strong>Parsed syntax probe — callable permission, support, and <code>chi</code>:</strong></p>
+<pre tabindex="0"><code class="language-ash">consume&lt;S: Scope&gt; : linear (Unit -&gt; Int state {S: Live -&gt; Closed}) @ {S}
+consume () = 1
+</code></pre>
+<p>Here <code>linear (...)</code> and <code>@ {S}</code> qualify the callable value. The suffix <code>state {...}</code> is the callable’s proposed <code>chi</code>. It is not an effect row. This probe's body does not implement its promised close; parsing alone does not validate that contract. In the connected fixture, the distinct row uses <code>! {...}</code> before <code>state</code>, for example <code>! {Raw.Read&lt;S&gt;} state {S: Live -&gt; Live}</code>. An ungrouped modifier such as <code>affine Int -&gt; Int</code> qualifies the domain instead. These forms appear in the <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/qualified_capture_syntax.rs">parser tests</a>, whose recorded gate is green (14 integration and 40 parser tests); the connected Source body now passes checking, while this parse-only probe supplies no body proof.</p>
+<p><strong>Parsed syntax probe — lexical scope:</strong></p>
+<pre tabindex="0"><code class="language-ash">main : Unit -&gt; Int
+main () = scope&lt;S&gt; {
+    1
+}
+</code></pre>
+<p>This exact probe is parser-only. Separate fresh-Scope runtime tests pass, but they do not establish source/Core admission for this binder.</p>
+<p><strong>Source-check evidence — explicit and inferred L capture:</strong></p>
+<pre tabindex="0"><code class="language-ash">linear type Ticket = Ticket(Int)
+consume : Ticket -&gt; Int
+consume value = match value {
+    Ticket(n) =&gt; n
+}
+
+main : Unit -&gt; Int
+main () = {
+    let value = Ticket(21)
+    let callback : linear (Unit -&gt; Int) = fn(()) {
+        consume(value)
+    }
+    callback(())
+}
+</code></pre>
+<p>All seven <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/qualified_capture_rules.rs">capture controls</a> pass without warnings in the capture portion of <code>/tmp/ash-qualified-source-chain-probe5.log</code>. They include the unannotated case (<code>let callback = fn(()) { consume(value) }</code>) that infers an L callable and supported <code>Live -&gt; Live</code> inference. The same combined log still records the resource program's earlier Source failure; only the capture portion is a passing gate. It is not a full workspace receipt.</p>
+<p><strong>Source-check evidence — affine capture can be discarded:</strong></p>
+<pre tabindex="0"><code class="language-ash">affine type Ticket = Ticket(Int)
+consume : Ticket -&gt; Int
+consume value = match value {
+    Ticket(n) =&gt; n
+}
+
+main : Unit -&gt; Int
+main () = {
+    let value = Ticket(21)
+    let callback : affine (Unit -&gt; Int) = fn(()) {
+        consume(value)
+    }
+    0
+}
+</code></pre>
+<p>This is the passing discard branch of the annotated capture control. A permits dropping the closure; its L sibling does not. The test does not generalize discard to a continuation carrying mandatory L completion.</p>
+<p><strong>Source-check evidence — unrestricted callable, linear domain:</strong> the verified capture test in <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/qualified_capture_rules.rs">the same source suite</a> uses an unqualified arrow <code>Ticket -&gt; Int</code>, captures only an unrestricted <code>bonus</code>, consumes each linear <code>Ticket</code> argument, and calls the same function twice. The arrow remains U because its captured environment is U; its domain is L because <code>Ticket</code> is linear. This directly separates callable <code>q</code> from domain permission.</p>
+<p><strong>Connected native evidence — foreign boundary:</strong></p>
+<pre tabindex="0"><code class="language-ash">import @builtin.foreign as F
+pub foreign linear type Authority&lt;S: Scope&gt; : F.Address @ {S}
+
+pub foreign library ScopedNative {
+    profile "x86_64-unknown-linux-gnu"
+    symbol Release&lt;S: Scope&gt; : Authority&lt;S&gt; -&gt; Unit state {S: Live -&gt; Closed} {
+        name "ash_scope_release"
+        callable release
+    }
+}
+</code></pre>
+<p>This fragment follows the <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/fixtures/value-usage/scoped_native.ash">scoped native fixture</a>. Parser tests recognize constructorless foreign abstract declarations and explicit lowercase <code>callable</code> exports. The selected declaration has no Ash constructor or elimination, even in its defining module. Metadata production for these forms passes the 14-control producer gate. Source-declaration authentication and the new exact foreign-callable parameter ordering query pass 19 focused controls in <code>/tmp/ash-qualified-source-ordering-green.log</code>; representation, lexical Scope sites, callable formal maps and visibility also retain their earlier controls. Four native declaration controls and the kind-contract mirror also pass. Five focused Scope-inference controls pass; the connected fixture also passes Source, Core and native execution. Physical realization of the authenticated native contract still relies on external assumptions.</p>
+<p><strong>Connected native evidence — ordinary resource wrappers:</strong> the declarations and methods are in <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/fixtures/value-usage/scoped_resource.ash">scoped_resource.ash</a>, and the client closures are in <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/fixtures/value-usage/scoped_entry.ash">scoped_entry.ash</a>.</p>
+<pre tabindex="0"><code class="language-ash">pub opaque linear type Pending&lt;S: Scope&gt; = Pending((
+    Ready&lt;S&gt;,
+    linear (Ready&lt;S&gt; -&gt; (Ready&lt;S&gt;, F.Address) ! {Raw.Read&lt;S&gt;} state {S: Live -&gt; Live}) @ {S}
+))
+
+pub interface Complete&lt;H&gt; {
+    complete&lt;S: Scope&gt; : H -&gt; (Pending&lt;S&gt; -&gt; F.Address ! {Raw.Read&lt;S&gt;, Raw.Release&lt;S&gt;} state {S: Live -&gt; Closed})
+}
+</code></pre>
+<p><code>Ready</code>, <code>View</code>, <code>Pending</code>, and <code>Complete</code> are ordinary user names. The client separately imports <code>complete</code> and <code>impl Complete</code>. The implementation calls <code>settle(pending)</code>, invoking the stored L action and threading <code>Ready</code>, then calls <code>close(ready)</code>. Since the action retains a View supported by <code>S</code>, closing first makes its support stale. The client’s U <code>replay</code> closure takes an L <code>Ready&lt;S&gt;</code> domain, retains <code>{S}</code>, requires <code>Read&lt;S&gt;</code>, has <code>Live -&gt; Live</code> <code>chi</code>, and runs twice while threading authority. Its L <code>finish</code> closure captures <code>Pending&lt;S&gt;</code> and calls the interface method with <code>Read</code>/<code>Release</code> requirements and <code>Live -&gt; Closed</code> <code>chi</code>.</p>
+<p>The exact client excerpt keeps the callable qualifier/support outside the arrow’s operation row and <code>chi</code>:</p>
+<pre tabindex="0"><code class="language-ash">let replay : (R.Ready&lt;S&gt; -&gt; (R.Ready&lt;S&gt;, F.Address) ! {Raw.Read&lt;S&gt;} state {S: Live -&gt; Live}) @ {S} = fn(ready) {
+    R.read((ready, first_view))
+}
+let (first, first_snapshot) = replay(owner)
+let (second, second_snapshot) = replay(first)
+
+let finish : linear (Unit -&gt; F.Address ! {Raw.Read&lt;S&gt;, Raw.Release&lt;S&gt;} state {S: Live -&gt; Closed}) @ {S} = fn(()) {
+    complete(R.Host)(pending)
+}
+let snapshot = finish(())
+</code></pre>
+<p>Here the written <code>replay</code> arrow omits a callable qualifier, so it is U; its <code>Ready&lt;S&gt;</code> domain is L. <code>@ {S}</code> is retained support, <code>! {...}</code> is the operation row, and <code>state {...}</code> is <code>chi</code>. <code>finish</code> is L because it captures L <code>Pending&lt;S&gt;</code>, while retaining the same support. The fixture’s ordinary implementation orders the actual action before release:</p>
+<pre tabindex="0"><code class="language-ash">pub impl Complete&lt;Host&gt; {
+    complete host = fn(pending) {
+        let (ready, snapshot) = settle(pending)
+        let done = close(ready)
+        snapshot
+    }
+}
+</code></pre>
+<p>The same entry opens <code>scope&lt;S&gt;</code>, settles and closes early, then uses an independent native snapshot after scope exit to produce <code>21</code>. The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/fixtures/value-usage/scoped-native-resource.c">native C fixture</a> sanitizer run checks backing/release assumptions. The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/scoped_resource_program.rs">connected test</a> passes in <code>/tmp/ash-qualified-scoped-resource-core-scope-probe.log</code>. It compiles and independently validates the imported program, removes its Ash sources, builds the native executable, removes generated Rust and build-side image/fact files, and observes <code>21</code>. The source-coordinate, native-signature and method-local Scope-kind repairs all have passing focused gates. The separate pointer-pair suite now passes all four controls, including source-removed native execution, in <code>/tmp/ash-qualified-workspace-post-architecture-diagnostic.log</code>.</p>
+<p><strong>Source/Core inference evidence — actual Pending capture:</strong> the final resource suite also checks this formulation inside the live scope:</p>
+<pre tabindex="0"><code class="language-ash">let complete_pending : R.Pending&lt;S&gt; -&gt; F.Address ! {Raw.Read&lt;S&gt;, Raw.Release&lt;S&gt;} state {S: Live -&gt; Closed} = complete(R.Host)
+let finish = fn(()) {
+    complete_pending(pending)
+}
+</code></pre>
+<p>The runner infers L from actual <code>Pending</code>. A linear alias with the same row, support and phase contract checks; an unrestricted alias differing only in callable permission rejects before its single invocation. This avoids confusing linear-use rejection with a second call's Closed-state failure. Binding the selected method first makes its capture contract available. Direct unannotated inference while the registered method capture contract is unavailable still rejects; the checker supplies no U/empty-support default. All ten resource controls pass in <code>/tmp/ash-qualified-resource-rules-final-green.log</code>, including the held-callee argument-close counterexample.</p>
+<p>Representative rejection controls in the <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/qualified_capture_rules.rs">capture suite</a> include dropping or duplicating an L callback, using the captured L value both directly and through its callback, and duplicating an L demand inside the callback body. Passing resource controls in <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/scoped_resource_rules.rs">scoped_resource_rules.rs</a> include using a supported View after <code>finish</code> closes its scope, acquiring again after <code>Live -&gt; Closed</code>, exporting a dormant callable whose contract names the lexical scope, and branches that leave incompatible scope phases. The capture suite passes seven controls; the final resource suite passes ten in <code>/tmp/ash-qualified-resource-rules-final-green.log</code>. Every resource rejection requires a Source diagnostic before final elaboration, and each test first checks the unchanged connected baseline. Their rules are: satisfy <code>q</code> on every normal path; check body demand separately from closure creation; require live <code>rho</code> on every safe use; forbid reacquisition after Closed; require equal branch poststates; and check full lexical <code>Names</code> at scope exit.</p>
+<h2 id="evidence-and-remaining-gates">Evidence and remaining gates</h2>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Area</th>
+<th>Recorded result</th>
+<th>What it does not establish</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Canonical types/codec and architecture</td>
+<td>18 focused type/codec tests green, including Scope metavariable retention (historical <code>/tmp/ash-qualified-scope-meta-carrier-green.log</code>); one image test refuses unresolved indices in five metadata positions (historical <code>/tmp/ash-qualified-scope-meta-image-green.log</code>). The earlier architecture checkpoint passed 47 tests (historical <code>/tmp/ash-qualified-unit1-architecture.log</code>).</td>
+<td>A fresh architecture/full gate for subsequent edits, complete support/evidence projection, or Core framing.</td>
+</tr>
+<tr>
+<td>Parser and closure environments</td>
+<td>Parser 14 + 40 tests (historical <code>/tmp/ash-qualified-parser-check3.log</code>, historical <code>/tmp/ash-qualified-parser-lib2.log</code>); pure closure environment projection 3 tests green (historical <code>/tmp/ash-qualified-environment-green2.log</code>); selected evidence for an imported opaque receiver is retained and invoked in one managed-closure runtime control (historical <code>/tmp/ash-qualified-opaque-evidence-capture-green2.log</code>).</td>
+<td>Arbitrary scoped dictionaries or general continuation control. The selected interface path has separate connected evidence.</td>
+</tr>
+<tr>
+<td>Qualification and scope runtime</td>
+<td>Source metadata producer 14/14 warning-free (historical <code>/tmp/ash-qualified-source-producer-green4.log</code>); fresh Scope runtime 41 (historical <code>/tmp/ash-qualified-scope-green.log</code>) and instantiation 14 (historical <code>/tmp/ash-qualified-instantiation-green.log</code>); the filters overlap. Closed-<code>q</code> metadata 6 + existing zonk green (historical <code>/tmp/ash-qualified-core-metadata-green.log</code>); independent Core capture 5 green (historical <code>/tmp/ash-qualified-core-capture-green2.log</code>), including refusal of unknown U-capture support. All seven Source capture controls pass without warnings in the capture portion of <code>/tmp/ash-qualified-source-chain-probe5.log</code>.</td>
+<td>The later Source capture gate is warning-free (<code>/tmp/ash-qualified-source-chain-probe5.log</code>). The connected resource now passes independent Core and native execution. These components do not establish the required fresh full gate.</td>
+</tr>
+<tr>
+<td>Source authenticity and native lowering</td>
+<td>Source declaration authentication 17/17 warning-free (historical <code>/tmp/ash-qualified-source-declarations-green-final2.log</code>); native callable lowering 3 controls green, preserving the original operation and managed construction effects (historical <code>/tmp/ash-qualified-foreign-callable-green3.log</code>).</td>
+<td>The earlier Core registry and native-signature refusals are repaired. Their focused controls and the connected native result do not replace a fresh full gate.</td>
+</tr>
+<tr>
+<td>Foreign/native boundary</td>
+<td>Native declaration contract 4 green (historical <code>/tmp/ash-qualified-native-contract-green3.log</code>), including scoped Bytes refusal, and kind mirror 1 green (historical <code>/tmp/ash-qualified-kind-mirror-green2.log</code>); pointer-pair unit 3 green (historical <code>/tmp/ash-qualified-pair-unit-green2.log</code>); standalone C fixture passes ASan/UBSan/leak checks; two exact Host-fence component controls pass (historical <code>/tmp/ash-qualified-native-host-tests-green.log</code>). All four pointer-pair integration controls now pass (historical <code>/tmp/ash-qualified-workspace-post-architecture-diagnostic.log</code>).</td>
+<td>Native assumptions remain explicit. The ordinary-nominal diagnostic repair passes all eight foreign-source controls in <code>/tmp/ash-qualified-architecture-kind-repair-focus.log</code>; those controls do not establish the full gate.</td>
+</tr>
+<tr>
+<td>Scope inference and authority kernel</td>
+<td>Five focused inference controls pass, including kind hardening (historical <code>/tmp/ash-qualified-scope-meta-source-green3.log</code>); the finite phase/apartness kernel passes nine controls, including short-budget atomicity and refusal to treat flexible indices as authority (historical <code>/tmp/ash-qualified-authority-ambient-green.log</code>).</td>
+<td>The framed authority inference and capture components have later passing controls. The connected resource now passes Core/image/native execution; the kernel alone supplies no held-value or native authenticity proof.</td>
+</tr>
+<tr>
+<td>Framed checking</td>
+<td>Eight focused Core controls pass for live-support preconditions, lexical escape, erased Scope metadata, finite work and deep traversal (historical <code>/tmp/ash-qualified-walker-green5.log</code>); two Pure Core controls preserve <code>chi</code> with an empty operation row and refuse a nonempty row (historical <code>/tmp/ash-qualified-pure-contract-green.log</code>); one derived capture-ledger control passes (historical <code>/tmp/ash-qualified-derived-capture-ledger-green.log</code>).</td>
+<td>Five activation controls now pass in <code>/tmp/ash-qualified-usage-activation-green2.log</code>; framed inference has later focused coverage. The connected native receipt additionally exercises the resource fixture; local acceptance requires the retaining full gate.</td>
+</tr>
+<tr>
+<td>Proof model</td>
+<td><code>QualifiedCapture.lean</code> and <code>QualifiedCaptureExecution.lean</code> pass Lean 4.33.1 with warnings as errors and no <code>sorry</code> or custom axioms (historical <code>/tmp/ash-qualified-capture-proof/verification.log</code>).</td>
+<td>Rust/compiler correspondence, full <code>chi</code> extraction, source inference, foreign ABI realization, or all-outcome cleanup.</td>
+</tr>
+</tbody>
+</table>
+<p>The Lean models cover a finite sequential normal-return case: capture partition, fresh scope opening, actual L completion before early close, and one-shot/discard/replay paths. They do not prove Ash or C implements these rules. Metadata production and source authentication have separate passing component gates. Separate native declaration gates check the bounded pointer erasure and preserve Scope/transition facts. The <code>PhaseContext</code> kernel and the framed walker also have passing focused controls. Their connected Source/Core/image/native path now passes for the resource fixture. This is behavioral evidence for the implementation, not a compiler correspondence theorem.</p>
+<p>Scope inference exposed a gap before native callable lowering: generic instantiation creates flexible types before later shape constraints identify their Scope actuals. Compiler-only Scope metavariables now survive substitution in support and authority metadata. The focused Source gate checks deferred metadata compatibility after shape inference, metadata-only occurs checking, kind consistency, unresolved-index refusal and semantic rejection when aliases collapse required apartness. The image and authority-kernel gates independently refuse flexible indices at their boundaries. The connected resource now passes publication and admission. These temporary indices establish no fresh identity, live authority or apartness; they are distinct from runtime activation identities. Picking a scope by name or replacing a metavariable with a fresh rigid parameter would not solve inference.</p>
+<p>The focused acceptance checks and independent review are complete. The supported Core transform produces a fresh arena, preserves effectful Source arithmetic, independently revalidates Scope/native/capture metadata, and runs the source-removed native resource program to <code>21</code> in <code>/tmp/ash-qualified-scoped-resource-transform-green2.log</code>. Two image controls pass in <code>/tmp/ash-qualified-image-admission-green.log</code>, separating exact nominal-fact admission from malformed executable Scope records. The seven-file reviewed specification delta is applied locally. The full-feature calibration and helper exhaustiveness repairs passed lint. The first fresh full gate then failed in the test stage: the original small-stack, image/native and type-work regressions have passing focused repairs. A complete cached library diagnostic subsequently passed 1,964 and failed 21, exposing additional inventory, ordering and work-accounting regressions. All those controls now have passing focused repairs. The retaining receipt linked at the start determines final gate status; the failed first run does not accept the slice. Scope formation has six passing whole-Core controls, including rejection of annotation-only claims, conflicting actual kinds and out-of-scope uses, plus six metadata controls. The image inventory retains exact method Scope formals and lexical Scope nominals; these kind facts establish no live authority. The implementation-evidence codec passes four controls, including actual concrete-source records and exact/short cumulative budgets. The selected-method pair passes both exposed-name acceptance and hidden latent-Names rejection before publication. Independent review found no open issue in these components. General continuation verification remains a broader foundation obligation. Loans and guarantees for abnormal outcomes and cleanup remain open beyond this normal-return slice. Legacy resource API removal remains undelivered; this slice does not complete it.</p>
+<p>The Source integration repairs preserve generated constructor Live-to-Live contracts from actual payload support, postpone only unresolved Scope-index restriction comparisons until strict replay, and check actual selected method evidence over every completed global/member root. Their focused gates are <code>/tmp/ash-qualified-constructor-source-green3.log</code> (four controls), <code>/tmp/ash-qualified-deferred-restriction-green2.log</code> (eight) and <code>/tmp/ash-qualified-import-nominal-collector-green.log</code> (four). These are separate component and Source results, not a native or full-gate receipt.</p>
+<p>The following focused integration receipts support the connected result. The exact foreign-callable source-ordering query passes nineteen controls in <code>/tmp/ash-qualified-source-ordering-green.log</code>. The sealed native effectful-signature guard passes nine without warnings in <code>/tmp/ash-qualified-native-operation-green2.log</code>; it admits bare effectful arrows with an empty operation row, not every declaration shape accepted by the native producer. Image provenance passes three controls in <code>/tmp/ash-qualified-image-provenance-green.log</code>, Scope/Continue wire identity passes one in <code>/tmp/ash-qualified-image-scope-tag-green.log</code>, and the exact bounded inventory passes six in <code>/tmp/ash-qualified-image-subset-green2.log</code>. Independent review cleared these changes. The old codec's intended <code>Unsupported(MethodEvidence)</code> baseline is <code>/tmp/ash-qualified-method-image-budget-red3.log</code>; the repaired codec preserves actual adapters, owners, prerequisite edges and concrete sources and passes all four tests in <code>/tmp/ash-qualified-method-image-green3.log</code>. Independent Core validation precedes encoding. Restoring this private image rederives execution metadata; it does not rerun the entire Core validator.</p>
+<p>The failed first full run is <code>1794508534719530947-3</code>: six stages executed, none reused, 388.76s; its immutable test log is <code>/tmp/ash-explicit-linear-target/verification/logs/1794508534719530947-3-test.log</code>. The original 8,000-member and lexical parser cases now pass on their unchanged 256 KiB stacks. The 32,767-wide constructor passes within the unchanged 983,040-unit cap. Three ordered projection loops remove finite debug-frame pressure; ineffective authority boxing was removed.</p>
+<p>Further diagnostics separated required header/authority costs from two product regressions: copying complete imported bodies for header queries, and constructing transient inventories before canonical preflights. The narrower query view preserves all lexical bodies needed by Names and keeps unknown support unavailable. Two query-view controls, all five Kind cases, the default-budget deep import, both substitution controls, all summary cases and all three candidate-phase controls pass. The latter preserve early staging failures and add a complete one-short late contract-formation refusal. The independent import census confirms four ordinary, one constructor effect-closure and seven capture routes; its original exact/short/retry test passes at 7,252 constraint units. Temporary diagnostic code is removed.</p>
+<p>The complete final library run passes all 1,988 tests with no failures, skips or filters in 60.45s (<code>/tmp/ash-qualified-full-lib-diagnostic3.log</code>). It includes actual native resource and transformed source-removed execution. The second fresh full run, <code>1794513328770739885-3</code>, passed the first five stages and all library and twenty CLI tests, then failed two architecture controls. Explicit carrier imports let the exhaustive ownership scan proceed to 43 new fields and two shifted local-block selectors needing classification. A narrow authority replacement and whole-owner transfer replace mutable dereference of the iterative type owner; its focused architecture control passes. The subsequent diagnostic covers the remaining integration suites. Read the retaining verification receipt linked at the start for the frozen candidate's actual outcome; neither failed run accepts the slice. General continuation control, compiler correspondence proofs, abnormal cleanup and legacy resource removal remain outside this bounded delivery.</p>
+<p>The complete workspace diagnostic in <code>/tmp/ash-qualified-workspace-post-architecture-diagnostic.log</code> subsequently ran all targets with <code>--no-fail-fast</code>: 115 of 122 target processes pass; seven fail. Their top-level summaries contain 4,066 passing and twelve failing tests, excluding nested child summaries. The failures are the known inventory, ten Kind-diagnostic ownership controls and one foreign diagnostic-category control. All other target processes pass, including pointer-pair, connected resource and transformed native execution. The original diagnostic assertions remain required; the reviewed repairs and focused results follow. This diagnostic is not a successful retaining gate.</p>
+<p>The scheduling repair keeps a failed contract in a private Rejected admission and bypasses foreign binding and export/catalogue publication. Rejected-only structural Kind checking retains the original order and cycle barrier, with actual cumulative resource charging. Its terminal result is always an error: an earlier Source Kind diagnostic, actual exhaustion, or the retained contract refusal. Successful formation and strict admission keep their existing checks and costs. Written Scope kinds, provenance and authority steps remain authenticated; only unfinished derived q/support/full authority comparisons are deferred on the rejected path.</p>
+<p>All 1,989 library tests and the focused Kind, foreign and resource targets pass in <code>/tmp/ash-qualified-architecture-kind-repair-focus.log</code>. Three new integration controls distinguish a genuine malformed type from an earlier omitted qualifier, preserve a well-kinded contract refusal, and enforce the cycle barrier. A fourth library control preserves the real spent prefix through diagnostic exhaustion and fresh retry. The reviewed architecture assertion retains the sole module constructor, requires three ordered checks on its publication path, confines the rejected path to an error result, and accounts for every stage call. All 47 architecture checks pass in <code>/tmp/ash-qualified-architecture-final-green.log</code>. Full-workspace clippy is clean in <code>/tmp/ash-qualified-clippy-preflight6.log</code> and the final test-only rerun <code>/tmp/ash-qualified-clippy-preflight7.log</code>. The retaining verification receipt determines whether all seven fresh stages pass for the frozen candidate; component results and failed earlier runs cannot establish that outcome.</p></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#status-and-authority">Status and authority</a><a href="#the-contract-model">The contract model</a><a href="#syntax-examples-and-evidence-labels">Syntax examples and evidence labels</a><a href="#evidence-and-remaining-gates">Evidence and remaining gates</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

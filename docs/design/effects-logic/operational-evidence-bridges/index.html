@@ -1,0 +1,261 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>Operational bridges for continuation evidence · Ash</title><meta name="description" content="Related: the bounded generic witness calculus, boundary and transfer contracts, component contract composition, and DN-0064: Logical account of Ash effects."><meta name="robots" content="index, follow"><meta property="og:title" content="Operational bridges for continuation evidence · Ash"><meta property="og:description" content="Related: the bounded generic witness calculus, boundary and transfer contracts, component contract composition, and DN-0064: Logical account of Ash effects."><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Operational bridges for continuation evidence · Ash"><meta name="twitter:description" content="Related: the bounded generic witness calculus, boundary and transfer contracts, component contract composition, and DN-0064: Logical account of Ash effects."><meta property="og:url" content="https://dikini.github.io/ash/docs/design/effects-logic/operational-evidence-bridges/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/effects-logic/operational-evidence-bridges/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/operational-evidence-bridges.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Operational bridges for continuation evidence","headline":"Operational bridges for continuation evidence","description":"Related: the bounded generic witness calculus, boundary and transfer contracts, component contract composition, and DN-0064: Logical account of Ash effects.","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/effects-logic/operational-evidence-bridges/","@id":"https://dikini.github.io/ash/docs/design/effects-logic/operational-evidence-bridges/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/operational-evidence-bridges.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="operational-bridges-for-continuation-evidence" data-pagefind-meta="title">Operational bridges for continuation evidence</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/operational-evidence-bridges.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<p>Related: <a href="/ash/docs/design/effects-logic/generic-witness-calculus/">the bounded generic witness calculus</a>,
+<a href="/ash/docs/design/effects-logic/boundary-transfer-contracts/">boundary and transfer contracts</a>,
+<a href="/ash/docs/design/effects-logic/component-contract-composition/">component contract composition</a>, and
+<a href="/ash/docs/design/dn-0064-logical-account-of-ash-effects/">DN-0064: Logical account of Ash effects</a>.</p>
+<p>This note develops the connection from the abstract proof components to a
+bounded operational account. It is a design investigation, not current Ash
+semantics or a completed proof about Ash. The selected fragment remains
+sequential, finite and normal-success; operation and resume operands are pure
+atoms, and nested requests during an active clause or replay and suspending
+cleanup are excluded. The existing Ash semantics is broader, including
+effectful operand evaluation and outward requests from running cleanup.
+The follow-on <a href="/ash/docs/design/effects-logic/machine-invariant-bridges/">machine invariant bridges</a>
+examine selection freshness, clause and ledger phases, reachable demand and
+request provenance.</p>
+<h2 id="1-what-selection-must-retain">1. What selection must retain</h2>
+<p>A typed handler activation must relate the actual dynamic frame to its
+admission evidence. At least the following fields and facts are needed:</p>
+<ul>
+<li>the exact effect identity and instantiated type arguments used for
+selection, together with the dynamic activation identity;</li>
+<li>the actual operation clause, pattern and saved lexical environment;</li>
+<li>the original checked handler answer, output bound and body admission;</li>
+<li>environment typing and the dependencies of saved values and evidence; and</li>
+<li>the clause's use demand and its abstract support requirements.</li>
+</ul>
+<p>At a request, nearest-candidate selection chooses an actual activation in the
+ordered stack. The same activation's clause and saved environment must enter
+the clause configuration, and its original admission evidence must remain
+with the captured handler. A pattern-binding lemma must establish that the
+actual payload produces a well-typed clause environment without losing its
+authority or dependencies. Freshness, support extraction and certificate
+transport then relate the actual capture and the new clause capability.</p>
+<p>This is stronger than storing an answer type and row in an unrelated
+certificate. The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/TypedCut.lean">existing typed cut</a> establishes how an
+abstract typed frame path decomposes; by itself its certificate does not
+name the concrete clause, payload or saved environment. Conversely, nearest
+selection on a list does not prove that its selected runtime frame has a
+valid typing derivation. A bridge must establish both facts for the same
+activation, not merely for handlers with equal effect instances.</p>
+<p><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/GenericSelectionBridge.lean">GenericSelectionBridge.lean</a> connects the
+existing nearest-selection, typed-cut and clause-boundary models for a
+bounded activation record containing the effect key, dynamic and static
+identities, clause, binder, saved environment and certificate. The checked
+target contains the selected record's clause, payload-bound environment,
+captured segment and outside stack. The binding lemma derives its environment
+typing from the saved environment and a typed payload. A separate checked
+example shows that equal old cut certificates need not identify equal
+clauses. Consequently, the bridge assumes admission for the selected whole
+activation, a metadata relation connecting the cut owner to the abstract
+subject and support, plus signature agreement, typed-path, transfer,
+expression, prefix and exit contracts. It models an already evaluated payload, one
+operation per instance and source-handler candidates only. It does not prove
+these premises for Ash or include native and cell candidate selection.</p>
+<h2 id="2-replay-and-close-use-different-control">2. Replay and close use different control</h2>
+<p>Replay must relate the realized branch to the selected segment, preserving
+frame order, the selected admission certificate, the reply type and the
+saved clause's continuation. Its component contract must make the branch's
+authority and all surviving references valid. A return must relate the
+actual answer and world to the suspended clause's expected state; it cannot
+assume that the answer is independent of an owner that has just closed.</p>
+<p><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/GenericReplayBridge.lean">GenericReplayBridge.lean</a> composes an abstract
+component's supplied entry and settlement laws with the existing finite
+policy ledger. Under the component's supplied frame-translation law it
+relates the entire realized segment to the source order, places a selected
+frame carrying a supplied expected certificate above saved clause control,
+derives mode-appropriate policy entry and return, and preserves demand
+coverage. It proves retained-mode compatibility after replay derivatives and
+the final move residual for covered demand. A finite policy can exhaust, so
+compatibility alone does not guarantee another permitted replay. The entry
+and retained-settlement contracts carry the supplied certificate into pending
+and residual support. The model assumes the component relations and their
+laws and a completed branch at return. Its marker-pop rule gives only the
+control-list shape; it does not prove that branch evaluation reaches that
+marker. The component action, key and ledger are independently supplied,
+and no reply or answer values are represented. Connecting them to the same
+actual capture and preserving value types and dependencies remain obligations,
+as do ownership and alias preservation, interpreter validity, effect trace
+and Ash replay correctness. The current frame translation is pointwise and
+preserves the number of frames; it is a restriction of this experiment, not
+a general requirement on every possible replay implementation.</p>
+<p><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/GenericSelectionReplay.lean">GenericSelectionReplay.lean</a> connects the
+selected activation to this replay model under an explicit support-binding
+premise. A further supplied translation law preserves the selected activation,
+static identity, effect and certificate stamp in the realized frame. The
+theorem derives the translated order and stamp from those assumptions; exact
+restoration of the saved frame and environment needs a stronger law. Its
+separate key projection does not prove synchronization with a runtime ledger.
+Stamp preservation is one candidate relation, not a requirement that every
+future multi-shot policy reuse the same dynamic activation identity.</p>
+<p><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/GenericReplayIdentity.lean">GenericReplayIdentity.lean</a> addresses part of
+the key-binding gap separately. An abstract subject contains one key,
+capture, certificate and mode; the entry and return relations look up and
+update that subject's ledger slot and preserve other slots. The model carries
+a Lean-typed reply, saved clause and branch, and its settlement contract
+requires the supplied dependencies of the answer to remain live. It assumes
+source authenticity for the capture and keyed component laws. Its reply and
+answer types are not Ash typing derivations, and dependency-list completeness,
+access authority, global freshness and branch evaluation remain unproved.
+The raw entry and return relations admit transitions with fewer premises than
+the conditional preservation theorems. Separate certified wrappers carry the
+extra premises used by those theorems; a well-formedness proof must establish
+them for every reachable raw-machine use. A checked example enters through
+the raw relation even with empty demand and policy, illustrating why the
+extra guard is needed. The certified demand guard still states that some
+supplied demand trace begins with replay; a demand-adequacy proof must relate
+that language to the actual current clause and its next action. Saved clause control is supplied
+to the entry relation, not authenticated against an input machine stack. The
+key-indexed map establishes one slot per key within this model only. The
+separate <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/GenericLedgerInvariant.lean">GenericLedgerInvariant.lean</a> defines
+slot-key agreement and uniqueness of a capture across keys and proves their
+preservation by replay entry and return, assuming they held beforehand. This
+does not prove that selection establishes them, that capture equality denotes
+the actual owned authority, or that authority outside the ledger is accounted
+for. Its capture-uniqueness condition includes consumed entries, so it is a
+strong sufficient invariant that may need phase-sensitive refinement for
+later transfer or reuse. Under explicit entry and retained-settlement
+<code>SegmentLaws</code>, the model proves that source-segment binding survives into
+residual support. The entry law is a sufficient condition applying to both
+modeled modes; it is not shown necessary for all move implementations. The
+model does not prove that component operations satisfy those laws, preserve
+every support projection, or permit another replay.</p>
+<p><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/GenericSelectedReplayIdentity.lean">GenericSelectedReplayIdentity.lean</a>
+connects the actual selected subject to the keyed replay entry by using that
+subject as the capture stored in the ledger. Under explicit support, source
+and certificate projection laws, it derives a running slot containing the
+same subject, key, mode, reply and realized branch, together with translated
+frame order and the selected activation stamp. It does not construct the
+support or prove that the supplied projections and keyed component operations
+describe Ash execution. The selected clause's typing is proved separately
+under its own admission premises, not imported into this keyed-entry result.
+Under the separate segment laws, <code>selected_retained_source_survives</code> also
+establishes source binding after retained settlement for that selected
+subject. <code>selected_retained_return</code> additionally derives a ready ledger with
+the same selected subject and key, derivative demand and policy, residual
+readiness and the supplied result-dependency safety. It does not establish
+another replay, preservation of all support projections, or authentication of
+the saved clause prefix against an input machine stack.</p>
+<p>Close does not restore the captured source handlers. Each owned action runs
+at its actual structural closing position, with whatever action-local and
+still-enclosing interpretation that position permits. The ordinary action
+trace and changes to permitted outside shared state remain observable in the
+chosen comparison; a row bound does not assert rollback or erase an action's
+effects. The abstract finite schedule theorem requires these position and
+component facts as premises, not as consequences of the list of owners.</p>
+<h2 id="3-rows-request-traces-and-interpreter-provenance">3. Rows, request traces and interpreter provenance</h2>
+<p>An effect row is a static upper bound on requirements. It is not a log of
+observable events, and an internal request handled by a captured handler need
+not remain in the enclosing outward row. A useful operational bridge must
+therefore distinguish at least:</p>
+<ol>
+<li>the exact instance requested at the action's actual position;</li>
+<li>the nearest candidate selected for that request, including whether it is
+available there;</li>
+<li>effects emitted by the selected interpretation and callback; and</li>
+<li>the source-facing observation chosen for the correspondence, including
+trace order and the final result.</li>
+</ol>
+<p>A row-soundness result must state which requests are discharged internally
+and which remain outward requirements. A trace inclusion bound alone cannot
+establish that two runs have the same ordered observations or that a
+particular interpreter is the one allowed at that position. An Ash
+simulation must separately relate these instrumented labels and projections
+to Ash's operational semantics.</p>
+<p>For example, suppose a body performs <code>I.op</code> and the selected handler's clause
+emits an external audit label before resuming. The internal request trace
+contains <code>I</code>, while the chosen source-facing trace contains the audit label;
+the handler's outward row can require the audit effect without containing
+<code>I</code>. A condition that every raw request instance occur in that outward row
+would reject this ordinary handling pattern. Conversely, bounding the audit
+event alone does not identify the handler that interpreted <code>I</code> or prove that
+the event was emitted in the required order.</p>
+<p><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/GenericEffectTrace.lean">GenericEffectTrace.lean</a> connects a supplied
+position-indexed component-action run to a log pairing recorded requests with
+recorded events. Under per-entry interpreter and row contracts,
+<code>complete_staged_logged</code> constructs the same staged run, preserves the
+supplied lifecycle equation and outside invariant, and checks each listed
+event against the supplied event-to-effect mapping and row predicate. Its
+small example distinguishes different output at two positions for the same
+request. Per-entry checks are vacuous for an empty log, so the supplied
+action semantics must separately justify that its log is complete and
+faithful, including transitive interpretation effects. The theorem does not
+require a distinct schedule or initially live owners and does not establish
+exactly-once cleanup. The model does not identify Ash's row with a set of
+runtime log events, model intermediate action states, derive actual contexts,
+or prove the cleanup provenance condition below.</p>
+<p><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/GenericLogIntegrity.lean">GenericLogIntegrity.lean</a> adds a separate
+actual-event sequence to each supplied component action. Assuming that each
+action has a recorded log whose projected events equal its actual output in
+order, and that each recorded entry meets its interpreter and row contract,
+<code>account_actual_run</code> relates the same positioned action run to its logs and
+derives a bound on that actual-event sequence. <code>complete_staged_actual</code> also
+constructs such a run under the separate staged-progress and lifecycle laws.
+An empty log cannot account for a nonempty output under this contract. Event equality alone still cannot
+authenticate the request that produced the events; a checked example admits
+a fabricated request with the same output. Another shows that omitting a
+request that emits no events is invisible to event equality. This matters for
+cleanup-context checking, which concerns actual transitive requests as well
+as visible events. Recording availability, request-log completeness and
+authenticity, event exactness and interpreter fidelity must therefore be
+justified for an Ash bridge. The current contract assumes recording
+availability, event exactness and per-entry interpretation; it does not yet
+express or prove request-log completeness or authenticity.</p>
+<p>Current Ash's <a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/static-semantics.md#scoped-cleanup-actions">scoped cleanup rules</a>
+add a provenance-sensitive condition. If the nearest matching candidate for
+an actual transitive action request is a removed source or generated hook
+handler, abandonment is rejected; an outer same-instance handler or builtin
+interpreter cannot silently replace it. Action-local and eligible surviving
+interpreters remain candidates in the specified order. This is stronger than
+requiring that some matching handler exists outside the capture.</p>
+<p><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/GenericCleanupContext.lean">GenericCleanupContext.lean</a> checks that property
+for a supplied finite ordered candidate list with exact effect keys. It proves
+that a nearest removed candidate blocks all outer alternatives, and that a
+nearer usable match takes precedence. The candidate construction, lexical
+instantiation, actual callback requests and reachability are not modeled; the
+result is not a proof that Ash implements or admits any particular cleanup.</p>
+<h2 id="4-evidence-and-retention">4. Evidence and retention</h2>
+<p>The selection experiment asks whether the selected activation's actual
+clause and lexical environment can be connected to the typed cut. The replay
+experiment asks whether supplied component laws compose with the policy
+ledger and saved control. The effect-trace and log-integrity experiments ask
+whether supplied recording and position-specific contracts compose with an
+action run. The cleanup-candidate experiment asks whether nearest selection
+distinguishes an unavailable inner candidate from a usable same-instance
+outer candidate. Retain these files as design evidence while their stated
+lemmas and examples compile with warnings denied; otherwise correct or remove
+them. They do not define Ash behavior.</p>
+<p>From <code>docs/design/retained-control</code>, run:</p>
+<pre tabindex="0"><code class="language-sh">lean -DwarningAsError=true ../effects-logic/GenericCleanupContext.lean
+</code></pre>
+<p>The other experiments import the earlier models. Build those modules in a
+fresh temporary directory, then check the bridges:</p>
+<pre tabindex="0"><code class="language-sh">ash_proof_dir=$(mktemp -d)
+for ash_module in Selection TypedCut GenericBoundary GenericLink GenericActions; do
+    lean -DwarningAsError=true -R ../effects-logic -o "$ash_proof_dir/$ash_module.olean" "../effects-logic/$ash_module.lean"
+done
+LEAN_PATH="$ash_proof_dir" lean -DwarningAsError=true -R ../effects-logic -o "$ash_proof_dir/GenericCutBoundary.olean" ../effects-logic/GenericCutBoundary.lean
+LEAN_PATH="$ash_proof_dir" lean -DwarningAsError=true -R ../effects-logic -o "$ash_proof_dir/GenericSelectionBridge.olean" ../effects-logic/GenericSelectionBridge.lean
+LEAN_PATH="$ash_proof_dir" lean -DwarningAsError=true -R ../effects-logic -o "$ash_proof_dir/GenericReplayBridge.olean" ../effects-logic/GenericReplayBridge.lean
+LEAN_PATH="$ash_proof_dir" lean -DwarningAsError=true -R ../effects-logic -o "$ash_proof_dir/GenericReplayIdentity.olean" ../effects-logic/GenericReplayIdentity.lean
+LEAN_PATH="$ash_proof_dir" lean -DwarningAsError=true -R ../effects-logic ../effects-logic/GenericLedgerInvariant.lean
+LEAN_PATH="$ash_proof_dir" lean -DwarningAsError=true -R ../effects-logic -o "$ash_proof_dir/GenericSelectionReplay.olean" ../effects-logic/GenericSelectionReplay.lean
+LEAN_PATH="$ash_proof_dir" lean -DwarningAsError=true -R ../effects-logic ../effects-logic/GenericSelectedReplayIdentity.lean
+LEAN_PATH="$ash_proof_dir" lean -DwarningAsError=true -R ../effects-logic -o "$ash_proof_dir/GenericEffectTrace.olean" ../effects-logic/GenericEffectTrace.lean
+LEAN_PATH="$ash_proof_dir" lean -DwarningAsError=true -R ../effects-logic ../effects-logic/GenericLogIntegrity.lean
+</code></pre></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#1-what-selection-must-retain">1. What selection must retain</a><a href="#2-replay-and-close-use-different-control">2. Replay and close use different control</a><a href="#3-rows-request-traces-and-interpreter-provenance">3. Rows, request traces and interpreter provenance</a><a href="#4-evidence-and-retention">4. Evidence and retention</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

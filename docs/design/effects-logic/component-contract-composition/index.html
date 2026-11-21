@@ -1,0 +1,197 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>Composing continuation component contracts · Ash</title><meta name="description" content="Related: the bounded generic witness calculus, clause-boundary and capture-transfer contracts, and generic support composition."><meta name="robots" content="index, follow"><meta property="og:title" content="Composing continuation component contracts · Ash"><meta property="og:description" content="Related: the bounded generic witness calculus, clause-boundary and capture-transfer contracts, and generic support composition."><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Composing continuation component contracts · Ash"><meta name="twitter:description" content="Related: the bounded generic witness calculus, clause-boundary and capture-transfer contracts, and generic support composition."><meta property="og:url" content="https://dikini.github.io/ash/docs/design/effects-logic/component-contract-composition/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/effects-logic/component-contract-composition/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/component-contract-composition.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Composing continuation component contracts","headline":"Composing continuation component contracts","description":"Related: the bounded generic witness calculus, clause-boundary and capture-transfer contracts, and generic support composition.","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/effects-logic/component-contract-composition/","@id":"https://dikini.github.io/ash/docs/design/effects-logic/component-contract-composition/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/component-contract-composition.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="composing-continuation-component-contracts" data-pagefind-meta="title">Composing continuation component contracts</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/component-contract-composition.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<p>Related: <a href="/ash/docs/design/effects-logic/generic-witness-calculus/">the bounded generic witness calculus</a>,
+<a href="/ash/docs/design/effects-logic/boundary-transfer-contracts/">clause-boundary and capture-transfer contracts</a>,
+and <a href="/ash/docs/design/effects-logic/generic-support-composition/">generic support composition</a>.</p>
+<p>This note develops proof interfaces for the next part of the bounded
+calculus. It is design research, not Ash semantics. Its subject remains a
+finite, sequential, normal-success fragment. The component relations below
+are assumptions that a particular witness implementation must establish;
+they are not consequences of an interface name, a row, or a use policy.
+The follow-on <a href="/ash/docs/design/effects-logic/operational-evidence-bridges/">operational evidence bridges</a>
+examine how these contracts relate to selected activations and effect traces.</p>
+<h2 id="1-ownership-and-access-are-different-relations">1. Ownership and access are different relations</h2>
+<p>The transfer experiment associates each owner with one holder and moves
+captured owners from their frame holders to a continuation holder. This
+describes the location of the completion obligation. It does not by itself
+describe which principals can access each owner.</p>
+<p>For example, suppose frame principals <code>f1</code> and <code>f2</code> respectively own <code>a</code> and
+<code>b</code>, and initially each can access only its own owner. If transfer maps both
+principals to <code>k</code> and the access rule grants <code>k</code> every owner it holds, then
+the transported <code>f1</code> principal acquires access to <code>b</code>. Every owner still has
+exactly one holder, but the access relation has changed. Conversely, leaving
+<code>f1</code> unchanged loses its former access to <code>a</code>. Neither result proves a flaw
+in Ash; these are alternative interpretations of an abstract candidate map.</p>
+<p>A certificate-transport contract therefore has two distinct parts:</p>
+<ul>
+<li>Reassign each captured completion obligation once, preserving owner
+identity, phase and component state, and framing noncaptured obligations.</li>
+<li>Re-establish each required access, lifetime and dependency fact under the
+new authority. Preserve the intended distinction between unrelated grants,
+or explicitly justify any newly permitted access under the selected
+observation and component policy.</li>
+</ul>
+<p><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/GenericTransport.lean">GenericTransport.lean</a> checks a finite certificate
+model for this distinction. Given pre-transfer claim validity, unchanged
+opaque component state and claim-scoped access transport, its
+<code>certificate_transport</code> derives validity of the rebased claims. The file
+also checks both loss of old access and creation of cross-owner access under
+the holder-equals-principal interpretation. As a contrasting model,
+<code>certificate_transport_with_fixed_access</code> keeps principals and explicit
+per-owner rights fixed while moving the owner locus. It does not prove that
+those rights remain live or justified in a real component. A separate
+relational stability premise is required for component invariants; merging
+frame holders can break such an invariant even when each individual claim
+transports. The model does not construct an access relation or prove lifetime,
+component-operation or Ash contracts.</p>
+<p><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/GenericIntegration.lean">GenericIntegration.lean</a> connects the two ownership
+and certificate models. It proves that their holder representations and
+pointwise transfers agree under an injective adapter, then applies certificate
+transport to the <code>GenericTransfer</code> post-world. Under that model's freshness
+predicate over ledger, holder and evidence maps, it also shows that a
+certified subject at the capture originated in a selected frame. The model
+does not represent all machine frames or prove whole-configuration freshness.
+Access transport, complete frame extraction and component laws remain
+premises. This is a connection between the two abstract models, not a proof
+that the compiler or runtime establishes those premises.</p>
+<p>For example, an implementation could retain per-owner or per-origin grants
+under a common continuation holder, or define a richer relation between old
+and new principals. These are candidate interpretations, not a requirement
+to add a particular source type or runtime representation. Whether access
+rights need to be observationally unchanged or may be widened is a contract
+decision for the relevant component and policy.</p>
+<h2 id="2-composition-at-actual-close-positions">2. Composition at actual close positions</h2>
+<p>A support link contains an ordered sequence of owned actions <code>a_1 ... a_n</code>.
+The interpreter for <code>a_i</code> is resolved at its actual structural position
+<code>K_i</code>, after the earlier close actions and with captured source handlers
+removed. A component's local readiness predicate <code>Q_i(W, K_i)</code> includes its
+authority, dependency phase, rely conditions and required interpreter. Its
+action relation is <code>Step_i(W, K_i, W', trace_i)</code>. A shared outside condition
+<code>O(W)</code> describes preserved authority, lifetime and relevant invariants; it
+can allow the actual shared state to change.</p>
+<p>A sufficient, deliberately strong set of compositional assumptions is:</p>
+<ol>
+<li>Every <code>Q_i(W_0, K_i)</code> and <code>O(W_0)</code> hold at the start of this atomic
+successful close. The <code>K_i</code> are the actual remaining stacks for the
+selected schedule, not arbitrary predicted interpreters.</li>
+<li>When <code>Q_i(W, K_i)</code> holds, a permitted successful <code>Step_i</code> produces a
+trace allowed by its declared bound. For availability or progress, a
+separate premise must show that such a step exists; preservation alone
+does not supply one.</li>
+<li>For each <code>i &lt; j</code>, a successful <code>Step_i</code> taken while <code>Q_i(W, K_i)</code> and
+<code>Q_j(W, K_j)</code> hold preserves <code>Q_j(W', K_j)</code>. Each step also preserves
+<code>O</code>, allowing whatever state updates <code>O</code> admits.</li>
+<li>Each action's postcondition discharges its own obligation once. A separate
+finalization law, or stability of the required earlier postconditions
+across every later action, establishes the final owner interface and
+validates all surviving result and outside dependencies. Postconditions
+established at different intermediate worlds cannot simply be conjoined
+at the final world. Effect bounds compose into the close bound admitted by
+the clause.</li>
+</ol>
+<p>By induction over the supplied schedule, condition 3 preserves every future
+readiness fact and <code>O</code> until its turn; condition 2 bounds each emitted trace;
+the separate law in condition 4 supplies the completion interface. Pairwise stability is only a
+sufficient condition. A joint witness, a staged protocol, or a contract whose
+later precondition is newly established by an earlier action can support
+cases this simple rule rejects. The assumptions have to be discharged for
+the actual actions, descriptors and interpreter positions. They cannot be
+read off from the owner order alone.</p>
+<p>For example, an earlier action <code>C</code> can change a shared provider's state so
+that a later action <code>B</code> is disabled, even though the provider remains live and
+<code>B</code> still precedes the provider's close. Structural order alone therefore
+does not establish <code>B</code>'s readiness; either the contract for <code>C</code> preserves
+<code>B</code>'s rely condition or a joint protocol must re-establish it.</p>
+<p><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/GenericActions.lean">GenericActions.lean</a> proves a version of this finite
+schedule argument: given initial readiness, a duplicate-free supplied schedule,
+and local progress, frame, pairwise rely and event-bound laws, it constructs a
+complete run whose final state satisfies the outside invariant and whose
+events meet the bound. The model uses an explicit context function indexed by
+the remaining schedule; its laws do not prove that the function matches actual
+Ash frames. <code>complete_with_lifecycle</code> connects this same position-indexed run
+to a local lifecycle law: scheduled owners are no longer live and unscheduled
+owners retain their previous liveness. The result assumes the local lifecycle
+law; it does not infer it from a component's name or type. That law rules out
+creating owners or closing another owner as a side effect of one scheduled
+action. The theorem does not itself establish that a scheduled owner was
+initially live or authorized; the readiness contract must supply those facts
+if the application needs them.</p>
+<p>With a duplicate-free schedule and an additional premise that every scheduled
+subject starts live, <code>run_live</code> proves that each action in the supplied run
+starts with its subject live and ends with it non-live.
+<code>complete_with_live_subjects</code> obtains this fact for the constructed run as
+well. These are lifecycle facts in the abstract model; they do not establish
+an actual release event, authority or the meaning of component completion.</p>
+<p>The same file also proves <code>complete_staged_with_lifecycle</code>. It replaces the
+requirement that every later action is initially ready with a supplied stage
+invariant: the current stage establishes the next action's readiness, and the
+action establishes the next stage. Thus an earlier action may enable a later
+one. The theorem obtains the final <code>stage []</code> on the same run; the witness
+must define that predicate and prove it entails the required final interface.
+Unlike the pairwise theorem, its statement does not require distinct owners:
+it can describe a repeated subject and does not establish exactly-once
+discharge. A close protocol needs an appropriate distinctness, initial
+liveness and completion-accounting argument. As with the pairwise theorem,
+local action availability is an assumption. A non-circular application must
+give a concrete state-based stage predicate and establish its local laws
+without assuming the desired complete run. The local lifecycle law permits
+one action to make an already-live owner ready; it does not permit creating a
+previously non-live owner.</p>
+<p>The file's finite enablement example supplies such a state-based stage
+predicate and local laws: the first action changes state from <code>0</code> to <code>1</code>,
+which makes the second action ready; the second changes it to <code>2</code>. Lean checks
+that the second action is not initially ready and constructs the staged run.
+This example exercises the staged theorem, not the owner-lifecycle or Ash
+effect semantics.</p>
+<h2 id="3-replay-and-clause-return">3. Replay and clause return</h2>
+<p>The component conditions must also connect the whole suspended clause, not
+only its saved capture. Replay entry reserves a use and relates the live
+frame to the busy ledger; its realized branch must preserve the selected
+handler certificate and the requirements of the saved clause and outside
+roots. When that branch returns, its result must remain valid after branch
+owners have normally closed. Settlement then restores the clause and
+transports the residual support to the returned world; the derivatives of
+demand and policy preserve their inclusion.</p>
+<p>Close need not restore the captured source handlers. It must use the closing
+interpreters at the actual positions and establish the promised closed-state
+postcondition. Clause return checks that postcondition on the actual result
+and world, then finishes the same ledger and reconnects the outside context.
+The contracts may allow observable mutations of an outside shared owner;
+they must preserve the outside relation and effect bounds rather than an
+unchanged snapshot.</p>
+<p>These contracts give case-specific hypotheses for a preservation proof.
+They do not yet prove that arbitrary Ash components satisfy the hypotheses,
+that the support producer finds all relevant references, that the suspended
+context has the required typing, or that action-time interpreters exist.</p>
+<h2 id="4-evidence-and-retention">4. Evidence and retention</h2>
+<p>The certificate experiment asks which per-claim facts survive a transfer and
+whether holder rebasing also preserves authority distinctions. The schedule
+experiment asks whether local readiness, interference and frame laws compose
+over a finite sequence of actions. Retain these research artifacts while their
+stated theorems and counterexamples pass with warnings denied; otherwise
+correct or remove them. They do not implement or specify Ash.</p>
+<p>From <code>docs/design/retained-control</code>, run:</p>
+<pre tabindex="0"><code class="language-sh">lean -DwarningAsError=true ../effects-logic/GenericTransport.lean
+lean -DwarningAsError=true ../effects-logic/GenericActions.lean
+</code></pre>
+<p>To check their adapter using the actual imported modules, from the same
+working directory run:</p>
+<pre tabindex="0"><code class="language-sh">ash_proof_dir=$(mktemp -d)
+lean -DwarningAsError=true -R ../effects-logic -o "$ash_proof_dir/GenericTransfer.olean" ../effects-logic/GenericTransfer.lean
+lean -DwarningAsError=true -R ../effects-logic -o "$ash_proof_dir/GenericTransport.olean" ../effects-logic/GenericTransport.lean
+LEAN_PATH="$ash_proof_dir" lean -DwarningAsError=true -R ../effects-logic ../effects-logic/GenericIntegration.lean
+</code></pre></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#1-ownership-and-access-are-different-relations">1. Ownership and access are different relations</a><a href="#2-composition-at-actual-close-positions">2. Composition at actual close positions</a><a href="#3-replay-and-clause-return">3. Replay and clause return</a><a href="#4-evidence-and-retention">4. Evidence and retention</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

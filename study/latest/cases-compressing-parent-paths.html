@@ -93,10 +93,10 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles/ash-tokens.css">
 <link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/study-chrome.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script>
-<title>Compressing parent paths · Ash</title><meta name="description" content="Union–find represents a set by a root reached through parent links. This example follows native buffers and isolates its lookup step: four buffer entries describe the parent chain 3 → 2 → 1 → 0, with zero as its own…"><meta name="robots" content="index, follow"><meta property="og:title" content="Compressing parent paths · Ash"><meta property="og:description" content="Union–find represents a set by a root reached through parent links. This example follows native buffers and isolates its lookup step: four buffer entries describe the parent chain 3 → 2 → 1 → 0, with zero as its own…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Compressing parent paths · Ash"><meta name="twitter:description" content="Union–find represents a set by a root reached through parent links. This example follows native buffers and isolates its lookup step: four buffer entries describe the parent chain 3 → 2 → 1 → 0, with zero as its own…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/cases-compressing-parent-paths.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/cases-compressing-parent-paths.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Compressing parent paths","headline":"Compressing parent paths","description":"Union–find represents a set by a root reached through parent links. This example follows native buffers and isolates its lookup step: four buffer entries describe the parent chain 3 → 2 → 1 → 0, with zero as its own…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/cases-compressing-parent-paths.html","@id":"https://dikini.github.io/ash/study/latest/cases-compressing-parent-paths.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/content/cases/compressing-parent-paths/README.md","version":"c7884d38a8f839fe155eb2a89da5121543808117"}</script></head>
+<title>Compressing parent paths · Ash</title><meta name="description" content="Parent links can represent a group without listing every member at its root. If the links from node 3 lead through 2 and 1 to 0, the first lookup follows the whole path. Can it leave behind a shorter path for the…"><meta name="robots" content="index, follow"><meta property="og:title" content="Compressing parent paths · Ash"><meta property="og:description" content="Parent links can represent a group without listing every member at its root. If the links from node 3 lead through 2 and 1 to 0, the first lookup follows the whole path. Can it leave behind a shorter path for the…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Compressing parent paths · Ash"><meta name="twitter:description" content="Parent links can represent a group without listing every member at its root. If the links from node 3 lead through 2 and 1 to 0, the first lookup follows the whole path. Can it leave behind a shorter path for the…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/cases-compressing-parent-paths.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/cases-compressing-parent-paths.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Compressing parent paths","headline":"Compressing parent paths","description":"Parent links can represent a group without listing every member at its root. If the links from node 3 lead through 2 and 1 to 0, the first lookup follows the whole path. Can it leave behind a shorter path for the…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/cases-compressing-parent-paths.html","@id":"https://dikini.github.io/ash/study/latest/cases-compressing-parent-paths.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/cases/compressing-parent-paths/README.md","version":"54455c88bc20e647604b4408a359a64e2105da11"}</script></head>
 
 <body class="nav-sidebar floating quarto-light">
-<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · ffi-base · Ash <a href="https://github.com/dikini/ash-lang/tree/354c76b391fe4af665cf6a03479a9874a57cb3e3">354c76b</a> · Docs <a href="https://github.com/dikini/ash-doc/tree/c7884d38a8f839fe155eb2a89da5121543808117">c7884d3</a>. Not a published book edition.</aside>
+<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · Ash <a href="https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814">ash-eff-base</a> · ash-doc <a href="https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11">54455c8</a></aside>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -313,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a value</span></a>
+  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a native reply</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -328,12 +328,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing a handler</span></a>
+  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selecting an exact native requirement</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Resuming a calculation</span></a>
+  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuing a calculation once</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -343,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Counting with a cell</span></a>
+  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Threading a scoped counter</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -353,22 +353,22 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running cleanup</span></a>
+  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Settling completion explicitly</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transforming publications</span></a>
+  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Composing transformations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Acquiring a buffer</span></a>
+  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Building and reading managed Bytes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combining effects and scopes</span></a>
+  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Scoring with scoped state</span></a>
   </div>
 </li>
       </ul>
@@ -479,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a hook pipeline</span></a>
+  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a request pipeline</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -504,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redact before publication</span></a>
+  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redacting before publication</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -519,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-trip a tagged frame</span></a>
+  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-tripping a tagged frame</span></a>
   </div>
 </li>
       </ul>
@@ -554,79 +554,71 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Union–find represents a set by a root reached through parent links. This example follows <a href="./effects-acquiring-a-buffer.html">native buffers</a> and isolates its lookup step: four buffer entries describe the parent chain <code>3 → 2 → 1 → 0</code>, with zero as its own parent. The buffer starts at zero; the two checked writes establish the remaining links. Valid parent links and an acyclic path to a self-parent are assumptions of this fixed input.</p>
-<p><code>find_root</code> requests parent access through <code>Parents</code>. With compression enabled, it writes the discovered root into every non-root entry on the return path; this rewrite toward the root is called <em>path compression</em>, and later lookups from those entries start nearer the root. The handler interprets those requests as checked scoped-buffer operations. <code>Root</code> records the root, reads, and writes for one lookup. Two lookups without compression should each read four entries and write none. With compression, the first should read four and write three; the second should read two and write one. Initialization is outside these counts, and the second run acquires its own buffer.</p>
-<p>These source-operation counts illustrate the tradeoff for this chain. They make no timing or amortized-complexity claim. Every access failure propagates as ordinary <code>Outcome</code> data. The outer <code>Outcome</code> reports acquisition; the inner one reports initialization or lookup. Successful acquisition does not hide an access failure.</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @ffi.native_buffer as Buffer
+<p>Parent links can represent a group without listing every member at its root. If the links from node <code>3</code> lead through <code>2</code> and <code>1</code> to <code>0</code>, the first lookup follows the whole path. Can it leave behind a shorter path for the next lookup?</p>
+<p>The four slots of <code>Parents</code> hold the parents of nodes zero through three. The four constructors name the valid slots. Links must lead to a self-parented root without cycles. <code>read_parent</code> reads one slot. <code>write_parent</code> builds a <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#tuples-and-constructors">new value</a> with one slot replaced. <code>find_root</code> reads one link per recursive call. In the compression version, as the results return, each nonroot step replaces its link by the root. The returned table carries the updated links to the next lookup. The original table remains available.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>type Node = Zero
+    | One
+    | Two
+    | Three
 
-type Lookup = Root(Int, Int, Int)
+type Parents = Parents(Node, Node, Node, Node)
+type Lookup = Root(Node, Int, Int)
 
-effect Parents {
-    read : Int -&gt; Buffer.Outcome&lt;Int&gt;
-    write : (Int, Int) -&gt; Buffer.Outcome&lt;Unit&gt;
+read_parent : (Parents, Node) -&gt; Node
+read_parent (Parents(zero, one, two, three), node) = match node {
+    Zero =&gt; zero
+    One =&gt; one
+    Two =&gt; two
+    Three =&gt; three
 }
 
-record_root : (Int, Bool, Lookup) -&gt; Buffer.Outcome&lt;Lookup&gt; ! {Parents}
-record_root (node, false, Root(root, reads, writes)) = Buffer.Success(Root(root, reads + 1, writes))
-record_root (node, true, Root(root, reads, writes)) = {
-    match perform Parents.write (node, root) {
-        Buffer.Failure(error) =&gt; Buffer.Failure(error)
-        Buffer.Success(()) =&gt; Buffer.Success(Root(root, reads + 1, writes + 1))
-    }
+write_parent : (Parents, Node, Node) -&gt; Parents
+write_parent (Parents(zero, one, two, three), node, root) = match node {
+    Zero =&gt; Parents(root, one, two, three)
+    One =&gt; Parents(zero, root, two, three)
+    Two =&gt; Parents(zero, one, root, three)
+    Three =&gt; Parents(zero, one, two, root)
 }
 
-find_root : (Int, Bool) -&gt; Buffer.Outcome&lt;Lookup&gt; ! {Parents}
-find_root (node, compress) = match perform Parents.read node {
-    Buffer.Failure(error) =&gt; Buffer.Failure(error)
-    Buffer.Success(parent) =&gt; match parent == node {
-        true =&gt; Buffer.Success(Root(node, 1, 0))
-        false =&gt; match find_root (parent, compress) {
-            Buffer.Failure(error) =&gt; Buffer.Failure(error)
-            Buffer.Success(result) =&gt; record_root (node, compress, result)
-        }
-    }
-}
+same_node : (Node, Node) -&gt; Bool
+same_node (Zero, Zero) = true
+same_node (One, One) = true
+same_node (Two, Two) = true
+same_node (Three, Three) = true
+same_node (left, right) = false
 
-repeat_lookup : Bool -&gt; Buffer.Outcome&lt;(Lookup, Lookup)&gt; ! {Parents}
-repeat_lookup compress = match find_root (3, compress) {
-    Buffer.Failure(error) =&gt; Buffer.Failure(error)
-    Buffer.Success(first) =&gt; match find_root (3, compress) {
-        Buffer.Failure(error) =&gt; Buffer.Failure(error)
-        Buffer.Success(second) =&gt; Buffer.Success((first, second))
-    }
-}
-
-run : Bool -&gt; Buffer.Outcome&lt;Buffer.Outcome&lt;(Lookup, Lookup)&gt;&gt;
-run compress = resource Buffer.Buffer&lt;R&gt; parents = 4 {
-    match Buffer.write (parents, 2, 1) {
-        Buffer.Failure(error) =&gt; Buffer.Failure(error)
-        Buffer.Success(()) =&gt; match Buffer.write (parents, 3, 2) {
-            Buffer.Failure(error) =&gt; Buffer.Failure(error)
-            Buffer.Success(()) =&gt; handle (repeat_lookup compress) with Parents {
-                read index =&gt; resume (Buffer.read (parents, index))
-                write pair =&gt; {
-                    let (index, parent) = pair
-                    resume (Buffer.write (parents, index, parent))
+find_root : (Parents, Node, Bool) -&gt; (Lookup, Parents)
+find_root (parents, node, compress) = {
+    let parent = read_parent (parents, node)
+    match same_node (parent, node) {
+        true =&gt; (Root(node, 1, 0), parents)
+        false =&gt; {
+            let found = find_root (parents, parent, compress)
+            let (Root(root, reads, writes), updated) = found
+            match compress {
+                true =&gt; {
+                    let compressed = write_parent (updated, node, root)
+                    (Root(root, reads + 1, writes + 1), compressed)
                 }
+                false =&gt; (Root(root, reads + 1, writes), updated)
             }
         }
     }
 }
 
-main : Unit -&gt; (Buffer.Outcome&lt;Buffer.Outcome&lt;(Lookup, Lookup)&gt;&gt;,
-    Buffer.Outcome&lt;Buffer.Outcome&lt;(Lookup, Lookup)&gt;&gt;)
-main () = (run false, run true)</code></pre>
-<p>Build and run from the Cases directory, using the buffer lesson’s native <a href="./effects-acquiring-a-buffer.html">setup</a>:</p>
-<div style="page-break-after: always;"></div>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>ash build --output ./parent-paths \
-    --cargo-target-dir "$ASH_NATIVE_CACHE" \
-    --root ffi="$ASH_LIBRARIES" \
-    compressing-parent-paths/src/main.ash
-./parent-paths</code></pre>
-<p>The result is:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>(Success(Success(Root(0, 4, 0), Root(0, 4, 0))), Success(Success(Root(0, 4, 3), Root(0, 2, 1))))</code></pre>
-<p>The first lookup follows <code>3 → 2 → 1 → 0</code>. Compression then writes <code>0</code> into entries <code>1</code>, <code>2</code>, and <code>3</code>, so the next lookup follows only <code>3 → 0</code>. It still writes entry <code>3</code> on return, even though that parent is already <code>0</code>. Without compression, both lookups follow the original four-entry chain.</p>
-<p>Predict the counts if entry <code>3</code> initially points directly to <code>0</code>, then change that one initialization write and run again. The next Case uses checked buffer access to supply a decoder’s byte requests.</p>
+repeat_lookup : Bool -&gt; (Lookup, Lookup)
+repeat_lookup compress = {
+    let (first, updated) = find_root (Parents(Zero, Zero, One, Two), Three, compress)
+    let (second, final) = find_root (updated, Three, compress)
+    (first, second)
+}
+
+main : Unit -&gt; ((Lookup, Lookup), (Lookup, Lookup))
+main () = (repeat_lookup false, repeat_lookup true)</code></pre>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash compressing-parent-paths/src/main.ash
+((Root(Zero, 4, 0), Root(Zero, 4, 0)), (Root(Zero, 4, 3), Root(Zero, 2, 1))) : ((Lookup, Lookup), (Lookup, Lookup))</code></pre>
+<p><code>Root</code> holds the root followed by counts of logical slot reads and replacements. Without compression, each lookup reads four slots. With compression, the first lookup spends three replacements and the second reads two slots. The second lookup still performs one replacement, of an already direct link. These counts measure logical work in this fixed-size representation. A larger persistent table would need its own access and construction costs.</p>
+<p>Start at node <code>Two</code> and predict the new pairs of counts. Then skip replacements of links that already point to the root and compare the two executions.</p>
 
 
 

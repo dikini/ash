@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>Deriving guarded continuation use · Ash</title><meta name="description" content="This is an exploratory continuation of DN-0064 and Continuation multiplicity and logical witnesses. It derives one candidate judgment for current one-shot behavior and a resource-free repeated-resumption case. It…"><meta name="robots" content="index, follow"><meta property="og:title" content="Deriving guarded continuation use · Ash"><meta property="og:description" content="This is an exploratory continuation of DN-0064 and Continuation multiplicity and logical witnesses. It derives one candidate judgment for current one-shot behavior and a resource-free repeated-resumption case. It…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Deriving guarded continuation use · Ash"><meta name="twitter:description" content="This is an exploratory continuation of DN-0064 and Continuation multiplicity and logical witnesses. It derives one candidate judgment for current one-shot behavior and a resource-free repeated-resumption case. It…"><meta property="og:url" content="https://dikini.github.io/ash/docs/design/effects-logic/guarded-use-derivation/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/effects-logic/guarded-use-derivation/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/guarded-use-derivation.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Deriving guarded continuation use","headline":"Deriving guarded continuation use","description":"This is an exploratory continuation of DN-0064 and Continuation multiplicity and logical witnesses. It derives one candidate judgment for current one-shot behavior and a resource-free repeated-resumption case. It…","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/effects-logic/guarded-use-derivation/","@id":"https://dikini.github.io/ash/docs/design/effects-logic/guarded-use-derivation/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/guarded-use-derivation.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="deriving-guarded-continuation-use" data-pagefind-meta="title">Deriving guarded continuation use</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/guarded-use-derivation.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<p>This is an exploratory continuation of <a href="/ash/docs/design/dn-0064-logical-account-of-ash-effects/">DN-0064</a>
+and <a href="/ash/docs/design/effects-logic/multiplicity-and-witnesses/">Continuation multiplicity and logical witnesses</a>.
+It derives one candidate judgment for current one-shot behavior and a
+resource-free repeated-resumption case. It does not propose syntax, change
+Ash, or claim a complete safety theorem. Current language claims derive from
+<a href="/ash/spec/">the specification</a>.</p>
+<h2 id="question-and-result">Question and result</h2>
+<p>Can the same logical rule relate a handler's continuation usage to evidence
+about the captured context for both one-shot completion and repeated
+resumption? A useful rule should preserve the independent effect and context
+judgments and accept different policies through premises, without having a
+separate rule for every usage count.</p>
+<p>A candidate rule can do this at the level of <em>contracts</em>: compute a
+conservative set of permitted use traces for the clause; require those traces
+to be allowed by a policy; and require evidence that the captured context
+supports that policy. The resulting safety conclusion follows from those
+premises. This alone does not construct the traces, authenticate the evidence,
+or prove that the actual Ash machine implements the modeled operations.
+Those are the substantive remaining obligations, not consequences of calling
+something a witness.</p>
+<h2 id="1-keep-four-facts-separate">1. Keep four facts separate</h2>
+<p>At an operation selected by a handler, the account needs:</p>
+<ol>
+<li><strong>Effect typing:</strong> <code>Q</code> is the operation reply type, <code>A</code> the handler answer,
+and <code>eta</code> the outward effect bound.</li>
+<li><strong>A captured context:</strong> the actual saved segment <code>K</code> takes <code>Q</code> to <code>A ! eta</code>
+under its saved delimiter, instantiation and environment. This is the
+<a href="/ash/docs/design/effects-logic/target-and-rules/#context-judgment">context relationship</a>; it is not an
+ordinary source function or a value assumed to exist in Ash.</li>
+<li><strong>A use demand:</strong> the clause's possible actions on <code>K</code>, including whether
+it resumes, discards or completes.</li>
+<li><strong>Context support:</strong> evidence that this <code>K</code>, in its actual ownership and
+interpreter surroundings, supports the demanded actions.</li>
+</ol>
+<p>The row <code>eta</code> and the usage demand are distinct indices. Idempotent row union
+can bound the effects of each admitted invocation without recording how many
+invocations occur. That observation is not a proof that repetition is safe.
+The demand is also distinct from whether a value has a <code>Duplicable&lt;T&gt;</code> or
+<code>Droppable&lt;T&gt;</code> witness; those may be premises of context support if an
+appropriate rule and evidence discipline establish the connection.</p>
+<h2 id="2-a-bounded-use-language">2. A bounded use language</h2>
+<p>For a <strong>sequential, resource-free comparison only</strong>, use finite traces over
+<code>R</code>, <code>D</code> and <code>F</code>: <code>R</code> means one resumption has returned normally, <code>D</code> means
+an explicit discard has completed, and <code>F</code> means the clause returns. This
+abstract alphabet records neither reply values, heap changes, effects nor
+interleavings. Different reply values and different effect histories can have
+the same trace. A safety claim for a trace must therefore cover every relevant
+execution that projects to it; this can be conservative. A richer account may
+retain more information. The trace alone cannot establish that a return, close
+or repeated use is safe. The ordinary <code>Unit</code> returned by <code>discard</code> is distinct
+from the clause's eventual <code>A</code> result.</p>
+<p>Let <code>P</code> be a set of allowed traces. Let <code>U</code> overapproximate the traces the
+clause can actually produce while its capture is governed by a specified
+control interpretation <code>M</code>. The required demand condition is <code>U subset-of P</code>.
+Some illustrative policies, not an exhaustive multiplicity algebra, are:</p>
+<ul>
+<li><code>P_once = { RF, DF }</code>, with <code>DF</code> permitted only when the applicable discard
+requirements hold. This has the shape of current Ash's completion rule for
+the bounded comparison: one completion action, not necessarily one resume.</li>
+<li><code>P_two = { RRF }</code>, exactly two normally returning resumptions and a return.</li>
+<li><code>P_many = { R^n F, R^n DF | n &gt;= 0 }</code>, for a candidate reusable capture
+whose remaining control is released on clause completion. Its actual <code>D</code>
+and <code>F</code> behavior, and its safety premises, have to be specified by <code>M</code>.</li>
+</ul>
+<p>The notation <code>P_many</code> does not assert that current Ash supports implicit
+release, discard after resumption, or multi-shot continuations. The choice of
+<code>F</code> here is a candidate resource-free convention. Two interpretations can
+use the same trace <code>RF</code> while having different owner and cleanup behavior;
+trace inclusion alone therefore does not equate their semantics.</p>
+<p>For the <code>Choose</code> example in the <a href="/ash/docs/design/effects-logic/multiplicity-and-witnesses/#a-discriminating-example">multiplicity analysis</a>,
+the clause demand is <code>{ RRF }</code> when both calls and the clause return normally.
+It fails <code>U subset-of P_once</code> and satisfies <code>U subset-of P_many</code>. Under the
+candidate resource-free repeated-resumption interpretation, its two <code>R</code>s
+supply <code>true</code> and <code>false</code> to a context of type <code>Bool =&gt; Int ! eta</code>; they
+return <code>1</code> and <code>2</code>, and the clause returns <code>3</code>. The effect requirements of the
+clause's arithmetic and of both invocations must still fit <code>eta</code>. Current Ash
+rejects the second <code>resume</code>, as recorded in that example.</p>
+<p>For a clause that branches between <code>resume</code> and <code>discard</code>, the bounded demand
+is <code>{ RF, DF }</code>. It satisfies <code>P_once</code>, provided the actual discard obligation
+is met. A single rule can therefore admit that usage and the <code>Choose</code> usage
+under different policy and evidence premises. This is a derivation within the
+comparison model, not an assertion that their runtime owner rules are the same.</p>
+<h2 id="3-the-witness-guarded-rule">3. The witness-guarded rule</h2>
+<p>Fix a semantics <code>M</code> for captured control and let <code>Safe_M(K, t)</code> mean that
+executing trace <code>t</code> with <code>K</code> preserves the safety obligations being claimed
+by that semantics. The specific obligations must eventually include the
+well-typed reply and answer, handler boundaries, owner lifetime, completion,
+and any applicable cleanup and resource requirements. Do not define <code>Safe_M</code>
+by a row alone.</p>
+<p>The following metajudgment is a <strong>contract</strong>, not proposed Ash syntax:
+<code>Supports_M(w, K, P)</code> means that authenticated evidence <code>w</code> establishes
+<code>Safe_M(K, t)</code> for each <code>t</code> in <code>P</code>. <code>Uses_M(clause, U)</code> means that every
+relevant actual normally completing use trace of the clause is in <code>U</code>. The
+next rule combines the existing context judgment with those premises. Its
+<code>uses</code>, <code>supports</code>, and inclusion premises are intentionally independent.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">J; Γ ⊢ K : Q =&gt; A ! η</span><span class="sequent-formula">J; Γ ⊢ clause : A ! η uses K &amp; overapproximation U</span><span class="sequent-formula">J; Γ ⊢ w witnesses Supports_M(K, P)</span><span class="sequent-formula">U subset⊸f P</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">Guarded-Continuation-Use</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">J; Γ ⊢ clause is safe for K under M</span></figcaption></figure></div></div>
+<p>The conclusion covers exactly the <code>Safe_M</code> property and actual traces stated
+in the premises, not all program properties. <strong>Conditional proof:</strong> take an
+actual clause trace <code>t</code>. <code>Uses_M</code> puts <code>t</code> in <code>U</code>; inclusion puts it in <code>P</code>;
+validity of <code>w</code> gives <code>Safe_M(K, t)</code>. No per-multiplicity inference rule was
+needed for this composition. The proof is intentionally elementary: it does
+not prove that a source checker computes a correct <code>U</code>, that an implementation
+witness is truthful, or that <code>M</code> preserves Ash's other typing judgments.</p>
+<p>The trace abstraction must be replaced or enriched for pending resumption
+operands, nonlocal capture of a live clause, exceptions or failures, concurrent
+resumption, escaping control and effectful close. An interval such as “at most
+two uses” can be a conservative approximation, but is not assumed to express
+all relevant sequencing or lifetime properties.</p>
+<h3 id="refinement-direction">Refinement direction</h3>
+<p>For a <strong>fixed</strong> <code>M</code> and <code>K</code>, if <code>P_small subset-of P_large</code>, then:</p>
+<ul>
+<li>A clause whose use is contained in <code>P_small</code> is also admitted by the demand
+part of <code>P_large</code>.</li>
+<li>Evidence supporting every trace in <code>P_large</code> also supports <code>P_small</code>.</li>
+</ul>
+<p>The second implication goes the other way from the first. A witness that
+establishes safety for one-shot traces does <strong>not</strong> establish safety for a
+second resumption. Similarly, a repeated-resume witness does not necessarily
+supply permission to discard unless discard traces are in its stated policy.
+These results are ordinary set inclusion; they do not identify the move-based
+one-shot machine with a multi-shot machine. The interpretation of the same
+trace, the ownership transition and the actual resource effects may differ.</p>
+<h2 id="4-where-interface-evidence-fits">4. Where interface evidence fits</h2>
+<p>Current Ash already has constrained schemes, exact interface identities,
+implementation selection, and prerequisite obligations. Those are relevant
+evidence-routing mechanisms for a possible generic rule. They do not
+currently let an implementation assert that an arbitrary compiler judgment
+such as continuation contraction holds. In addition, the user's empty
+<code>interface Duplicable&lt;T&gt; {}</code> sketch is not admitted by current interface
+well-formedness: current interfaces have nonempty parameters <strong>and methods</strong>.
+Interface methods must be functions satisfying the stated parameter-occurrence
+rules. Generic implementations, orphan ownership, overlap, decrease and
+selection impose further restrictions. <code>newtype</code> evidence is nominal and is not
+inherited from its representation. See <a href="/ash/spec/static-semantics/#interfaces-and-constrained-schemes">interfaces</a>,
+<a href="/ash/spec/static-semantics/#implementations">implementation headers</a>,
+and <a href="/ash/spec/static-semantics/#constraint-satisfaction-and-checked-evidence">checked evidence</a>.</p>
+<p>Those current limitations are not an objection to the user's explicitly
+suggested compiler extension. They identify what could be reused and what is
+not already provided. In particular, a mechanism accepting a declaration such
+as <code>witnesses core.contraction&lt;T&gt;</code> would need to identify its subject and rule,
+authenticate or explicitly trust its claim, and make it available as a premise
+to the relevant judgment. Ordinary successful method typing proves that the
+methods have their declared types; it does not automatically prove an
+arbitrary semantic law about resource use or continuations.</p>
+<h3 id="parametric-example">Parametric example</h3>
+<p>Suppose an abstract context <code>K_x</code> captures a value <code>x : T</code> and returns <code>Int</code>
+after accepting a <code>Bool</code>. A repeated-use contract may require an abstract
+<code>Duplicable&lt;T&gt;</code> witness while checking the generic code. After specializing
+<code>T</code>, the existing interface system illustrates how such a requirement might
+be selected and transported. But this is sufficient only if the context
+support rule also accounts for every other relevant frame, owner and captured
+value. If <code>K_x</code> additionally contains an owned cleanup action, <code>Duplicable&lt;T&gt;</code>
+alone does not establish what repeated entry or abandonment does to that
+owner. Nor does duplicating a value automatically mean restoring shared state.</p>
+<p>This is the intended distinction between <strong>a reusable evidence mechanism</strong> and
+<strong>a semantic premise about a particular control context</strong>. The latter might
+be derived compositionally using several witnesses; whether Ash's current
+summary and independent validation boundaries can establish it for every
+capture remains open. The two same-row functions in the <a href="/ash/docs/design/effects-logic/correspondence/#5-checked-calls-module-boundaries-and-validation">module example</a>
+show why a row alone cannot supply an exact captured remainder.</p>
+<h2 id="5-effects-close-and-resource-obligations">5. Effects, close and resource obligations</h2>
+<p>For the pure <code>Choose</code> remainder, the bounded operation-tree model supplies the
+same resumption to both calls and returns <code>3</code>. The row gives an upper bound for
+the work in each branch; it does not say whether effects are replayable,
+commutative, counted or rolled back. The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/multishot_experiment.py">multi-shot comparison</a>
+observes a shared outside audit handler: <code>prefix</code>, <code>true</code>, <code>false</code>.</p>
+<p>For a captured cleanup or resource owner, the semantic <code>Safe_M</code> predicate must
+be refined with concrete owner identities, interpreter availability and
+completion behavior. Current Ash's discard checks those facts for its existing
+one-shot semantics. A repeated-use design has to specify whether an owner is
+shared, recreated, partitioned or rules out that use; a witness cannot choose
+one implicitly. The possible interaction of multi-shot handlers with linear
+resources is studied in <a href="https://arxiv.org/abs/2307.09383">Soundly Handling Linearity</a>,
+but its calculus and proofs are not an Ash correspondence.</p>
+<h2 id="6-what-this-derivation-establishes">6. What this derivation establishes</h2>
+<p>The generic guarded rule separates the requested mechanisms and derives two
+concrete usage cases from the same rule shape. It identifies the opposite
+refinement directions of clause demands and context support, explains where
+type/interface evidence could contribute, and states the assumptions that a
+proof would need. It is credible as an investigative contract; it does not
+establish that the compiler can construct or validate the necessary evidence
+for all parametric captures, or that a finite policy representation handles
+all desired control.</p>
+<p>The next mathematical obligations are: define <code>M</code>, <code>Uses_M</code> and <code>Safe_M</code> for
+an explicitly bounded reusable calculus; prove demand approximation and the
+meaning of evidence rather than assume them; then derive subject preservation,
+progress and the specified multi-shot observations. Independently, prove an
+Ash correspondence for the current one-shot case, and extend the comparison
+to cleanup, actual resources and module boundaries. No full multi-shot or
+compiler-correctness proof is claimed here.</p>
+<h2 id="bounded-proof-experiment">Bounded proof experiment</h2>
+<p>Question: do the guarded-use and refinement conclusions follow for arbitrary
+trace policies, without building one rule per multiplicity? The comparison is
+the set-theoretic contract and directions above. A successful Lean model must
+prove the guard and both refinement directions from explicit assumptions,
+provide a finite counterexample to upgrading one-shot support to repeated-use
+support, and contain no proof holes or custom axioms. Retain the file only if
+those claims check. Abstract safety and evidence predicates are assumptions,
+not evidence that a current or future Ash checker establishes them.</p>
+<p><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/GuardedUse.lean">GuardedUse.lean</a> is the retained experiment. For arbitrary
+trace predicates, it proves <code>guarded_use</code>, <code>demand_weaken</code> and
+<code>support_restrict</code>. Its finite sample distinguishes <code>RF</code>, <code>DF</code> and <code>RRF</code>:
+<code>twice_not_within_once</code> rejects the two-use demand under the one-shot sample,
+and <code>cannot_upgrade_support</code> gives an abstract safety predicate that supports
+the one-shot sample but not its enlargement with <code>RRF</code>. The latter is a
+logical counterexample to the unrestricted inference; it is not a concrete
+Ash resource or a proof that every multi-shot capture is unsafe.</p>
+<p>The file's <code>finiteMany</code> contains only those three sample traces. It is not a
+proof about the unbounded <code>P_many</code> above. <code>Supports</code>, <code>actual</code>, <code>demand</code> and
+<code>safe</code> remain parameters; the file proves the contract's composition rather
+than its Ash-specific premises. Lean checks the named results without proof
+holes or custom axioms. Reproduce the check with:</p>
+<pre tabindex="0"><code class="language-sh">cd docs/design/retained-control
+lean -DwarningAsError=true ../effects-logic/GuardedUse.lean
+</code></pre></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#question-and-result">Question and result</a><a href="#1-keep-four-facts-separate">1. Keep four facts separate</a><a href="#2-a-bounded-use-language">2. A bounded use language</a><a href="#3-the-witness-guarded-rule">3. The witness-guarded rule</a><a href="#4-where-interface-evidence-fits">4. Where interface evidence fits</a><a href="#5-effects-close-and-resource-obligations">5. Effects, close and resource obligations</a><a href="#6-what-this-derivation-establishes">6. What this derivation establishes</a><a href="#bounded-proof-experiment">Bounded proof experiment</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

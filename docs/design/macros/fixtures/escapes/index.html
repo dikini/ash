@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>Executable template escapes · Ash</title><meta name="description" content="These fixed I22 source graphs exercise the escape and subtemplate design in historical CP-0034. Each entry file is compiled independently in this directory. TASK-0068 records the delivery evidence and remaining gates."><meta name="robots" content="index, follow"><meta property="og:title" content="Executable template escapes · Ash"><meta property="og:description" content="These fixed I22 source graphs exercise the escape and subtemplate design in historical CP-0034. Each entry file is compiled independently in this directory. TASK-0068 records the delivery evidence and remaining gates."><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Executable template escapes · Ash"><meta name="twitter:description" content="These fixed I22 source graphs exercise the escape and subtemplate design in historical CP-0034. Each entry file is compiled independently in this directory. TASK-0068 records the delivery evidence and remaining gates."><meta property="og:url" content="https://dikini.github.io/ash/docs/design/macros/fixtures/escapes/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/macros/fixtures/escapes/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/macros/fixtures/escapes/README.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Executable template escapes","headline":"Executable template escapes","description":"These fixed I22 source graphs exercise the escape and subtemplate design in historical CP-0034. Each entry file is compiled independently in this directory. TASK-0068 records the delivery evidence and remaining gates.","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/macros/fixtures/escapes/","@id":"https://dikini.github.io/ash/docs/design/macros/fixtures/escapes/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/macros/fixtures/escapes/README.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="executable-template-escapes" data-pagefind-meta="title">Executable template escapes</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/macros/fixtures/escapes/README.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<p>These fixed I22 source graphs exercise the escape and subtemplate design in
+historical <a href="https://github.com/dikini/ash-lang/blob/79c2d0723baa218a127640903f522694580bfc1e/docs/proposals/CP-0034-top-level-declaration-macros.md">CP-0034</a>.
+Each entry file is compiled independently in this directory.
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/tasks/TASK-0068-top-level-declaration-macros.md">TASK-0068</a> records
+the delivery evidence and remaining gates.</p>
+<h2 id="successful-cases">Successful cases</h2>
+<ul>
+<li><code>categories.ash</code> returns <code>246 : Int</code>, as does <code>control_categories.ash</code>.
+It reads <code>expr</code>, <code>ident</code>, <code>type</code>, <code>pattern</code>, and <code>declaration</code> captures as
+syntax values in escapes. <code>make_expr</code> passes its fragment explicitly to an
+ordinary helper. <code>local_capture</code> gives an Ash variable the same spelling as
+a macro capture: the escape's <code>$value</code> reads the capture, and the inner
+quote's <code>$value</code> splices the local variable. Like <code>nested.ash</code>, this graph
+imports the shared module with repetition and generator definitions.</li>
+<li><code>early_categories.ash</code> is a supplemental early-driver case using the same
+six definitions and caller in <code>early_categories_forms.ash</code>, without the
+shared module's other definitions. It returns <code>246 : Int</code>, matching
+<code>control_categories.ash</code>. It does not replace the original categories gate.</li>
+<li><code>nested.ash</code> invokes a template that constructs a subtemplate, whose escape
+constructs another subtemplate. It returns <code>44 : Int</code>, as does
+<code>control_nested.ash</code>; the result distinguishes <code>(10 + 1) * 2</code> from a lost
+fragment boundary. Two invocations must remain independent. Its shared
+<code>forms.ash</code> also defines repetitions and generators, which must be admitted
+even though this caller does not invoke them.</li>
+<li><code>early_nested.ash</code> is a supplemental early-driver case with the same
+<code>nested_quote</code> definition and caller, isolated in <code>early_nested_forms.ash</code>
+from the shared module's other definitions. It returns <code>44 : Int</code>, matching
+<code>control_nested.ash</code>. It does not replace the original <code>nested.ash</code> gate.</li>
+<li><code>repetition.ash</code> returns <code>44 : Int</code>, as does <code>control_repetition.ash</code>.
+<code>zip_values</code> reads <code>$value</code> only inside the escape, so that read must drive
+its template repetition alongside <code>$name</code>. <code>cached</code> reads <code>$number</code> twice
+in one escaped block and must reuse one generator value per iteration.
+<code>empty</code> has zero iterations and must not execute its diverging escape.</li>
+<li><code>nested_repetition.ash</code> returns <code>46420 : Int</code>, as does
+<code>control_nested_repetition.ash</code>. It reads the captured expression and a
+template-level generator inside the inner escape of two nested repetitions.
+The generated functions return <code>10</code>, <code>21</code>, <code>32</code>, and <code>43</code> in source order.</li>
+<li><code>hygiene.ash</code> returns <code>205 : Int</code>, as does <code>control_hygiene.ash</code>. Each
+<code>hygienic</code> invocation receives a caller-context reference to the caller's
+<code>helper</code>, despite a same-spelled local introduced by the quote. The quote in
+<code>definition_helper</code> must instead resolve the macro module's private <code>helper</code>
+despite caller shadowing. Check source origins as well as the result.</li>
+<li><code>freshness.ash</code> returns <code>20 : Int</code>, as does <code>control_freshness.ash</code>. One
+invocation calls the same helper twice, constructing two quotes from the
+same source quote and literal binder. Inspect their produced syntax before
+downstream resolution: both retain the definition context and have distinct
+quotation introductions, with each reference associated with its own binder.</li>
+<li><code>quote_roundtrip.ash</code> returns <code>42 : Int</code>, as does
+<code>control_quote_roundtrip.ash</code>. The retained procedural identity macro exposes
+and re-emits a quoted expression containing a nested escape and quote hole;
+<code>$</code> must survive as syntax data rather than being expanded by the identity
+macro. Compare token, group and protected-fragment structure, contexts and
+origins before and after the actual identity transformer. The <code>token_kinds</code>
+transformer checks exact construction and token-kind recognition for
+<code>syntax</code> and <code>$</code>, including invalid spellings.</li>
+<li><code>reserved_control.ash</code> returns <code>42 : Int</code>; <code>syntax_value</code>, <code>declaration</code>,
+and the compiler-owned <code>@builtin.compiler.syntax</code> path remain valid.</li>
+</ul>
+<h2 id="rejections">Rejections</h2>
+<ul>
+<li><code>mismatched.ash</code> supplies two name captures and three value captures to
+<code>zip_values</code>. The repetition drivers have different lengths, including the
+driver used only inside an escape; reject without partial output.</li>
+<li><code>wrong_category.ash</code> returns an expression fragment at a type position.
+Ordinary declaration syntax admission rejects it without publication.</li>
+<li><code>wrong_code_type.ash</code> imports an unused macro whose escape assigns <code>true</code> to
+an <code>Int</code> binding. Ordinary Ash checking rejects the escaped code. The
+handwritten <code>control_wrong_code_type.ash</code> has the same ordinary cause.</li>
+<li><code>wrong_hole.ash</code> imports a module whose ordinary helper binds an <code>Int</code> to a
+quote hole; ordinary Ash checking rejects it. <code>primitive_escape.ash</code> invokes
+a macro that supplies an integer as an escape result; ordinary checking or existing
+syntax admission rejects it. Neither case adds an implicit conversion or a
+macro-specific type check.</li>
+<li><code>out_of_scope.ash</code> imports an unused macro whose escape reads a repeated
+capture outside its repetition scope. Definition admission rejects it.</li>
+<li><code>unbound_outer.ash</code> imports an unused macro with <code>$missing</code> inside a quote
+written in the outer template. The outer template owns that splice and
+rejects its unknown name at definition.</li>
+<li><code>illicit_helper.ash</code> imports a module whose ordinary helper attempts to read
+a macro capture without an escape or an explicit argument. The source is
+rejected; a helper does not acquire its caller's capture environment.</li>
+<li><code>atomic.ash</code> emits an initial declaration before a later escape calls a
+diverging function. The existing execution bound stops the escape and the
+invocation publishes neither generated declaration.</li>
+<li><code>generated_type_error.ash</code> emits a <code>Bool</code> expression in an <code>Int</code> function.
+Ordinary checking reports the type error, retaining the quote, definition and
+invocation origins.</li>
+<li><code>unused_unknown.ash</code> imports an unused quote containing a free <code>missing</code>
+reference and returns <code>42 : Int</code>. <code>invoked_unknown.ash</code> invokes that macro
+while defining a same-spelled caller function. Ordinary resolution rejects
+the quote's unavailable definition-context reference; caller shadowing does
+not supply it.</li>
+<li><code>reserved_term.ash</code>, <code>reserved_macro.ash</code>, <code>reserved_module.ash</code>, and
+<code>reserved_alias.ash</code> are
+accepted by the retained slice 1 compiler and return 42, but CP-0034 rejects
+their respective user-defined term, macro, module-path and imported-item
+alias uses of the newly reserved <code>syntax</code> word.</li>
+</ul>
+<p>The <a href="/ash/docs/design/macros/fixtures/generators/">I17 generator graphs</a> supply unused malformed
+quotes in an ordinary helper and generator. Diagnostics cases check both human
+and structured output with relevant definition, invocation, input and quote
+origins. A failed expansion publishes no partial declarations.</p></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#successful-cases">Successful cases</a><a href="#rejections">Rejections</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

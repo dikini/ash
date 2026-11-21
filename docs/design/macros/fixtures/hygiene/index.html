@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>Module hygiene fixture · Ash</title><meta name="description" content="This fixed I12/I13/I16 graph exercises declaration and derive macros under historical CP-0034. TASK-0068 records the delivery evidence and remaining gates."><meta name="robots" content="index, follow"><meta property="og:title" content="Module hygiene fixture · Ash"><meta property="og:description" content="This fixed I12/I13/I16 graph exercises declaration and derive macros under historical CP-0034. TASK-0068 records the delivery evidence and remaining gates."><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Module hygiene fixture · Ash"><meta name="twitter:description" content="This fixed I12/I13/I16 graph exercises declaration and derive macros under historical CP-0034. TASK-0068 records the delivery evidence and remaining gates."><meta property="og:url" content="https://dikini.github.io/ash/docs/design/macros/fixtures/hygiene/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/macros/fixtures/hygiene/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/macros/fixtures/hygiene/README.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Module hygiene fixture","headline":"Module hygiene fixture","description":"This fixed I12/I13/I16 graph exercises declaration and derive macros under historical CP-0034. TASK-0068 records the delivery evidence and remaining gates.","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/macros/fixtures/hygiene/","@id":"https://dikini.github.io/ash/docs/design/macros/fixtures/hygiene/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/macros/fixtures/hygiene/README.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="module-hygiene-fixture" data-pagefind-meta="title">Module hygiene fixture</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/macros/fixtures/hygiene/README.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<p>This fixed I12/I13/I16 graph exercises declaration and derive macros under
+historical <a href="https://github.com/dikini/ash-lang/blob/79c2d0723baa218a127640903f522694580bfc1e/docs/proposals/CP-0034-top-level-declaration-macros.md">CP-0034</a>.
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/tasks/TASK-0068-top-level-declaration-macros.md">TASK-0068</a> records
+the delivery evidence and remaining gates.</p>
+<p><code>early_terms.ash</code> is a supplemental focused case using the same <code>make_value</code>
+definition in <code>early_terms_forms.ash</code>, isolated from the derive and
+definition-private helper paths in the full graph. The two generated functions
+return 42 each, giving 84, as does <code>control_early_terms.ash</code> on current Ash.
+<code>early_terms_duplicate.ash</code> supplies the same helper twice;
+<code>early_terms_handwritten_duplicate.ash</code> supplies the handwritten <code>helper</code> as
+the second helper. Ordinary downstream resolution rejects each duplicate and
+identifies the conflicting declarations and macro origins. This focused case
+does not replace the full I12 graph.</p>
+<p><code>early_owner.ash</code> is a supplemental focused case using the same <code>use_private</code>
+definition in <code>early_owner_forms.ash</code>. Its definition-private helper and
+renamed facade import must resolve despite same-spelled caller functions; it
+returns 42, as does <code>control_early_owner.ash</code>. <code>early_owner_private.ash</code>
+rejects the caller's direct import of the private helper under ordinary access
+rules. This focused case does not replace the full I13 and opacity graphs.</p>
+<p><code>early_terms.ash</code> is a supplemental focused case using the same <code>make_value</code>
+definition in <code>early_terms_forms.ash</code>, isolated from the derive and
+definition-private helper paths in the full graph. The two generated functions
+return 42 each, giving 84, as does <code>control_early_terms.ash</code> on current Ash.
+<code>early_terms_duplicate.ash</code> supplies the same helper twice;
+<code>early_terms_handwritten_duplicate.ash</code> supplies the handwritten <code>helper</code> as
+the second helper. Ordinary downstream resolution rejects each duplicate and
+identifies the conflicting declarations and macro origins. This focused case
+does not replace the full I12 graph.</p>
+<p><code>early_owner.ash</code> is a supplemental focused case using the same <code>use_private</code>
+definition in <code>early_owner_forms.ash</code>. Its definition-private helper and
+renamed facade import must resolve despite same-spelled caller functions; it
+returns 42, as does <code>control_early_owner.ash</code>. <code>early_owner_private.ash</code>
+rejects the caller's direct import of the private helper under ordinary access
+rules. This focused case does not replace the full I13 and opacity graphs.</p>
+<p><code>main.ash</code> must return <code>252 : Int</code>: <code>first</code>, <code>second</code>, and <code>owner_result</code> each
+return 42, and <code>checked</code> returns 126. The first two generated functions use the explicitly supplied names
+<code>helper_first</code> and <code>helper_second</code>, distinct from the caller module's handwritten <code>helper</code>. The macro-owner references in
+<code>owner_result</code> still refer to the private <code>private_calculation</code> and to the
+renamed public function through <code>facade</code>, despite same-spelled caller globals.
+The declaratively derived <code>Marker&lt;Color&gt;</code> implementation is used in the
+generated module without publishing its private type or implementation.</p>
+<p>Required negative variants copy this directory and make one change each:</p>
+<ul>
+<li>In <code>generated.ash</code>, replace <code>make_value second using helper_second</code> with <code>make_value first using helper_second</code>.
+Reject the duplicate caller-visible global in ordinary downstream checking;
+identify both declarations and relevant macro invocations. The module must
+not be published as a successful result.</li>
+<li>In <code>generated.ash</code>, replace <code>make_value second using helper_second</code> with
+<code>make_value second using helper_first</code>. Ordinary downstream checking rejects
+the duplicate private helper and identifies both invocations and declaration
+origins. In a separate copy, use <code>helper</code> as the second supplied helper and
+require a diagnostic identifying the invocation and handwritten declaration.</li>
+<li>In <code>private_types.ash</code>, give both invocations the type <code>HiddenFirst</code> and
+distinct constructors. Ordinary downstream checking rejects the duplicate
+private type and identifies both invocations and declaration origins. In a
+separate copy, keep types distinct but use <code>HiddenFirst</code> for both constructors;
+ordinary checking rejects the duplicate constructor with both origins.</li>
+<li>In <code>main.ash</code>, replace its import with <code>import forms (private_calculation)</code>
+and replace <code>main</code>'s body with <code>private_calculation(())</code>. Reject the import of
+the macro owner's private helper; the macro's definition context does not
+make that helper visible to the caller.</li>
+<li>In <code>generated.ash</code>, change <code>helper () = 0</code> to <code>helper () = true</code>. The
+generated <code>first</code> and <code>second</code> must still return 42; the unrelated caller
+helper's result has no effect on them. Its signature must also be changed to
+<code>Unit -&gt; Bool</code> so the handwritten declaration remains well typed.</li>
+</ul>
+<p>The positive graph and the last variant must be exercised through the public
+driver. The full I16 gate also requires the supported build/image path, host
+teardown, and independent Core validation; those are not claimed here.
+<code>control.ash</code> and <code>control_generated.ash</code> contain the handwritten equivalent;
+the in-progress expression-slice compiler returned <code>252 : Int</code> for that graph.</p>
+<p><code>nominal_generated.ash</code> uses an imported macro to generate a transparent public
+generic type and constructors. <code>nominal_main.ash</code> imports the generated type and
+constructors and must return 42. <code>control_nominal_main.ash</code> and
+<code>control_nominal_generated.ash</code> are the handwritten graph. This tests a public
+caller-selected type and constructor across a module boundary.</p>
+<p><code>private_types.ash</code> invokes the same macro twice with distinct caller-selected
+private type and constructor names, while the caller also has a <code>Hidden</code> type
+and constructor. Its two functions must return 42 each, giving 84.
+<code>control_private_types.ash</code> is the handwritten graph with distinct private
+names. Repeated names are errors under ordinary module rules, as the negative
+variants above check.</p>
+<p><code>literal_public_forms.ash</code> writes a public function, type and constructor
+directly in the template. <code>literal_public_generated.ash</code> uses those names in
+the invoking module; <code>literal_public_main.ash</code> imports and uses them and must
+return 84. The <code>control_literal_public_...</code> files give the handwritten output.
+The separate <code>literal_public_duplicate.ash</code> invokes the macro twice and must
+fail ordinary duplicate-name checking. In a fresh copy of the positive graph,
+adding a handwritten <code>answer</code> definition in <code>literal_public_generated.ash</code>
+must likewise reject its collision with the generated public function.</p></article><aside class="article-aside"><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

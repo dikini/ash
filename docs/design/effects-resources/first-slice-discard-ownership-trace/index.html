@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>First Slice: Discard Ownership and Completion · Ash</title><meta name="description" content="This working trace refines V4 in the verification audit. It follows the one-shot usage trace: consuming a capability is necessary, but does not by itself establish that its capture can be discarded safely. This trace…"><meta name="robots" content="index, follow"><meta property="og:title" content="First Slice: Discard Ownership and Completion · Ash"><meta property="og:description" content="This working trace refines V4 in the verification audit. It follows the one-shot usage trace: consuming a capability is necessary, but does not by itself establish that its capture can be discarded safely. This trace…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="First Slice: Discard Ownership and Completion · Ash"><meta name="twitter:description" content="This working trace refines V4 in the verification audit. It follows the one-shot usage trace: consuming a capability is necessary, but does not by itself establish that its capture can be discarded safely. This trace…"><meta property="og:url" content="https://dikini.github.io/ash/docs/design/effects-resources/first-slice-discard-ownership-trace/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/effects-resources/first-slice-discard-ownership-trace/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/first-slice-discard-ownership-trace.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"First Slice: Discard Ownership and Completion","headline":"First Slice: Discard Ownership and Completion","description":"This working trace refines V4 in the verification audit. It follows the one-shot usage trace: consuming a capability is necessary, but does not by itself establish that its capture can be discarded safely. This trace…","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/effects-resources/first-slice-discard-ownership-trace/","@id":"https://dikini.github.io/ash/docs/design/effects-resources/first-slice-discard-ownership-trace/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/first-slice-discard-ownership-trace.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="first-slice-discard-ownership-and-completion" data-pagefind-meta="title">First Slice: Discard Ownership and Completion</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/first-slice-discard-ownership-trace.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<p>This working trace refines V4 in the
+<a href="/ash/docs/design/effects-resources/first-slice-verification-audit/#continuations-and-closing-control">verification audit</a>.
+It follows the <a href="/ash/docs/design/effects-resources/first-slice-continuation-use-trace/">one-shot usage trace</a>:
+consuming a capability is necessary, but does not by itself establish that its
+capture can be discarded safely. This trace covers ownership and completion.
+It records cleanup interpreter compatibility and the close effect row as
+separate premises; their internal rules are not developed here. Current Ash
+semantics come from the specification, not these candidate judgments.</p>
+<h2 id="operational-behavior">Operational behavior</h2>
+<p>The <a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/dynamic-semantics.md#effect-handlers-and-completion">discard transition</a>
+finds the matching live clause owner and splits its current clause continuation
+from the capture it owns. After ownership validation and initial preparation
+succeed, it consumes that owner, retains the clause continuation and outer
+control, and schedules owned closing before returning <code>Unit</code> to the clause.
+It does not resume the abandoned expressions or restore captured source
+handlers.</p>
+<p>The owned close contains the selected capture's owners in structural
+innermost-to-outermost order. A live clause inside that capture contributes
+its own capture recursively at that position. A consumed clause contributes no
+further capture. A non-owning association is not authority to close an outer
+owner. An armed cleanup in the owned close may run; a running cleanup or
+unfinished close cannot be abandoned. Outside completion obligations must
+remain reachable. See the <a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/static-semantics.md#effects">static discard rules</a>
+and <a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/static-semantics.md#scoped-cleanup-actions">cleanup rules</a>.</p>
+<p>The current transition is conditional on successful initial preparation. The
+specification also describes internal failure before or during close. This
+trace does not classify those failures as external events or claim that current
+typing already proves the intended narrow no-error guarantee.</p>
+<h2 id="facts-needed-by-a-composition">Facts needed by a composition</h2>
+<p>At a discard point, the type-system account must distinguish:</p>
+<ol>
+<li>The available ordinary capability and the particular capture it owns,
+including how each possible request and handler selection supplies that
+relationship.</li>
+<li>The recursively owned completion obligations and their structural close
+order, including the phase of each relevant cleanup or close.</li>
+<li>Completion obligations outside the owned closure and the surviving control
+needed to reach them. Merely omitting an outside owner from the close list
+does not prove its scheduled completion remains reachable.</li>
+<li>The obligations of any close actions: their compatible interpreter
+contexts, effects and other applicable resource facts. These are separate
+premises here, not consequences of capability consumption.</li>
+</ol>
+<p>The identity and relevant facts of opaque constituents must be available from
+their established judgments or as conditional boundary premises. The new
+composition establishes the relationship between those facts; it does not
+inspect the verified constituents again. A possibility that cannot be proved
+safe remains an obligation or causes rejection at an unconditional use.</p>
+<h2 id="current-checks">Current checks</h2>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Check</th>
+<th>Inputs, result and relevance</th>
+<th>Candidate disposition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L14049">Source discard elaboration</a></td>
+<td>Requires an active matching owner, rejects a private Store-associated root, creates a consumed discard node of type <code>Unit</code>, and defers the close row.</td>
+<td>The full discard rule needs those local premises and result. Structural consumption and a deferred row are not proof of ownership safety.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/control.rs#L5768">Request and control discovery</a></td>
+<td>Uses known control, callable summaries and context to find possible requests, selected handlers and captured continuation relationships. Relevant unknown behavior can prevent a discard proof.</td>
+<td>Constituent judgments must supply the possible requests, control relationships and assumptions; composition must account for every relevant possible selection. The exact sufficient type-level facts are not yet designed.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/control.rs#L7181">Completion selection</a></td>
+<td>Selects matching clause owners; invalid escaped or consumed owners fail. Strict discard rejects an unknown selected event. The stricter actual-capture authentication mode also requires an unambiguous instance, effect and request port.</td>
+<td>Match the selected capability and its capture in the judgment. Do not generalize the authentication mode's extra checks into unconditional source rules.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/control.rs#L7032">Owned close traversal</a></td>
+<td>Follows the capture, recursively accounts for live clause captures, schedules armed cleanup and rejects running cleanup, unfinished closing and retained private work in strict checking.</td>
+<td>State ownership, structural order and completion-phase premises. Frame and graph details describe the current analysis, not required type syntax.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/control.rs#L5689">Outside completion</a></td>
+<td>In strict analysis, reaching an unconsumed clause after an abandonment reports unsafe discard with a completion owner.</td>
+<td>Prove that the new composition preserves outside required completion, including its path through surviving control. The cited check is one traced rejection path, not a claim that every outside-owner path has been audited.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/validate.rs#L13803">Core reconstruction</a></td>
+<td>Under its capture-analysis gate, the current validator reconstructs relationships from assembled Core and reports unsafe or invalid cases.</td>
+<td>A replacement must use the relevant certified judgments and check the composition's new premises. The exact repeated facts and all affected consumers still need mapping; current Core validation remains required.</td>
+</tr>
+</tbody>
+</table>
+<p>The shared graph also serves other resource and control queries. Identifying a
+replacement judgment for discard does not authorize removing the graph or its
+outside consumers.</p>
+<h2 id="candidate-judgments-and-discard-rule">Candidate judgments and discard rule</h2>
+<p>The following names describe obligations a typing rule must establish; they
+are not Ash syntax, a selected representation, or a complete formalization.
+Each judgment has a subject, context and assumptions that an eventual rule
+must make explicit. The current <code>T-Discard</code> rule already states the safety
+conditions at a high level; the task is to refine its premises into facts that
+can be established compositionally.</p>
+<ul>
+<li><code>Owns(k, capture)</code> relates the available capability to its actual capture.</li>
+<li><code>ClosePlan(capture, plan)</code> accounts for the recursively owned obligations
+and their structural close order. It distinguishes a live nested clause from
+an already consumed one, and ownership from non-owning association.</li>
+<li><code>CompletionSafe(plan, outside)</code> establishes that closing the plan does not
+abandon running or unfinished work and that required outside completion
+remains reachable through the surviving control.</li>
+<li><code>Interpretable(plan, context)</code> and <code>CloseRow(plan, context, epsilon)</code> state
+the separately required action-interpreter and residual-effect facts.</li>
+</ul>
+<p>Given those facts and the ordinary typing premises, a candidate discard rule
+would consume <code>k</code>'s availability, establish its consumed state and return
+<code>Unit ! epsilon</code>, with the close plan scheduled before the remaining clause
+continues. The close's owned obligations are scheduled, not all established as
+already completed by the typing step. The rule must preserve the stated
+outside facts and make any assumptions visible in its conclusion. On
+successful runtime close, the owned obligations complete as specified. The
+<a href="/ash/docs/design/effects-resources/first-slice-continuation-use-trace/#candidate-usage-judgments">usage rule</a>
+establishes only the capability-state part of this result.</p>
+<p>The candidate names do not themselves solve the problem. The design still
+needs rules that derive the ownership and completion facts from certified
+constituents, cover all possible relevant selections, and give the checker a
+workable way to establish or reject each premise. The operational and typing
+rules must be connected by the separately established system-level argument;
+tests alone do not establish that connection.</p>
+<h2 id="cases-the-rules-must-distinguish">Cases the rules must distinguish</h2>
+<ul>
+<li>A nested live clause inside the capture contributes its owned capture;
+the same nested clause after consumption does not contribute it again.</li>
+<li>An armed cleanup in the owned capture may be scheduled, while an already
+running cleanup or unfinished close must not be abandoned. A running cleanup
+outside the selected capture does not by itself prevent an action-local
+discard if its completion remains reachable.</li>
+<li>An owner can be outside the close plan yet still be endangered if its
+scheduled completion lies in abandoned control. The existing
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/effect_diagnostics.rs#L210">outer-clause case</a> rejects such
+a discard; <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/effect_diagnostics.rs#L163">owned nested-clause cases</a>
+include accepted closes.</li>
+<li>An unknown relevant higher-order request can leave discard safety unproved;
+this uncertainty alone does not reject resource-free resume-only code. See
+the <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/effect_diagnostics.rs#L233">unknown-call cases</a>.</li>
+<li>An armed and a running cleanup have different outcomes in the existing
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/cleanup_typing.rs#L95">cleanup cases</a>. Interpreter
+compatibility and row agreement still need independent checks even for an
+owned, armed cleanup.</li>
+</ul>
+<p>These tests were inspected, not run for this document. They illustrate the
+requirements and do not prove completeness. The next audit must trace how the
+required ownership and outside-completion facts are established from each
+kind of request and opaque boundary before deciding which checks to replace.</p></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#operational-behavior">Operational behavior</a><a href="#facts-needed-by-a-composition">Facts needed by a composition</a><a href="#current-checks">Current checks</a><a href="#candidate-judgments-and-discard-rule">Candidate judgments and discard rule</a><a href="#cases-the-rules-must-distinguish">Cases the rules must distinguish</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

@@ -93,10 +93,10 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles/ash-tokens.css">
 <link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/study-chrome.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script>
-<title>Supplying an order's dependencies · Ash</title><meta name="description" content="An order calculation needs prices and a discount policy. Those dependencies can be function arguments, as the earlier tree lookup accepted a comparator. Effects offer another arrangement: the calculation requests the…"><meta name="robots" content="index, follow"><meta property="og:title" content="Supplying an order's dependencies · Ash"><meta property="og:description" content="An order calculation needs prices and a discount policy. Those dependencies can be function arguments, as the earlier tree lookup accepted a comparator. Effects offer another arrangement: the calculation requests the…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Supplying an order's dependencies · Ash"><meta name="twitter:description" content="An order calculation needs prices and a discount policy. Those dependencies can be function arguments, as the earlier tree lookup accepted a comparator. Effects offer another arrangement: the calculation requests the…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/cases-supplying-order-prices.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/cases-supplying-order-prices.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Supplying an order's dependencies","headline":"Supplying an order's dependencies","description":"An order calculation needs prices and a discount policy. Those dependencies can be function arguments, as the earlier tree lookup accepted a comparator. Effects offer another arrangement: the calculation requests the…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/cases-supplying-order-prices.html","@id":"https://dikini.github.io/ash/study/latest/cases-supplying-order-prices.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/content/cases/supplying-order-prices/README.md","version":"c7884d38a8f839fe155eb2a89da5121543808117"}</script></head>
+<title>Supplying an order's dependencies · Ash</title><meta name="description" content="A book costs 20 and a pen costs 3. A promotion reduces their total to 21. An order for the same items might also fail if the pen is unavailable. Which part of the calculation stays the same when pricing, stock, or…"><meta name="robots" content="index, follow"><meta property="og:title" content="Supplying an order's dependencies · Ash"><meta property="og:description" content="A book costs 20 and a pen costs 3. A promotion reduces their total to 21. An order for the same items might also fail if the pen is unavailable. Which part of the calculation stays the same when pricing, stock, or…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Supplying an order's dependencies · Ash"><meta name="twitter:description" content="A book costs 20 and a pen costs 3. A promotion reduces their total to 21. An order for the same items might also fail if the pen is unavailable. Which part of the calculation stays the same when pricing, stock, or…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/cases-supplying-order-prices.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/cases-supplying-order-prices.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Supplying an order's dependencies","headline":"Supplying an order's dependencies","description":"A book costs 20 and a pen costs 3. A promotion reduces their total to 21. An order for the same items might also fail if the pen is unavailable. Which part of the calculation stays the same when pricing, stock, or…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/cases-supplying-order-prices.html","@id":"https://dikini.github.io/ash/study/latest/cases-supplying-order-prices.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/cases/supplying-order-prices/README.md","version":"54455c88bc20e647604b4408a359a64e2105da11"}</script></head>
 
 <body class="nav-sidebar floating quarto-light">
-<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · ffi-base · Ash <a href="https://github.com/dikini/ash-lang/tree/354c76b391fe4af665cf6a03479a9874a57cb3e3">354c76b</a> · Docs <a href="https://github.com/dikini/ash-doc/tree/c7884d38a8f839fe155eb2a89da5121543808117">c7884d3</a>. Not a published book edition.</aside>
+<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · Ash <a href="https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814">ash-eff-base</a> · ash-doc <a href="https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11">54455c8</a></aside>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -313,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a value</span></a>
+  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a native reply</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -328,12 +328,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing a handler</span></a>
+  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selecting an exact native requirement</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Resuming a calculation</span></a>
+  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuing a calculation once</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -343,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Counting with a cell</span></a>
+  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Threading a scoped counter</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -353,22 +353,22 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running cleanup</span></a>
+  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Settling completion explicitly</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transforming publications</span></a>
+  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Composing transformations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Acquiring a buffer</span></a>
+  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Building and reading managed Bytes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combining effects and scopes</span></a>
+  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Scoring with scoped state</span></a>
   </div>
 </li>
       </ul>
@@ -479,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a hook pipeline</span></a>
+  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a request pipeline</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -504,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redact before publication</span></a>
+  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redacting before publication</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -519,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-trip a tagged frame</span></a>
+  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-tripping a tagged frame</span></a>
   </div>
 </li>
       </ul>
@@ -554,26 +554,20 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>An order calculation needs prices and a discount policy. Those dependencies can be function arguments, as the earlier tree lookup accepted a comparator. Effects offer another arrangement: the calculation requests the behavior, and the enclosing handler supplies it. Calls between the request and handler carry <code>Pricing</code> in their effect rows without carrying the individual functions.</p>
-<p>This example follows <a href="./effects-requesting-a-value.html">requesting a value</a>. <code>order_total</code> prices a book and a pen, then asks for a discount on their combined price. <code>Unavailable</code> is an ordinary answer, so the calculation decides how to respond to it. The three handlers supply a regular price, a promotion for this particular bundle, and an unavailable pen.</p>
-<p>From the Cases directory, enter <code>supplying-order-prices/src</code>. Read the program and predict the three quotes before running <code>ash main.ash</code>.</p>
+<p>A book costs 20 and a pen costs 3. A promotion reduces their total to 21. An order for the same items might also fail if the pen is unavailable. Which part of the calculation stays the same when pricing, stock, or discounts change?</p>
+<p>The order supplies two products. The caller also supplies a lookup function from <code>Product</code> to <code>Quote</code> and a discount from <code>Int</code> to <code>Int</code>. The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#functions-and-application">ordinary function arguments</a> make each dependency visible. <code>order_total</code> determines the sequence. It looks up the products, adds two available prices, then discounts their sum. The caller chooses how each step obtains its result.</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>type Product = Book
     | Pen
 
 type Quote = Priced(Int)
     | Unavailable
 
-effect Pricing {
-    price : Product -&gt; Quote
-    discount : Int -&gt; Int
-}
-
-order_total : (Product, Product) -&gt; Quote ! {Pricing}
-order_total (first, second) = match perform Pricing.price first {
+order_total : ((Product, Product), Product -&gt; Quote, Int -&gt; Int) -&gt; Quote
+order_total ((first, second), price, discount) = match price first {
     Unavailable =&gt; Unavailable
-    Priced(left) =&gt; match perform Pricing.price second {
+    Priced(left) =&gt; match price second {
         Unavailable =&gt; Unavailable
-        Priced(right) =&gt; Priced(perform Pricing.discount (left + right))
+        Priced(right) =&gt; Priced(discount (left + right))
     }
 }
 
@@ -581,38 +575,29 @@ regular_price : Product -&gt; Quote
 regular_price Book = Priced(20)
 regular_price Pen = Priced(3)
 
-regular : Unit -&gt; Quote
-regular () = handle (order_total (Book, Pen)) with Pricing {
-    price product =&gt; resume (regular_price product)
-    discount total =&gt; resume total
+promotion : Int -&gt; Int
+promotion total = match total == 23 {
+    true =&gt; 21
+    false =&gt; total
 }
 
-promotion : Unit -&gt; Quote
-promotion () = handle (order_total (Book, Pen)) with Pricing {
-    price product =&gt; resume (regular_price product)
-    discount total =&gt; resume (match total == 23 {
-        true =&gt; 21
-        false =&gt; total
-    })
-}
+limited_stock : Product -&gt; Quote
+limited_stock Book = Priced(20)
+limited_stock Pen = Unavailable
 
-unavailable : Unit -&gt; Quote
-unavailable () = handle (order_total (Book, Pen)) with Pricing {
-    price product =&gt; resume (match product {
-        Book =&gt; Priced(20)
-        Pen =&gt; Unavailable
-    })
-    discount total =&gt; resume total
-}
+unchanged : Int -&gt; Int
+unchanged total = total
 
 main : Unit -&gt; (Quote, Quote, Quote)
-main () = (regular (), promotion (), unavailable ())</code></pre>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash main.ash
+main () = {
+    let order = (Book, Pen)
+    (order_total (order, regular_price, unchanged),
+        order_total (order, regular_price, promotion),
+        order_total (order, limited_stock, promotion))
+}</code></pre>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash supplying-order-prices/src/main.ash
 (Priced(23), Priced(21), Unavailable) : (Quote, Quote, Quote)</code></pre>
-<p>The same <code>order_total</code> produces <code>Priced(23)</code>, <code>Priced(21)</code>, and <code>Unavailable</code>. The promotion maps this bundle’s total of 23 to 21; other totals stay unchanged. The unavailable response follows the calculation’s ordinary match branch. It does not abandon a continuation or manufacture a compiler error.</p>
-<p>Each handler supplies both operations and resumes with the requested answer. Its enclosing function has an empty effect row because it handles <code>Pricing</code>. This is dependency injection through a scoped handler: the calculation states what it needs, and the surrounding program selects the behavior. Fixed responses also make the calculation reproducible without an external service.</p>
-<p>As an exercise, change only the promotion handler to supply a different pen price. Predict whether its bundle discount still applies. For a later extension, add a third product and decide explicitly how an unavailable item affects the order. A general checkout system is unnecessary for this comparison.</p>
-<p>Continue with <a href="./cases-running-a-scripted-session.html">a scripted session</a>, where the supplied behavior changes across successive requests.</p>
+<p>The first two calls share the price table. The third uses the same promotion as the second, but an unavailable pen keeps the calculation out of the branch that calls it. Add a promotion that applies only when the two items’ regular total is at least 25. Predict all three results before running that version.</p>
 
 
 

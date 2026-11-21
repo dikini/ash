@@ -4,7 +4,7 @@
 
 Page: https://dikini.github.io/ash/  
 Authority: website-guidance  
-Source revision: 5e5cb9b6c145a1b8ee66299e63e150628e7832fb
+Source revision: eb268c057262ababb7ef3df54cedee461a2e687d
 
 The Ash programming language
 
@@ -36,7 +36,7 @@ The command-line tool is currently built from source.
 
 
 
-## A request, and its handler
+## A continuation used once
 
 
 
@@ -45,16 +45,19 @@ effects.ash
 
 
 ```ash
-effect Ask {
-    answer : Unit -> Int
+linear type Base = Base(Int)
+
+prepare : Base -> linear (Int -> Int)
+prepare base = fn(extra) {
+    match base {
+        Base(value) => value + extra
+    }
 }
 
-calculate : Unit -> Int ! {Ask}
-calculate () = (perform Ask.answer ()) + 2
-
 main : Unit -> Int
-main () = handle (calculate ()) with Ask {
-    answer () => resume 40
+main () = {
+    let next = prepare(Base(40))
+    next(2)
 }
 ```
 
@@ -70,9 +73,9 @@ main () = handle (calculate ()) with Ask {
 
 
 
-`calculate` requests a value. The handler supplies `40`, and the calculation adds `2`.
+`prepare` returns a function holding `40`. The caller uses it once, supplying `2`.
 
-[Walk through this program](/ash/learn/tour/#effects-and-handlers)
+[Walk through this program](/ash/learn/tour/#continuations)
 
 
 
@@ -104,9 +107,9 @@ Nominal data types define the possible cases. Generics and interfaces carry the 
 
 
 
-Effects and handlers
+Effects and continuations
 
-Effect rows describe what a computation can request. Lexical handlers decide how those requests are answered.
+Effect rows declare native requirements. Ordinary functions express how a calculation continues and whether it can run again.
 
 
 
@@ -140,7 +143,7 @@ Twenty minutes, a course of study, or the final word — choose your depth.
 
 
 
-[### Take the short tour Three complete programs covering functions, data, and effects. Assumes some programming experience. Read the tour](/ash/learn/tour/)[### Study Ash Work through connected lessons and worked cases, beginning with values and functions. Open the study guide](/ash/study/)[### Read the specification Look up syntax, type checking, and semantics in the language reference. Open the reference](/ash/spec/)
+[### Take the short tour Three complete programs covering functions, data, and continuations. Assumes some programming experience. Read the tour](/ash/learn/tour/)[### Study Ash Work through connected lessons and worked cases, beginning with values and functions. Open the study guide](/ash/study/)[### Read the specification Look up syntax, type checking, and semantics in the language reference. Open the reference](/ash/spec/)
 
 
 

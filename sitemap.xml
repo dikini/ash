@@ -5,8 +5,8 @@
   <url><loc>https://dikini.github.io/ash/diaries/</loc></url>
   <url><loc>https://dikini.github.io/ash/diaries/exploring-verification/</loc><lastmod>2026-10-23</lastmod></url>
   <url><loc>https://dikini.github.io/ash/diaries/working-on-ffi/</loc><lastmod>2026-10-29</lastmod></url>
-  <url><loc>https://dikini.github.io/ash/discover/</loc><lastmod>2026-10-18</lastmod></url>
-  <url><loc>https://dikini.github.io/ash/docs/</loc><lastmod>2026-10-19</lastmod></url>
+  <url><loc>https://dikini.github.io/ash/discover/</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://dikini.github.io/ash/docs/</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://dikini.github.io/ash/docs/decisions/</loc></url>
   <url><loc>https://dikini.github.io/ash/docs/decisions/ad-0001-implementation-environment/</loc></url>
   <url><loc>https://dikini.github.io/ash/docs/decisions/ad-0002-documentation-system/</loc></url>
@@ -83,6 +83,12 @@
   <url><loc>https://dikini.github.io/ash/docs/design/dn-0056-scoped-continuation-retention-and-library-scheduling/</loc></url>
   <url><loc>https://dikini.github.io/ash/docs/design/dn-0057-checked-ffi-module-boundaries/</loc></url>
   <url><loc>https://dikini.github.io/ash/docs/design/dn-0058-pinned-worker-host-and-channel/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/dn-0059-compositional-contracts-and-evidence/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/dn-0060-typed-data-and-control-roadmap/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/dn-0061-effects-and-resources-first-slice/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/dn-0062-hygienic-surface-macros/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/dn-0063-resources-through-typed-capabilities-and-handlers/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/dn-0064-logical-account-of-ash-effects/</loc></url>
   <url><loc>https://dikini.github.io/ash/docs/design/effect-ash/capture-discard-evidence/</loc></url>
   <url><loc>https://dikini.github.io/ash/docs/design/effect-ash/local-newtype-evidence/</loc></url>
   <url><loc>https://dikini.github.io/ash/docs/design/effect-ash/milestone-closure-evidence/</loc></url>
@@ -93,6 +99,60 @@
   <url><loc>https://dikini.github.io/ash/docs/design/effect-ash/resume-required-effect-kernel-evidence/</loc></url>
   <url><loc>https://dikini.github.io/ash/docs/design/effect-ash/scoped-evidence-evidence/</loc></url>
   <url><loc>https://dikini.github.io/ash/docs/design/effect-ash/synchronous-hooks-evidence/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-logic/boundary-transfer-contracts/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-logic/certificate-and-simulation/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-logic/common-typing-judgments/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-logic/completed-product-traces/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-logic/component-contract-composition/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-logic/context-support-and-close/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-logic/correspondence/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-logic/credibility-assessment/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-logic/design-and-implementation-report/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-logic/evidence-construction/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-logic/explicit-linear-token-evaluation/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-logic/generic-capture-and-coroutines/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-logic/generic-replay-lifecycle/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-logic/generic-support-composition/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-logic/generic-witness-calculus/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-logic/guarded-use-derivation/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-logic/interface-witness-examples/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-logic/legacy-resource-removal-catalogue/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-logic/lifecycle-witness-obligations/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-logic/machine-invariant-bridges/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-logic/multiplicity-and-witnesses/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-logic/multishot-structural-witnesses/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-logic/operational-evidence-bridges/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-logic/ordinary-continuation-control/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-logic/qualified-capture-and-fresh-authority/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-logic/redesign-catalogue-and-proof-plan/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-logic/replay-support-and-interpreters/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-logic/single-cleanup-preservation/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-logic/target-and-rules/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-resources/effect-interface-elaboration-proposal/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-resources/first-slice-behavior-coverage-rules/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-resources/first-slice-capture-composition-trace/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-resources/first-slice-catalogue-and-map/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-resources/first-slice-cleanup-trace/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-resources/first-slice-close-derivation-rules/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-resources/first-slice-close-rules/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-resources/first-slice-continuation-use-trace/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-resources/first-slice-dependency-cover-rules/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-resources/first-slice-discard-ownership-trace/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-resources/first-slice-effect-completion-rules/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-resources/first-slice-effect-handler-trace/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-resources/first-slice-facts-and-obligations/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-resources/first-slice-failure-judgments/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-resources/first-slice-judgment-requirements/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-resources/first-slice-matching-coverage/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-resources/first-slice-nearest-boundary-judgments/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-resources/first-slice-normal-return-judgments/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-resources/first-slice-request-capture-judgments/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-resources/first-slice-request-sequencing-judgments/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-resources/first-slice-resource-rules/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-resources/first-slice-resource-trace/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-resources/first-slice-rule-resolution/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-resources/first-slice-sequencing-cases/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/effects-resources/first-slice-verification-audit/</loc></url>
   <url><loc>https://dikini.github.io/ash/docs/design/ffi-ash/closure/</loc></url>
   <url><loc>https://dikini.github.io/ash/docs/design/foreign-authoring/checked-ffi-evidence-map/</loc></url>
   <url><loc>https://dikini.github.io/ash/docs/design/foreign-authoring/dn-0036-readiness/</loc></url>
@@ -132,6 +192,23 @@
   <url><loc>https://dikini.github.io/ash/docs/design/lib-ash/kinds-evidence/</loc></url>
   <url><loc>https://dikini.github.io/ash/docs/design/lib-ash/method-parameters-evidence/</loc></url>
   <url><loc>https://dikini.github.io/ash/docs/design/lib-ash/relational-interfaces-evidence/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/macros/declaration-grammar/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/macros/declaration-slice/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/macros/derive-syntax/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/macros/first-slice/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/macros/fixtures/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/macros/fixtures/captures/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/macros/fixtures/declarations/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/macros/fixtures/derives/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/macros/fixtures/diagnostics/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/macros/fixtures/escapes/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/macros/fixtures/generators/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/macros/fixtures/header_compat/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/macros/fixtures/hygiene/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/macros/fixtures/indexed/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/macros/fixtures/migration/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/macros/fixtures/nested/</loc></url>
+  <url><loc>https://dikini.github.io/ash/docs/design/macros/fixtures/procedural_declaration/</loc></url>
   <url><loc>https://dikini.github.io/ash/docs/design/migration-repair-evidence/</loc></url>
   <url><loc>https://dikini.github.io/ash/docs/design/mini-ash/closure/</loc></url>
   <url><loc>https://dikini.github.io/ash/docs/design/mini-ash/data-and-patterns/evidence/</loc></url>
@@ -195,10 +272,10 @@
   <url><loc>https://dikini.github.io/ash/docs/design/retained-control/one-way-completion-proof-assignment/</loc></url>
   <url><loc>https://dikini.github.io/ash/docs/design/retained-control/worker-channel-correspondence/</loc></url>
   <url><loc>https://dikini.github.io/ash/docs/design/template/</loc></url>
-  <url><loc>https://dikini.github.io/ash/docs/install/</loc><lastmod>2026-10-18</lastmod></url>
+  <url><loc>https://dikini.github.io/ash/docs/install/</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://dikini.github.io/ash/docs/tools/</loc></url>
   <url><loc>https://dikini.github.io/ash/docs/tools/ash/</loc></url>
-  <url><loc>https://dikini.github.io/ash/learn/</loc><lastmod>2026-10-18</lastmod></url>
+  <url><loc>https://dikini.github.io/ash/learn/</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://dikini.github.io/ash/learn/tour/</loc></url>
   <url><loc>https://dikini.github.io/ash/spec/</loc></url>
   <url><loc>https://dikini.github.io/ash/spec/dynamic-semantics/</loc></url>
@@ -206,8 +283,9 @@
   <url><loc>https://dikini.github.io/ash/spec/lexical-structure/</loc></url>
   <url><loc>https://dikini.github.io/ash/spec/name-resolution/</loc></url>
   <url><loc>https://dikini.github.io/ash/spec/static-semantics/</loc></url>
+  <url><loc>https://dikini.github.io/ash/spec/syntax-expansion/</loc></url>
   <url><loc>https://dikini.github.io/ash/spec/syntax/</loc></url>
-  <url><loc>https://dikini.github.io/ash/status/</loc><lastmod>2026-10-18</lastmod></url>
+  <url><loc>https://dikini.github.io/ash/status/</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://dikini.github.io/ash/study/</loc></url>
   <url><loc>https://dikini.github.io/ash/study/latest/</loc></url>
   <url><loc>https://dikini.github.io/ash/study/latest/cases-abstracting-key-order.html</loc></url>

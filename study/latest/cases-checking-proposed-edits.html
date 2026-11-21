@@ -93,10 +93,10 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles/ash-tokens.css">
 <link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/study-chrome.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script>
-<title>Check proposed edits · Ash</title><meta name="description" content="A worker can propose a plausible result without having permission to make its changes. A controller needs more than a finished list: it needs the proposed edits, the original list it trusts, and the positions the…"><meta name="robots" content="index, follow"><meta property="og:title" content="Check proposed edits · Ash"><meta property="og:description" content="A worker can propose a plausible result without having permission to make its changes. A controller needs more than a finished list: it needs the proposed edits, the original list it trusts, and the positions the…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Check proposed edits · Ash"><meta name="twitter:description" content="A worker can propose a plausible result without having permission to make its changes. A controller needs more than a finished list: it needs the proposed edits, the original list it trusts, and the positions the…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/cases-checking-proposed-edits.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/cases-checking-proposed-edits.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Check proposed edits","headline":"Check proposed edits","description":"A worker can propose a plausible result without having permission to make its changes. A controller needs more than a finished list: it needs the proposed edits, the original list it trusts, and the positions the…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/cases-checking-proposed-edits.html","@id":"https://dikini.github.io/ash/study/latest/cases-checking-proposed-edits.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/content/cases/checking-proposed-edits/README.md","version":"c7884d38a8f839fe155eb2a89da5121543808117"}</script></head>
+<title>Check proposed edits · Ash</title><meta name="description" content="A worker can propose a plausible result without having permission to make its changes. A controller needs more than a finished list: it needs the proposed edits, the original list it trusts, and the positions the…"><meta name="robots" content="index, follow"><meta property="og:title" content="Check proposed edits · Ash"><meta property="og:description" content="A worker can propose a plausible result without having permission to make its changes. A controller needs more than a finished list: it needs the proposed edits, the original list it trusts, and the positions the…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Check proposed edits · Ash"><meta name="twitter:description" content="A worker can propose a plausible result without having permission to make its changes. A controller needs more than a finished list: it needs the proposed edits, the original list it trusts, and the positions the…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/cases-checking-proposed-edits.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/cases-checking-proposed-edits.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Check proposed edits","headline":"Check proposed edits","description":"A worker can propose a plausible result without having permission to make its changes. A controller needs more than a finished list: it needs the proposed edits, the original list it trusts, and the positions the…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/cases-checking-proposed-edits.html","@id":"https://dikini.github.io/ash/study/latest/cases-checking-proposed-edits.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/cases/checking-proposed-edits/README.md","version":"54455c88bc20e647604b4408a359a64e2105da11"}</script></head>
 
 <body class="nav-sidebar floating quarto-light">
-<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · ffi-base · Ash <a href="https://github.com/dikini/ash-lang/tree/354c76b391fe4af665cf6a03479a9874a57cb3e3">354c76b</a> · Docs <a href="https://github.com/dikini/ash-doc/tree/c7884d38a8f839fe155eb2a89da5121543808117">c7884d3</a>. Not a published book edition.</aside>
+<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · Ash <a href="https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814">ash-eff-base</a> · ash-doc <a href="https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11">54455c8</a></aside>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -313,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a value</span></a>
+  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a native reply</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -328,12 +328,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing a handler</span></a>
+  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selecting an exact native requirement</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Resuming a calculation</span></a>
+  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuing a calculation once</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -343,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Counting with a cell</span></a>
+  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Threading a scoped counter</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -353,22 +353,22 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running cleanup</span></a>
+  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Settling completion explicitly</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transforming publications</span></a>
+  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Composing transformations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Acquiring a buffer</span></a>
+  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Building and reading managed Bytes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combining effects and scopes</span></a>
+  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Scoring with scoped state</span></a>
   </div>
 </li>
       </ul>
@@ -479,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a hook pipeline</span></a>
+  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a request pipeline</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -504,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redact before publication</span></a>
+  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redacting before publication</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -519,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-trip a tagged frame</span></a>
+  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-tripping a tagged frame</span></a>
   </div>
 </li>
       </ul>
@@ -535,7 +535,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#reconstruct-the-answer-independently" id="toc-reconstruct-the-answer-independently" class="nav-link" data-scroll-target="#reconstruct-the-answer-independently">Reconstruct the answer independently</a></li>
   <li><a href="#observe-three-ways-to-finish-review" id="toc-observe-three-ways-to-finish-review" class="nav-link" data-scroll-target="#observe-three-ways-to-finish-review">Observe three ways to finish review</a></li>
   <li><a href="#distinguish-policy-boundaries-from-candidate-agreement" id="toc-distinguish-policy-boundaries-from-candidate-agreement" class="nav-link" data-scroll-target="#distinguish-policy-boundaries-from-candidate-agreement">Distinguish policy boundaries from candidate agreement</a></li>
-  <li><a href="#consume-a-continuation-exactly-once" id="toc-consume-a-continuation-exactly-once" class="nav-link" data-scroll-target="#consume-a-continuation-exactly-once">Consume a continuation exactly once</a></li>
+  <li><a href="#settle-a-one-use-continuation" id="toc-settle-a-one-use-continuation" class="nav-link" data-scroll-target="#settle-a-one-use-continuation">Settle a one-use continuation</a></li>
   <li><a href="#practice-preserve-both-kinds-of-correctness" id="toc-practice-preserve-both-kinds-of-correctness" class="nav-link" data-scroll-target="#practice-preserve-both-kinds-of-correctness">Practice: preserve both kinds of correctness</a></li>
   </ul>
 </nav>
@@ -567,7 +567,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>A worker can propose a plausible result without having permission to make its changes. A controller needs more than a finished list: it needs the proposed edits, the original list it trusts, and the positions the worker may change. It can then reconstruct the expected result before allowing the worker to complete.</p>
-<p>The <a href="./cases-running-a-scripted-session.html">scripted session</a> separated a calculation from the commands supplied by its handler. Here one immutable proposal contains an entire edit batch and its candidate artifact. Continue from <a href="./effects-resuming-a-calculation.html">resumption</a> and <a href="./effects-stopping-a-calculation.html">early stopping</a>: resuming a worker safely and approving its data are separate responsibilities.</p>
+<p>The <a href="./cases-running-a-scripted-session.html">scripted session</a> separated a calculation from the supplied commands. Here one immutable proposal contains an entire edit batch and its candidate artifact. Continue from <a href="./effects-resuming-a-calculation.html">resumption</a> and <a href="./effects-stopping-a-calculation.html">early stopping</a>. Here an ordinary decision supplies an answer to a continuation. Cancelling the review returns directly, leaving the pending edit undelivered.</p>
 <section id="keep-the-original-outside-the-proposal" class="level2">
 <h2 class="anchored" data-anchor-id="keep-the-original-outside-the-proposal">Keep the original outside the proposal</h2>
 <p>Use a finite list of integers as the artifact. Positions start at zero. The controller owns original <code>[10,20,30]</code> and allowed positions <code>[1,2]</code>. A worker proposes <code>1 := 25</code>, then <code>2 := 35</code>, together with candidate <code>[10,25,35]</code>. Square brackets and <code>:=</code> here are non-executable notation; the Ash data below uses constructors.</p>
@@ -604,14 +604,6 @@ pub type Result = Completed(Artifact)
     | Rejected(RejectReason)
     | Cancelled
 
-pub effect Review {
-    propose : Proposal -&gt; Decision
-}
-
-pub effect AfterReview {
-    reached : Unit -&gt; Unit
-}
-
 rebuild : (Artifact, Artifact) -&gt; Artifact
 rebuild (End, suffix) = suffix
 rebuild (Item(value, prefix), suffix) = rebuild (prefix, Item(value, suffix))
@@ -642,20 +634,11 @@ make_proposal (original, edits) = Proposal (
     edits, worker_candidate (original, edits)
 )
 
-pub worker : Proposal -&gt; Result ! {Review, AfterReview}
-worker proposal = {
-    let decision = perform Review.propose proposal
-    let ignored = perform AfterReview.reached ()
-    match decision {
-        Allow =&gt; {
-            let Proposal(ignored_edits, candidate) = proposal
-            Completed candidate
-        }
-        Reject(reason) =&gt; Rejected reason
-    }
-}</code></pre>
-<p>The worker’s post-request suffix begins with <code>AfterReview.reached</code>. This small observation request records whether execution continued after review; it is not an authorization operation. The following match interprets the supplied decision. Notice that an ordinary rejection still runs that suffix before returning its reason.</p>
-<p>The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#effects">effect contract</a> checks the proposal and answer types. <code>Review.propose</code> does not itself know the original or the allowed positions. Likewise, <code>worker_candidate</code> can calculate a forbidden edit. These functions construct and communicate data; the controller must judge that data.</p>
+pub finish_review : (Proposal, Decision) -&gt; (Result, Bool)
+finish_review (Proposal(edits, candidate), Allow) = (Completed(candidate), true)
+finish_review (proposal, Reject(reason)) = (Rejected(reason), true)</code></pre>
+<p><code>finish_review</code> is the worker’s suffix. It takes both the proposal and a decision. Its result flag is <code>true</code> when that suffix actually runs. The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#functions-and-application">function-application rules</a> check the proposal and decision types.</p>
+<p>Likewise, <code>worker_candidate</code> can calculate a forbidden edit. These functions construct and communicate data; the controller must judge that data.</p>
 </section>
 <section id="reconstruct-the-answer-independently" class="level2">
 <h2 class="anchored" data-anchor-id="reconstruct-the-answer-independently">Reconstruct the answer independently</h2>
@@ -742,22 +725,14 @@ validate (Edits.Proposal(edits, candidate)) = match inspect_edits edits {
 }
 
 pub run_proposal : (Script, Edits.Proposal) -&gt; (Edits.Result, Bool)
-run_proposal (script, proposal) = handle {
-    let result = handle (Edits.worker proposal) with Edits.Review {
-        propose offered =&gt; match script {
-            Check =&gt; resume (validate offered)
-            Refuse =&gt; resume (Edits.Reject Edits.ScriptedRejection)
-            Cancel =&gt; {
-                let ignored = discard
-                Edits.Cancelled
-            }
-        }
+run_proposal (script, proposal) = {
+    let continue : Edits.Decision -&gt; (Edits.Result, Bool) = fn(decision) {
+        Edits.finish_review (proposal, decision)
     }
-    (result, false)
-} with Edits.AfterReview {
-    reached ignored =&gt; {
-        let (result, ignored_later) = resume ()
-        (result, true)
+    match script {
+        Check =&gt; continue (validate proposal)
+        Refuse =&gt; continue (Edits.Reject Edits.ScriptedRejection)
+        Cancel =&gt; (Edits.Cancelled, false)
     }
 }
 
@@ -766,8 +741,7 @@ run script = run_proposal (
     script, Edits.make_proposal (original (), Edits.valid_batch ())
 )</code></pre>
 <p><code>position_exists</code> increases an index while consuming a finite list. <code>permitted</code> compares the requested position with each allowed integer. Neither needs an integer ordering operator: equality and finite structural recursion supply the bounds checks. A target that never equals an enumerated index is missing.</p>
-<p>The <code>Check</code> clause validates the actual <code>offered</code> proposal before supplying its decision through <code>resume</code>. The <code>Refuse</code> script supplies an ordinary rejected decision. The <code>Cancel</code> script instead consumes its owned continuation with <code>discard</code> and then constructs <code>Cancelled</code>. The right to resume or discard stays in this local operation clause; a helper computes the ordinary decision. The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#effect-handlers-and-completion">completion rules</a> explain why resumption restores the waiting worker and discard abandons its suffix.</p>
-<p>The outer <code>AfterReview</code> handler resumes the marker request and returns <code>true</code> as the pair’s second field. Without a marker request, that field stays <code>false</code>. This observes execution after the review request without mutable state. It adds no permission check and does not change which proposal gets validated.</p>
+<p><code>Check</code> validates the proposal and calls the continuation with the decision. <code>Refuse</code> also calls it, supplying <code>Reject(ScriptedRejection)</code>. <code>Cancel</code> returns <code>Cancelled</code> and <code>false</code> directly. The flag is true only in the shared suffix, which both ordinary decisions reach. It says nothing about whether the decision was justified.</p>
 <p>For an artifact of length <code>n</code>, <code>m</code> edits, and <code>a</code> allowed positions, each worker edit scans and rebuilds at most <code>n</code> nodes. Each model pass visits <code>n</code> nodes; validation also searches for each position and permission and compares the complete candidate. Source-level list work is therefore bounded by <code>O(m(n + a) + n)</code>. Reconstructing lists allocates nodes; this bound claims no constant stack space or compiler optimization. The original remains available as an immutable value throughout review.</p>
 </section>
 <section id="observe-three-ways-to-finish-review" class="level2">
@@ -780,7 +754,7 @@ main : Unit -&gt; (Edits.Result, Bool)
 main () = Controller.run Controller.Check</code></pre>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 01-allow.ash
 (Completed(Item(10, Item(25, Item(35, End)))), true) : (Result, Bool)</code></pre>
-<p>All validation conditions pass, so the clause resumes with <code>Allow</code>. The worker reaches its marker and returns the candidate <code>[10,25,35]</code>. The <code>true</code> records that resumed suffix, not a separate claim that the artifact is correct.</p>
+<p>Validation succeeds, so <code>Check</code> calls the continuation with <code>Allow</code>. The worker reaches its marker and returns the candidate <code>[10,25,35]</code>. The <code>true</code> records that suffix, not a separate claim that the artifact is correct.</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import edits as Edits
 import controller as Controller
 
@@ -788,7 +762,7 @@ main : Unit -&gt; (Edits.Result, Bool)
 main () = Controller.run Controller.Refuse</code></pre>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 02-reject.ash
 (Rejected(ScriptedRejection), true) : (Result, Bool)</code></pre>
-<p><code>Refuse</code> resumes with <code>Reject(ScriptedRejection)</code>. The worker still continues after the request, reaches the marker, and returns <code>Rejected</code> with that reason. Rejecting the proposal is an ordinary answer to the operation.</p>
+<p><code>Refuse</code> calls the continuation with <code>Reject(ScriptedRejection)</code>. The worker still continues after the request, reaches the marker, and returns <code>Rejected</code> with that reason. Rejecting the proposal is an ordinary answer to the operation.</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import edits as Edits
 import controller as Controller
 
@@ -796,7 +770,7 @@ main : Unit -&gt; (Edits.Result, Bool)
 main () = Controller.run Controller.Cancel</code></pre>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 03-cancel.ash
 (Cancelled, false) : (Result, Bool)</code></pre>
-<p><code>Cancel</code> supplies no operation answer. Discard consumes the continuation that would have reached the marker and interpreted the decision. The clause then returns <code>Cancelled</code>, leaving the marker false. This local capture owns no resource or cleanup obligation; the accepted discard does not establish that an arbitrary suspended worker can always be abandoned safely.</p>
+<p><code>Cancel</code> supplies no answer. The branch returns directly, leaving the work in <code>continue</code> uncalled. The flag is false because the suffix has no other entry in <code>run_proposal</code>.</p>
 </section>
 <section id="distinguish-policy-boundaries-from-candidate-agreement" class="level2">
 <h2 class="anchored" data-anchor-id="distinguish-policy-boundaries-from-candidate-agreement">Distinguish policy boundaries from candidate agreement</h2>
@@ -908,91 +882,114 @@ main : Unit -&gt; (Edits.Result, Bool)
 main () = {
     let forbidden_edits = Edits.More(Edits.Edit(0, 99), Edits.NoEdits)
     let proposal = Edits.make_proposal (Controller.original (), forbidden_edits)
-    handle {
-        let result = handle (Edits.worker proposal) with Edits.Review {
-            propose ignored =&gt; resume Edits.Allow
-        }
-        (result, false)
-    } with Edits.AfterReview {
-        reached ignored =&gt; {
-            let (result, ignored_later) = resume ()
-            (result, true)
-        }
-    }
+    Edits.finish_review (proposal, Edits.Allow)
 }</code></pre>
 <p>Predict whether the compiler accepts this controller and which artifact the worker returns:</p>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 05-approve-all.ash
 (Completed(Item(99, Item(20, Item(30, End)))), true) : (Result, Bool)</code></pre>
-<p>The continuation is consumed once, and all operation, answer, and result types fit. Yet the completed artifact changes forbidden position <code>0</code>. This accepted program violates the chosen policy. A <code>Decision</code> type cannot by itself make every <code>Allow</code> justified. The controller’s checks and its trusted inputs supply that justification; safe continuation use does not supply it.</p>
+<p>The supplied decision has the expected type and reaches the suffix once. The policy is still wrong because it approves a forbidden edit. The application needs controller-owned validation to justify <code>Allow</code>.</p>
 </section>
-<section id="consume-a-continuation-exactly-once" class="level2">
-<h2 class="anchored" data-anchor-id="consume-a-continuation-exactly-once">Consume a continuation exactly once</h2>
-<p>The previous mistake produced an ordinary wrong application result. A different mistake tries to use the same continuation twice. Isolate that boundary from the edit data in <code>06-double-resume.ash</code>; its local review asks only for a Boolean:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Review {
-    propose : Unit -&gt; Bool
+<section id="settle-a-one-use-continuation" class="level2">
+<h2 class="anchored" data-anchor-id="settle-a-one-use-continuation">Settle a one-use continuation</h2>
+<p>The review above chooses whether to invoke an unrestricted continuation. Now give the continuation a linear permission. It must consume that permission through one use of the callable on every normal path. Try each rejection from this chapter’s <code>src</code> directory. The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#value-usage-permissions">use rules</a> check occurrences of the binding in the body.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>linear type Permission = Permission(Unit)
+
+settle : (linear (Bool -&gt; Bool)) -&gt; Bool
+settle next = {
+    let answer = next true
+    next answer
 }
 
 main : Unit -&gt; Bool
-main () = handle (perform Review.propose ()) with Review {
-    propose ignored =&gt; {
-        let result = resume true
-        resume result
+main () = {
+    let permit = Permission(())
+    let next : linear (Bool -&gt; Bool) = fn(answer) {
+        let Permission(()) = permit
+        answer
     }
+    settle next
 }</code></pre>
-<p>The first <code>resume</code> receives the waiting computation’s result. Predict what right remains before the next line, then run from the same <code>src</code> directory:</p>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 06-double-resume.ash
-This path has already resumed or discarded the continuation; it cannot do so again.
-  --&gt; /path/to/ash-doc/content/cases/checking-proposed-edits/src/06-double-resume.ash:9:9
-9 |         resume result
-  |         ^ This path has already resumed or discarded the continuation; it cannot do so again.
-reason: effect.resume-already-consumed</code></pre>
-<p>The label points at the second <code>resume result</code>. The preceding <code>resume true</code> already consumed this clause’s capability, so the later use encounters a consumed continuation. The message describes that reuse; its secondary reason is <code>effect.resume-already-consumed</code>.</p>
-<p>Return the ordinary result after the first resumption instead. The complete repair is <code>08-resume-once.ash</code>:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Review {
-    propose : Unit -&gt; Bool
+The value violates a declared copy, drop, or capture permission.
+  --&gt; /path/to/ash-doc/content/cases/checking-proposed-edits/src/06-double-resume.ash:4:1
+4 | settle next = {
+  | ^ The value violates a declared copy, drop, or capture permission.
+5 |     let answer = next true
+  | ^ The value violates a declared copy, drop, or capture permission.
+6 |     next answer
+  | ^ The value violates a declared copy, drop, or capture permission.
+7 | }
+  | ^ The value violates a declared copy, drop, or capture permission.
+reason: type.value-usage</code></pre>
+<p>The label selects the clause that binds <code>next</code>. The first call returns an ordinary Boolean, and the second call tries to use the same parameter again. Use the returned Boolean directly.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>linear type Permission = Permission(Unit)
+
+settle : (linear (Bool -&gt; Bool)) -&gt; Bool
+settle next = {
+    next true
 }
 
 main : Unit -&gt; Bool
-main () = handle (perform Review.propose ()) with Review {
-    propose ignored =&gt; {
-        let result = resume true
-        result
+main () = {
+    let permit = Permission(())
+    let next : linear (Bool -&gt; Bool) = fn(answer) {
+        let Permission(()) = permit
+        answer
     }
+    settle next
 }</code></pre>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 08-resume-once.ash
 true : Bool</code></pre>
-<p>The right to resume is consumed once; using the returned Boolean needs no second resumption. The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#effects">effect rules</a> govern consumption on each normally completing path. They do not promise termination or authorize the Boolean supplied by the handler.</p>
-<p><code>07-missing-resume.ash</code> makes the opposite mistake: it returns a Boolean without answering or abandoning the waiting computation:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Review {
-    propose : Unit -&gt; Bool
+<p>Omitting both calls also leaves the permission unsettled.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>linear type Permission = Permission(Unit)
+
+settle : (linear (Bool -&gt; Bool)) -&gt; Bool
+settle next = {
+    false
 }
 
 main : Unit -&gt; Bool
-main () = handle (perform Review.propose ()) with Review {
-    propose ignored =&gt; false
+main () = {
+    let permit = Permission(())
+    let next : linear (Bool -&gt; Bool) = fn(answer) {
+        let Permission(()) = permit
+        answer
+    }
+    settle next
 }</code></pre>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 07-missing-resume.ash
-This path can finish without resuming or safely discarding the continuation.
-  --&gt; /path/to/ash-doc/content/cases/checking-proposed-edits/src/07-missing-resume.ash:7:24
-7 |     propose ignored =&gt; false
-  |                        ^ This path can finish without resuming or safely discarding the continuation.
-reason: effect.resume-not-consumed</code></pre>
-<p>The label points at the clause’s <code>false</code>, where the path finishes while its capability remains available. Returning an ordinary value did not consume it. The message names both permitted ways to finish that obligation; its secondary reason is <code>effect.resume-not-consumed</code>.</p>
-<p>If the intention is to continue, use the one-resume pattern. If the intention is to stop this locally owned work, consume it with discard and then supply the handler’s result, as in <code>09-owned-discard.ash</code>:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Review {
-    propose : Unit -&gt; Bool
-}
+The value violates a declared copy, drop, or capture permission.
+  --&gt; /path/to/ash-doc/content/cases/checking-proposed-edits/src/07-missing-resume.ash:4:1
+4 | settle next = {
+  | ^ The value violates a declared copy, drop, or capture permission.
+5 |     false
+  | ^ The value violates a declared copy, drop, or capture permission.
+6 | }
+  | ^ The value violates a declared copy, drop, or capture permission.
+reason: type.value-usage</code></pre>
+<p>The labelled clause now binds <code>next</code> with zero uses in its body. To support cancellation at this boundary, give the continuation a choice. Both choices consume the captured permission. Only <code>Proceed</code> delivers the review answer.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>linear type Permission = Permission(Unit)
+
+type Choice = Proceed(Bool)
+    | Stop
+
+settle : (linear (Choice -&gt; Bool)) -&gt; Bool
+settle next = next Stop
 
 main : Unit -&gt; Bool
-main () = handle (perform Review.propose ()) with Review {
-    propose ignored =&gt; {
-        let ignored = discard
-        false
+main () = {
+    let permit = Permission(())
+    let next : linear (Choice -&gt; Bool) = fn(choice) {
+        let Permission(()) = permit
+        match choice {
+            Proceed(answer) =&gt; answer
+            Stop =&gt; false
+        }
     }
+    settle next
 }</code></pre>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 09-owned-discard.ash
 false : Bool</code></pre>
-<p>Discard produces unit, which the binding sets aside. The subsequent <code>false</code> is the handler’s Boolean result; it was never supplied as an answer to the operation. These complete diagnostic captures describe this edition’s tool presentation. Their consumption reasons identify language boundaries, while the wording and printed layout are not a language contract.</p>
 </section>
 <section id="practice-preserve-both-kinds-of-correctness" class="level2">
 <h2 class="anchored" data-anchor-id="practice-preserve-both-kinds-of-correctness">Practice: preserve both kinds of correctness</h2>
@@ -1002,7 +999,7 @@ false : Bool</code></pre>
 <li>Give the forbidden unchanged write the <code>Check</code> script through <code>run_proposal</code>. Predict the result and marker, comparing ordinary rejection with cancellation.</li>
 <li>Change the trusted allowed-position list to include <code>0</code>. Identify which boundary observations may change and which checks still apply.</li>
 <li>Keep valid edits but make a candidate with one extra list item. Explain which part of <code>same_artifact</code> must prevent approval.</li>
-<li>Repair the missing-consumption example using resumption instead of discard. Explain which Boolean is an operation answer and which is a handler result.</li>
+<li>Repair the missing-use example with <code>Proceed</code>. Explain which Boolean is a supplied answer and which is the settlement result.</li>
 </ol>
 <p>An accepted controller uses its continuation safely. A correct controller also checks each edit against its own authority and reconstructs the whole artifact from its own original. Keeping those obligations separate makes an unjustified approval visible as an application mistake. Next comes a related question for a longer calculation: which properties can a partially completed result promise when its continuation is cancelled?</p>
 
@@ -1374,8 +1371,8 @@ document.addEventListener('DOMContentLoaded', () => {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./cases-redacting-before-publication.html" class="pagination-link" aria-label="Redact before publication">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Redact before publication</span></span>
+      <a href="./cases-redacting-before-publication.html" class="pagination-link" aria-label="Redacting before publication">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Redacting before publication</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

@@ -93,10 +93,10 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles/ash-tokens.css">
 <link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/study-chrome.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script>
-<title>Determining interface results · Ash</title><meta name="description" content="The previous lesson used one complete requirement, Functor<Box>, while each map occurrence chose its own method-local types. Some interfaces relate two arguments even when an operation reveals only one of them. A…"><meta name="robots" content="index, follow"><meta property="og:title" content="Determining interface results · Ash"><meta property="og:description" content="The previous lesson used one complete requirement, Functor<Box>, while each map occurrence chose its own method-local types. Some interfaces relate two arguments even when an operation reveals only one of them. A…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Determining interface results · Ash"><meta name="twitter:description" content="The previous lesson used one complete requirement, Functor<Box>, while each map occurrence chose its own method-local types. Some interfaces relate two arguments even when an operation reveals only one of them. A…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/libraries-determining-interface-results.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/libraries-determining-interface-results.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Determining interface results","headline":"Determining interface results","description":"The previous lesson used one complete requirement, Functor\u003cBox>, while each map occurrence chose its own method-local types. Some interfaces relate two arguments even when an operation reveals only one of them. A…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/libraries-determining-interface-results.html","@id":"https://dikini.github.io/ash/study/latest/libraries-determining-interface-results.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/content/libraries/determining-interface-results/README.md","version":"c7884d38a8f839fe155eb2a89da5121543808117"}</script></head>
+<title>Determining interface results · Ash</title><meta name="description" content="The previous lesson used one complete requirement, Functor<Box>, while each map occurrence chose its own method-local types. Some interfaces relate two arguments even when an operation reveals only one of them. A…"><meta name="robots" content="index, follow"><meta property="og:title" content="Determining interface results · Ash"><meta property="og:description" content="The previous lesson used one complete requirement, Functor<Box>, while each map occurrence chose its own method-local types. Some interfaces relate two arguments even when an operation reveals only one of them. A…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Determining interface results · Ash"><meta name="twitter:description" content="The previous lesson used one complete requirement, Functor<Box>, while each map occurrence chose its own method-local types. Some interfaces relate two arguments even when an operation reveals only one of them. A…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/libraries-determining-interface-results.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/libraries-determining-interface-results.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Determining interface results","headline":"Determining interface results","description":"The previous lesson used one complete requirement, Functor\u003cBox>, while each map occurrence chose its own method-local types. Some interfaces relate two arguments even when an operation reveals only one of them. A…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/libraries-determining-interface-results.html","@id":"https://dikini.github.io/ash/study/latest/libraries-determining-interface-results.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/libraries/determining-interface-results/README.md","version":"54455c88bc20e647604b4408a359a64e2105da11"}</script></head>
 
 <body class="nav-sidebar floating quarto-light">
-<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · ffi-base · Ash <a href="https://github.com/dikini/ash-lang/tree/354c76b391fe4af665cf6a03479a9874a57cb3e3">354c76b</a> · Docs <a href="https://github.com/dikini/ash-doc/tree/c7884d38a8f839fe155eb2a89da5121543808117">c7884d3</a>. Not a published book edition.</aside>
+<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · Ash <a href="https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814">ash-eff-base</a> · ash-doc <a href="https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11">54455c8</a></aside>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -313,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a value</span></a>
+  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a native reply</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -328,12 +328,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing a handler</span></a>
+  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selecting an exact native requirement</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Resuming a calculation</span></a>
+  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuing a calculation once</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -343,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Counting with a cell</span></a>
+  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Threading a scoped counter</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -353,22 +353,22 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running cleanup</span></a>
+  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Settling completion explicitly</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transforming publications</span></a>
+  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Composing transformations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Acquiring a buffer</span></a>
+  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Building and reading managed Bytes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combining effects and scopes</span></a>
+  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Scoring with scoped state</span></a>
   </div>
 </li>
       </ul>
@@ -479,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a hook pipeline</span></a>
+  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a request pipeline</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -504,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redact before publication</span></a>
+  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redacting before publication</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -519,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-trip a tagged frame</span></a>
+  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-tripping a tagged frame</span></a>
   </div>
 </li>
       </ul>
@@ -576,7 +576,7 @@ pub impl Measure&lt;Bool, Unit&gt; {
     measure value = 42
 }</code></pre>
 <p><code>Measure</code> has the complete ordered parameter vector <code>&lt;Key, Result&gt;</code>. The <code>where Key -&gt; Result</code> clause partitions it into a nonempty determinant and its dependent complement. This arrow is a static relationship between interface arguments, not a function from <code>Key</code> values to <code>Result</code> values.</p>
-<p>Without a determination edge, every interface parameter must occur in each method type. Here only the determinant <code>Key</code> is required. <code>Result</code> may be absent from <code>measure : Key -&gt; Int</code> because a source for the known key can fill it before selection. These conditions come from Ash’s <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#interfaces-and-constrained-schemes">interface well-formedness rules</a>.</p>
+<p>Without a determination edge, every interface parameter must occur in each method type. Here only the determinant <code>Key</code> is required. <code>Result</code> may be absent from <code>measure : Key -&gt; Int</code> because a source for the known key can fill it before selection. These conditions come from Ash’s <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#interfaces-and-constrained-schemes">interface well-formedness rules</a>.</p>
 <p>The published implementation is one such source. Its head records both arguments of the complete <code>Measure</code> application, while the method signature states what value a call returns.</p>
 </section>
 <section id="select-a-source-for-the-known-key" class="level2">
@@ -594,7 +594,7 @@ main () = measure(true)</code></pre>
 <p>The argument <code>true</code> fixes <code>Key = Bool</code> without guessing. The selected source with that key improves the pending obligation by filling <code>Result = Unit</code>. Ash can then select the complete <code>Measure&lt;Bool, Unit&gt;</code> implementation and run its <code>measure</code> method.</p>
 <p>The sequence matters:</p>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>known Bool key -&gt; determine Unit -&gt; select Measure&lt;Bool, Unit&gt;</code></pre>
-<p>Determination changes only static evidence checking. It creates no result-type projection, runtime search, or dynamic mapping from <code>Bool</code> to <code>Unit</code>. Checked evidence still <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/elaboration.md#interface-evidence-lowering">lowers to ordinary functions and erased type operations</a>.</p>
+<p>Determination changes only static evidence checking. It creates no result-type projection, runtime search, or dynamic mapping from <code>Bool</code> to <code>Unit</code>. Checked evidence still <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/elaboration.md#interface-evidence-lowering">lowers to ordinary functions and erased type operations</a>.</p>
 </section>
 <section id="a-known-key-is-not-enough-by-itself" class="level2">
 <h2 class="anchored" data-anchor-id="a-known-key-is-not-enough-by-itself">A known key is not enough by itself</h2>
@@ -624,7 +624,7 @@ The types in this interface requirement are not sufficiently determined to selec
   | ^ This interface participates in the failing evidence selection.
 reason: constraint.ambiguous</code></pre>
 <p>Ash exits with status <code>1</code> and writes this message on standard error.</p>
-<p>The call still fixes the key to <code>Bool</code>, but no selected implementation source is available to determine <code>Result</code>. The obligation therefore remains incomplete when its evidence scope closes. This is <code>constraint.ambiguous</code>, not <code>constraint.unsatisfied</code>: Ash has not reached a complete application for which it could establish that no candidate exists. The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#constraint-satisfaction-and-checked-evidence">checked-evidence rules</a> do not invent the dependent type or infer it from an implementation that the client did not select.</p>
+<p>The call still fixes the key to <code>Bool</code>, but no selected implementation source is available to determine <code>Result</code>. The obligation therefore remains incomplete when its evidence scope closes. This is <code>constraint.ambiguous</code>, not <code>constraint.unsatisfied</code>: Ash has not reached a complete application for which it could establish that no candidate exists. The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#constraint-satisfaction-and-checked-evidence">checked-evidence rules</a> do not invent the dependent type or infer it from an implementation that the client did not select.</p>
 <p>In the first lesson, the missing selector left a complete <code>Equal&lt;Int&gt;</code> requirement unsatisfied. Here the key is known but the dependent argument is still unresolved. The two messages identify different stages of checking.</p>
 <p>The diagnostic’s primary label covers the <code>measure</code> occurrence. Its related labels point to the client’s name import, the original method declaration, and the complete <code>Measure</code> interface declaration. Together they retain the path from the ambiguous call back to the relation that owns its obligation. Restoring <code>impl Measure</code> makes the published source available to determine the dependent argument and satisfy the resulting complete requirement.</p>
 </section>

@@ -93,10 +93,10 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles/ash-tokens.css">
 <link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/study-chrome.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script>
-<title>Choosing a search frontier · Ash</title><meta name="description" content="The resumable traversal case stored unfinished tree work in a list stack. The queue case stored values in first-in, first-out order. A graph search can use either representation for the vertices it has discovered but…"><meta name="robots" content="index, follow"><meta property="og:title" content="Choosing a search frontier · Ash"><meta property="og:description" content="The resumable traversal case stored unfinished tree work in a list stack. The queue case stored values in first-in, first-out order. A graph search can use either representation for the vertices it has discovered but…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Choosing a search frontier · Ash"><meta name="twitter:description" content="The resumable traversal case stored unfinished tree work in a list stack. The queue case stored values in first-in, first-out order. A graph search can use either representation for the vertices it has discovered but…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/cases-choosing-a-search-frontier.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/cases-choosing-a-search-frontier.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Choosing a search frontier","headline":"Choosing a search frontier","description":"The resumable traversal case stored unfinished tree work in a list stack. The queue case stored values in first-in, first-out order. A graph search can use either representation for the vertices it has discovered but…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/cases-choosing-a-search-frontier.html","@id":"https://dikini.github.io/ash/study/latest/cases-choosing-a-search-frontier.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/content/cases/choosing-a-search-frontier/README.md","version":"c7884d38a8f839fe155eb2a89da5121543808117"}</script></head>
+<title>Choosing a search frontier · Ash</title><meta name="description" content="The resumable traversal case stored unfinished tree work in a list stack. The queue case stored values in first-in, first-out order. A graph search can use either representation for the vertices it has discovered but…"><meta name="robots" content="index, follow"><meta property="og:title" content="Choosing a search frontier · Ash"><meta property="og:description" content="The resumable traversal case stored unfinished tree work in a list stack. The queue case stored values in first-in, first-out order. A graph search can use either representation for the vertices it has discovered but…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Choosing a search frontier · Ash"><meta name="twitter:description" content="The resumable traversal case stored unfinished tree work in a list stack. The queue case stored values in first-in, first-out order. A graph search can use either representation for the vertices it has discovered but…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/cases-choosing-a-search-frontier.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/cases-choosing-a-search-frontier.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Choosing a search frontier","headline":"Choosing a search frontier","description":"The resumable traversal case stored unfinished tree work in a list stack. The queue case stored values in first-in, first-out order. A graph search can use either representation for the vertices it has discovered but…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/cases-choosing-a-search-frontier.html","@id":"https://dikini.github.io/ash/study/latest/cases-choosing-a-search-frontier.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/cases/choosing-a-search-frontier/README.md","version":"54455c88bc20e647604b4408a359a64e2105da11"}</script></head>
 
 <body class="nav-sidebar floating quarto-light">
-<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · ffi-base · Ash <a href="https://github.com/dikini/ash-lang/tree/354c76b391fe4af665cf6a03479a9874a57cb3e3">354c76b</a> · Docs <a href="https://github.com/dikini/ash-doc/tree/c7884d38a8f839fe155eb2a89da5121543808117">c7884d3</a>. Not a published book edition.</aside>
+<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · Ash <a href="https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814">ash-eff-base</a> · ash-doc <a href="https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11">54455c8</a></aside>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -313,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a value</span></a>
+  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a native reply</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -328,12 +328,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing a handler</span></a>
+  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selecting an exact native requirement</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Resuming a calculation</span></a>
+  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuing a calculation once</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -343,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Counting with a cell</span></a>
+  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Threading a scoped counter</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -353,22 +353,22 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running cleanup</span></a>
+  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Settling completion explicitly</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transforming publications</span></a>
+  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Composing transformations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Acquiring a buffer</span></a>
+  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Building and reading managed Bytes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combining effects and scopes</span></a>
+  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Scoring with scoped state</span></a>
   </div>
 </li>
       </ul>
@@ -479,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a hook pipeline</span></a>
+  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a request pipeline</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -504,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redact before publication</span></a>
+  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redacting before publication</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -519,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-trip a tagged frame</span></a>
+  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-tripping a tagged frame</span></a>
   </div>
 </li>
       </ul>
@@ -615,8 +615,8 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 <p>The route through <code>Short</code> reaches <code>Goal</code> in two directed edges. The route through <code>LongOne</code> and <code>LongTwo</code> takes three. <code>Isolated</code> has no incoming route from <code>Start</code>.</p>
-<p>The edge from <code>LongTwo</code> back to <code>Start</code> forms a cycle in the graph. An Ash call to <code>neighbors LongTwo</code> still returns one finite list whose first element is <code>Start</code> and whose second is <code>Goal</code>. No list node points back to an earlier list node. The cycle belongs to the graph relation, not to a cyclic Ash value. This distinction follows the pinned <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#observation">structural observation rule</a>: <code>&lt;cycle&gt;</code> concerns a repeated location on an active value-rendering path, not a pair of equations that name one another’s vertices.</p>
-<p>The graph-search model draws conceptual inspiration from Pat Morin’s <em>Open Data Structures (in pseudocode)</em>, edition 0.1G beta, section 12.3, under <a href="https://creativecommons.org/licenses/by/2.5/ca/">CC BY 2.5 Canada</a>. The <a href="https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/research/graph-search-frontiers.md">research record</a> preserves the attribution and comparison. This case departs from that source by using an equation-defined graph, a list dictionary, retained reverse paths, and mark-on-add DFS. It does not import the source’s <code>O(V + E)</code> runtime result.</p>
+<p>The edge from <code>LongTwo</code> back to <code>Start</code> forms a cycle in the graph. An Ash call to <code>neighbors LongTwo</code> still returns one finite list whose first element is <code>Start</code> and whose second is <code>Goal</code>. No list node points back to an earlier list node. The cycle belongs to the graph relation, not to a cyclic Ash value. This distinction follows the pinned <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/dynamic-semantics.md#observation">structural observation rule</a>: <code>&lt;cycle&gt;</code> concerns a repeated location on an active value-rendering path, not a pair of equations that name one another’s vertices.</p>
+<p>The graph-search model draws conceptual inspiration from Pat Morin’s <em>Open Data Structures (in pseudocode)</em>, edition 0.1G beta, section 12.3, under <a href="https://creativecommons.org/licenses/by/2.5/ca/">CC BY 2.5 Canada</a>. The <a href="https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/research/graph-search-frontiers.md">research record</a> preserves the attribution and comparison. This case departs from that source by using an equation-defined graph, a list dictionary, retained reverse paths, and mark-on-add DFS. It does not import the source’s <code>O(V + E)</code> runtime result.</p>
 </section>
 <section id="retain-enough-work-to-resume" class="level2">
 <h2 class="anchored" data-anchor-id="retain-enough-work-to-resume">Retain enough work to resume</h2>
@@ -651,9 +651,9 @@ ul.task-list li input[type="checkbox"] {
 <li>Increment <code>pending</code>, retain the greater of that value and <code>maximum</code>, and continue from the complete successor state.</li>
 </ol>
 <p>Marking a vertex before adding its work prevents repeated scheduling; it does not by itself make a path shortest. <!-- markdownlint-enable MD013 --></p>
-<p>The dictionary is a front-inserted list of entries. Its failed equality branch continues through the older entries, so a lookup observes the complete retained dictionary. The pinned <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#patterns-matches-and-coverage">match and coverage rules</a> check the constructor cases. The pinned <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#bindings">binding rules</a> evaluate each initializer before its successor binding, which supports the source-order state derivation above.</p>
-<p>Only the frontier operations vary. <code>search</code> receives an add function and a remove function over one type <code>F</code>. The pinned <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#globals-and-modules">rank-1 global model</a> instantiates that type at each wrapper. <code>depth_first</code> supplies <code>stack_add</code> and <code>stack_remove</code> over <code>List&lt;Work&gt;</code>. <code>breadth_first</code> supplies <code>queue_add</code> and <code>queue_remove</code> over <code>Queue&lt;Work&gt;</code>. The stack prepends and removes at the front. The queue prepends to its rear list and removes the earliest logical item from its front, transferring a reversed rear when necessary.</p>
-<p>Here is the complete dependency module. Its public boundary contains the four public data types and two search wrappers. The support types and helpers remain private under the pinned <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/name-resolution.md#public-private-and-opaque-declarations">declaration visibility rules</a>.</p>
+<p>The dictionary is a front-inserted list of entries. Its failed equality branch continues through the older entries, so a lookup observes the complete retained dictionary. The pinned <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#patterns-matches-and-coverage">match and coverage rules</a> check the constructor cases. The pinned <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/dynamic-semantics.md#bindings">binding rules</a> evaluate each initializer before its successor binding, which supports the source-order state derivation above.</p>
+<p>Only the frontier operations vary. <code>search</code> receives an add function and a remove function over one type <code>F</code>. The pinned <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#globals-and-modules">rank-1 global model</a> instantiates that type at each wrapper. <code>depth_first</code> supplies <code>stack_add</code> and <code>stack_remove</code> over <code>List&lt;Work&gt;</code>. <code>breadth_first</code> supplies <code>queue_add</code> and <code>queue_remove</code> over <code>Queue&lt;Work&gt;</code>. The stack prepends and removes at the front. The queue prepends to its rear list and removes the earliest logical item from its front, transferring a reversed rear when necessary.</p>
+<p>Here is the complete dependency module. Its public boundary contains the four public data types and two search wrappers. The support types and helpers remain private under the pinned <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/name-resolution.md#public-private-and-opaque-declarations">declaration visibility rules</a>.</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>pub type Vertex =
     Start
     | Short
@@ -868,7 +868,7 @@ main () = (
 <p>From the Cases directory, run:</p>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>ash choosing-a-search-frontier/src/01-found-paths.ash</code></pre>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>(Found(More(Start, More(LongOne, More(LongTwo, More(Goal, End)))), 3, Next(Next(Zero))), Found(More(Start, More(Short, More(Goal, End))), 5, Next(Next(Next(Next(Zero)))))) : (SearchResult, SearchResult)</code></pre>
-<p>The result matches the trace. The pinned <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/docs/tools/ash.md#successful-output"><code>ash</code> success contract</a> supplies one standard-output line and status <code>0</code>; the structural spelling comes from the pinned <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#observation">observation rules</a>.</p>
+<p>The result matches the trace. The pinned <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/tools/ash.md#successful-output"><code>ash</code> success contract</a> supplies one standard-output line and status <code>0</code>; the structural spelling comes from the pinned <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/dynamic-semantics.md#observation">observation rules</a>.</p>
 </section>
 <section id="explain-why-only-fifo-proves-shortestness" class="level2">
 <h2 class="anchored" data-anchor-id="explain-why-only-fifo-proves-shortestness">Explain why only FIFO proves shortestness</h2>

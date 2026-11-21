@@ -4,22 +4,22 @@
 
 Page: https://dikini.github.io/ash/discover/  
 Authority: website-guidance  
-Source revision: 5e5cb9b6c145a1b8ee66299e63e150628e7832fb  
-Updated: 2026-10-18
+Source revision: eb268c057262ababb7ef3df54cedee461a2e687d  
+Updated: 2026-11-21
 
-Ash starts with functions and nominal data. It adds generics, interfaces, effect rows, lexical handlers, and scoped resources. The language is under active development.
+Ash starts with functions and nominal data. It adds generics, interfaces, effect rows, and scoped resources. The language is under active development.
 
 ## Begin with a concrete program
 
-The [short language tour](/ash/learn/tour/) develops three complete programs. You will see a value calculated by a function, a data definition handled by its cases, and a calculation whose request is answered by a surrounding handler.
+The [short language tour](/ash/learn/tour/) develops three complete programs. They show how to calculate a value, match the cases of a data type, and express the rest of a calculation as a continuation.
 
 ## Make relationships visible
 
-An effect row records what a computation can request. A handler gives an operation meaning in a lexical context. Scoped resource checking constrains where access can travel, including access captured in functions.
+An effect row records which native calls a computation requires. A continuation is an ordinary function whose type can require the caller to use it once. Scoped resource checking constrains where access can travel, including access captured in functions.
 
 Interfaces describe required behavior. Explicit implementation selection determines the evidence supplied to constrained code. These are language mechanisms with precise rules, not promises that every program is correct.
 
-Read the [specification overview](https://github.com/dikini/ash-lang/blob/bade38c635755a608695dd58c8cbef1254aace4c/spec/README.md) for the exact model and the [status page](/ash/status/) for its boundaries.
+Read the [specification overview](https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/README.md) for the exact model and the [status page](/ash/status/) for its boundaries.
 
 ## Code and reasoning
 
@@ -29,4 +29,4 @@ That ambition is broader than today's implemented language. Ash is not currently
 
 ## Explore with the right expectations
 
-Start with the [tour](/ash/learn/tour/), [build the command-line tool](/ash/docs/install/), or examine the [current capabilities and limitations](/ash/status/). Researchers can follow the specification into the project's [design records](https://github.com/dikini/ash-lang/blob/bade38c635755a608695dd58c8cbef1254aace4c/docs/design/README.md).
+Start with the [tour](/ash/learn/tour/), [build the command-line tool](/ash/docs/install/), or examine the [current capabilities and limitations](/ash/status/). Researchers can follow the specification into the project's [design records](https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/README.md).

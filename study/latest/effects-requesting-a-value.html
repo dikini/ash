@@ -93,10 +93,10 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles/ash-tokens.css">
 <link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/study-chrome.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script>
-<title>Requesting a value · Ash</title><meta name="description" content="A score might combine points earned with a bonus chosen for the round. The calculation needs that bonus, but it need not decide what the bonus is. So far, we have supplied values like this through function arguments.…"><meta name="robots" content="index, follow"><meta property="og:title" content="Requesting a value · Ash"><meta property="og:description" content="A score might combine points earned with a bonus chosen for the round. The calculation needs that bonus, but it need not decide what the bonus is. So far, we have supplied values like this through function arguments.…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Requesting a value · Ash"><meta name="twitter:description" content="A score might combine points earned with a bonus chosen for the round. The calculation needs that bonus, but it need not decide what the bonus is. So far, we have supplied values like this through function arguments.…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/effects-requesting-a-value.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/effects-requesting-a-value.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Requesting a value","headline":"Requesting a value","description":"A score might combine points earned with a bonus chosen for the round. The calculation needs that bonus, but it need not decide what the bonus is. So far, we have supplied values like this through function arguments.…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/effects-requesting-a-value.html","@id":"https://dikini.github.io/ash/study/latest/effects-requesting-a-value.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/content/effects/requesting-a-value/README.md","version":"c7884d38a8f839fe155eb2a89da5121543808117"}</script></head>
+<title>Requesting a native reply · Ash</title><meta name="description" content="A scoring calculation starts with 40 points. It may get the bonus as an ordinary input, or it may ask linked native code which bonus to use. In the second version, the function signature needs to tell the caller…"><meta name="robots" content="index, follow"><meta property="og:title" content="Requesting a native reply · Ash"><meta property="og:description" content="A scoring calculation starts with 40 points. It may get the bonus as an ordinary input, or it may ask linked native code which bonus to use. In the second version, the function signature needs to tell the caller…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Requesting a native reply · Ash"><meta name="twitter:description" content="A scoring calculation starts with 40 points. It may get the bonus as an ordinary input, or it may ask linked native code which bonus to use. In the second version, the function signature needs to tell the caller…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/effects-requesting-a-value.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/effects-requesting-a-value.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Requesting a native reply","headline":"Requesting a native reply","description":"A scoring calculation starts with 40 points. It may get the bonus as an ordinary input, or it may ask linked native code which bonus to use. In the second version, the function signature needs to tell the caller…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/effects-requesting-a-value.html","@id":"https://dikini.github.io/ash/study/latest/effects-requesting-a-value.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/effects/requesting-a-value/README.md","version":"54455c88bc20e647604b4408a359a64e2105da11"}</script></head>
 
 <body class="nav-sidebar floating quarto-light">
-<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · ffi-base · Ash <a href="https://github.com/dikini/ash-lang/tree/354c76b391fe4af665cf6a03479a9874a57cb3e3">354c76b</a> · Docs <a href="https://github.com/dikini/ash-doc/tree/c7884d38a8f839fe155eb2a89da5121543808117">c7884d3</a>. Not a published book edition.</aside>
+<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · Ash <a href="https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814">ash-eff-base</a> · ash-doc <a href="https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11">54455c8</a></aside>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -105,7 +105,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./effects-introduction.html">Working with effects and scoped resources</a></li><li class="breadcrumb-item"><a href="./effects-requesting-a-value.html"><span class="chapter-title">Requesting a value</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./effects-introduction.html">Working with effects and scoped resources</a></li><li class="breadcrumb-item"><a href="./effects-requesting-a-value.html"><span class="chapter-title">Requesting a native reply</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -313,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link active" aria-current="page"><span class="chapter-title">Requesting a value</span></a>
+  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link active" aria-current="page"><span class="chapter-title">Requesting a native reply</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -328,12 +328,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing a handler</span></a>
+  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selecting an exact native requirement</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Resuming a calculation</span></a>
+  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuing a calculation once</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -343,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Counting with a cell</span></a>
+  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Threading a scoped counter</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -353,22 +353,22 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running cleanup</span></a>
+  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Settling completion explicitly</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transforming publications</span></a>
+  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Composing transformations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Acquiring a buffer</span></a>
+  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Building and reading managed Bytes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combining effects and scopes</span></a>
+  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Scoring with scoped state</span></a>
   </div>
 </li>
       </ul>
@@ -479,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a hook pipeline</span></a>
+  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a request pipeline</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -504,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redact before publication</span></a>
+  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redacting before publication</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -519,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-trip a tagged frame</span></a>
+  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-tripping a tagged frame</span></a>
   </div>
 </li>
       </ul>
@@ -530,12 +530,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#pass-the-bonus-as-an-argument" id="toc-pass-the-bonus-as-an-argument" class="nav-link active" data-scroll-target="#pass-the-bonus-as-an-argument">Pass the bonus as an argument</a></li>
-  <li><a href="#request-the-bonus" id="toc-request-the-bonus" class="nav-link" data-scroll-target="#request-the-bonus">Request the bonus</a></li>
-  <li><a href="#answer-the-request" id="toc-answer-the-request" class="nav-link" data-scroll-target="#answer-the-request">Answer the request</a></li>
-  <li><a href="#change-the-answer-keep-the-calculation" id="toc-change-the-answer-keep-the-calculation" class="nav-link" data-scroll-target="#change-the-answer-keep-the-calculation">Change the answer, keep the calculation</a></li>
-  <li><a href="#a-row-records-a-need-it-does-not-answer-it" id="toc-a-row-records-a-need-it-does-not-answer-it" class="nav-link" data-scroll-target="#a-row-records-a-need-it-does-not-answer-it">A row records a need; it does not answer it</a></li>
-  <li><a href="#practice-choose-a-different-scoring-rule" id="toc-practice-choose-a-different-scoring-rule" class="nav-link" data-scroll-target="#practice-choose-a-different-scoring-rule">Practice: choose a different scoring rule</a></li>
+  <li><a href="#pass-the-bonus-as-data" id="toc-pass-the-bonus-as-data" class="nav-link active" data-scroll-target="#pass-the-bonus-as-data">Pass the bonus as data</a></li>
+  <li><a href="#request-the-bonus-from-a-native-symbol" id="toc-request-the-bonus-from-a-native-symbol" class="nav-link" data-scroll-target="#request-the-bonus-from-a-native-symbol">Request the bonus from a native symbol</a></li>
+  <li><a href="#keep-the-request-in-the-signature" id="toc-keep-the-request-in-the-signature" class="nav-link" data-scroll-target="#keep-the-request-in-the-signature">Keep the request in the signature</a></li>
+  <li><a href="#change-the-points-per-reply" id="toc-change-the-points-per-reply" class="nav-link" data-scroll-target="#change-the-points-per-reply">Change the points per reply</a></li>
   </ul>
 </nav>
 </nav>
@@ -546,9 +544,9 @@ ul.task-list li input[type="checkbox"] {
 <!-- main -->
 <main tabindex="-1" data-pagefind-body="" class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./effects-introduction.html">Working with effects and scoped resources</a></li><li class="breadcrumb-item"><a href="./effects-requesting-a-value.html"><span class="chapter-title">Requesting a value</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./effects-introduction.html">Working with effects and scoped resources</a></li><li class="breadcrumb-item"><a href="./effects-requesting-a-value.html"><span class="chapter-title">Requesting a native reply</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">Requesting a value</span></h1>
+<h1 class="title"><span class="chapter-title">Requesting a native reply</span></h1>
 </div>
 
 
@@ -565,108 +563,77 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>A score might combine points earned with a bonus chosen for the round. The calculation needs that bonus, but it need not decide what the bonus is. So far, we have supplied values like this through function arguments. An <em>effect</em> gives us another way: the calculation requests a value, and a surrounding <em>handler</em> answers the request. The programming-language literature calls this request-and-handler arrangement <em>algebraic effects</em>.</p>
-<p>We will keep the calculation small enough to follow each step. First we will pass the bonus directly. Then we will request it and see how different handlers supply different answers.</p>
-<section id="pass-the-bonus-as-an-argument" class="level2">
-<h2 class="anchored" data-anchor-id="pass-the-bonus-as-an-argument">Pass the bonus as an argument</h2>
-<p>Here is the argument-based version in <code>01-explicit.ash</code>:</p>
+<p>A scoring calculation starts with 40 points. It may get the bonus as an ordinary input, or it may ask linked native code which bonus to use. In the second version, the function signature needs to tell the caller where the answer comes from.</p>
+<section id="pass-the-bonus-as-data" class="level2">
+<h2 class="anchored" data-anchor-id="pass-the-bonus-as-data">Pass the bonus as data</h2>
+<p>The score below receives both numbers as inputs. Predict the result of <code>ash 01-explicit.ash</code> from the addition.</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>score : (Int, Int) -&gt; Int
-score (points, bonus) = points + bonus
+score (base, bonus) = base + bonus
 
 main : Unit -&gt; Int
-main () = score (40, 2)</code></pre>
-<p>The pair supplies both inputs. Follow how matching it binds <code>points</code> and <code>bonus</code>, then work out the addition. Predict the value and its type before running the program from this lesson’s <code>src</code> directory:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 01-explicit.ash
-42 : Int</code></pre>
-<p><code>main</code> supplies <code>40</code> as the earned points and chooses <code>2</code> as the round’s bonus. <code>score</code> uses those inputs to calculate <code>40 + 2</code>, producing <code>42</code>. The integer result agrees with its declared result type, <code>Int</code>.</p>
-<p>This version already solves the problem. Keep it in mind as we change how the calculation obtains the bonus. The addition itself will stay the same.</p>
+main () = score((40, 2))</code></pre>
+<p>The result is <code>42 : Int</code>. The signature <code>(Int, Int) -&gt; Int</code> tells you that the input pair supplies everything the calculation needs.</p>
 </section>
-<section id="request-the-bonus" class="level2">
-<h2 class="anchored" data-anchor-id="request-the-bonus">Request the bonus</h2>
-<p>In <code>02-handled.ash</code>, <code>score</code> receives only the points. It requests the bonus when it needs to add it:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Bonus {
-    amount : Unit -&gt; Int
-}
+<section id="request-the-bonus-from-a-native-symbol" class="level2">
+<h2 class="anchored" data-anchor-id="request-the-bonus-from-a-native-symbol">Request the bonus from a native symbol</h2>
+<p>The fixture has two native entry points. One returns a pointer to a static marker, the other returns a null pointer. Ash treats those pointers as opaque <code>Address</code> values. The only question our calculation asks about a reply is whether it is null.</p>
+<p>This sibling module declares both native signatures. Each <code>name</code> gives the C link name, and each <code>callable</code> gives the Ash name used to make the request. The declaration supplies a contract for the linker and checker. The <a href="https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/effects/fixtures/observations.c">fixture source</a> supplies the implementation.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.foreign as F
 
-score : Int -&gt; Int ! {Bonus}
-score points = points + (perform Bonus.amount ())
-
-main : Unit -&gt; Int
-main () = handle (score 40) with Bonus {
-    amount ignored =&gt; resume 2
+pub foreign library BonusFixture {
+    profile "x86_64-unknown-linux-gnu"
+    symbol Standard : Unit -&gt; F.Address {
+        name "ash_doc_bonus_standard"
+        callable standard
+    }
+    symbol Guest : Unit -&gt; F.Address {
+        name "ash_doc_bonus_guest"
+        callable guest
+    }
 }</code></pre>
-<p>The declaration <code>effect Bonus</code> names an effect API. Its one operation, <code>amount : Unit -&gt; Int</code>, accepts <code>()</code> and produces an integer. The declaration describes the request; it does not choose the integer that answers it.</p>
-<p>In <code>score</code>, <code>perform Bonus.amount ()</code> requests the missing bonus. The <code>()</code> supplies the operation’s <code>Unit</code> input. The addition needs an integer answer before it can finish. A request uses <code>perform</code>; declaring the operation does not give it an ordinary function body to call.</p>
-<p>The signature <code>score : Int -&gt; Int ! {Bonus}</code> records both parts of the calculation’s contract. Calling <code>score</code> takes an integer and returns an integer, and it may request operations from <code>Bonus</code>. The part after <code>!</code> is an <em>effect row</em>. <code>{Bonus}</code> is a closed row containing that one effect: it has no variable standing for further effects. It names the required effect API, not the value of the bonus or a particular handler.</p>
-<p>The row tells a caller what must be accounted for when running the calculation. It supplies no answer itself. Follow the handler to see where the bonus comes from.</p>
-</section>
-<section id="answer-the-request" class="level2">
-<h2 class="anchored" data-anchor-id="answer-the-request">Answer the request</h2>
-<p>The expression <code>handle (score 40) with Bonus { ... }</code> evaluates <code>score 40</code> under a handler for <code>Bonus</code>. Its <code>amount</code> clause answers an <code>amount</code> request. <code>ignored</code> binds the operation’s <code>Unit</code> input; the clause does not use it.</p>
-<p><code>resume 2</code> supplies <code>2</code> as the operation’s answer and continues the calculation that was waiting for it. The waiting work is the addition in <code>score</code>.</p>
-<p>Trace the call and predict the resulting score before running it:</p>
-<ol type="1">
-<li><code>score 40</code> begins evaluating its addition.</li>
-<li><code>perform Bonus.amount ()</code> requests the missing integer.</li>
-<li>The handler’s <code>amount</code> clause answers through <code>resume 2</code>.</li>
-<li>The addition finishes as <code>40 + 2</code>.</li>
-</ol>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 02-handled.ash
-42 : Int</code></pre>
-<p>The handler chooses <code>2</code>, and <code>score</code> uses it in <code>40 + 2</code>. The resumed calculation produces <code>42</code>, which is also this handler’s result. The value matches the argument-based version, but <code>score</code> now obtains the bonus through a request instead of receiving it in its argument.</p>
-<p>A handler must supply a clause for every operation in its effect. <code>Bonus</code> has only <code>amount</code>, so this handler is complete. The clause also has a responsibility to consume the suspended continuation exactly once on every normally completing path. Here it does so with its single <code>resume</code>. A continuation is the work suspended at the request; resuming it supplies the answer that work needs. We will examine other control choices later.</p>
-<p>The handler accounts for the calculation’s <code>Bonus</code> requirement, and its clause adds no further effect requirement. That is why <code>main</code> can retain the signature <code>Unit -&gt; Int</code>. As with the pure signatures used in Learn, omitting the row means it is empty: calling the function must leave no effects for its caller to handle. The row describes requirements, not a second value returned by the function.</p>
-<p>The specification’s <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#effects">effect rules</a> describe these request, handler, and resumption boundaries. Its <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#computation-types-and-effect-rows">computation types and effect rows</a> describe the signature notation, and its <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#effect-handlers-and-completion">handler evaluation rules</a> describe how the answer continues the suspended calculation.</p>
-</section>
-<section id="change-the-answer-keep-the-calculation" class="level2">
-<h2 class="anchored" data-anchor-id="change-the-answer-keep-the-calculation">Change the answer, keep the calculation</h2>
-<p>Suppose another round grants a bonus of five points. In <code>03-different-bonus.ash</code>, only the handler’s answer changes:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Bonus {
-    amount : Unit -&gt; Int
+<p>The client chooses two callables, each supplying one reply to the same <code>points</code> function.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.foreign as F
+import bonuses as Bonus
+
+points : F.Address -&gt; Int
+points reply = match F.is_null(reply) {
+    true =&gt; 5
+    false =&gt; 2
 }
 
-score : Int -&gt; Int ! {Bonus}
-score points = points + (perform Bonus.amount ())
-
-main : Unit -&gt; Int
-main () = handle (score 40) with Bonus {
-    amount ignored =&gt; resume 5
+main : Unit -&gt; (Int, Int) ! {Bonus.Standard, Bonus.Guest}
+main () = {
+    let standard = Bonus.standard(())
+    let guest = Bonus.guest(())
+    (40 + points(standard), 40 + points(guest))
 }</code></pre>
-<p>Compare this file with the preceding one. The effect declaration, <code>score</code> signature, and <code>score</code> definition are unchanged. Follow the request with the new answer and predict the result, then run it:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 03-different-bonus.ash
-45 : Int</code></pre>
-<p>The calculation still asks for an integer and adds it to the points. The handler now supplies <code>5</code>, so the resumed addition produces <code>45</code>. <code>score</code> does not select the handler or contain either bonus value.</p>
+<p>The signature of <code>main</code> ends in <code>! {Bonus.Standard, Bonus.Guest}</code>. This is a closed <em>effect row</em>. It names exactly the native requirements described by the signature. The order in the braces has no meaning for execution. The order of the <code>let</code> bindings determines when the calls run.</p>
+<p>After preparing the archive as described in the <a href="./effects-introduction.html#build-a-native-example">Effects setup</a>, build and run the client.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>ash build --cargo-target-dir "$ASH_NATIVE_CACHE" \
+    --native-static "$ASH_EFFECTS_ARCHIVE" --output ./bonus 02-native.ash
+./bonus</code></pre>
+<p>The executable prints <code>(42, 45)</code>. The first reply selects two points, the second selects five. The build checks the result type <code>(Int, Int)</code> and supplies the two declared calls from the linked archive.</p>
 </section>
-<section id="a-row-records-a-need-it-does-not-answer-it" class="level2">
-<h2 class="anchored" data-anchor-id="a-row-records-a-need-it-does-not-answer-it">A row records a need; it does not answer it</h2>
-<p>What if we call <code>score</code> without a handler? In <code>04-unhandled.ash</code>, the signature of <code>main</code> records the <code>Bonus</code> requirement that this call leaves outward:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Bonus {
-    amount : Unit -&gt; Int
-}
+<section id="keep-the-request-in-the-signature" class="level2">
+<h2 class="anchored" data-anchor-id="keep-the-request-in-the-signature">Keep the request in the signature</h2>
+<p>The next client issues the same standard request with an empty row.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.foreign as F
+import bonuses as Bonus
 
-score : Int -&gt; Int ! {Bonus}
-score points = points + (perform Bonus.amount ())
-
-main : Unit -&gt; Int ! {Bonus}
-main () = score 40</code></pre>
-<p>Follow the call from <code>main</code> to the request in <code>score</code>. Which part of this program could supply the missing integer? Compare the two versions of <code>main</code>: does recording <code>{Bonus}</code> supply an answer, or describe a need that remains? Run the file to inspect what happens at the program’s entry:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 04-unhandled.ash
-Calling `main` must require no effects from its caller.
-  --&gt; /path/to/ash-doc/content/effects/requesting-a-value/src/04-unhandled.ash:8:1
-8 | main : Unit -&gt; Int ! {Bonus}
-  | ^ This is the local `main` declaration.
-reason: entry.main-effects</code></pre>
-<p>There is no handler here to answer the request. The message points at the local <code>main</code> declaration, whose <code>! {Bonus}</code> records the requirement left by calling <code>score</code>. Ash’s <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#globals-and-modules">entry contract</a> rejects this unanswered ordinary effect: there is no source caller outside the program’s entry to handle it. The tool can install an interpretation for certain declared native effects, but <code>Bonus</code> is an ordinary effect requiring our handler. The file is rejected before the calculation runs. <code>entry.main-effects</code> identifies this entry-contract rejection.</p>
-<p>Restore the handled <code>main</code> from <code>02-handled.ash</code>, including its <code>Unit -&gt; Int</code> signature, and run the file again. The handler supplies the answer and removes the outward requirement. Merely erasing <code>! {Bonus}</code> would not answer the request or make the calculation pure.</p>
+main : Unit -&gt; Bool
+main () = F.is_null(Bonus.standard(()))</code></pre>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 03-missing-row.ash
+This function body requests effects outside its declared effect row.
+  --&gt; /path/to/ash-doc/content/effects/requesting-a-value/src/03-missing-row.ash:5:11
+5 | main () = F.is_null(Bonus.standard(()))
+  |           ^ This function body requests effects outside its declared effect row.
+reason: effect.row-union-ambiguous</code></pre>
+<p>The source label points to the calculation whose signature promises an empty row. The defined callable still requires <code>Bonus.Standard</code>. Add that requirement to the signature to describe the body.</p>
+<p>Once the request moves inside a helper, where does its requirement appear in the caller’s type? That is the next chapter’s question.</p>
 </section>
-<section id="practice-choose-a-different-scoring-rule" class="level2">
-<h2 class="anchored" data-anchor-id="practice-choose-a-different-scoring-rule">Practice: choose a different scoring rule</h2>
-<p>Start each task from a fresh copy of <code>02-handled.ash</code>, so changes from one task do not affect the next.</p>
-<p>Suppose the round’s rules change so the handler grants <code>7</code>. Before running the program, trace the request and predict the score; then identify which source line supplies the bonus and which line uses it.</p>
-<p>Next, change <code>score</code> so it doubles the earned points before adding the requested bonus, keeping the handler unchanged. Predict, run, and explain the new result.</p>
-<p>Finally, write the equivalent pure version with an explicit bonus argument. Where does each version receive the bonus, and which part chooses its value?</p>
-<p>You now have two ways to supply the same calculation with a value. An argument passes it directly. An effectful calculation requests it, records that need in its row, and continues when a handler resumes it with an answer.</p>
-<p>This example puts one call inside one handler. The next question is how the requirement travels when one function calls another, or returns a function that will make the request later.</p>
+<section id="change-the-points-per-reply" class="level2">
+<h2 class="anchored" data-anchor-id="change-the-points-per-reply">Change the points per reply</h2>
+<p>Change the points assigned to the two pointer cases while keeping the native declarations and call sites fixed. Predict the two scores and whether the row changes before you rebuild.</p>
 
 
 </section>

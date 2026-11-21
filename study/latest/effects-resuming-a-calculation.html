@@ -93,10 +93,10 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles/ash-tokens.css">
 <link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/study-chrome.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script>
-<title>Resuming a calculation · Ash</title><meta name="description" content="A request pauses some work. Its handler clause can supply the operation's answer through resume, but that answer is not necessarily the value returned by resume itself. Resuming runs the waiting calculation; when…"><meta name="robots" content="index, follow"><meta property="og:title" content="Resuming a calculation · Ash"><meta property="og:description" content="A request pauses some work. Its handler clause can supply the operation's answer through resume, but that answer is not necessarily the value returned by resume itself. Resuming runs the waiting calculation; when…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Resuming a calculation · Ash"><meta name="twitter:description" content="A request pauses some work. Its handler clause can supply the operation's answer through resume, but that answer is not necessarily the value returned by resume itself. Resuming runs the waiting calculation; when…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/effects-resuming-a-calculation.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/effects-resuming-a-calculation.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Resuming a calculation","headline":"Resuming a calculation","description":"A request pauses some work. Its handler clause can supply the operation's answer through resume, but that answer is not necessarily the value returned by resume itself. Resuming runs the waiting calculation; when…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/effects-resuming-a-calculation.html","@id":"https://dikini.github.io/ash/study/latest/effects-resuming-a-calculation.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/content/effects/resuming-a-calculation/README.md","version":"c7884d38a8f839fe155eb2a89da5121543808117"}</script></head>
+<title>Continuing a calculation once · Ash</title><meta name="description" content="When a scoring calculation pauses to choose a bonus, the bonus is one input to work that remains to be done. A function can represent that remaining work. Passing the answer to it continues the calculation."><meta name="robots" content="index, follow"><meta property="og:title" content="Continuing a calculation once · Ash"><meta property="og:description" content="When a scoring calculation pauses to choose a bonus, the bonus is one input to work that remains to be done. A function can represent that remaining work. Passing the answer to it continues the calculation."><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Continuing a calculation once · Ash"><meta name="twitter:description" content="When a scoring calculation pauses to choose a bonus, the bonus is one input to work that remains to be done. A function can represent that remaining work. Passing the answer to it continues the calculation."><meta property="og:url" content="https://dikini.github.io/ash/study/latest/effects-resuming-a-calculation.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/effects-resuming-a-calculation.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Continuing a calculation once","headline":"Continuing a calculation once","description":"When a scoring calculation pauses to choose a bonus, the bonus is one input to work that remains to be done. A function can represent that remaining work. Passing the answer to it continues the calculation.","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/effects-resuming-a-calculation.html","@id":"https://dikini.github.io/ash/study/latest/effects-resuming-a-calculation.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/effects/resuming-a-calculation/README.md","version":"54455c88bc20e647604b4408a359a64e2105da11"}</script></head>
 
 <body class="nav-sidebar floating quarto-light">
-<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · ffi-base · Ash <a href="https://github.com/dikini/ash-lang/tree/354c76b391fe4af665cf6a03479a9874a57cb3e3">354c76b</a> · Docs <a href="https://github.com/dikini/ash-doc/tree/c7884d38a8f839fe155eb2a89da5121543808117">c7884d3</a>. Not a published book edition.</aside>
+<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · Ash <a href="https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814">ash-eff-base</a> · ash-doc <a href="https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11">54455c8</a></aside>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -105,7 +105,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./effects-introduction.html">Working with effects and scoped resources</a></li><li class="breadcrumb-item"><a href="./effects-resuming-a-calculation.html"><span class="chapter-title">Resuming a calculation</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./effects-introduction.html">Working with effects and scoped resources</a></li><li class="breadcrumb-item"><a href="./effects-resuming-a-calculation.html"><span class="chapter-title">Continuing a calculation once</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -313,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a value</span></a>
+  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a native reply</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -328,12 +328,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing a handler</span></a>
+  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selecting an exact native requirement</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link active" aria-current="page"><span class="chapter-title">Resuming a calculation</span></a>
+  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link active" aria-current="page"><span class="chapter-title">Continuing a calculation once</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -343,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Counting with a cell</span></a>
+  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Threading a scoped counter</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -353,22 +353,22 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running cleanup</span></a>
+  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Settling completion explicitly</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transforming publications</span></a>
+  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Composing transformations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Acquiring a buffer</span></a>
+  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Building and reading managed Bytes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combining effects and scopes</span></a>
+  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Scoring with scoped state</span></a>
   </div>
 </li>
       </ul>
@@ -479,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a hook pipeline</span></a>
+  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a request pipeline</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -504,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redact before publication</span></a>
+  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redacting before publication</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -519,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-trip a tagged frame</span></a>
+  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-tripping a tagged frame</span></a>
   </div>
 </li>
       </ul>
@@ -530,12 +530,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#follow-the-waiting-work" id="toc-follow-the-waiting-work" class="nav-link active" data-scroll-target="#follow-the-waiting-work">Follow the waiting work</a></li>
-  <li><a href="#cover-the-whole-operation-api" id="toc-cover-the-whole-operation-api" class="nav-link" data-scroll-target="#cover-the-whole-operation-api">Cover the whole operation API</a></li>
-  <li><a href="#consume-the-continuation-once" id="toc-consume-the-continuation-once" class="nav-link" data-scroll-target="#consume-the-continuation-once">Consume the continuation once</a></li>
-  <li><a href="#a-branch-chooses-one-use" id="toc-a-branch-chooses-one-use" class="nav-link" data-scroll-target="#a-branch-chooses-one-use">A branch chooses one use</a></li>
-  <li><a href="#keep-the-right-to-resume-in-its-clause" id="toc-keep-the-right-to-resume-in-its-clause" class="nav-link" data-scroll-target="#keep-the-right-to-resume-in-its-clause">Keep the right to resume in its clause</a></li>
-  <li><a href="#practice-distinguish-answer-from-result" id="toc-practice-distinguish-answer-from-result" class="nav-link" data-scroll-target="#practice-distinguish-answer-from-result">Practice: distinguish answer from result</a></li>
+  <li><a href="#keep-one-use-on-every-path" id="toc-keep-one-use-on-every-path" class="nav-link active" data-scroll-target="#keep-one-use-on-every-path">Keep one use on every path</a></li>
+  <li><a href="#vary-the-continuation-answer" id="toc-vary-the-continuation-answer" class="nav-link" data-scroll-target="#vary-the-continuation-answer">Vary the continuation answer</a></li>
   </ul>
 </nav>
 </nav>
@@ -546,9 +542,9 @@ ul.task-list li input[type="checkbox"] {
 <!-- main -->
 <main tabindex="-1" data-pagefind-body="" class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./effects-introduction.html">Working with effects and scoped resources</a></li><li class="breadcrumb-item"><a href="./effects-resuming-a-calculation.html"><span class="chapter-title">Resuming a calculation</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./effects-introduction.html">Working with effects and scoped resources</a></li><li class="breadcrumb-item"><a href="./effects-resuming-a-calculation.html"><span class="chapter-title">Continuing a calculation once</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">Resuming a calculation</span></h1>
+<h1 class="title"><span class="chapter-title">Continuing a calculation once</span></h1>
 </div>
 
 
@@ -565,201 +561,84 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>A request pauses some work. Its handler clause can supply the operation’s answer through <code>resume</code>, but that answer is not necessarily the value returned by <code>resume</code> itself. Resuming runs the waiting calculation; when that work finishes, its result comes back to the clause.</p>
-<p>We will follow two requests in one calculation, then examine why the right to resume cannot be ignored, reused, or saved in another function.</p>
-<section id="follow-the-waiting-work" class="level2">
-<h2 class="anchored" data-anchor-id="follow-the-waiting-work">Follow the waiting work</h2>
-<p><code>Round</code> supplies an integer bonus and a Boolean choice. In <code>01-resumed-result.ash</code>, the bonus clause does more work after resuming:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Round {
-    bonus : Unit -&gt; Int
-    enabled : Unit -&gt; Bool
+<p>When a scoring calculation pauses to choose a bonus, the bonus is one input to work that remains to be done. A function can represent that remaining work. Passing the answer to it continues the calculation.</p>
+<p>Suppose a score ticket starts at 40 and must be accounted for exactly once. Marking <code>Score</code> as <code>linear</code> requires every binding of a ticket to be used once on each normal path. <code>prepare</code> takes the ticket and returns a function that still holds it. This function is the <em>continuation</em> in this program.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>linear type Score = Score(Int)
+
+finish : (Score, Int) -&gt; Int
+finish (Score(base), bonus) = base + bonus
+
+prepare : Score -&gt; linear (Int -&gt; Int)
+prepare score = fn(bonus) {
+    finish((score, bonus))
+}
+
+run : Bool -&gt; Int
+run add_fee = {
+    let next = prepare(Score(40))
+    match add_fee {
+        true =&gt; next(2) + 100
+        false =&gt; next(2)
+    }
+}
+
+main : Unit -&gt; (Int, Int)
+main () = (run(false), run(true))</code></pre>
+<p>Run <code>ash 01-continue.ash</code>. The pair <code>(42, 142) : (Int, Int)</code> shows the scores after calling the continuation with a bonus of two. The first is the result of continuing the calculation. The second comes from adding 100 afterwards on the other branch.</p>
+<p>Read <code>linear (Int -&gt; Int)</code> as a restriction on using the whole function value. Its argument, an ordinary <code>Int</code>, remains unrestricted. Capturing the ticket transfers it into the function, and making the call transfers it into the body.</p>
+<section id="keep-one-use-on-every-path" class="level2">
+<h2 class="anchored" data-anchor-id="keep-one-use-on-every-path">Keep one use on every path</h2>
+<p>In the successful example, each arm of <code>match</code> uses <code>next</code> once. The choice determines the rest of the calculation. Try returning before the call, as this first attempt does.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>linear type Score = Score(Int)
+
+finish : (Score, Int) -&gt; Int
+finish (Score(base), bonus) = base + bonus
+
+prepare : Score -&gt; linear (Int -&gt; Int)
+prepare score = fn(bonus) {
+    finish((score, bonus))
 }
 
 main : Unit -&gt; Int
-main () = handle {
-    let bonus = perform Round.bonus ()
-    let enabled = perform Round.enabled ()
-    match enabled {
-        true =&gt; 40 + bonus
-        false =&gt; 0
-    }
-} with Round {
-    bonus ignored =&gt; {
-        let result = resume 2
-        result + 100
-    }
-    enabled ignored =&gt; resume true
+main () = {
+    let next = prepare(Score(40))
+    7
 }</code></pre>
-<p>The first request needs an integer; <code>resume 2</code> supplies it and continues at the binding of <code>bonus</code>. Follow that work through the <code>enabled</code> request and the match. Before running, predict what value returns to <code>result</code>, then what the bonus clause returns after adding <code>100</code>. Run the file from this lesson’s <code>src</code> directory:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 01-resumed-result.ash
-142 : Int</code></pre>
-<p>The <code>enabled</code> clause supplies <code>true</code>, so the match computes <code>40 + 2</code>. That result returns to the bonus clause, which still has its addition to do:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 41%">
-<col style="width: 24%">
-<col style="width: 32%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Role</th>
-<th style="text-align: left;">Value</th>
-<th style="text-align: left;">Where it goes</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Answer supplied to the bonus operation</td>
-<td style="text-align: left;"><code>2</code></td>
-<td style="text-align: left;">The body’s <code>bonus</code> binding</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Result of the resumed calculation</td>
-<td style="text-align: left;"><code>42</code></td>
-<td style="text-align: left;">The clause’s <code>result</code> binding</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Final result of the bonus clause</td>
-<td style="text-align: left;"><code>142</code></td>
-<td style="text-align: left;">The enclosing calculation</td>
-</tr>
-</tbody>
-</table>
-<p>For the other operation, <code>resume true</code> takes a Boolean answer but returns an integer result. The operation signature controls the answer supplied to <code>resume</code>. The handler’s result contract controls the resumed computation and the clause result.</p>
-<p>Resumption continues after the request. It does not start the body again or repeat work before that request. Handlers in the suspended segment are restored as the work continues, which is why the later <code>enabled</code> request still uses the <code>Round</code> handler. The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#effect-handlers-and-completion">handler evaluation rules</a> describe this return to the clause after the resumed work finishes.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 02-omitted.ash
+The value violates a declared copy, drop, or capture permission.
+  --&gt; /path/to/ash-doc/content/effects/resuming-a-calculation/src/02-omitted.ash:13:5
+13 |     let next = prepare(Score(40))
+   |     ^ The value violates a declared copy, drop, or capture permission.
+reason: type.value-usage</code></pre>
+<p>The label identifies the binding carrying the unfinished ticket. The result <code>7</code> leaves that binding unused on the normal path. There is no way to complete the work from just that result.</p>
+<p>Calling the same continuation twice fails in the other direction.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>linear type Score = Score(Int)
+
+finish : (Score, Int) -&gt; Int
+finish (Score(base), bonus) = base + bonus
+
+prepare : Score -&gt; linear (Int -&gt; Int)
+prepare score = fn(bonus) {
+    finish((score, bonus))
+}
+
+main : Unit -&gt; Int
+main () = {
+    let next = prepare(Score(40))
+    let first = next(2)
+    first + next(5)
+}</code></pre>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 03-repeated.ash
+The value violates a declared copy, drop, or capture permission.
+  --&gt; /path/to/ash-doc/content/effects/resuming-a-calculation/src/03-repeated.ash:13:5
+13 |     let next = prepare(Score(40))
+   |     ^ The value violates a declared copy, drop, or capture permission.
+reason: type.value-usage</code></pre>
+<p>The label again identifies the binding. The two call sites attempt to transfer that one value twice. A second independent calculation needs a second call to <code>prepare</code> with a new ticket. The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#value-usage-permissions">use rules</a> check each binding’s normal paths.</p>
 </section>
-<section id="cover-the-whole-operation-api" class="level2">
-<h2 class="anchored" data-anchor-id="cover-the-whole-operation-api">Cover the whole operation API</h2>
-<p>A handler supplies exactly one clause for every operation in its target API. <code>02-missing-operation.ash</code> uses a body that only requests <code>bonus</code>. Compare the declared operations with the clauses: which requirement remains uncovered?</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Round {
-    bonus : Unit -&gt; Int
-    enabled : Unit -&gt; Bool
-}
-
-main : Unit -&gt; Int
-main () = handle (perform Round.bonus ()) with Round {
-    bonus ignored =&gt; resume 2
-}</code></pre>
-<p>Check that comparison against the diagnostic:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 02-missing-operation.ash
-This handler must contain exactly one clause for every operation of the handled effect.
-  --&gt; /path/to/ash-doc/content/effects/resuming-a-calculation/src/02-missing-operation.ash:7:11
-7 | main () = handle (perform Round.bonus ()) with Round {
-  |           ^ This handler must contain exactly one clause for every operation of the handled effect.
-8 |     bonus ignored =&gt; resume 2
-  | ^ This handler must contain exactly one clause for every operation of the handled effect.
-9 | }
-  | ^ This handler must contain exactly one clause for every operation of the handled effect.
-reason: effect.handler-coverage</code></pre>
-<p>The diagnostic labels the incomplete handler. Add an <code>enabled</code> clause that resumes with a Boolean, as in <code>01-resumed-result.ash</code>. Coverage belongs to the API, not just to operations reached by one chosen input.</p>
-</section>
-<section id="consume-the-continuation-once" class="level2">
-<h2 class="anchored" data-anchor-id="consume-the-continuation-once">Consume the continuation once</h2>
-<p>The waiting work is the <em>continuation</em>. A selected clause receives the right to consume it exactly once on every normally completing path. Returning an ordinary integer does not consume it. <code>03-missing-resume.ash</code> demonstrates that difference with a smaller API:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Bonus {
-    amount : Unit -&gt; Int
-}
-
-main : Unit -&gt; Int
-main () = handle (perform Bonus.amount ()) with Bonus {
-    amount ignored =&gt; 2
-}</code></pre>
-<p>At the end of this clause, has the waiting calculation received an answer? Identify what remains unconsumed before reading the message:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 03-missing-resume.ash
-This path can finish without resuming or safely discarding the continuation.
-  --&gt; /path/to/ash-doc/content/effects/resuming-a-calculation/src/03-missing-resume.ash:7:23
-7 |     amount ignored =&gt; 2
-  |                       ^ This path can finish without resuming or safely discarding the continuation.
-reason: effect.resume-not-consumed</code></pre>
-<p>The label points at the clause that finishes while leaving its continuation unused. Replace its <code>2</code> with <code>resume 2</code> to continue the waiting calculation. The message also names safe discard, which the next lesson will introduce.</p>
-<p>Once resumed, the same continuation cannot be used again. Trace its state through the two uses in <code>04-repeated-resume.ash</code>:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Bonus {
-    amount : Unit -&gt; Int
-}
-
-main : Unit -&gt; Int
-main () = handle (perform Bonus.amount ()) with Bonus {
-    amount ignored =&gt; {
-        let result = resume 2
-        resume result
-    }
-}</code></pre>
-<p>Which use encounters a continuation that has already been consumed?</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 04-repeated-resume.ash
-This path has already resumed or discarded the continuation; it cannot do so again.
-  --&gt; /path/to/ash-doc/content/effects/resuming-a-calculation/src/04-repeated-resume.ash:9:9
-9 |         resume result
-  |         ^ This path has already resumed or discarded the continuation; it cannot do so again.
-reason: effect.resume-already-consumed</code></pre>
-<p>The second <code>resume</code> is the error. Return <code>result</code> there instead; using an ordinary returned integer does not require another resumption.</p>
-</section>
-<section id="a-branch-chooses-one-use" class="level2">
-<h2 class="anchored" data-anchor-id="a-branch-chooses-one-use">A branch chooses one use</h2>
-<p>Exactly once is a rule about normally completing paths, not a count of the word <code>resume</code> in the source. <code>06-branching-resume.ash</code> has one use in each alternative:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Round {
-    bonus : Unit -&gt; Int
-    enabled : Unit -&gt; Bool
-}
-
-main : Unit -&gt; Int
-main () = handle {
-    let bonus = perform Round.bonus ()
-    let enabled = perform Round.enabled ()
-    match enabled {
-        true =&gt; 40 + bonus
-        false =&gt; 0
-    }
-} with Round {
-    bonus ignored =&gt; {
-        let result = match true {
-            true =&gt; resume 2
-            false =&gt; resume 5
-        }
-        result + 100
-    }
-    enabled ignored =&gt; resume true
-}</code></pre>
-<p>Only one branch runs. Choose that branch from the condition, then predict what returns from its resumption and what the clause adds afterward:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 06-branching-resume.ash
-142 : Int</code></pre>
-<p>The <code>true</code> branch supplies <code>2</code>, so the waiting body returns <code>42</code> and the clause returns <code>142</code>, as before. Changing the condition chooses a different answer; it does not permit both branches to run against the same continuation. This check does not prove that every program terminates. It governs paths that normally finish.</p>
-</section>
-<section id="keep-the-right-to-resume-in-its-clause" class="level2">
-<h2 class="anchored" data-anchor-id="keep-the-right-to-resume-in-its-clause">Keep the right to resume in its clause</h2>
-<p>A continuation is not an ordinary function value. In <code>05-captured-resume.ash</code>, a nested function tries to retain that right:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Bonus {
-    amount : Unit -&gt; Int
-}
-
-main : Unit -&gt; Int
-main () = handle (perform Bonus.amount ()) with Bonus {
-    amount ignored =&gt; {
-        let later : Unit -&gt; Int = fn(ignored) {
-            resume 2
-        }
-        later ()
-    }
-}</code></pre>
-<p>The right to resume belongs to the operation clause. Which nested scope would have to retain that right for <code>later</code> to work?</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 05-captured-resume.ash
-This nested scope cannot capture the enclosing clause's right to resume or discard.
-  --&gt; /path/to/ash-doc/content/effects/resuming-a-calculation/src/05-captured-resume.ash:8:35
-8 |         let later : Unit -&gt; Int = fn(ignored) {
-  |                                   ^ This nested scope cannot capture the enclosing clause's right to resume or discard.
-9 |             resume 2
-  | ^ This nested scope cannot capture the enclosing clause's right to resume or discard.
-10 |         }
-   | ^ This nested scope cannot capture the enclosing clause's right to resume or discard.
-reason: effect.resume-capture</code></pre>
-<p>The diagnostic points at the nested function that crosses the clause’s boundary. Even calling <code>later</code> immediately does not make this capture valid. Keep the <code>resume 2</code> directly in the operation clause. Ordinary helper functions can compute the integer answer, but cannot capture this right to resume. The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#effects">effect rules</a> define these consumption and scope restrictions.</p>
-</section>
-<section id="practice-distinguish-answer-from-result" class="level2">
-<h2 class="anchored" data-anchor-id="practice-distinguish-answer-from-result">Practice: distinguish answer from result</h2>
-<p>For each task, make a fresh copy of the named program in a scratch directory outside this lesson’s <code>src</code> tree. Predict the result, then run that copy from its directory.</p>
-<p>Change the bonus answer in <code>01-resumed-result.ash</code>. What is the resumed body’s result, and what is the final result after adding <code>100</code>?</p>
-<p>Start again from <code>01-resumed-result.ash</code>, now changing the <code>enabled</code> answer to <code>false</code>. What returns to the bonus clause? Trace it before running the program.</p>
-<p>Change the branch condition in <code>06-branching-resume.ash</code>. Why does each alternative still consume the continuation exactly once?</p>
-<p>A clause supplies an operation answer when it resumes, receives the result of the waiting calculation, and may then finish its own work. Sometimes we want to stop the waiting calculation instead. The next lesson develops that choice without introducing resource ownership yet.</p>
+<section id="vary-the-continuation-answer" class="level2">
+<h2 class="anchored" data-anchor-id="vary-the-continuation-answer">Vary the continuation answer</h2>
+<p>Change the two arms to supply different bonuses. Predict each result. Keep the call in both arms and say which number represents the answer supplied to the continuation.</p>
 
 
 </section>
@@ -1129,8 +1008,8 @@ document.addEventListener('DOMContentLoaded', () => {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./effects-choosing-a-handler.html" class="pagination-link" aria-label="Choosing a handler">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Choosing a handler</span></span>
+      <a href="./effects-choosing-a-handler.html" class="pagination-link" aria-label="Selecting an exact native requirement">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Selecting an exact native requirement</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

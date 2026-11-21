@@ -1,0 +1,291 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>First Slice: Nearest-Boundary Judgments · Ash</title><meta name="description" content="This record refines nearest_source and the selection cases in the request and capture judgment. It proposes how type-system facts can account for nearest-boundary selection without rechecking a certified request or…"><meta name="robots" content="index, follow"><meta property="og:title" content="First Slice: Nearest-Boundary Judgments · Ash"><meta property="og:description" content="This record refines nearest_source and the selection cases in the request and capture judgment. It proposes how type-system facts can account for nearest-boundary selection without rechecking a certified request or…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="First Slice: Nearest-Boundary Judgments · Ash"><meta name="twitter:description" content="This record refines nearest_source and the selection cases in the request and capture judgment. It proposes how type-system facts can account for nearest-boundary selection without rechecking a certified request or…"><meta property="og:url" content="https://dikini.github.io/ash/docs/design/effects-resources/first-slice-nearest-boundary-judgments/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/effects-resources/first-slice-nearest-boundary-judgments/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/first-slice-nearest-boundary-judgments.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"First Slice: Nearest-Boundary Judgments","headline":"First Slice: Nearest-Boundary Judgments","description":"This record refines nearest_source and the selection cases in the request and capture judgment. It proposes how type-system facts can account for nearest-boundary selection without rechecking a certified request or…","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/effects-resources/first-slice-nearest-boundary-judgments/","@id":"https://dikini.github.io/ash/docs/design/effects-resources/first-slice-nearest-boundary-judgments/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/first-slice-nearest-boundary-judgments.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="first-slice-nearest-boundary-judgments" data-pagefind-meta="title">First Slice: Nearest-Boundary Judgments</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/first-slice-nearest-boundary-judgments.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<p>This record refines <code>nearest_source</code> and the selection cases in the
+<a href="/ash/docs/design/effects-resources/first-slice-request-capture-judgments/#select-a-source-handler">request and capture judgment</a>.
+It proposes how type-system facts can account for nearest-boundary selection
+without rechecking a certified request or context. It is not a complete
+calculus, a checking algorithm or current Ash semantics. The
+<a href="/ash/spec/">specification</a> states current behavior.</p>
+<h2 id="the-fact-to-establish">The fact to establish</h2>
+<p>For a particular possible request, a selection judgment must identify every
+relevant boundary that could be the <strong>nearest accepting boundary</strong>, together
+with the control crossed to reach it and the context outside it. It must also
+account for a request that passes all known boundaries and remains outward.
+On successful runtime selection, a request selects one nearest accepting
+boundary; an unhandled request has no selected boundary. Static typing may
+need multiple conditional cases because the request's type arguments, target
+or even precise behavior are not yet known.</p>
+<p>The judgment is derived from certified request and context contracts. The
+context at a request includes control inside the opaque computation as well as
+the enclosing composition, as specified in the
+<a href="/ash/docs/design/effects-resources/first-slice-request-capture-judgments/#candidate-composition-rules">request/capture record</a>.
+It must preserve the order, owner, phase and completion facts of crossed
+control. A boundary passed during selection is not thereby discarded or
+closed: if a source handler is selected farther out, the crossed control is
+part of the selected capture.</p>
+<h2 id="existing-verification">Existing verification</h2>
+<p>Current <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/control.rs#L2712">label specialization</a>
+substitutes request and boundary arguments in their respective saved contexts.
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/control.rs#L2813">Label matching</a> returns two
+possibilities: whether this candidate can be selected and whether the request
+can continue outward. A definite exact match selects without crossing that
+candidate; a definite mismatch crosses it; an uncertain match can do either.
+Different effect identities cannot match. Unproved generic arguments do not
+establish inequality, and an applicable, established row-tail lacks fact can
+exclude a candidate from that tail.</p>
+<p><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/control.rs#L5966">Boundary discovery</a> combines
+those possibilities with the control context. For builtin cells it compares
+possible abstract operand targets with resource occurrences and owners; it
+has separate handling for other interpreter kinds. It follows each possible
+selected boundary and any possible outward
+route. Its <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/control.rs#L6156">consumers</a> then check
+the selected payload, source clause, builtin or other interpreter, or escaped
+request. Selection alone does not prove safe payload crossing, safe discard or
+successful cleanup. Unknown higher-order calls may return normally or request
+repeatedly; an unknown possibility is not itself evidence of absence.</p>
+<p>The <a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/dynamic-semantics.md#effect-handlers-and-completion">runtime request step</a>
+instead uses the actual saved instantiations and ordered runtime control to
+select a single nearest accepting boundary. These traces explain the checks;
+they do not prove their complete correspondence or show that current analysis
+can be removed. In particular, the analysis graph is not already a complete
+typed certificate.</p>
+<h2 id="candidate-selection-facts">Candidate selection facts</h2>
+<p>For a request case <code>r</code> and a boundary <code>b</code>, the type system needs facts with
+these meanings under assumptions <code>GAMMA</code> and condition <code>phi</code>:</p>
+<ul>
+<li><code>accepts(r, b)</code>: this boundary accepts this request under the condition.</li>
+<li><code>passes(r, b)</code>: this boundary does not accept this request under the
+condition, so selection continues outward across it.</li>
+<li><code>selects(r, K, result)</code>: within context <code>K</code>, the request selects the stated
+boundary with its crossed prefix and outside context, or goes outward after
+crossing the stated prefix, for every feasible execution satisfying the
+assumptions in which that request occurs. For a suffix <code>K</code>, the judgment
+concerns the search position reached after the preceding boundaries pass,
+with the same request, activation and surrounding control facts.</li>
+</ul>
+<p>These are candidate judgments, not chosen Ash syntax or a decision that the
+language already expresses every condition. A <code>phi</code> is an explicit condition
+under which the conclusion holds, not an assumption that the condition is
+true for every use. When neither acceptance nor passing is established
+unconditionally, the account needs conditional cases or another conservative
+representation that covers both possibilities. It cannot turn failure to
+prove acceptance into proof of passing.</p>
+<p>The rules below use exact <strong>conditional</strong> conclusions: under a case condition,
+every applicable execution has the stated selection. A conservative
+may-selection set is different: it must contain every concrete outcome, but
+membership does not assert that the member occurs under every valuation. A
+may-selection must not be used as a proved exact selection. The design must
+state the coverage and downstream safety rule for whichever account it uses.</p>
+<p>For an ordinary source handler, acceptance requires the same effect identity
+and all instantiated arguments to be equal. Definite identity or argument
+inequality establishes passing. At runtime a <a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/dynamic-semantics.md#scoped-cell-execution">builtin cell selection</a> matches
+the request's lexically instantiated activation against the live boundary;
+generic cells also match the complete instance. The selected provider then
+authenticates the operand handle against that activation. The static analysis
+uses possible abstract operand targets to reason about those relationships;
+it does not observe a runtime target. Native and excluded interpreter boundaries supply
+their own acceptance and passing facts through their contracts. A
+non-interpreting frame passes for selection while retaining its owner and
+completion facts. An opaque context with an unknown possible boundary cannot
+be treated as transparent without an established passing fact.</p>
+<p>A row-tail lacks fact can exclude a request from that <strong>tail</strong> when its
+conditions hold; it does not erase a separately known row member or prove the
+callee's payload, residual control or dependencies. No rule may invent a
+lacks fact merely to make a desired selection work. Boundary-specific premises
+can also precede selection: for example, an excluded retained-control
+operation supplies its own preselection obligation even when a source handler
+would intercept. This record does not replace that outside-slice rule.</p>
+<h2 id="candidate-composition-rules">Candidate composition rules</h2>
+<p>The rules below use an ordered context written <code>b :: K</code>, with the innermost
+boundary or frame first. <code>selected(b, prefix, outside)</code> records a selected
+boundary, the control crossed before it and the context beyond it.
+<code>outward(prefix)</code> records passage beyond the described context. These are
+judgment results, not runtime data structures or proposed Core syntax. The
+conditions and contracts must identify actual relevant subjects and
+activations; a static source site alone is not a runtime owner. The premise
+<code>case(r, K)</code> identifies an established possible request/context pairing under
+the condition; it does not assert that the request executes.</p>
+<p>If the innermost candidate accepts, selection stops there; <code>K</code> is outside it:</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ, φ ⊢ case(r, b :: K)</span><span class="sequent-formula">Γ, φ ⊢ accepts(r, b)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">S-Here</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ, φ ⊢ selects(r, b :: K, selected(b, [], K))</span></figcaption></figure></div></div>
+<p>If it passes and an established selection judgment for the remaining context
+selects <code>h</code>, the new composition adds <code>b</code> to the crossed prefix. The rule uses
+the established conditional judgment for <code>K</code>; it does not reopen <code>K</code> to
+rediscover that fact:</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ, φ ⊢ case(r, b :: K)</span><span class="sequent-formula">Γ, φ ⊢ passes(r, b)</span><span class="sequent-formula">Γ, φ ⊢ selects(r, K, selected(h, prefix, outside))</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">S-Through</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ, φ ⊢ selects(r, b :: K, selected(h, b :: prefix, outside))</span></figcaption></figure></div></div>
+<p>If the certified described context is empty up to its composition boundary,
+the request remains outward to whatever context is composed next. An unknown
+or omitted suffix is not evidence of an empty context. Passing one more
+boundary preserves the outward result and records that crossed boundary:</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ, φ ⊢ case(r, [])</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">S-Outside</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ, φ ⊢ selects(r, [], outward([]))</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ, φ ⊢ case(r, b :: K)</span><span class="sequent-formula">Γ, φ ⊢ passes(r, b)</span><span class="sequent-formula">Γ, φ ⊢ selects(r, K, outward(prefix))</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">S-Through-Outside</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ, φ ⊢ selects(r, b :: K, outward(b :: prefix))</span></figcaption></figure></div></div>
+<p>These rules describe one case at a time. For composition, request, boundary
+and suffix judgments may have different conditions and lexical substitutions.
+Instantiate each under its own stated assumptions and compose them under the
+conjunction of the applicable conditions, using justified weakening or
+entailment. A complete composition must establish that its cases cover every
+feasible request and selection under its actual premises, and must satisfy each
+downstream obligation under the condition for its case. It does not have to
+prove either branch condition unconditionally. An unproved case cannot be
+silently dropped. An outward case preserves the request, crossed-control facts
+and pending assumptions in the resulting contract; a closed program must
+satisfy its applicable interpretation premises.</p>
+<p>The <a href="/ash/docs/design/effects-resources/first-slice-matching-coverage/">matching and coverage record</a> develops
+candidate source-handler match bounds and rules for combining conservative
+may-selection outcomes. It does not treat a member of a may-set as an exact
+selection.</p>
+<p>This is a compositional rule schema, not a mandate to scan a verified
+constituent's internal frames. A constituent can expose a selection judgment
+parameterized by the relevant request and assumptions. A new composition uses
+that established judgment and checks its own boundary relationship. How Ash
+represents and instantiates such conditional judgments, establishes coverage,
+and avoids repeating an already established fact is still a design problem.
+The rules do not authorize reconstructing a constituent's behavior from its
+body or a graph of it.</p>
+<h2 id="polymorphic-example">Polymorphic example</h2>
+<p>Suppose a certified request case is <code>E&lt;T&gt;.ask</code>, with an inner <code>E&lt;U&gt;</code> source
+handler and an outer <code>E&lt;T&gt;</code> source handler. Both handlers have their ordinary
+typing and coverage premises established, and any intervening boundary is
+known to pass the request. At this selection point:</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Condition</th>
+<th>Selection and crossed control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T = U</code></td>
+<td>The inner handler is nearest; selection does not reach the outer handler.</td>
+</tr>
+<tr>
+<td><code>T != U</code></td>
+<td>The inner handler is crossed and the outer handler is nearest. The inner boundary is part of the crossed control.</td>
+</tr>
+</tbody>
+</table>
+<p>If the type system does not establish equality or inequality, it must account
+for both feasible cases and keep their conditions correlated with their
+capture and completion obligations. These conditions are metanotation for the
+design; this record does not claim current Ash has a general type-level
+inequality proposition or a solver for it. The existing
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/effect_modules.rs#L133">imported-handler test</a> executes
+distinct and coincident specializations of a related program whose inner body
+also explicitly requests <code>E&lt;U&gt;</code>. This table concerns the later <code>E&lt;T&gt;</code> request;
+it does not bypass the ordinary requirement that a handler's target appear in
+its body's row. The test was inspected, not run for this record.</p>
+<h2 id="instantiate-guarded-cases-and-row-facts">Instantiate guarded cases and row facts</h2>
+<p>The same generic substitution and evidence rules apply to requests, handlers
+and their rows. A later instantiation can make previously distinct symbolic
+arguments equal, so it must preserve guarded alternatives rather than assume
+that an earlier possible mismatch remains a mismatch. It must also preserve
+the subject and scope of each inherited fact; it does not recheck the
+certified request, handler or clause.</p>
+<p>Let <code>Cases = {(g_i, J_i, O_i)}</code> be a certified covering family for one
+subject under assumptions <code>GAMMA; Phi</code>, with outer and coverage obligations
+<code>O_outer</code>. Each <code>J_i</code> concerns that case's request,
+ordered context, lexical instantiations and local witnesses; <code>O_i</code> contains
+its still-open obligations. <code>sigma</code> substitutes type and row parameters,
+not dynamic activation witnesses. Every closing valuation of the new context
+must give an admissible valuation of the original contract under <code>sigma</code>.
+Well-kindedness, scope, row lacks and other original constraints are required;
+failure to prove a constraint is not a proof of its negation.</p>
+<div class="spec-notation-source"><p>Inference rule source (diagram unavailable)</p><pre tabindex="0"><code>J-Guarded-Contract-Specialize :=
+  GAMMA; Phi |- certified(subject, Cases) [O_outer] and Cases covers the applicable behavior under those obligations
+  sigma is capture-avoiding, well kinded and preserves each contract binder and witness scope
+  GAMMA_new establishes GAMMA[sigma], or retains each missing same-scoped premise as O_fit
+  Phi_new entails Phi[sigma] and the instantiated constraints for every admitted closing valuation, or retains those same-scoped obligations O_constraints
+  the same actual subject and its saved lexical instantiations are related by the certified specialization
+  Cases_new carries each g_i[sigma], J_i[sigma] and O_i[sigma] with its original local binders, unless that guard is proved infeasible under Phi_new
+  O_spec carries O_outer[sigma], O_fit, O_constraints, all applicable case and coverage obligations and new specialization proof obligations under their original guards and binders
+  ===&gt;
+  GAMMA_new; Phi_new |- certified_specialization(subject, sigma, Cases_new) with complete conditional coverage [O_spec]
+</code></pre></div>
+<p>This is an application of the existing <a href="/ash/docs/design/effects-resources/first-slice-judgment-requirements/#use-an-established-judgment">certified-use and instantiation
+interface</a>,
+not a new pass over the certified body. A newly composed boundary still checks
+its own relationship with the specialized contract. <code>T = U</code> and <code>T != U</code>
+remain distinct guards until established or refuted under the new assumptions.
+If <code>sigma(T) = sigma(U)</code>, the unequal branch is removed only by a justified
+contradiction; if equality is unresolved, neither branch can be silently
+discarded. Type-argument coincidence does not identify distinct dynamic
+handler or continuation activations. Each retained obligation stays attached
+to its own case and witness scope.</p>
+<p>An inherited least row needs a separate distinction. A single row covering
+all original cases remains a valid <strong>upper bound</strong> for the restricted cases
+only when the applicable substitution and row relations establish that
+preservation. It need not remain <em>least</em> after specialization removes cases
+or coalesces equal members. For example, a formerly possible contribution
+from a now-infeasible case can make the inherited row larger than necessary.
+Ordinary partial union, exact removal and row-tail lacks must each succeed
+under their stated conditions; a substitution does not automatically commute
+with an unresolved partial operation.</p>
+<p>For this argument, <code>denote(row,valuation)</code> and <code>leq</code> are the established
+meaning and inclusion relation of the applicable rows, not a new row syntax
+or an assumption that a partial operation succeeds. <code>map_sigma(tau)</code> maps an
+admitted closing valuation <code>tau</code> of the new context to its original-context
+valuation. The case correspondence below covers each actual specialized case
+and relates its requirements to that same original case. Obligations on the
+source upper bound, substitution, case correspondence and row relation stay
+attached; they cannot be used as unconditional evidence.</p>
+<div class="spec-notation-source"><p>Inference rule source (diagram unavailable)</p><pre tabindex="0"><code>family row-specialization-evidence:
+  J-Specialize-Row-Upper :=
+    GAMMA; Phi |- rho is an upper bound for every applicable case in Cases [O_source]
+    GAMMA_new; Phi_new |- the instantiated original GAMMA[sigma] and Phi[sigma] assumptions hold, or retain their same-scoped obligations O_context
+    GAMMA_new; Phi_new |- every admitted closing valuation tau maps under sigma to an admissible original valuation map_sigma(tau), including all kind and original instantiation constraints [O_sub]
+    GAMMA_new; Phi_new |- for every feasible specialized case c_new at tau, a corresponding applicable source case c_old at map_sigma(tau) has leq(requirements(c_new,tau),requirements(c_old,map_sigma(tau))) [O_cases]
+    GAMMA_new; Phi_new |- rho_new is well formed and for every admitted tau, denote(rho_new,tau) = denote(rho,map_sigma(tau)) [O_row]
+    the applicable row relation is transitive for these related denotations
+    O_upper carries O_source[sigma], O_context, O_sub, O_cases, O_row and any new proof obligations under their original guards and scopes
+    ===&gt;
+    GAMMA_new; Phi_new |- rho_new is an upper bound for the specialized cases [O_upper]
+
+  J-Specialize-Row-Least :=
+    GAMMA_new; Phi_new |- rho_new is an upper bound for the specialized cases [O_upper]
+    GAMMA_new; Phi_new |- certified leastness evidence proves rho_new is no greater than every admitted upper bound for these same specialized cases [O_least]
+    O_result carries O_upper and O_least with their original guards and scopes
+    ===&gt;
+    GAMMA_new; Phi_new |- rho_new is least for the specialized cases [O_result]
+</code></pre></div>
+<p>The first rule requires the actual substituted row relationship; it does not
+guess <code>rho_new</code> from type spelling. The second consumes a proof of leastness
+for the <strong>restricted</strong> case family, rather than deriving it from an inherited
+upper bound. Existing <a href="/ash/docs/design/effects-resources/first-slice-close-derivation-rules/#reuse-a-guarded-least-row-fact">guarded least-row evidence</a>
+can supply such a proof when its guards and universal premises match; it was
+developed for close rows and does not by itself establish a generic handler
+row theorem. The <a href="/ash/spec/static-semantics/#computation-types-and-effect-rows">row rules</a>
+and <a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/static-semantics.md#effects">handler rule</a> remain current
+authority. How to represent and produce the general guarded contract,
+substitution-preservation and specialized leastness evidence—including open
+tails and coincident instances—is an open design and correspondence gap.
+An unresolved row or coverage obligation cannot be treated as an absent
+effect or as a least-row proof.</p>
+<h2 id="connection-to-capture-and-correctness">Connection to capture and correctness</h2>
+<p>For a selected source handler, the
+<a href="/ash/docs/design/effects-resources/first-slice-request-capture-judgments/#select-a-source-handler">capture rule</a>
+uses the selected boundary and crossed prefix to establish the clause-local
+capability and its owned segment. It separately checks payload crossings. A
+cell or native selection uses its own contract. For an outward result, the
+request and crossed-control obligations remain available to the enclosing
+composition. Resume, discard and their effects remain separate rules.</p>
+<p>The proposed selection rules must be justified against the specified runtime
+search, including lexical instantiation, possible generic coincidence and
+actual cell targets. They must also establish coverage under recursion,
+unknown calls and opaque boundaries. Those justifications, a concrete
+type-level representation and a working checker remain open. The rules are one
+necessary part of ruling out an unmatched or incorrectly interpreted request;
+they do not by themselves prove the narrow correctness of a whole program.
+No existing verifier is shown removable by this record.</p></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#the-fact-to-establish">The fact to establish</a><a href="#existing-verification">Existing verification</a><a href="#candidate-selection-facts">Candidate selection facts</a><a href="#candidate-composition-rules">Candidate composition rules</a><a href="#polymorphic-example">Polymorphic example</a><a href="#instantiate-guarded-cases-and-row-facts">Instantiate guarded cases and row facts</a><a href="#connection-to-capture-and-correctness">Connection to capture and correctness</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

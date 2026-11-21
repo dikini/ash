@@ -93,10 +93,10 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles/ash-tokens.css">
 <link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/study-chrome.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script>
-<title>The edges of the language · Ash</title><meta name="description" content="The programs so far have grown from a single calculation into data definitions, recursive functions, and matches. Each new form extended what you could say. Every language also draws a boundary around what it admits,…"><meta name="robots" content="index, follow"><meta property="og:title" content="The edges of the language · Ash"><meta property="og:description" content="The programs so far have grown from a single calculation into data definitions, recursive functions, and matches. Each new form extended what you could say. Every language also draws a boundary around what it admits,…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="The edges of the language · Ash"><meta name="twitter:description" content="The programs so far have grown from a single calculation into data definitions, recursive functions, and matches. Each new form extended what you could say. Every language also draws a boundary around what it admits,…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/learn-edges-of-the-language.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/learn-edges-of-the-language.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"The edges of the language","headline":"The edges of the language","description":"The programs so far have grown from a single calculation into data definitions, recursive functions, and matches. Each new form extended what you could say. Every language also draws a boundary around what it admits,…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/learn-edges-of-the-language.html","@id":"https://dikini.github.io/ash/study/latest/learn-edges-of-the-language.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/content/learn/edges-of-the-language/README.md","version":"c7884d38a8f839fe155eb2a89da5121543808117"}</script></head>
+<title>The edges of the language · Ash</title><meta name="description" content="The programs so far have grown from a single calculation into data definitions, recursive functions, and matches. Each new form extended what you could say. Every language also draws a boundary around what it admits,…"><meta name="robots" content="index, follow"><meta property="og:title" content="The edges of the language · Ash"><meta property="og:description" content="The programs so far have grown from a single calculation into data definitions, recursive functions, and matches. Each new form extended what you could say. Every language also draws a boundary around what it admits,…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="The edges of the language · Ash"><meta name="twitter:description" content="The programs so far have grown from a single calculation into data definitions, recursive functions, and matches. Each new form extended what you could say. Every language also draws a boundary around what it admits,…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/learn-edges-of-the-language.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/learn-edges-of-the-language.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"The edges of the language","headline":"The edges of the language","description":"The programs so far have grown from a single calculation into data definitions, recursive functions, and matches. Each new form extended what you could say. Every language also draws a boundary around what it admits,…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/learn-edges-of-the-language.html","@id":"https://dikini.github.io/ash/study/latest/learn-edges-of-the-language.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/learn/edges-of-the-language/README.md","version":"54455c88bc20e647604b4408a359a64e2105da11"}</script></head>
 
 <body class="nav-sidebar floating quarto-light">
-<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · ffi-base · Ash <a href="https://github.com/dikini/ash-lang/tree/354c76b391fe4af665cf6a03479a9874a57cb3e3">354c76b</a> · Docs <a href="https://github.com/dikini/ash-doc/tree/c7884d38a8f839fe155eb2a89da5121543808117">c7884d3</a>. Not a published book edition.</aside>
+<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · Ash <a href="https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814">ash-eff-base</a> · ash-doc <a href="https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11">54455c8</a></aside>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -313,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a value</span></a>
+  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a native reply</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -328,12 +328,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing a handler</span></a>
+  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selecting an exact native requirement</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Resuming a calculation</span></a>
+  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuing a calculation once</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -343,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Counting with a cell</span></a>
+  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Threading a scoped counter</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -353,22 +353,22 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running cleanup</span></a>
+  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Settling completion explicitly</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transforming publications</span></a>
+  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Composing transformations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Acquiring a buffer</span></a>
+  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Building and reading managed Bytes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combining effects and scopes</span></a>
+  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Scoring with scoped state</span></a>
   </div>
 </li>
       </ul>
@@ -479,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a hook pipeline</span></a>
+  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a request pipeline</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -504,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redact before publication</span></a>
+  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redacting before publication</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -519,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-trip a tagged frame</span></a>
+  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-tripping a tagged frame</span></a>
   </div>
 </li>
       </ul>
@@ -591,33 +591,27 @@ reason: lex.comment</code></pre>
 main () = -1</code></pre>
 <p>Predict the compiler’s answer before running it:</p>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en edges-of-the-language/src/02-negative-one.ash
-An expression is required here.
+This character cannot begin an Ash token.
   --&gt; /path/to/ash-doc/content/learn/edges-of-the-language/src/02-negative-one.ash:2:11
 2 | main () = -1
-  |           ^ An expression is required here.
-  --&gt; /path/to/ash-doc/content/learn/edges-of-the-language/src/02-negative-one.ash:2:13
-2 | main () = -1
-  |             ^ Parsing resumes at this boundary.
-reason: parse.expected-form</code></pre>
-<p>The parser expected an expression after <code>=</code>, and <code>-</code> cannot begin one: a leading minus is not part of an integer literal. The second label marks where parsing resumes; the compiler reports and stops, so a declined program never runs in a damaged state.</p>
+  |           ^ This character cannot begin an Ash token.
+reason: lex.unknown-character</code></pre>
+<p>The label points at <code>-</code>. The lexer splits source into tokens, and one of the <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/lexical-structure.md#tokens">rules for tokens</a> limits integer literals to digits. A minus by itself falls outside the punctuation the lexer accepts.</p>
 <p>Stand the question on its head. Without subtraction, a program seems unable to count downward at all — so where would descent come from? Hold that question; the next stop sharpens it, and the lesson after this one follows it.</p>
 </section>
 <section id="the-operators-ash-declines" class="level2">
 <h2 class="anchored" data-anchor-id="the-operators-ash-declines">The operators Ash declines</h2>
-<p>The arithmetic in this edition is exactly three operators: <code>+</code> and <code>*</code> on integers, and <code>==</code>, which asks whether two integers are equal. A reader arriving from another language expects a fourth operation on that list to work:</p>
+<p>Ash provides three <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#primitive-operations">operators</a> for integers. Addition uses <code>+</code>, multiplication uses <code>*</code>, and <code>==</code> checks equality. A reader arriving from another language might expect subtraction to work too:</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>main : Unit -&gt; Int
 main () = 40 - 2</code></pre>
-<p>Here <code>40</code> is already a complete expression, so predict what the parser expects where <code>-</code> appears. Run it:</p>
+<p>Here <code>-</code> stands between two integers. Predict whether that placement changes the compiler’s answer, then run it:</p>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en edges-of-the-language/src/03-subtract.ash
-A logical line end is required here.
+This character cannot begin an Ash token.
   --&gt; /path/to/ash-doc/content/learn/edges-of-the-language/src/03-subtract.ash:2:14
 2 | main () = 40 - 2
-  |              ^ A logical line end is required here.
-  --&gt; /path/to/ash-doc/content/learn/edges-of-the-language/src/03-subtract.ash:2:17
-2 | main () = 40 - 2
-  |                 ^ Parsing resumes at this boundary.
-reason: parse.expected-form</code></pre>
-<p>The message records a completed expression: after <code>40</code>, only the end of the logical line is expected, and <code>-</code> cannot extend the line. There is no subtraction to type-check because subtraction is not in the grammar — the grammar, not the operand, is what declines.</p>
+  |              ^ This character cannot begin an Ash token.
+reason: lex.unknown-character</code></pre>
+<p>The label is on <code>-</code> again. It remains an unknown character between two valid integer tokens, so the lexer rejects the program before the parser can look for an operator.</p>
 <p>Comparison meets the same boundary. Try asking whether one integer sits below another:</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>main : Unit -&gt; Bool
 main () = 1 &lt; 2</code></pre>
@@ -631,7 +625,7 @@ A logical line end is required here.
 2 | main () = 1 &lt; 2
   |                ^ Parsing resumes at this boundary.
 reason: parse.expected-form</code></pre>
-<p>After <code>1</code>, the parser again expects the line to end; <code>&lt;</code> plays its role in declarations, not between expressions. What these operators would answer, Ash programs build from data definitions — the next lesson shows the build. The Cases path makes the same move at larger scale: its ordered tree derives comparison by structural recursion over a data-built number type. The boundary also excludes floating-point literals, character literals, and integer literal patterns; the programs in this path need none of them.</p>
+<p>The lexer recognizes <code>&lt;</code> because Ash uses it in declarations. The parser expects the line to end after <code>1</code> and points at <code>&lt;</code> where the expression grammar has no comparison operator. What these operators would answer, Ash programs build from data definitions — the next lesson shows the build. The Cases path makes the same move at larger scale: its ordered tree derives comparison by structural recursion over a data-built number type. The boundary also excludes floating-point literals, character literals, and integer literal patterns; the programs in this path need none of them.</p>
 </section>
 <section id="composing-conditions" class="level2">
 <h2 class="anchored" data-anchor-id="composing-conditions">Composing conditions</h2>
@@ -650,7 +644,7 @@ This character cannot begin an Ash token.
 2 | main () = true &amp;&amp; false
   |                 ^ This character cannot begin an Ash token.
 reason: lex.unknown-character</code></pre>
-<p>The lexer — the stage that splits source into tokens — reports one message per character: <code>&amp;</code> cannot begin a token, so <code>&amp;&amp;</code> never reaches the parser. Two unknown characters, two identical reports.</p>
+<p>Each label marks an unrecognized <code>&amp;</code>. The lexer reports the two characters separately, before the parser can examine the expression.</p>
 <p>The idiom composes conditions without an operator. A <code>match</code> already selects on a <code>Bool</code> directly, and the <code>choose</code> function of the fourth lesson routes a condition to either of two results; when two conditions must hold together, give the combination a name:</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>both : Bool -&gt; Bool -&gt; Bool
 both first second = match first {

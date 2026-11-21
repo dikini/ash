@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
-</style><title>Lexical Structure · Ash</title><meta name="description" content="An Ash source file is UTF-8 text. Ash identifiers, reserved words, punctuation, module paths, and integer spellings use ASCII characters. Quoted strings may contain UTF-8 text. A byte order mark is not part of the…"><meta name="robots" content="index, follow"><meta property="og:title" content="Lexical Structure · Ash"><meta property="og:description" content="An Ash source file is UTF-8 text. Ash identifiers, reserved words, punctuation, module paths, and integer spellings use ASCII characters. Quoted strings may contain UTF-8 text. A byte order mark is not part of the…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Lexical Structure · Ash"><meta name="twitter:description" content="An Ash source file is UTF-8 text. Ash identifiers, reserved words, punctuation, module paths, and integer spellings use ASCII characters. Quoted strings may contain UTF-8 text. A byte order mark is not part of the…"><meta property="og:url" content="https://dikini.github.io/ash/spec/lexical-structure/"><link rel="canonical" href="https://dikini.github.io/ash/spec/lexical-structure/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/9a8b73bb6495612cbd1521a3b1cc6e0c3e1b1c9b/spec/lexical-structure.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Lexical Structure","headline":"Lexical Structure","description":"An Ash source file is UTF-8 text. Ash identifiers, reserved words, punctuation, module paths, and integer spellings use ASCII characters. Quoted strings may contain UTF-8 text. A byte order mark is not part of the…","inLanguage":"en","url":"https://dikini.github.io/ash/spec/lexical-structure/","@id":"https://dikini.github.io/ash/spec/lexical-structure/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/9a8b73bb6495612cbd1521a3b1cc6e0c3e1b1c9b/spec/lexical-structure.md","version":"9a8b73bb6495612cbd1521a3b1cc6e0c3e1b1c9b"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+</style><title>Lexical Structure · Ash</title><meta name="description" content="An Ash source file is UTF-8 text. Ash identifiers, reserved words, punctuation, module paths, and integer spellings use ASCII characters. Quoted strings may contain UTF-8 text. A byte order mark is not part of the…"><meta name="robots" content="index, follow"><meta property="og:title" content="Lexical Structure · Ash"><meta property="og:description" content="An Ash source file is UTF-8 text. Ash identifiers, reserved words, punctuation, module paths, and integer spellings use ASCII characters. Quoted strings may contain UTF-8 text. A byte order mark is not part of the…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Lexical Structure · Ash"><meta name="twitter:description" content="An Ash source file is UTF-8 text. Ash identifiers, reserved words, punctuation, module paths, and integer spellings use ASCII characters. Quoted strings may contain UTF-8 text. A byte order mark is not part of the…"><meta property="og:url" content="https://dikini.github.io/ash/spec/lexical-structure/"><link rel="canonical" href="https://dikini.github.io/ash/spec/lexical-structure/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/lexical-structure.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Lexical Structure","headline":"Lexical Structure","description":"An Ash source file is UTF-8 text. Ash identifiers, reserved words, punctuation, module paths, and integer spellings use ASCII characters. Quoted strings may contain UTF-8 text. A byte order mark is not part of the…","inLanguage":"en","url":"https://dikini.github.io/ash/spec/lexical-structure/","@id":"https://dikini.github.io/ash/spec/lexical-structure/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/lexical-structure.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
 .sequent-document { display: grid; gap: 1.5rem; }
 .sequent-family { display: grid; gap: .75rem; }
 .sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
@@ -13,7 +13,7 @@
 .sequent-formula { white-space: pre-wrap; }
 .sequent-proof-container { overflow-x: auto; }
 .sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
-</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Specification</p><h1 id="lexical-structure" data-pagefind-meta="title">Lexical Structure</h1><p class="spec-source">Development specification · <a href="https://github.com/dikini/ash-lang/blob/9a8b73bb6495612cbd1521a3b1cc6e0c3e1b1c9b/spec/lexical-structure.md">ash-lang <code>9a8b73b</code></a></p></header><nav class="spec-chapters" aria-label="Specification chapters"><a href="/ash/spec/">Overview</a><a href="/ash/spec/lexical-structure/" aria-current="page">Lexical Structure</a><a href="/ash/spec/syntax/">Syntax</a><a href="/ash/spec/name-resolution/">Name Resolution</a><a href="/ash/spec/static-semantics/">Static Semantics</a><a href="/ash/spec/elaboration/">Elaboration</a><a href="/ash/spec/dynamic-semantics/">Dynamic Semantics</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Specification</p><h1 id="lexical-structure" data-pagefind-meta="title">Lexical Structure</h1><p class="spec-source">Development specification · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/lexical-structure.md">ash-lang <code>ash-eff-base</code></a></p></header><nav class="spec-chapters" aria-label="Specification chapters"><a href="/ash/spec/">Overview</a><a href="/ash/spec/lexical-structure/" aria-current="page">Lexical Structure</a><a href="/ash/spec/syntax/">Syntax</a><a href="/ash/spec/name-resolution/">Name Resolution</a><a href="/ash/spec/static-semantics/">Static Semantics</a><a href="/ash/spec/elaboration/">Elaboration</a><a href="/ash/spec/dynamic-semantics/">Dynamic Semantics</a><a href="/ash/spec/syntax-expansion/">Syntax Expansion</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
 <p>An Ash source file is UTF-8 text. Ash identifiers, reserved words,
 punctuation, module paths, and integer spellings use ASCII characters. Quoted
 strings may contain UTF-8 text. A byte
@@ -28,37 +28,44 @@ characters.
 Resolution determines the meaning of an uppercase occurrence from its
 syntactic position and scope.</p>
 <p>The reserved words <code>fn</code>, <code>let</code>, <code>rec</code>, <code>and</code>, <code>type</code>, <code>newtype</code>, <code>interface</code>,
-<code>impl</code>, <code>effect</code>, <code>perform</code>, <code>handle</code>, <code>with</code>, <code>resume</code>, <code>discard</code>, <code>retain</code>,
-<code>resource</code>, <code>hook</code>, <code>register</code>, <code>cleanup</code>, <code>region</code>, <code>using</code>, <code>where</code>,
-<code>match</code>, <code>import</code>, <code>as</code>, <code>pub</code>, <code>opaque</code>, <code>Int</code>, <code>Bool</code>, <code>Unit</code>, <code>String</code>, <code>Bytes</code>, <code>true</code>, and
-<code>false</code> cannot be identifiers. The single spelling <code>_</code> is the
-wildcard token rather than an ordinary identifier; spellings such as <code>_tail</code>
-remain ordinary identifiers.</p>
-<p><code>publish</code> remains an ordinary operation identifier. <code>cell</code> is contextual in a
-resource acquisition and remains an ordinary identifier elsewhere.
-<code>foreign</code>, <code>library</code>, <code>profile</code>, <code>symbol</code> and <code>name</code> are contextual in foreign
-declarations and remain ordinary identifiers elsewhere.
+<code>impl</code>, <code>with</code>, <code>using</code>, <code>where</code>,
+<code>match</code>, <code>import</code>, <code>as</code>, <code>pub</code>, <code>opaque</code>, <code>syntax</code>, <code>Int</code>, <code>Bool</code>, <code>Unit</code>,
+<code>String</code>, <code>Bytes</code>, <code>true</code>, and <code>false</code> cannot be identifiers. The single
+spelling <code>_</code> is the wildcard token rather than an ordinary identifier;
+spellings such as <code>_tail</code> remain ordinary identifiers.</p>
+<p><code>foreign</code>, <code>library</code>, <code>profile</code>, <code>symbol</code>, <code>name</code> and <code>callable</code> are contextual in
+foreign declarations and remain ordinary identifiers elsewhere. <code>linear</code> and
+<code>affine</code> are contextual declaration/type modifiers. <code>state</code> is contextual after
+a computation type, and <code>scope</code> before a lexical Scope opening. <code>support</code> is
+contextual in a finite type-support bound such as <code>@ {support(A)}</code>. These words
+remain ordinary identifiers elsewhere.
+A locally imported syntax name is reserved for that syntax in the importing
+module as described by <a href="/ash/spec/syntax-expansion/#definitions-and-imports">syntax expansion</a>.
 <code>builtin</code> is reserved as a module-root name, not as an
-identifier; <a href="/ash/spec/name-resolution/#compiler-owned-cell-module">name resolution</a>
+identifier; <a href="/ash/spec/name-resolution/#compiler-owned-modules">name resolution</a>
 defines that root's fixed import.</p>
 <p>An integer literal is either <code>0</code> or a nonzero decimal digit followed by zero or
 more decimal digits. Its value is the corresponding mathematical non-negative
 integer. There is no fixed-width overflow. A leading zero in a multi-digit
 integer is invalid. A leading <code>-</code> is not part of an integer literal.</p>
 <p>The remaining punctuation admitted by Ash is <code>(</code>, <code>)</code>, <code>{</code>, <code>}</code>, <code>&lt;</code>, <code>&gt;</code>,
-<code>@</code>, <code>.</code>, <code>:</code>, <code>=</code>, <code>==</code>, <code>+</code>, <code>*</code>, <code>-&gt;</code>, <code>=&gt;</code>, <code>!</code>, <code>|</code>, and comma. <code>@</code>
-introduces a named module root. A period separates module-path segments, a
+<code>@</code>, <code>.</code>, <code>:</code>, <code>=</code>, <code>==</code>, <code>+</code>, <code>*</code>, <code>-&gt;</code>, <code>=&gt;</code>, <code>!</code>, <code>|</code>, <code>$</code>, and comma. <code>@</code>
+introduces a named module root or a finite type-support bound. A period
+separates module-path segments, a
 module alias from a qualified member, or an effect from one of its operations;
 it does not begin a floating-point literal. <code>!</code> introduces a latent effect row
 on a computation result. Angle brackets delimit parameter lists on nominal, global, and
 implementation declarations, method parameter lists, named type applications,
 and interface declarations and applications. Angle brackets delimit nonempty
 ordered parameter and argument lists on interfaces. They also
-delimit effect declaration parameter lists and named effect applications. Every
+delimit type parameter lists and named primitive requirement applications. Every
 written angle-bracketed parameter or argument list is nonempty. The longest
 token wins where one spelling prefixes another.
 Semicolon is recognized only to provide its specified source rejection; no
 grammar production admits it as source punctuation.
+<code>$</code> introduces a capture in a syntax matcher, a splice in its template, or a
+hole or escape in the supported quotation forms described by
+<a href="/ash/spec/syntax-expansion/#quotation-and-template-escapes">syntax expansion</a>.
 Ordinary <code>String</code> literals, foreign profiles and native-symbol names use
 double-quoted strings. Their
 contents admit <code>\"</code>, <code>\\</code>, <code>\n</code>, <code>\r</code>, <code>\t</code> and <code>\0</code> escapes; other escapes,
@@ -68,6 +75,71 @@ literal has type <code>String</code> and contains its decoded UTF-8 text, includ
 NUL. There is no implicit String-to-native-pointer conversion. Ash has no
 comments, character literals, Unicode identifiers,
 floating-point literals, or negative integer expressions.</p>
+<h3 id="public-token-kinds">Public token kinds</h3>
+<p>The canonical syntax interface exposes the following <code>TokenKind</code> constructors.
+The spelling of a fixed token must be exactly the spelling shown. An integer
+or string constructor accepts exactly one valid literal of that category.
+<code>LineEnd</code> accepts LF or CRLF. A token construction rejects leading or trailing
+whitespace and any spelling that does not form exactly one token of the
+requested kind.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Constructor</th>
+<th>Spelling or category</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Wildcard</code>, <code>IntegerLiteral</code>, <code>StringLiteral</code></td>
+<td><code>_</code>, an integer literal, a string literal</td>
+</tr>
+<tr>
+<td><code>True</code>, <code>False</code></td>
+<td><code>true</code>, <code>false</code></td>
+</tr>
+<tr>
+<td><code>Fn</code>, <code>Let</code>, <code>Rec</code>, <code>And</code>, <code>Type</code>, <code>Newtype</code>, <code>Match</code></td>
+<td><code>fn</code>, <code>let</code>, <code>rec</code>, <code>and</code>, <code>type</code>, <code>newtype</code>, <code>match</code></td>
+</tr>
+<tr>
+<td><code>With</code>, <code>Using</code></td>
+<td><code>with</code>, <code>using</code></td>
+</tr>
+<tr>
+<td><code>Import</code>, <code>As</code>, <code>Pub</code>, <code>Opaque</code>, <code>Interface</code>, <code>Impl</code>, <code>Where</code></td>
+<td><code>import</code>, <code>as</code>, <code>pub</code>, <code>opaque</code>, <code>interface</code>, <code>impl</code>, <code>where</code></td>
+</tr>
+<tr>
+<td><code>IntType</code>, <code>BytesType</code>, <code>StringType</code>, <code>BoolType</code>, <code>UnitType</code></td>
+<td><code>Int</code>, <code>Bytes</code>, <code>String</code>, <code>Bool</code>, <code>Unit</code></td>
+</tr>
+<tr>
+<td><code>At</code>, <code>Dot</code>, <code>Colon</code>, <code>Equal</code>, <code>EqualEqual</code></td>
+<td><code>@</code>, <code>.</code>, <code>:</code>, <code>=</code>, <code>==</code></td>
+</tr>
+<tr>
+<td><code>Plus</code>, <code>Star</code>, <code>Arrow</code>, <code>FatArrow</code></td>
+<td><code>+</code>, <code>*</code>, <code>-&gt;</code>, <code>=&gt;</code></td>
+</tr>
+<tr>
+<td><code>Pipe</code>, <code>Bang</code>, <code>Comma</code>, <code>Less</code>, <code>Greater</code></td>
+<td><code>|</code>, <code>!</code>, <code>,</code>, <code>&lt;</code>, <code>&gt;</code></td>
+</tr>
+<tr>
+<td><code>LineEnd</code></td>
+<td>LF or CRLF</td>
+</tr>
+<tr>
+<td><code>SyntaxKeyword</code>, <code>Dollar</code></td>
+<td><code>syntax</code>, <code>$</code></td>
+</tr>
+</tbody>
+</table>
+<p>Identifiers have a separate syntax representation. Parentheses and braces
+are represented as balanced groups; semicolon and end-of-file have no public
+<code>TokenKind</code> constructor. The interface and token operations are
+specified by <a href="/ash/spec/syntax-expansion/#canonical-syntax-interface">syntax expansion</a>.</p>
 <p>This complete entry module is rejected with the lexical reason <code>lex.comment</code>.
 The executable test
 <code>lexical_comment_rejection_example_has_its_documented_reason</code> checks the
@@ -87,6 +159,10 @@ than a boundary. A braced block establishes its own block context even when it
 occurs inside parentheses. Line breaks within that block are boundaries. When
 the block ends, the surrounding parenthesized context resumes. Empty logical
 lines are ignored.</p>
+<p>Inside the body of a declaration-template repetition, <code>$(</code> inherits the
+surrounding line-boundary rule. This permits a repetition to contain multiple
+ordinary declarations. Parentheses within its body keep the usual rule, and
+matcher parentheses and ordinary code inside template escapes are unchanged.</p>
 <p>An import or module declaration ends at a module-level logical line boundary.
 An unparenthesized infix expression occupies one logical line. A binding
 initializer or equation body may continue through balanced parentheses or a

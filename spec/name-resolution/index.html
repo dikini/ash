@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
-</style><title>Name Resolution · Ash</title><meta name="description" content="Name resolution gives each module, nominal type, constructor, interface, method, anonymous implementation, requirement, type parameter, and term binder an identity and connects every occurrence to exactly one such…"><meta name="robots" content="index, follow"><meta property="og:title" content="Name Resolution · Ash"><meta property="og:description" content="Name resolution gives each module, nominal type, constructor, interface, method, anonymous implementation, requirement, type parameter, and term binder an identity and connects every occurrence to exactly one such…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Name Resolution · Ash"><meta name="twitter:description" content="Name resolution gives each module, nominal type, constructor, interface, method, anonymous implementation, requirement, type parameter, and term binder an identity and connects every occurrence to exactly one such…"><meta property="og:url" content="https://dikini.github.io/ash/spec/name-resolution/"><link rel="canonical" href="https://dikini.github.io/ash/spec/name-resolution/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/9a8b73bb6495612cbd1521a3b1cc6e0c3e1b1c9b/spec/name-resolution.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Name Resolution","headline":"Name Resolution","description":"Name resolution gives each module, nominal type, constructor, interface, method, anonymous implementation, requirement, type parameter, and term binder an identity and connects every occurrence to exactly one such…","inLanguage":"en","url":"https://dikini.github.io/ash/spec/name-resolution/","@id":"https://dikini.github.io/ash/spec/name-resolution/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/9a8b73bb6495612cbd1521a3b1cc6e0c3e1b1c9b/spec/name-resolution.md","version":"9a8b73bb6495612cbd1521a3b1cc6e0c3e1b1c9b"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+</style><title>Name Resolution · Ash</title><meta name="description" content="Name resolution gives each module, nominal type, constructor, interface, method, anonymous implementation, requirement, type parameter, and term binder an identity and connects every occurrence in an expanded program…"><meta name="robots" content="index, follow"><meta property="og:title" content="Name Resolution · Ash"><meta property="og:description" content="Name resolution gives each module, nominal type, constructor, interface, method, anonymous implementation, requirement, type parameter, and term binder an identity and connects every occurrence in an expanded program…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Name Resolution · Ash"><meta name="twitter:description" content="Name resolution gives each module, nominal type, constructor, interface, method, anonymous implementation, requirement, type parameter, and term binder an identity and connects every occurrence in an expanded program…"><meta property="og:url" content="https://dikini.github.io/ash/spec/name-resolution/"><link rel="canonical" href="https://dikini.github.io/ash/spec/name-resolution/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/name-resolution.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Name Resolution","headline":"Name Resolution","description":"Name resolution gives each module, nominal type, constructor, interface, method, anonymous implementation, requirement, type parameter, and term binder an identity and connects every occurrence in an expanded program…","inLanguage":"en","url":"https://dikini.github.io/ash/spec/name-resolution/","@id":"https://dikini.github.io/ash/spec/name-resolution/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/name-resolution.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
 .sequent-document { display: grid; gap: 1.5rem; }
 .sequent-family { display: grid; gap: .75rem; }
 .sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
@@ -13,12 +13,12 @@
 .sequent-formula { white-space: pre-wrap; }
 .sequent-proof-container { overflow-x: auto; }
 .sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
-</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Specification</p><h1 id="name-resolution" data-pagefind-meta="title">Name Resolution</h1><p class="spec-source">Development specification · <a href="https://github.com/dikini/ash-lang/blob/9a8b73bb6495612cbd1521a3b1cc6e0c3e1b1c9b/spec/name-resolution.md">ash-lang <code>9a8b73b</code></a></p></header><nav class="spec-chapters" aria-label="Specification chapters"><a href="/ash/spec/">Overview</a><a href="/ash/spec/lexical-structure/">Lexical Structure</a><a href="/ash/spec/syntax/">Syntax</a><a href="/ash/spec/name-resolution/" aria-current="page">Name Resolution</a><a href="/ash/spec/static-semantics/">Static Semantics</a><a href="/ash/spec/elaboration/">Elaboration</a><a href="/ash/spec/dynamic-semantics/">Dynamic Semantics</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Specification</p><h1 id="name-resolution" data-pagefind-meta="title">Name Resolution</h1><p class="spec-source">Development specification · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/name-resolution.md">ash-lang <code>ash-eff-base</code></a></p></header><nav class="spec-chapters" aria-label="Specification chapters"><a href="/ash/spec/">Overview</a><a href="/ash/spec/lexical-structure/">Lexical Structure</a><a href="/ash/spec/syntax/">Syntax</a><a href="/ash/spec/name-resolution/" aria-current="page">Name Resolution</a><a href="/ash/spec/static-semantics/">Static Semantics</a><a href="/ash/spec/elaboration/">Elaboration</a><a href="/ash/spec/dynamic-semantics/">Dynamic Semantics</a><a href="/ash/spec/syntax-expansion/">Syntax Expansion</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
 <p>Name resolution gives each module, nominal type, constructor, interface,
 method, anonymous implementation, requirement, type parameter, and term binder
-an identity and connects every occurrence to exactly one such identity. Later
-phases use identity, not source spelling or import route, to distinguish
-declarations.</p>
+an identity and connects every occurrence in an expanded program to exactly one
+such identity. Later phases use identity, not source spelling or import route,
+to distinguish declarations.</p>
 <h2 id="module-paths-and-identity">Module paths and identity</h2>
 <p>The source path passed to an Ash tool is the entry module. Its containing
 directory is the implicit root for that module and its relative imports. A
@@ -42,75 +42,18 @@ regardless of the order in which routes to that source are discovered.</p>
 dependencies named by its own imports. Checked modules are ordered with every
 dependency before its dependents. Dependency order and import source order
 select the first reported failure deterministically.</p>
-<h3 id="compiler-owned-cell-module">Compiler-owned cell module</h3>
-<p><code>@builtin.cell</code> denotes one compiler-owned module, without a configured root
-or filesystem source. <code>builtin</code> is a reserved root name: configuring it as a
-filesystem root fails with <code>invocation.reserved-root</code> before filesystem
-inspection. The modules specified beneath that root are <code>@builtin.cell</code>,
-<code>@builtin.generic_cell</code>, <code>@builtin.retained_control</code>, <code>@builtin.bytes</code>,
-<code>@builtin.string</code>, <code>@builtin.integer</code>, <code>@builtin.foreign</code>,
-<code>@builtin.network</code> and <code>@builtin.regions</code>. Unknown paths,
-including <code>@builtin.cell.extra</code>, fail
-with <code>module.unknown-builtin</code>.</p>
-<p>The module exports exactly <code>Handle</code>, <code>Provider</code>, <code>Ops</code>, <code>read</code> and <code>write</code>.
-Complete imports, targeted imports, renaming and public re-exports preserve
-their defining identities. Direct and facade routes reach the same module;
-a facade creates no additional provider authority. An ordinary file named
-<code>cell.ash</code> or copied API declarations have no compiler-owned origin.</p>
-<p>The separate compiler-owned <code>@builtin.generic_cell</code> module exports exactly
-<code>Cell</code>, <code>Provider</code>, <code>Ops</code>, <code>read</code> and <code>write</code>. <code>Cell&lt;R,T&gt;</code> has kind
-<code>Type -&gt; Type -&gt; Type</code>; both interface and effect retain two kind-<code>Type</code>
-arguments. Its hidden constructor and sealed provider follow the same
-origin checks as the integer API. Imports, selective renaming and facade
-reexports preserve all defining identities and arguments.</p>
-<p>Named acquisition recognizes the canonical <code>Cell</code> family through those paths,
-including a facade with no direct builtin import. It requires exactly two
-arguments. Position zero is a fresh unqualified identity binder; <code>T</code> and the
-initializer resolve in the preceding scope. A preceding same-spelled type or
-term still resolves there. The new identity and value binder scope over the
-body only. An ordinary same-spelled type supplies no acquisition authority.
-The <a href="/ash/spec/static-semantics/#generic-cell-foundation">dependency admission rules</a>
-apply after ordinary checking; imported names alone supply no contents proof.</p>
-<p>A module containing a <code>resource cell</code> expression must directly import <code>@builtin.cell</code>.
-Either a complete or targeted import satisfies this requirement, independently
-of which public names the targeted import selects. Importing only a facade
-does not; resolution reports <code>resolve.resource-builtin-required</code>. Helpers that
-do not acquire a resource may use the ordinary re-exported API.</p>
-<p><code>Handle</code> has no source-accessible constructor or pattern. Source <code>impl</code> and
-local <code>with</code> declarations cannot introduce the exact builtin <code>Provider</code>
-relation. Acquisition introduces its authenticated lexical evidence; ordinary
-name resolution or copied signatures cannot grant that authority.</p>
-<h3 id="compiler-owned-retained-control-module">Compiler-owned retained control module</h3>
-<p><code>@builtin.retained_control</code> is a canonical passive module. It exports opaque
-<code>Store&lt;N,D&gt;</code> and <code>Key&lt;N&gt;</code>, transparent <code>Option&lt;A&gt;</code> with <code>None</code> and <code>Some</code>,
-the effects <code>Drive&lt;N&gt;</code> and <code>Probe&lt;N&gt;</code>, and the callables <code>advance</code> and
-<code>advance_with_drive</code>. Imports, aliases and public re-exports preserve their
-defining identities. Neither opaque type has a source-accessible constructor.
-An ordinary same-spelled declaration supplies no store or control authority.</p>
-<p>Named acquisition recognizes the canonical <code>Store</code> family through those
-routes. Its first argument is a fresh unqualified identity binder and its
-second is a descriptor in that identity's scope. The initializer still resolves
-in the preceding scope. The handle and identity scope over the body and do not
-escape their lexical owner. The
-<a href="/ash/spec/static-semantics/#scoped-retained-control">retained-control rules</a>
-authenticate the descriptor and the actual association, not the import route.
-<code>Drive&lt;N&gt;</code> may occur in a row, but direct <code>perform</code>, <code>handle</code>, <code>hook</code> or
-<code>register</code> of that canonical effect is rejected, including through an alias.
-<code>Probe&lt;N&gt;</code> is an ordinary effect and retains normal handler precedence.</p>
-<h3 id="compiler-owned-network-module">Compiler-owned network module</h3>
-<p><code>@builtin.network</code> is a canonical passive module. It supplies opaque <code>Pair&lt;N&gt;</code>,
-<code>Worker&lt;N&gt;</code> and <code>Registration&lt;N&gt;</code> types, the sealed effects <code>IO&lt;N&gt;</code> and
-<code>Join&lt;N&gt;</code>, result constructors, and the send, receive, finish, watch and settle
-functions described by the <a href="/ash/spec/static-semantics/#pinned-worker-networks">network rules</a>.
-Imports, aliases and re-exports preserve these identities; a same-spelled
-ordinary declaration does not create a network owner or endpoint.</p>
+<h3 id="compiler-owned-modules">Compiler-owned modules</h3>
+<p><code>builtin</code> is a reserved root name; configuring it as a filesystem root fails
+with <code>invocation.reserved-root</code>. Its admitted modules are the integer, Bytes,
+String, foreign and compiler Syntax modules described below. Legacy cell,
+Region, retained-control and worker module paths are not admitted.</p>
 <h3 id="compiler-owned-integer-module">Compiler-owned integer module</h3>
 <p><code>@builtin.integer</code> is a passive canonical module. It exports the transparent
 nominal type <code>SplitResult</code>, constructors <code>Parts((Int, Int))</code> and <code>Negative</code>,
 and <code>split_base256 : Int -&gt; SplitResult</code>. The <code>Parts</code> tuple is quotient first,
 remainder second. Imports, aliases and public re-exports preserve all defining
 identities; an ordinary same-spelled function does not select builtin execution.
-The source function arrow includes the canonical default allocation requirement.
+Its ordinary function arrow introduces no allocation requirement.
 Transparent construction of a value
 with these constructors does not establish that an intrinsic call returned it.</p>
 <h3 id="independent-byte-and-string-modules">Independent byte and string modules</h3>
@@ -120,12 +63,9 @@ Ordinary string literals use the shared quoted-string syntax.</p>
 <p><code>@builtin.bytes</code> and <code>@builtin.string</code> are passive canonical modules. Imports,
 aliases and re-exports preserve their original builtin function and result
 identities. Same-spelled client functions do not select builtin execution.
-<code>empty</code>, <code>append_byte</code>, <code>at</code>, <code>to_utf8</code> and <code>from_utf8</code> have the canonical default
-allocation requirement. Their signatures below omit that implicit member.
-The canonical <code>Bytes.length</code>, <code>Bytes.equal</code>, <code>String.byte_length</code> and
-<code>String.equal</code> callables are non-allocating and have empty rows, including in
-exported schemes. An ordinary client-written function arrow still receives
-default allocation expansion:</p>
+All of these callables have empty computation rows, including in exported
+schemes. Their persistent results use managed storage; ordinary client-written
+function arrows likewise introduce no implicit allocation requirement.</p>
 <table tabindex="0">
 <thead>
 <tr>
@@ -197,37 +137,60 @@ and pure <code>null : Unit -&gt; Address</code>, <code>is_null : Address -&gt; B
 conversion. Complete and targeted imports, aliases and public re-exports preserve
 the original nominal and function identities. A same-spelled ordinary declaration
 does not select builtin execution or become the canonical ABI Address type.</p>
-<h3 id="compiler-owned-region-bindings">Compiler-owned region bindings</h3>
-<p><code>@builtin.regions</code> supplies the canonical binding facade for <code>Request</code>,
-<code>Storage&lt;R&gt;</code>, <code>usable_bytes</code>, <code>alignment</code> and <code>from_backing</code>. A graph retains one
-canonical private region service and its foreign dependency. Its identities
-also supply implicit allocation defaults and generated control. The facade's
-ordinary imports and re-exports expose no constructor, owner creation or release
-authority. The private service and <code>DefaultAlloc</code> are not source-importable APIs;
-a same-spelled declaration cannot select them.</p>
+<h3 id="compiler-owned-syntax-module">Compiler-owned syntax module</h3>
+<p><code>@builtin.compiler.syntax</code> is a canonical passive module containing the opaque
+handles, structural data, and compile-time service effect specified by
+<a href="/ash/spec/syntax-expansion/#canonical-syntax-interface">syntax expansion</a>. Imports
+preserve its defining identities. Its service is supplied to checked
+transformers during expansion; importing it does not install a runtime handler
+or make its opaque handles constructible from ordinary data.</p>
+<p>Source region acquisition, allocation selection and <code>@builtin.regions</code> are not
+admitted. Ordinary managed construction supplies no importable allocator,
+provider, access value or release authority.</p>
 <h3 id="source-foreign-library-identities">Source foreign-library identities</h3>
 <p>A foreign library introduces a defining library identity without a nested source
 namespace. Each symbol introduces a module-owned effect with one <code>call</code> operation.
 Symbols share the ordinary effect spelling namespace and inherit the library's
 publication mode. The profile and C link name are declaration data, not term
-binders or executable values. Symbols have no type or row parameters.</p>
+binders or executable values. Symbols may declare ordered Scope parameters;
+other symbol parameter kinds remain unsupported. A <code>callable</code> clause binds an
+ordinary module term name with the symbol's visibility. It preserves the exact
+operation identity and its ordered parameter correspondence; neither the
+callable's spelling nor a display alias grants native authority.</p>
 <p>Imports and re-exports preserve the defining effect, operation, library and
 signature identities. Body-free summaries retain selected or signature-referenced
 facts. A private effect referenced by a public signature remains a hidden checking
 fact without exposing its source name. Aliases do not replace defining provenance.
 A passive import performs no native call or initialization.</p>
+<h3 id="lexical-scope-identities-and-foreign-abstract-names">Lexical Scope identities and foreign-abstract names</h3>
+<p><code>scope&lt;S&gt; { body }</code> binds a fresh lexical nominal identity of kind <code>Scope</code> in the
+body's type namespace. It binds no term value or constructor and is distinct
+from an ordinary local newtype. Its static identity is tied to this exact source
+binder; every runtime entry creates a fresh activation. Scope parameters in
+ordinary declarations likewise have distinct resolved identities and fixed
+kinds. Equal spelling does not make two parameters or activations equal.</p>
+<p>Within a finite type-support bound, <code>support(A)</code> resolves A to its exact existing
+type-parameter identity. Its kind must be Type. The projection does not introduce
+an implicit parameter; ordinary occurrences elsewhere in the declaration may
+already bind one under the existing rules. A nominal type, unbound name, Scope
+or row parameter, higher-kinded parameter, qualified name or arbitrary type
+expression is not an admitted projection. The original atom span and resolved
+role remain authenticated across publication and imports.</p>
+<p>A foreign-abstract declaration binds its nominal type name with the declared
+visibility and no constructor or representation-elimination name. Defining
+modules obey the same construction restriction as importers. Imported checking
+facts retain its identity, permissions, support, erasure and provenance even
+when its source spelling is hidden.</p>
 <h2 id="imports-and-namespaces">Imports and namespaces</h2>
 <p>A complete import binds the dependency's public namespaces under its uppercase
 alias. It does not copy declarations or change their identities. Public globals,
-nominal types, resource families, interfaces, effects, methods, operations, and constructors are
+nominal types, interfaces, primitive requirements, methods, operations and constructors are
 available through qualified occurrences such as <code>List.map</code>, <code>List.Option</code>,
 <code>List.Equal</code>, <code>List.State</code>, <code>List.State.get</code>, <code>List.equal</code>, and <code>List.Some</code>. A
-qualified occurrence must use an alias bound by an import in the same module. A
+source-written qualified occurrence must use an alias bound by an import in
+the same module. Generated qualified syntax resolves its alias in the retained
+identifier context, then selects the member from that module's exports. A
 complete import is private and selects no implementation facts.</p>
-<p>Hook and registration targets use these same effect names and defining
-identities, including through renaming and public re-export. There is no
-separate hook namespace or compiler-owned hook module. Importing a hook API or
-transformer makes it available but installs no registration.</p>
 <p>A targeted name item binds only the selected public spelling as an unqualified
 name. An <code>as</code> clause changes the local spelling without changing the imported
 identity. One name item considers the term namespace, the shared
@@ -245,6 +208,12 @@ dependency summary's public implementation closure. The item binds no source
 name and cannot be renamed. A qualified import and a targeted name item select
 no implementation facts. Conversely, an implementation item does not bind the
 interface or any method spelling.</p>
+<p>A targeted <code>syntax name</code> item selects that dependency's own public syntax
+export and activates its local name, optionally renamed. It is a separate
+syntax namespace, not an ordinary name or implementation import. A complete
+import does not activate syntax, and a public re-export of a syntax item is
+not admitted. The selection and local reservation rules are specified in
+<a href="/ash/spec/syntax-expansion/#definitions-and-imports">syntax expansion</a>.</p>
 <p>Every import establishes one direct dependency regardless of which channel it
 selects. A private targeted import makes its selected names and implementation
 facts available only in the importing module. A public import must be targeted.
@@ -306,50 +275,51 @@ spellings, checked constrained rank-1 schemes with kinded binders, accessible
 constructor and effect-operation facts, the public implementation closure with
 authorization routes, and hidden kind, identity, interface-shape, or
 effect-signature facts required to close those public facts. The compiler
-produces this source-body-free summary only after
-checking the complete module; Ash source does not declare it. It contains no
+produces this source-body-free summary only after checking and completing the
+module; Ash source does not declare it. It contains no
 dependency executable body, implementation executable body, forwarding
-declaration, or mutable dependency scope. Importing a scheme does not infer or
-generalize it again. Immutable resident source snapshots may accompany provenance.
-They authenticate original declaration syntax, coordinates and ordinary/native
-classification; they do not supply callable requirements, introduce dependency
+declaration, or mutable dependency scope. The checked module separately retains
+its completed executable representation. Importing a scheme does not infer or
+generalize it again. Immutable resident source snapshots may accompany provenance
+established for original declaration syntax, coordinates and ordinary/native
+classification. They do not supply callable requirements, introduce dependency
 names, elaborate dependency bodies or provide executable code.
 Exported function values also retain compiler-inferred control summaries for
-capture checking. These summaries describe possible calls, requests and handler
-control; they do not import dependency source bodies. Admission authenticates
-their defining function identity and retained type and effect identities.
+capture checking. These summaries describe possible calls and primitive request
+control; they do not import dependency source bodies. The defining module checks
+their function identity and retained type and effect identities before publication.
 Nonlexical nominal references in global or selected-method callable type metadata
 must retain authenticated nominal identity and kind facts even when the outward
 scheme omits them. This hidden metadata grants no constructor access; lexical
 type identities remain local to their callable graph.
 Each exported ordinary global view retains the same completed defining fact
-through imports and re-exports. Admission compares its binder, scheme, provenance
-and callable summary against that original. It authenticates effect identities
-referenced by callable controls and nested Type/Row metadata. Erasing symbol
-correspondence or a callable graph cannot turn a required native symbol effect
-into an ordinary pure dependency.
+through imports and re-exports, including its binder, scheme, provenance and
+callable summary. Publication establishes the referenced effect identities in
+callable controls and nested Type/Row metadata. New import and summary assembly
+preserve those facts and check their own routes and hidden dependency closure.
+Erasing symbol correspondence or a callable graph cannot turn a required native
+symbol effect into an ordinary pure dependency.
 Resident declaration provenance distinguishes native operations from ordinary
 effects even when both have the same apparent signature.</p>
 <p>Each exported ordinary implementation view retains its completed defining
-implementation fact through imports and re-exports. Admission compares the
-original implementation and method identities, method binders, complete head,
+implementation fact through imports and re-exports. The defining module checks
+its implementation and method identities, method binders, complete head,
 head-parameter boundary, prerequisite applications, method schemes, provenance
-and callable summaries. Alternate import routes retain the same original;
-route authorization alone does not establish completed method facts. Independent
-module checking authenticates retained imported implementations again before
-using them as checked evidence. These facts do not supply executable methods;
-linking and Core still authenticate producer correspondence separately.</p>
-<p>Summary admission authenticates every retained type-variable identity against
-one defining kinded binder record and derives each nominal constructor kind
-from its ordered parameter records before the dependency facts enter local
-resolution. Resolution preserves those identities and kinds. Qualification,
-targeted renaming, opacity, re-export, and another path through a dependency
-diamond cannot recompute a kind or replace a defining record with a local one.
-For each public method scheme, admission also authenticates the complete
+and callable summaries before publication. Alternate routes retain that same
+fact; an importer checks its own availability, route and coherence obligations
+without repeating the defining proof. Executable methods come from the retained
+completed module representation; the newly linked Core is independently checked.</p>
+<p>Defining publication associates each retained type-variable identity with its
+kinded binder record and derives each nominal constructor kind from its ordered
+parameter records. Resolution preserves those identities and kinds.
+Qualification, targeted renaming, opacity, re-export, and another path through
+a dependency diamond cannot recompute a kind or replace a defining record with
+a local one.
+For each public method scheme, publication also checks the complete
 method-parameter set, written order, method owner, kinds, body scope, identity,
 and provenance. A dependent checks from that body-free fact without importing
 the interface or implementation body.</p>
-<p>For each public effect, admission authenticates its defining module, ordered
+<p>For each public effect, publication checks its defining module, ordered
 parameters, <code>EffectId</code>, ordered operation signatures, and <code>OperationId</code> values.
 A dependent preserves those facts without importing an effect body or creating
 a local identity.</p>
@@ -364,11 +334,11 @@ Privacy and opacity therefore remain properties of source access even when a
 public scheme or implementation route carries the hidden identity.</p>
 <p>A transparent constructor projection preserves the defining checked constructor
 meaning: owner, declaration kind, ordered parameter identities and kinds,
-effective payload, constructor scheme and provenance. Admission authenticates
-that correspondence independently of the projected payload's kind. Imports and
-re-exports preserve the same defining fact, and body checking re-authenticates
-retained imported projections. The defining reference supplies no missing
-projected kind metadata, hidden source name or constructor access.</p>
+effective payload, constructor scheme and provenance. The defining publication
+checks that correspondence independently of the projected payload's kind.
+Imports and re-exports preserve the checked fact. The defining reference
+supplies no missing projected kind metadata, hidden source name or constructor
+access.</p>
 <p>For a <code>newtype</code>, that authenticated closure also retains the declaration kind,
 owner, ordered parameter identities and kinds, sole same-spelled constructor,
 canonical representation and provenance, and constructor access. A transparent
@@ -427,7 +397,7 @@ declaration order:</p>
 <li>an <code>InterfaceId</code> combines the defining <code>ModuleId</code> with the interface
 declaration;</li>
 <li>a <code>MethodId</code> combines its <code>InterfaceId</code> with method declaration order;</li>
-<li>an <code>EffectId</code> combines the defining <code>ModuleId</code> with effect declaration order;</li>
+<li>an <code>EffectId</code> combines the defining <code>ModuleId</code> with authenticated primitive signature order;</li>
 <li>an <code>OperationId</code> combines its <code>EffectId</code> with operation declaration order;</li>
 <li>an <code>ImplId</code> combines the defining <code>ModuleId</code> with the anonymous
 implementation declaration;</li>
@@ -450,9 +420,11 @@ owner.</p>
 identities. Every interface, method, effect, operation, implementation,
 implementation method, requirement, and hidden implementation-method binder is
 allocated before a global or implementation-method body is resolved. An
-implementation method head resolves its spelling to the interface's <code>MethodId</code>;
-it does not introduce a lexical term binding. The hidden binder names the
-checked method body for later compiler phases, not for Ash source.</p>
+implementation method head selects a <code>MethodId</code> without introducing a lexical
+term binding. An introduced head uses its authenticated syntax context as
+described in <a href="/ash/spec/syntax-expansion/#names-and-hygiene">names and hygiene</a>. The
+hidden binder names the checked method body for later compiler phases, not for
+Ash source.</p>
 <p>An interface application is valid in a constraint, implementation head, or
 local evidence header.
 It retains the complete ordered argument vector. Arity and positional kinds are
@@ -488,14 +460,7 @@ not make them valid binders.</p>
 module-wide sequence when resolution reaches the declaration. These parameters
 scope only over its representation and retain their declared order and kinds.
 The nominal itself is a rigid declaration identity, not a type-variable binder.</p>
-<p>A resource acquisition allocates its identity binder in the same module-wide
-type-variable sequence after resolving its initializer. The binder has kind
-<code>Type</code> and scopes over the resource body. A retained-control Store also scopes
-that binder over its descriptor. It is distinct from enclosing type parameters
-and other acquisition binders, regardless of spelling.</p>
-<p>Nominal and ordinary effect parameters use their written set and order and may be
-phantom. Effect parameters scope over all operation signatures in their
-declaration and cannot have kind <code>EffectRow</code>. An interface has a nonempty
+<p>Nominal parameters use their written set and order and may be phantom. An interface has a nonempty
 ordered written parameter vector. A kind annotation fixes its binder's kind;
 an omitted annotation fixes it at <code>Type</code>.</p>
 <p>Native symbols introduce no type or row parameter binders.</p>
@@ -760,14 +725,6 @@ function name, while <code>identity&lt;A&gt; : A -&gt; A</code> states the same 
 <p>Two local globals cannot have the same name. In an equational definition, the
 name in the global signature must equal the name at every equation head.</p>
 <h2 id="local-scope">Local scope</h2>
-<p>In <code>region&lt;R&gt; r = provider { body }</code>, fresh kind-<code>Type</code> R is in the provider's
-lexical type context and the body. Both refer to the same prospective activation;
-publishing it does not replace its identity. The term r is available only in the
-body. Provider evaluation occurs once under the preceding allocation selection
-and grants no live r access. Omitting the provider preserves these scopes.
-<code>using operand { body }</code> resolves its operand ordinarily in the preceding scope;
-selection acquires no owner and changes no existing value's residency. These
-forms preserve ordinary shadowing and restore the preceding scopes on exit.</p>
 <p>A block resolves its bindings from left to right. A local initializer uses the
 scope before its binder, so the binding is nonrecursive. The binder is visible
 in later bindings and in the block result. A local may shadow an earlier local,
@@ -784,28 +741,6 @@ constructor bindings. Both preceding name bindings are restored when the block e
 <p>A local <code>newtype</code> cannot be a member of a <code>let rec</code> group. A following recursive
 term group may use its nominal name and constructor. Local nominal declarations
 do not form recursive groups.</p>
-<p>A resource initializer resolves in the preceding term and type scopes. The
-acquisition's identity and handle binders then enter scope together for its
-body block and may shadow earlier names. Neither binder is visible in its own
-initializer or after the resource expression. Closing the body restores the
-preceding scopes. The handle is an ordinary term binder, not a release owner.
-For a generic cell, resolution checks the complete written argument vector
-against the retained header and identifies the fresh binder at the explicit
-owned position. Its other actual resolves in the preceding type scope. For a
-retained-control Store, the descriptor instead resolves with the fresh identity
-in scope. Neither initializer sees the new identity or handle.</p>
-<p>The target of <code>hook</code> or <code>register</code> resolves as an exact effect instance in the
-preceding type scope. A registration's transformer resolves in the preceding
-term and type scopes, before its body. Resolution retains the generated
-handler's compiler-owned identity and the lexical registration-owner relation;
-neither form introduces a source-visible term or type binder. Their body blocks retain
-the surrounding clause's resume scope. A transformer function is an ordinary
-function and cannot capture that clause's resume capability.</p>
-<p>A cleanup action resolves in the preceding term and type scopes, before its
-body block. Resolution retains its hidden callback binding and lexical cleanup
-owner relation; neither introduces a source-visible binder or namespace. The
-body retains the surrounding clause's resume scope. An action function remains
-an ordinary function and cannot capture the enclosing clause's resume capability.</p>
 <p>Each local <code>with</code> declaration receives its own <code>LexicalEvidenceId</code> and hidden
 method binders when resolution reaches it. It creates no source-visible term
 binding. Its method heads identify interface methods; method bodies resolve
@@ -824,19 +759,6 @@ spelling cannot occur twice in one pattern. Match-arm binders are visible only
 in that arm body. Equation-pattern binders are visible only in their clause
 body. A local <code>let</code> pattern contributes its binders to the later block
 remainder, not to its initializer.</p>
-<p>Each handler clause receives one hidden <code>ResumeId</code> owned by that clause. The
-clause's operation pattern and resume capability scope only over its body;
-<code>resume</code> or <code>discard</code> outside such a scope is
-<code>effect.resume-outside-clause</code>. Both forms name that same hidden capability.
-<code>retain</code> names the nearest clause's capability only when that clause belongs to
-a private handler associated with a Store; otherwise it is
-<code>effect.retain-outside-root</code>. It cannot search past an intervening clause.
-A nested handler's handled expression remains in the outer clause scope.
-Each nested handler clause receives its own resume scope and cannot use the
-outer capability. Nested functions, recursive members, and supplied local
-evidence methods cannot capture a
-resume capability; static semantics owns the non-escape and exactly-once
-checks.</p>
 <p>Forward references exist only among globals declared in one module and members
 of one explicit local recursive group. An ordinary <code>let</code> does not see itself or
 a later local declaration.</p>
@@ -857,7 +779,9 @@ main : Unit -&gt; Int
 main () = first ()
 </code></pre>
 <h2 id="unresolved-names">Unresolved names</h2>
-<p>Every occurrence must resolve. The executable test
+<p>Every occurrence in an expanded program must resolve. A template's free names
+are checked in its defining context when it is expanded; an unused template
+does not resolve them. The executable test
 <code>resolution_unknown_name_example_has_its_documented_reason</code> checks that this
 complete entry module is rejected with <code>resolve.unknown-name</code>:</p>
 <pre tabindex="0"><code class="language-ash">main : Unit -&gt; Int

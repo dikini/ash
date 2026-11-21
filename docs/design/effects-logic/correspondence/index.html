@@ -1,0 +1,542 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>Effect and Context Correspondence: Six-Point Investigation · Ash</title><meta name="description" content="This is supporting evidence for DN-0064. It works through that note's six correspondence questions. Candidate judgments and observations below do not change Ash semantics or authorize implementation. The…"><meta name="robots" content="index, follow"><meta property="og:title" content="Effect and Context Correspondence: Six-Point Investigation · Ash"><meta property="og:description" content="This is supporting evidence for DN-0064. It works through that note's six correspondence questions. Candidate judgments and observations below do not change Ash semantics or authorize implementation. The…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Effect and Context Correspondence: Six-Point Investigation · Ash"><meta name="twitter:description" content="This is supporting evidence for DN-0064. It works through that note's six correspondence questions. Candidate judgments and observations below do not change Ash semantics or authorize implementation. The…"><meta property="og:url" content="https://dikini.github.io/ash/docs/design/effects-logic/correspondence/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/effects-logic/correspondence/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/correspondence.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Effect and Context Correspondence: Six-Point Investigation","headline":"Effect and Context Correspondence: Six-Point Investigation","description":"This is supporting evidence for DN-0064. It works through that note's six correspondence questions. Candidate judgments and observations below do not change Ash semantics or authorize implementation. The…","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/effects-logic/correspondence/","@id":"https://dikini.github.io/ash/docs/design/effects-logic/correspondence/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/correspondence.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="effect-and-context-correspondence-six-point-investigation" data-pagefind-meta="title">Effect and Context Correspondence: Six-Point Investigation</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/correspondence.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<p>This is supporting evidence for <a href="/ash/docs/design/dn-0064-logical-account-of-ash-effects/">DN-0064</a>.
+It works through that note's six correspondence questions. Candidate judgments
+and observations below do not change Ash semantics or authorize implementation.
+The <a href="/ash/spec/">specification</a> is authoritative.</p>
+<p>The <a href="/ash/docs/design/effects-logic/target-and-rules/">target judgment and control rules</a> fix the proposed
+forward-simulation target, instrumented observations, and context/handler rule
+schemas. Their remaining premises and proof obligations are stated there. The
+<a href="/ash/docs/design/effects-logic/credibility-assessment/">credibility assessment</a> compares the proposed
+account with these cases and records its current design confidence.</p>
+<p>The investigation yields a conditional frame-composition argument and a
+kernel-checked finite-list selection lemma. It does <strong>not</strong> prove preservation
+or a simulation for the whole Ash fragment. In particular, correspondence
+between the list model and Ash selection, a reusable residual-interface
+producer, and its correspondence to validated Core are still missing. Each
+section states what it establishes and what it leaves conditional.</p>
+<h2 id="1-context-formation-plugging-and-rows">1. Context formation, plugging and rows</h2>
+<h3 id="subjects">Subjects</h3>
+<p>Let <code>F</code> denote one pending evaluation frame, <code>K</code> an ordered sequence of such
+frames from innermost to outermost, and <code>K[e]</code> metanotation for plugging a
+computation into the sequence. For this account, each frame description must
+identify its checked source or Core origin, applicable lexical environment,
+type and row instantiation, and any saved values. It is not in general
+expressible as an Ash source context: a saved runtime value need not be
+reconstructible as a source expression without re-evaluation.</p>
+<p>Write <code>T_F(r) = s</code> for a <strong>partial static relation</strong>: when a computation at the
+hole has the required input type and row <code>r</code>, this frame admits the composition
+with output row <code>s</code>, under its recorded type, scope and row premises. It is
+candidate metanotation, not a new Ash type. Different outcomes or unresolved
+conditions must be retained as guarded cases, not guessed into one equation.
+<code>delta</code> is the canonical default allocation instance. The row equations below
+apply only when the existing partial unions and lacks checks succeed.</p>
+<ul>
+<li><strong>Empty context:</strong> the hole returns <code>Q</code>; <code>T(r) = r</code>.</li>
+<li><strong><code>let p = [ ]; body</code>:</strong> the hole result matches <code>p</code>, and <code>body</code> is checked
+with its binders; the output is <code>r union row(body)</code>.</li>
+<li><strong>Function position <code>[ ] arg</code>:</strong> the hole returns a function and the
+argument remains pending; the output is <code>(r union row(arg)) union latent</code>.</li>
+<li><strong>Argument position <code>f [ ]</code>:</strong> <code>f</code> is an already obtained function value;
+the output is <code>r union latent</code>.</li>
+<li><strong>Primitive operand:</strong> the other strict operand and primitive step remain
+pending as applicable; the output is <code>r</code> union their specified requirements.</li>
+<li><strong>Tuple field:</strong> later fields and tuple construction remain; the output is
+<code>r</code> union the later field rows and <code>{delta}</code>.</li>
+<li><strong>Match scrutinee:</strong> one checked arm runs after the scrutinee; the output is
+<code>r</code> union the checked arm-row join.</li>
+<li><strong><code>perform I.op [ ]</code>:</strong> the operand returns the operation's parameter; the
+output is <code>r union {I}</code>.</li>
+<li><strong><code>resume [ ]</code>:</strong> the reply enters an active clause capability; the output
+is the checked row <code>eta</code>, provided <code>r</code> weakens to <code>eta</code>.</li>
+<li><strong><code>handle [ ] with I</code>:</strong> the original body and all clauses satisfy the
+handler rule; the output is the least admitted row described below.</li>
+</ul>
+<p>The function-position rule retains the function's complete arrow type, including
+<code>latent</code>; its type must be established before selecting the applicable result
+row. In the argument-position rule the callable has already been evaluated, so
+its earlier effects do not execute again. The tuple and primitive rows describe
+the pending suffix; a source expression that produced an already saved prefix
+may itself have performed effects. A match joins all statically possible arm
+rows even though one arm executes. An application beta step enters the
+callable's checked body under its captured environment; its contract supplies
+that body and its latent row. Function materialization and tuple construction
+retain the specified default allocation requirements. These entries summarize
+the <a href="/ash/spec/static-semantics/#functions-and-application">source typing</a>,
+<a href="/ash/spec/static-semantics/#row-lifting-for-existing-expression-rules">row lifting</a>,
+<a href="/ash/spec/dynamic-semantics/#bindings">binding and application execution</a>,
+and <a href="/ash/spec/dynamic-semantics/#tuples-constructors-and-matches">match execution</a>.</p>
+<p>For a handler, the relation is more than removal of a set member. The original
+body must establish <code>r = {I} union rho</code>; clauses must check against a shared
+answer and output row <code>eta</code>; and <code>rho</code> must weaken to <code>eta</code>. The specified
+output is the least <code>eta</code> satisfying those premises and the clauses' direct
+requirements. A clause that requests <code>I</code> can therefore make <code>I</code> part of <code>eta</code>.
+For open rows, each union, removal and weakening remains subject to its actual
+tail identity and established lacks facts. This is the <a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/static-semantics.md#effects">current handler
+rule</a>, not a newly defined solver.</p>
+<h3 id="conditional-plugging-result">Conditional plugging result</h3>
+<p>For a sequence of frames <code>F_1, ..., F_n</code> in inner-to-outer order, define its
+candidate relation by composition: apply <code>T_F1</code> to the hole's row, then
+<code>T_F2</code> to that result, and so on. Suppose each local relation is established
+by the corresponding checked frame rule, every intermediate type, lexical
+scope and row premise fits, and the composed operations are defined. Then the
+composed row and result type follow by induction on the finite frame sequence:
+the empty sequence is the identity; the inductive step applies the next
+frame's established rule to the previous result.</p>
+<p>This is a proof of the <em>composition principle under those premises</em>. It does
+not prove that such a relation can be produced for every dynamic frame from
+today's retained metadata, that open-row constraints are always decidable, or
+that a source expression is obtained by printing a runtime frame sequence.
+Pattern typing, closure environments, branch joins, possible requests,
+handler admission and allocation are part of the local premises, not supplied
+by the induction itself.</p>
+<h3 id="installed-boundary-versus-source-formation">Installed boundary versus source formation</h3>
+<p>There is an important boundary between source formation and runtime plugging.
+In DN-0064's first example, the original handler body contains <code>Ask</code>, but
+after its request the saved suffix <code>value + 1</code> has row <code>{delta}</code>. The handler
+remains installed around that suffix on resume. Reconstructing and rechecking
+<code>handle (value + 1) with Ask { ... }</code> as a new source expression would fail
+because that new body does not explicitly contain <code>Ask</code> in its synthesized
+row. The original checked handler nevertheless remains a valid runtime frame.</p>
+<p>Thus a context proof must carry the <strong>original handler admission and residual
+control facts</strong> across the step. It cannot require every runtime frame to be
+re-admitted by treating its current residual as a fresh source handler. This
+does not weaken source admission; it distinguishes a validated active boundary
+from a newly written one.</p>
+<h2 id="2-selection-forwarding-resumption-and-close">2. Selection, forwarding, resumption and close</h2>
+<h3 id="a-finite-selection-lemma">A finite selection lemma</h3>
+<p>Consider a finite sequence of ordinary source-handler and non-interpreting
+frames, already instantiated at a runtime request's exact instance <code>I</code>.
+Assume the selected handler has a clause for the authenticated operation and
+that builtin and foreign interpretation boundaries are outside this lemma.
+A source boundary accepts exactly when its instantiated effect identity and
+all argument types equal <code>I</code>. Write the sequence as <code>inner ++ [H] ++ outer</code>,
+where <code>H</code> is the selected <em>occurrence</em>, not merely a possibly repeated handler
+declaration identity.</p>
+<p><strong>Claim.</strong> If some boundary accepts, there is a unique least index <code>j</code> of an
+accepting occurrence. The sequence has a unique split at <code>j</code>; every element of
+<code>inner</code> passes this request and <code>H</code> accepts. If no boundary accepts, the entire
+sequence is crossed and the request remains outward.</p>
+<p><strong>Proof.</strong> A nonempty finite set of accepting positions has a least element
+<code>j</code>. Any earlier accepting element would contradict minimality, so every
+earlier frame passes. The list positions uniquely determine its prefix, the
+occurrence at <code>j</code>, and its suffix. If another split claimed a different first
+accepting position <code>k</code>, either <code>k &lt; j</code> or <code>j &lt; k</code>, contradicting the claimed
+nonacceptance of the corresponding prefix. If no position accepts, every
+position passes. This is ordinary finite-list reasoning; it is not a proof of
+the compiler's implementation of <code>select_nearest</code>.</p>
+<p>At runtime this split matches the source-handler case of
+<a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/dynamic-semantics.md#effect-handlers-and-completion"><code>E-Request-Select</code></a>:
+<code>inner</code> and <code>H</code> move into the selected capture, and the clause runs outside
+them. A request issued directly in that clause considers locally introduced
+boundaries and then <code>outer</code>; it does not see the moved <code>H</code> until resumption.
+For a symbolic generic context, equality may be undecided before substitution.
+The static analysis must preserve both feasible cases rather than turn
+unknown equality into inequality. An actual runtime selection uses the actual
+instantiations. The existing <a href="/ash/docs/design/effects-resources/first-slice-nearest-boundary-judgments/">nearest-boundary
+analysis</a>
+states the corresponding coverage obligation.</p>
+<h3 id="bounded-selection-proof-experiment">Bounded selection proof experiment</h3>
+<p>Question: can a finite, instantiated source-handler stack search be shown to
+return precisely a nearest accepting occurrence, including its crossed prefix
+and outside suffix? The comparison is the finite selection lemma above and the
+source-handler case of the specified request step. A successful check must
+establish soundness and completeness of the split and uniqueness of its
+position for the stated abstract list model, without admitted proof holes or
+new axioms. The model excludes builtin and native selection, static uncertainty,
+runtime payloads and resource ownership. It is not compiler correspondence.</p>
+<p>Retain a self-contained checked Lean file as bounded design evidence only if
+those claims check; otherwise discard the scratch model and record the failed
+or unresolved claim here. A checked list lemma does not authorize product
+implementation or retire any existing Ash check.</p>
+<p><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/Selection.lean">Selection.lean</a> is the retained model. It defines a finite
+list relation for selecting the first frame satisfying a Boolean predicate.
+<code>sound</code> proves the returned prefix, match and suffix satisfy the stated split;
+<code>complete</code> proves that such a split yields a selection; <code>exists_of_member</code>
+proves a selection exists when any frame matches; <code>none_when_no_match</code> rules
+out a selection when all frames pass; and <code>unique</code> proves the selected split
+is unique. The declarations contain no proof holes or custom axioms. Lean's
+axiom report lists only <code>propext</code> and <code>Quot.sound</code> for these theorems.</p>
+<p>Reproduce the file check with the existing pinned Lean toolchain:</p>
+<pre tabindex="0"><code class="language-sh">cd docs/design/retained-control
+lean ../effects-logic/Selection.lean
+</code></pre>
+<p>The abstract Boolean predicate stands for an already instantiated decision.
+The file does not prove that Ash's actual matching function, operation
+registry, saved lexical substitutions or evaluator implement that predicate
+and list relation. Static generic uncertainty and builtin and native
+interpretations are outside the model.</p>
+<h3 id="restoration-and-resource-free-close">Restoration and resource-free close</h3>
+<p>Let <code>inner ++ [H]</code> be the selected capture. Let the live clause context consist
+of <code>clause_prefix ++ [Clause(owner, live)] ++ outer</code>, again innermost first.
+When the actual reply has the operation's result type, the specified resume
+step restores the capture ahead of the clause continuation:</p>
+<pre tabindex="0"><code class="language-text">inner ++ [H] ++ clause_prefix ++ [Clause(owner, consumed)] ++ outer
+</code></pre>
+<p>The equation follows by expanding the specified <code>restore</code> step on that exact
+split. It preserves the order of the crossed frames, places <code>H</code> back around
+the remainder, and leaves the clause continuation after it. A later request
+is selected against its <em>then-current</em> context; the equation does not promise
+that every later request chooses the same boundary.</p>
+<p>Discard uses a different transition: it closes the owned capture and returns
+<code>Unit</code> to <code>clause_prefix</code>, without entering the saved body. In the present
+resource-free comparison, no cleanup or cell action is invoked, but nested
+live clause captures and their completion dispositions cannot be ignored.
+The actual close relation and admission remain those of the specification.</p>
+<h3 id="reply-type-is-not-answer-type">Reply type is not answer type</h3>
+<p>The following complete program observes <code>true : Bool</code>:</p>
+<pre tabindex="0"><code class="language-ash">effect Ask {
+    ask : Unit -&gt; Int
+}
+
+main : Unit -&gt; Bool
+main () = handle ({
+    let value = perform Ask.ask ()
+    value == 42
+}) with Ask {
+    ask ignored =&gt; resume 42
+}
+</code></pre>
+<p>The request reply is <code>Int</code>; the captured context compares it and returns
+<code>Bool</code>; <code>resume 42</code> therefore has the handler answer <code>Bool</code>. A proposed
+context or CPS contract that identifies reply and answer types cannot express
+this valid case.</p>
+<h3 id="exact-arguments-remain-part-of-the-identity">Exact arguments remain part of the identity</h3>
+<p>This complete program observes <code>(1, true) : (Int, Bool)</code>:</p>
+<pre tabindex="0"><code class="language-ash">effect Ask&lt;T&gt; {
+    ask : Unit -&gt; T
+}
+
+main : Unit -&gt; (Int, Bool)
+main () = handle {
+    handle {
+        (perform Ask&lt;Int&gt;.ask (), perform Ask&lt;Bool&gt;.ask ())
+    } with Ask&lt;Int&gt; {
+        ask ignored =&gt; resume 1
+    }
+} with Ask&lt;Bool&gt; {
+    ask ignored =&gt; resume true
+}
+</code></pre>
+<p>The inner handler removes <code>Ask&lt;Int&gt;</code> and forwards <code>Ask&lt;Bool&gt;</code>; the outer one
+handles the latter. A generic handler for <code>Ask&lt;T&gt;</code> may coincide with another
+instance after specialization; distinct type variables alone do not establish
+inequality. The current focused tests
+<code>open_row_union_requires_an_existing_lacks_fact</code> and
+<code>generic_local_discard_closes_owned_clauses_when_type_parameters_coincide</code>
+exercise those separate static constraints.</p>
+<h2 id="3-correspondence-and-preservation-argument">3. Correspondence and preservation argument</h2>
+<p>Use an <em>instrumented</em> observation sequence with request instance and operation,
+selected boundary occurrence, resume or close event, and normal result.
+These are metalevel observations for comparison; the specification does not
+promise that source code can observe every handler identity. Keep the concrete
+effect events in order. The generated default allocator may be hidden only
+under the explicit comparison premise that its admitted execution succeeds and
+that its hidden steps have no observations relevant to the result being
+compared. No source or Core rule removes <code>delta</code> on that basis.</p>
+<p>For the selected fragment, the following local cases follow directly from the
+specified transitions and the finite selection lemma above:</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Transition</th>
+<th>Matching context observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enter a handler</td>
+<td>Add its instantiated boundary.</td>
+</tr>
+<tr>
+<td>Evaluate a request operand</td>
+<td>Push and consume its request frame.</td>
+</tr>
+<tr>
+<td>Select a source handler</td>
+<td>Split at the nearest accepting occurrence.</td>
+</tr>
+<tr>
+<td>Enter the clause</td>
+<td>Move the prefix and boundary into the capture.</td>
+</tr>
+<tr>
+<td>Resume a reply</td>
+<td>Restore the capture before clause continuation.</td>
+</tr>
+<tr>
+<td>Return from the handled body</td>
+<td>Remove the boundary; pass on the value.</td>
+</tr>
+<tr>
+<td>Discard a resource-free capture</td>
+<td>Close it without entering its suffix.</td>
+</tr>
+</tbody>
+</table>
+<p>For <code>resume</code>, the current typing rules yield a local type correspondence. If
+the selected operation has result <code>Q</code>, its clause has handler answer <code>A</code> and
+output row <code>eta</code>, and the supplied reply checks as <code>Q ! r</code> with <code>r</code> weakening
+to <code>eta</code>, then <code>T-Resume</code> checks the resume expression as <code>A ! eta</code>. The
+handler rule checks that clause against the same <code>A ! eta</code>. The restoration
+equation explains where the reply and answer flow at runtime. This argument
+uses the actual selected operation and clause premises; it does not prove that
+an arbitrary machine state has a well-typed capture.</p>
+<p>For <code>discard</code>, the table assumes the actual admission and close premises,
+including contained live clause captures. It does not derive safe closing from
+a type or row alone.</p>
+<p>A full preservation or simulation theorem remains <strong>unproved</strong>. It requires a
+defined abstract state relation for environments, saved values, instantiated
+types and rows, source/Core origins, all listed strict frames and the
+allocation abstraction; a case for each transition; and a proof that the
+relation covers every accepted program in the claimed fragment. The local
+table does not establish those premises or arbitrary expression reduction.
+The existing <a href="/ash/docs/design/direct-effects/one-shot/">annotated one-shot model</a>
+has its own proved scope and does not supply this theorem for all current Core.
+The assumption that selected programs are total is not a substitute for the
+missing simulation.</p>
+<h2 id="4-compare-the-three-accounts-on-the-same-cases">4. Compare the three accounts on the same cases</h2>
+<p>The accounts suggest the following readings of the same observations:</p>
+<ul>
+<li><strong>Request and reply:</strong> modal contexts make an operation available; control
+captures a <code>Q</code>-accepting remainder; an operation-tree node carries that
+continuation.</li>
+<li><strong>Work after resume:</strong> modal handling composes the remainder and clause;
+control returns the answer to the clause; a tree interpretation handles the
+continuation before continuing the clause.</li>
+<li><strong>Same effect in a clause:</strong> the modal clause has an outward context; the
+selected control delimiter is absent; the tree account interprets clause
+work outside that handler.</li>
+<li><strong>Forward a different effect:</strong> the modal account preserves the residual
+requirement; control restores the crossed boundary; a tree account forwards
+the node with a handled continuation.</li>
+<li><strong>Resource-free discard:</strong> each account needs an explicit close condition;
+simply omitting a continuation call does not establish the full close rule.</li>
+</ul>
+<p>These are candidate readings, not completed translations. In particular,
+<a href="https://arxiv.org/html/2103.02976">ECMTT</a> has a boxed computation type and
+explicit handling forms; Ash's row annotates a computation judgment and its
+handlers are lexical. A mapping must establish introduction and elimination
+and their behavior rather than equating the notations.</p>
+<p>The <a href="https://drops.dagstuhl.de/storage/00lipics/lipics-vol131-fscd2019/LIPIcs.FSCD.2019.30/LIPIcs.FSCD.2019.30.pdf">typed handler/control comparison</a>
+uses operation-local polymorphism and a polymorphic control-effect account in
+its translations. Current Ash instead has effect-declaration parameters and
+exactly instantiated instances; operations have no independent local type
+parameters. <code>Ask&lt;Int&gt;</code> and <code>Ask&lt;Bool&gt;</code> above are distinct instances, not one
+operation whose reply is locally quantified. This does not prove a translation
+impossible, but it invalidates direct transfer of the paper's general result.</p>
+<p>Likewise, an ordinary function <code>Q -&gt; A</code> can describe one explicitly written
+continuation, as in DN-0064's <code>111</code> comparison. That example does not translate
+an arbitrary current Ash handler, establish equivalence of handler contexts,
+or establish that necessary open-row and answer polymorphism is expressible.
+The <a href="https://arxiv.org/abs/1312.1399">operation-tree account</a> provides another
+semantics to compare; a signature is not by itself a declared equational
+theory. General translations and observational equivalence remain unproved.</p>
+<h2 id="5-checked-calls-module-boundaries-and-validation">5. Checked calls, module boundaries and validation</h2>
+<p>The following two files are a complete program. Both exported functions have
+the same written result type and effect row. Save the first as <code>library.ash</code>:</p>
+<pre tabindex="0"><code class="language-ash">pub effect Ask {
+    ask : Unit -&gt; Int
+}
+
+pub first : Unit -&gt; Int ! {Ask}
+first () = match true {
+    true =&gt; 1
+    false =&gt; perform Ask.ask ()
+}
+
+pub second : Unit -&gt; Int ! {Ask}
+second () = perform Ask.ask ()
+</code></pre>
+<p>Save this sibling as the entry file. It observes <code>(2, 42) : (Int, Int)</code>:</p>
+<pre tabindex="0"><code class="language-ash">import library (Ask, first, second)
+
+main : Unit -&gt; (Int, Int)
+main () = {
+    let left = handle {
+        let value = first()
+        value + 1
+    } with Ask {
+        ask ignored =&gt; {
+            let finished = discard
+            42
+        }
+    }
+    let right = handle {
+        let value = second()
+        value + 1
+    } with Ask {
+        ask ignored =&gt; {
+            let finished = discard
+            42
+        }
+    }
+    (left, right)
+}
+</code></pre>
+<p>The first function's statically covered false arm contributes <code>Ask</code> to its
+row, although its actual call takes the true arm and returns <code>1</code>; the caller's
+suffix then returns <code>2</code>. The second actually requests <code>Ask</code>, so the handler
+discards the suffix and returns <code>42</code>. Both source arrows also include
+<code>delta</code>. The example proves, for these programs, that the same public type and
+row do not determine whether a request occurs or which residual is captured.
+It does not prove that a conservative reusable contract cannot cover both.</p>
+<p>Current module checking publishes checked lowerings and private control
+summaries. Importers specialize those summaries without reopening a checked
+dependency's source body. The summaries contain callable graph information;
+the existing later analysis may traverse it, and linked Core validation
+reconstructs relevant control obligations. See <a href="/ash/spec/elaboration/#effect-core-lowering">effect Core
+lowering</a>,
+<a href="/ash/spec/elaboration/#validation-boundary">Core validation</a>, and the
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture.rs">current summary representation</a>.</p>
+<p>To reuse a judgment without that reconstruction, its producer must establish
+a covering contract for possible requests, their actual payload and lexical
+instantiation, and the residual relative to a later delimiter. A consumer
+must compose that contract with the new caller and handler and retain unknown
+cases. The first producer, finite representation for recursive or unbounded
+behavior, specialization and independent validation are not yet established.
+The existing <a href="/ash/docs/design/effects-resources/first-slice-request-capture-judgments/#general-residual-interface-remaining-producer-gap">request/capture investigation</a>
+records the same producer gap. The present two-file example does not close it.</p>
+<h2 id="6-cleanup-and-resource-dependencies">6. Cleanup and resource dependencies</h2>
+<h3 id="a-surviving-interpreter-during-discard">A surviving interpreter during discard</h3>
+<p>This complete program observes <code>107 : Int</code>. The outer <code>Audit</code> handler survives
+the <code>Ask</code> capture. Closing the capture invokes the action; its request resumes
+the close and then the <code>Audit</code> clause adds <code>100</code> to the final result:</p>
+<pre tabindex="0"><code class="language-ash">effect Ask {
+    ask : Unit -&gt; Int
+}
+
+effect Audit {
+    mark : Unit -&gt; Unit
+}
+
+main : Unit -&gt; Int
+main () = handle {
+    handle {
+        let action : Unit -&gt; Unit ! {Audit} = fn(ignored) {
+            perform Audit.mark ()
+        }
+        cleanup action {
+            let value = perform Ask.ask ()
+            value + 1000
+        }
+    } with Ask {
+        ask ignored =&gt; {
+            let finished = discard
+            7
+        }
+    }
+} with Audit {
+    mark ignored =&gt; {
+        let result = resume ()
+        result + 100
+    }
+}
+</code></pre>
+<p>The captured body suffix <code>value + 1000</code> does not run. The owned cleanup action
+does run before the <code>Ask</code> clause finishes. Its <code>Audit</code> requirement is a
+closing requirement; the surviving boundary interprets it.</p>
+<h3 id="a-removed-interpreter-is-not-replaced-by-an-outer-one">A removed interpreter is not replaced by an outer one</h3>
+<p>The following complete program is rejected with <code>effect.cleanup-context</code>.
+The cleanup action is inside the inner <code>Audit</code> handler; that boundary would be
+removed by the outer <code>Ask</code> discard. An outer <code>Audit</code> handler exists, and the
+subsequent <code>perform</code> ensures its effect is required, but it cannot silently
+replace the removed interpreter needed by the cleanup action:</p>
+<pre tabindex="0"><code class="language-ash">effect Ask {
+    ask : Unit -&gt; Int
+}
+
+effect Audit {
+    mark : Unit -&gt; Unit
+}
+
+main : Unit -&gt; Int
+main () = handle {
+    let result = handle {
+        handle {
+            let action : Unit -&gt; Unit ! {Audit} = fn(ignored) {
+                perform Audit.mark ()
+            }
+            cleanup action {
+                let value = perform Ask.ask ()
+                value + 1000
+            }
+        } with Audit {
+            mark ignored =&gt; resume ()
+        }
+    } with Ask {
+        ask ignored =&gt; {
+            let finished = discard
+            7
+        }
+    }
+    let marker = perform Audit.mark ()
+    result
+} with Audit {
+    mark ignored =&gt; resume ()
+}
+</code></pre>
+<p>For a cleanup action, the row <code>{Audit}</code> cannot say which lexical interpreter
+is required or whether it survives a cut. The current rule checks actual
+transitive action requirements and the interpreter at the action's closing
+position; a missing or removed necessary interpreter remains a rejection.
+See <a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/static-semantics.md#scoped-cleanup-actions">cleanup admission</a>.</p>
+<h3 id="a-closures-dependency-is-not-visible-in-its-ordinary-arrow">A closure's dependency is not visible in its ordinary arrow</h3>
+<p>This complete program is rejected with <code>type.resource-escape</code>:</p>
+<pre tabindex="0"><code class="language-ash">import @builtin.generic_cell as Cell
+
+main : Unit -&gt; (Unit -&gt; Int)
+main () = resource Cell.Cell&lt;R,Int&gt; c = 41 {
+    let value : Unit -&gt; Int = fn(ignored) {
+        let held = c
+        7
+    }
+    value
+}
+</code></pre>
+<p>Replacing <code>let held = c</code> with <code>let held = 41</code> is admitted and observes a
+function of the same ordinary arrow type. The rejected closure retains access
+to the scoped cell; the other does not. The arrow and its effect row alone do
+not establish that the closure's stored dependencies survive the boundary.
+An independent cell snapshot can escape; a closure retaining live access
+cannot. <a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/static-semantics.md#generic-cell-foundation">Generic cell admission</a>
+states the full rules.</p>
+<p>Together these examples require any proposed extension of the context account
+to carry at least: actual activation and dependency facts for values crossing
+a scope; the particular owned capture and pending completion phases; the
+cleanup action's effects and transitive interpreter requirements; and the
+ordered surviving context at each close position. Normal return, capture,
+resume and discard compose those facts differently. Naming such facts does not
+prove a general certificate producer, preservation theorem or source-to-Core
+correspondence. The existing <a href="/ash/docs/design/effects-resources/first-slice-close-rules/">cleanup rules study</a>
+and <a href="/ash/docs/design/effects-resources/first-slice-resource-rules/">resource rules study</a>
+retain their own detailed gaps.</p>
+<h2 id="verification-and-remaining-boundary">Verification and remaining boundary</h2>
+<p>At checkout <code>23cd78480942</code>, the single-file examples above and the two-file
+module example were checked with the current <code>ash</code> interpreter. The two
+negative source programs produced their stated reason codes. The focused
+Rust tests <code>open_row_union_requires_an_existing_lacks_fact</code> and
+<code>generic_local_discard_closes_owned_clauses_when_type_parameters_coincide</code>
+passed. These observations do not prove a universal theorem.</p>
+<p>The Lean selection proof, the two focused Rust tests and the observed programs
+are separate evidence with the boundaries above. The six questions have
+concrete derivations, counterexamples and identified premises. The complete
+logical correspondence is not established: a complete dynamic-frame formation
+and plugging theorem, a full source/Core simulation, general modal and control
+translations, a compositional residual producer, and resource/cleanup
+preservation all remain open. Current checks and the independent validation
+boundary remain in force.</p></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#1-context-formation-plugging-and-rows">1. Context formation, plugging and rows</a><a href="#2-selection-forwarding-resumption-and-close">2. Selection, forwarding, resumption and close</a><a href="#3-correspondence-and-preservation-argument">3. Correspondence and preservation argument</a><a href="#4-compare-the-three-accounts-on-the-same-cases">4. Compare the three accounts on the same cases</a><a href="#5-checked-calls-module-boundaries-and-validation">5. Checked calls, module boundaries and validation</a><a href="#6-cleanup-and-resource-dependencies">6. Cleanup and resource dependencies</a><a href="#verification-and-remaining-boundary">Verification and remaining boundary</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

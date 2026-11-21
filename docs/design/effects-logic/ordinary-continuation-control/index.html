@@ -1,0 +1,244 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>Ordinary sequential continuation control · Ash</title><meta name="description" content="This is the implementation contract for the 2026-11-13 user-authorized CP-0032 slice, owned by TASK-0065. It specializes the common judgments using the implemented qualified capture and authority rules. It is…"><meta name="robots" content="index, follow"><meta property="og:title" content="Ordinary sequential continuation control · Ash"><meta property="og:description" content="This is the implementation contract for the 2026-11-13 user-authorized CP-0032 slice, owned by TASK-0065. It specializes the common judgments using the implemented qualified capture and authority rules. It is…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Ordinary sequential continuation control · Ash"><meta name="twitter:description" content="This is the implementation contract for the 2026-11-13 user-authorized CP-0032 slice, owned by TASK-0065. It specializes the common judgments using the implemented qualified capture and authority rules. It is…"><meta property="og:url" content="https://dikini.github.io/ash/docs/design/effects-logic/ordinary-continuation-control/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/effects-logic/ordinary-continuation-control/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/ordinary-continuation-control.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Ordinary sequential continuation control","headline":"Ordinary sequential continuation control","description":"This is the implementation contract for the 2026-11-13 user-authorized CP-0032 slice, owned by TASK-0065. It specializes the common judgments using the implemented qualified capture and authority rules. It is…","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/effects-logic/ordinary-continuation-control/","@id":"https://dikini.github.io/ash/docs/design/effects-logic/ordinary-continuation-control/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/ordinary-continuation-control.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="ordinary-sequential-continuation-control" data-pagefind-meta="title">Ordinary sequential continuation control</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/ordinary-continuation-control.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<p>This is the implementation contract for the 2026-11-13 user-authorized
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/proposals/CP-0032-row-indexed-handler-contexts.md#authorized-sequential-continuation-control-slice">CP-0032 slice</a>,
+owned by <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/tasks/TASK-0065-effects-through-ordinary-interface-composition.md">TASK-0065</a>.
+It specializes the <a href="/ash/docs/design/effects-logic/common-typing-judgments/">common judgments</a> using the
+implemented <a href="/ash/docs/design/effects-logic/qualified-capture-and-fresh-authority/">qualified capture and authority rules</a>.
+It is transition/design authority, not current language truth or a compiler
+soundness theorem. The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/tasks/TASK-0065-effects-through-ordinary-interface-composition.md#archived-execution-plans">archived execution plan</a>
+records delivery and verification.</p>
+<h2 id="selected-boundary">Selected boundary</h2>
+<p>Operations take actual service values, ordinary payloads and an explicit
+continuation. Continuations are qualified closures or ordinary nominal state
+with methods. A call captures no unpassed stack segment. The compiler checks
+the same value, call, construction, evidence, support and transition rules for
+search code as for other code. Library names have no special authority.</p>
+<p>The selected fragment is sequential and checks normally returning paths.
+Structural linearity does not establish termination. Native realization remains
+an explicit primitive assumption. Rollback, overlapping replay, arbitrary heap
+placement, abnormal cleanup and compatibility with old dynamic handler
+selection are separate contracts. Legacy builtins remain removal targets.</p>
+<p>Keep permissions of code values separate from permissions of arguments.
+Fixed-permission ordinary interfaces suffice for the first checkpoint; Scope
+parameters can remain generic under their existing formation rules. An
+unrestricted Type parameter cannot silently accept a linear receiver. A more
+general abstract-receiver API requires a concrete expressivity argument and
+explicit permission/support/result contracts before its rules are added.</p>
+<h2 id="entry-close-and-successor-contracts">Entry, close and successor contracts</h2>
+<p>For an operation payload P, reply Q and answer A, the schematic ordinary
+contract is <code>operation : (H, P, K) -&gt; A</code>. H is the actual service. K accepts Q
+and returns A; an operation may execute additional work after entry returns.
+All these shapes carry their actual permissions, support, requirements and
+phase contracts. No hidden answer polymorphism is inserted.</p>
+<p>A linear K permits one consuming use on each normally completing path. Its
+consuming use may enter, transfer or settle it; promising exactly one body
+entry requires an operation contract proving that stronger fact. Affine K
+permits structural omission without copying. Reusable K permits sharing and
+omission when actual retained fields support them; every entry still checks
+live support and its phase preconditions.</p>
+<p>Alternative methods <code>enter(K,q)</code> and <code>close(K)</code> consume one ordinary receiver.
+Their dictionary contains method code, not a second copy of K. Two separately
+owned closures cannot each capture that same exclusive receiver. A typed
+close operation executes or transfers every mandatory field and satisfies its
+requirements in the actual surviving service context. Structural omission
+performs no completion action.</p>
+<p>An owned sequential replay contract has the schematic shape
+<code>replay : (K, Q) -&gt; (K_next, A)</code>. The method consumes K and constructs its
+successor from actual moved fields. Publishing the same receiver type again
+requires re-establishing that type's complete invariant. The answer and
+successor cannot own the same exclusive authority. An answer may retain
+support only while its corresponding backing remains valid. Final settlement
+consumes the remaining successor and checks the held outside frame.</p>
+<p>The implementation must use ordinary data and checked methods to realize these
+contracts. A marker, phantom state or written phase endpoint does not prove
+entry, actual completion, authority restoration or backing validity.</p>
+<p>The selected native receiver is an opaque linear <code>Template&lt;S&gt;</code> containing one
+<code>Ready&lt;S&gt;</code>, reusable code of shape <code>(Ready&lt;S&gt;, Bool) -&gt; (Ready&lt;S&gt;, Int)</code>,
+and one saved linear completion action of shape
+<code>Ready&lt;S&gt; -&gt; (Ready&lt;S&gt;, Address)</code>. Both callables retain <code>{S}</code> and require
+<code>Read&lt;S&gt;</code> with a <code>Live -&gt; Live</code> contract. The reusable code captures the first
+native View; the saved action captures the second. Start acquires, allocates
+and performs a read before yielding this ordinary state. Entry moves Ready
+through the reusable code and reconstructs Template with the same saved action.
+Close arms and settles that actual action through the existing completion
+interface, then releases Ready.</p>
+<p>The module publishes <code>start</code> with <code>Unissued -&gt; Live</code>; fixed <code>Control&lt;H&gt;</code> methods
+publish entry with <code>Live -&gt; Live</code> and close with <code>Live -&gt; Closed</code>, retaining their exact
+native requirement rows. The implementation adds 100 after the reply-dependent
+entry code returns 11 or 20. Two entries therefore yield independent answers
+111 and 120, summed to 231. A second fresh activation executes its prefix,
+yields state, and closes it after an ordinary search decision selects pruning.
+The exact native probe observes generation-labelled prefix/yield/entry/
+completion/release order for both activations. It does not establish an
+existentially scoped owned-job scheduler.</p>
+<h2 id="reuse-and-discriminating-examples">Reuse and discriminating examples</h2>
+<p>The existing examples provide independent baselines, not a proof of all these
+contracts. The current CLI reproduced DFS 11, BFS 20, minimax
+<code>((5, 3), (5, 3))</code>, and seven true minimax checks. A temporary DFS input with
+both left leaves changed to Failure reproduced 20; its source was discarded.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Evidence</th>
+<th>Reuse and required extension</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/fixtures/amb/depth_first.ash">DFS Amb</a></td>
+<td>Preserve the ordinary interface and add forced failure/retry, fixed-permission callbacks and method-suffix observations.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/fixtures/amb/breadth_first.ash">BFS Amb</a></td>
+<td>It stores and enters the same outer continuation twice. Observe queue ordering and pure omission separately from owned close.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/fixtures/recursion-schemes/minimax.ash">Minimax</a> and <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/fixtures/recursion-schemes/minimax_checks.ash">checks</a></td>
+<td>Preserve game trees and expected turn scores. Pruning must decide before invoking the delayed child; changing only the eager fold algebra cannot skip work.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/fixtures/value-usage/scoped_resource.ash">Opaque Ready/Pending</a></td>
+<td>Reuse real authority, supported views and mandatory actual action. Execute a native prefix, return suspended state, then enter or settle that same state.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/fixtures/value-usage/scoped-native-resource.c">Native probe</a></td>
+<td>Preserve its exact two-replay/one-completion discriminator. Use a separate exact trace fixture if other schedules need different observations; do not weaken the original assertion.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/scoped_resource_program.rs">Scoped native production harness</a></td>
+<td>Reuse independent Core admission and source-removed image/native execution for the connected control example.</td>
+</tr>
+</tbody>
+</table>
+<p>Acceptance must distinguish actual same-K entry from calling two unrelated
+thunks. It must also distinguish unstarted work from a suspended job that has
+already executed an observable prefix and retains unfinished completion.
+Pruning that job consumes its close/settle path before release.</p>
+<p>Counterexamples include duplicate or omitted linear receivers, duplication via
+two alternative closures, a skipped mandatory suspended job, authority in both
+successor and answer, an un-restored successor, and stale/held supported answers
+or outside mandatory work across retirement. Selected evidence must retain
+its actual captures. Contracts must survive opaque publication and import
+without a consumer reopening dependency bodies.</p>
+<h2 id="contract-and-gap-checkpoint">Contract and gap checkpoint</h2>
+<p>The first fixture checkpoint distinguished two incomplete consumers of existing
+rules from missing language features. The focused results below do not replace
+the final frozen seven-stage gate.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Case</th>
+<th>Classification and current evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Existing DFS, forced retry and BFS same-K entry</td>
+<td>Supported ordinary library encoding. Baseline DFS/BFS return 11/20; DFS forced failure returns 20, then 0. BFS forced outer-right failure returns 11, first-inner failure returns 12, and all failures return 0, exposing the actual earlier queued entry. See the <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/target/codex-continuation-control/verification/owned-source-rules-final.log">15-test Source suite</a>.</td>
+</tr>
+<tr>
+<td>Existing minimax entry and seven independent checks</td>
+<td>Supported ordinary library encoding; the Source suite passes these baselines.</td>
+</tr>
+<tr>
+<td>Delayed alpha-beta pruning</td>
+<td>Integrated <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/fixtures/recursion-schemes/minimax_pruned.ash">U-callback traversal</a> preserves both oracle scores, visits 4/3 leaves and returns exact visit traces <code>[3,5,2,9]</code> / <code>[3,5,2]</code>. Its reusable captures permit omission. Seven independent checks pass.</td>
+</tr>
+<tr>
+<td>Fixed Once/Optional/Replay callback methods</td>
+<td>Ordinary encoding, now passing <code>(111,121,7,131)</code>. The first internal InvalidState exposed missing Qualified/chi equality in publication. Exact comparison, budget and Source regressions pass.</td>
+</tr>
+<tr>
+<td>Unused generic callback implementation plus affine client</td>
+<td>Ordinary application bug, now repaired. Declared call-result validity was missing in inference and independent checking. Actual generic result use, repeated calls and method calls pass; state controls check stale facts, branch intersections and charged failure-atomic introduction. This adds no abstract receiver permission.</td>
+</tr>
+<tr>
+<td>Affine minimax with generic captured values</td>
+<td>Separate retained-support expressivity boundary. The rebuilt CLI still refuses the staged variant. A pinned minimal pair rejects a bare <code>Unit -&gt; A</code> closure capturing a generic value when qualified checking is active, but accepts one capturing only U callback code and obtaining A by a checked call. The abstract-support spelling probe is parser-refused, not semantic evidence. See the <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/target/codex-continuation-control/verification/generic-capture-gap/receipt.json">source/tool receipt</a>. The U pruning fixture does not resolve this boundary.</td>
+</tr>
+<tr>
+<td>Native suspended Template, pruning and successor replay</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/fixtures/continuation-control/owned.ash">Opaque ordinary receiver</a> and <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/fixtures/continuation-control/owned_entry.ash">shared search decision</a> pass Source and source-removed image/native execution, returning <code>(231,20,true)</code>. Exact native traces distinguish prefix/yield, two entries, saved completion, pruning and release. Native realization remains an explicit assumption.</td>
+</tr>
+<tr>
+<td>Independent Core and transforms</td>
+<td>Four <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/continuation_control_tests.rs">direct controls</a> pass: declared generic results in pure/row Core, revalidation after supported transforms, rejection of widened result metadata, and transformed validation of the actual native-interpreter-bearing owned program. The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/driver/continuation_control_tests.rs">private driver control</a> folds and independently revalidates that program, then executes it after Source/image/facts removal and observes <code>(231,20,true)</code>.</td>
+</tr>
+<tr>
+<td>Actual ownership and retirement counterexamples</td>
+<td>The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/continuation_control.rs">Source suite</a> rejects omitted/duplicated receivers, split alternative closures, omitted yielded completion, authority duplicated into the answer, an unrestored successor, held supported answers and outside mandatory work across close. Refusals are ValueUsage before publication; valid paired controls pass. An unbounded generic K cannot accept the L receiver.</td>
+</tr>
+<tr>
+<td>Ordinary continuation composition proof</td>
+<td>New <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/OrdinaryContinuationControl.lean">Lean kernel</a> and five dependencies compile with warnings denied. Independent review and the <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/target/codex-continuation-control/verification/proof-root-audit/receipt-final.json">191-theorem root audit</a> pass with standard axioms only. The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/target/codex-continuation-control/verification/proof/contract-and-evidence.md">proof report</a> limits substitution to demand algebra and keeps full source/Core/native correspondence open.</td>
+</tr>
+</tbody>
+</table>
+<p>The callback-header refusal was traced to interface publication's paired type
+comparer: it lacked a Qualified case and its effectful-function comparison
+omitted chi. The repair compares and charges all canonical metadata while
+preserving the existing no-metadata work tariff. Exact, short-budget and
+mutation controls cover equality and publication.</p>
+<p>The generic callback boundary is also reproduced by unused ordinary
+<code>apply&lt;A&gt; : (Unit -&gt; A) -&gt; A</code>; it does not require an interface adapter.
+The qualified judgment seeds symbolic support validity from the function's
+ordinary input. A callback retains no result support merely because its
+result is A, so that input supplies no <code>support(A)</code> fact. Successful application
+must introduce validity from the authenticated declared result after checking
+the argument and applying chi. This is the ordinary call rule's result
+guarantee, not a rule that all Type parameters are live.</p>
+<p>The selected algorithm introduces only Type-parameter support facts from the
+declared callable result; it checks concrete Scope support live in the actual
+poststate. It grants no fact from a widened stored annotation. Successful phase
+changes clear old symbolic facts; branch joins keep their intersection.
+Evidence and unresolved Scope projections remain refused, and unknown support
+cannot justify apartness or survive an invalidating held frame. Authority
+inference and independent Core must implement the same introduction/timing.
+State-level controls are required even when whole-program formation rejects a
+more complex adversary earlier. The finite replay proof does not prove this
+symbolic inference algorithm.</p>
+<p>A source failure must be explained at its actual type/evidence boundary before
+adding a general rule. The affine/import failure above is retained as pressure
+for expressible abstract captured-support contracts, not waived by the U pruning
+encoding. Fixed receiver contracts do not claim abstract-K permission polymorphism.</p>
+<h2 id="proof-and-validation-obligations">Proof and validation obligations</h2>
+<p>Reuse <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/direct-effects/one-shot/OneShot.lean">capture and ownership</a>,
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/GenericReplayLifecycle.lean">retained-owner restoration</a>, and
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/GenericLifecycleTransferLaws.lean">lending/return/close framing</a> within their
+stated premises. The <a href="/ash/docs/design/effects-logic/redesign-catalogue-and-proof-plan/#concept-reference">proof catalogue</a>
+remains the concept index. A new derivation must show how actual ordinary
+methods supply those premises rather than assuming the desired safety result.</p>
+<p>Prove the selected composition kernels: structural demand substitution,
+live-frame preservation, conservation/partition of exclusive authority,
+successor replay for arbitrary finite entry lists and actual completion before
+dependent retirement. Distinguish demand-algebra substitution from full Ash
+value substitution. General value substitution, source inference soundness,
+typed elaboration and Rust/Core/native simulation remain explicit obligations
+where the supplied model does not establish them.</p>
+<p>The replay model's read event identifies scope and fixed read code, not an
+arbitrary callback identity. Its universal retirement lemma therefore proves a
+scoped entry occurred; the constructed close derivation separately exposes and
+enters the exact saved field. The native probe distinguishes first-view replay
+from the second-view completion action. These are complementary observations,
+not a universal callback-provenance theorem for arbitrary source programs.</p>
+<p>Source and independent Core must check the same general rules on actual
+bodies and authenticated declarations. Imported metadata and transformed
+capture/transition facts cannot invent permissions. Private-image admission
+retains the <a href="/ash/docs/decisions/ad-0013-generated-native-bridges-and-program-builds/">AD-0013 trust boundary</a>.
+Execution tests establish the selected observations; they do not replace the
+calculus proofs or native assumptions.</p></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#selected-boundary">Selected boundary</a><a href="#entry-close-and-successor-contracts">Entry, close and successor contracts</a><a href="#reuse-and-discriminating-examples">Reuse and discriminating examples</a><a href="#contract-and-gap-checkpoint">Contract and gap checkpoint</a><a href="#proof-and-validation-obligations">Proof and validation obligations</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

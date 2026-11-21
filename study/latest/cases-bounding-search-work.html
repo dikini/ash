@@ -93,10 +93,10 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles/ash-tokens.css">
 <link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/study-chrome.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script>
-<title>Bounding search work · Ash</title><meta name="description" content="A search can ask permission before expanding each nonempty node. This combines frontier search, scoped cells, and early stopping. search keeps a depth-first frontier; Work.expand separates that traversal from the…"><meta name="robots" content="index, follow"><meta property="og:title" content="Bounding search work · Ash"><meta property="og:description" content="A search can ask permission before expanding each nonempty node. This combines frontier search, scoped cells, and early stopping. search keeps a depth-first frontier; Work.expand separates that traversal from the…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Bounding search work · Ash"><meta name="twitter:description" content="A search can ask permission before expanding each nonempty node. This combines frontier search, scoped cells, and early stopping. search keeps a depth-first frontier; Work.expand separates that traversal from the…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/cases-bounding-search-work.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/cases-bounding-search-work.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Bounding search work","headline":"Bounding search work","description":"A search can ask permission before expanding each nonempty node. This combines frontier search, scoped cells, and early stopping. search keeps a depth-first frontier; Work.expand separates that traversal from the…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/cases-bounding-search-work.html","@id":"https://dikini.github.io/ash/study/latest/cases-bounding-search-work.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/content/cases/bounding-search-work/README.md","version":"c7884d38a8f839fe155eb2a89da5121543808117"}</script></head>
+<title>Bounding search work · Ash</title><meta name="description" content="In frontier search, an empty frontier means every pending candidate has been considered. Reaching a work limit says something different. The answer may still be in a pending subtree."><meta name="robots" content="index, follow"><meta property="og:title" content="Bounding search work · Ash"><meta property="og:description" content="In frontier search, an empty frontier means every pending candidate has been considered. Reaching a work limit says something different. The answer may still be in a pending subtree."><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Bounding search work · Ash"><meta name="twitter:description" content="In frontier search, an empty frontier means every pending candidate has been considered. Reaching a work limit says something different. The answer may still be in a pending subtree."><meta property="og:url" content="https://dikini.github.io/ash/study/latest/cases-bounding-search-work.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/cases-bounding-search-work.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Bounding search work","headline":"Bounding search work","description":"In frontier search, an empty frontier means every pending candidate has been considered. Reaching a work limit says something different. The answer may still be in a pending subtree.","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/cases-bounding-search-work.html","@id":"https://dikini.github.io/ash/study/latest/cases-bounding-search-work.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/cases/bounding-search-work/README.md","version":"54455c88bc20e647604b4408a359a64e2105da11"}</script></head>
 
 <body class="nav-sidebar floating quarto-light">
-<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · ffi-base · Ash <a href="https://github.com/dikini/ash-lang/tree/354c76b391fe4af665cf6a03479a9874a57cb3e3">354c76b</a> · Docs <a href="https://github.com/dikini/ash-doc/tree/c7884d38a8f839fe155eb2a89da5121543808117">c7884d3</a>. Not a published book edition.</aside>
+<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · Ash <a href="https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814">ash-eff-base</a> · ash-doc <a href="https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11">54455c8</a></aside>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -313,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a value</span></a>
+  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a native reply</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -328,12 +328,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing a handler</span></a>
+  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selecting an exact native requirement</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Resuming a calculation</span></a>
+  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuing a calculation once</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -343,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Counting with a cell</span></a>
+  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Threading a scoped counter</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -353,22 +353,22 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running cleanup</span></a>
+  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Settling completion explicitly</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transforming publications</span></a>
+  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Composing transformations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Acquiring a buffer</span></a>
+  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Building and reading managed Bytes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combining effects and scopes</span></a>
+  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Scoring with scoped state</span></a>
   </div>
 </li>
       </ul>
@@ -479,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a hook pipeline</span></a>
+  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a request pipeline</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -504,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redact before publication</span></a>
+  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redacting before publication</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -519,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-trip a tagged frame</span></a>
+  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-tripping a tagged frame</span></a>
   </div>
 </li>
       </ul>
@@ -554,11 +554,9 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>A search can ask permission before expanding each nonempty node. This combines <a href="./cases-choosing-a-search-frontier.html">frontier search</a>, <a href="./effects-counting-with-a-cell.html">scoped cells</a>, and <a href="./effects-stopping-a-calculation.html">early stopping</a>. <code>search</code> keeps a depth-first frontier; <code>Work.expand</code> separates that traversal from the policy deciding whether another expansion is allowed. Empty trees are skipped without consuming the budget.</p>
-<p>The handler counts admitted expansions in its own cell. At the limit it consumes the continuation with <code>discard</code> and returns <code>Exhausted</code>. The earlier writes remain visible, so the result includes work already admitted. Exhaustion means the search was stopped; <code>Missing</code> means the frontier was fully examined. The finite acyclic tree needs no visited set. This policy assumes a nonnegative budget: the counter starts at zero and increases by one until it equals the limit.</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.cell as Cell
-
-type Tree = Empty
+<p>In <a href="./cases-choosing-a-search-frontier.html">frontier search</a>, an empty frontier means every pending candidate has been considered. Reaching a work limit says something different. The answer may still be in a pending subtree.</p>
+<p>Here the budget counts nonempty nodes expanded. <code>search</code> carries a nonnegative budget and the number used. When the frontier holds a nonempty node, <code>expand</code> captures what the search would do with permission to continue. The budget check decides whether to <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/dynamic-semantics.md#application">call the function</a> with the charged count or return <code>Exhausted</code>. Empty subtrees can be removed without spending budget, so running out just as the final node is expanded still allows the search to establish absence.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>type Tree = Empty
     | Node(Int, Tree, Tree)
 
 type Frontier = End
@@ -568,38 +566,30 @@ type Result = Found(Int)
     | Missing
     | Exhausted
 
-effect Work {
-    expand : Unit -&gt; Unit
-}
 
-search : (Frontier, Int) -&gt; Result ! {Work}
-search (End, query) = Missing
-search (Pending(Empty, rest), query) = search (rest, query)
-search (Pending(Node(value, left, right), rest), query) = {
-    let ignored = perform Work.expand ()
-    match value == query {
-        true =&gt; Found(value)
-        false =&gt; search (Pending(left, Pending(right, rest)), query)
+search : (Frontier, Int, Int, Int) -&gt; (Result, Int)
+search (End, query, budget, used) = (Missing, used)
+search (Pending(Empty, rest), query, budget, used) = {
+    search (rest, query, budget, used)
+}
+search (Pending(Node(value, left, right), rest), query, budget, used) = {
+    let expand = fn(next_count) {
+        match value == query {
+            true =&gt; (Found(value), next_count)
+            false =&gt; {
+                let pending = Pending(left, Pending(right, rest))
+                search (pending, query, budget, next_count)
+            }
+        }
+    }
+    match used == budget {
+        true =&gt; (Exhausted, used)
+        false =&gt; expand (used + 1)
     }
 }
 
 run : (Tree, Int, Int) -&gt; (Result, Int)
-run (tree, query, budget) = resource cell&lt;R&gt; used = 0 {
-    let result = handle (search (Pending(tree, End), query)) with Work {
-        expand () =&gt; match Cell.read used == budget {
-            true =&gt; {
-                let ignored = discard
-                Exhausted
-            }
-            false =&gt; {
-                let count = Cell.read used
-                let ignored = Cell.write (used, count + 1)
-                resume ()
-            }
-        }
-    }
-    (result, Cell.read used)
-}
+run (tree, query, budget) = search (Pending(tree, End), query, budget, 0)
 
 main : Unit -&gt; ((Result, Int), (Result, Int), (Result, Int), (Result, Int))
 main () = {
@@ -607,12 +597,9 @@ main () = {
     (run (tree, 30, 0), run (tree, 30, 2),
         run (tree, 30, 3), run (tree, 99, 3))
 }</code></pre>
-<p>Run the program from the Cases directory:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>ash bounding-search-work/src/main.ash</code></pre>
-<p>The result is:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>((Exhausted, 0), (Exhausted, 2), (Found(30), 3), (Missing, 3)) : ((Result, Int), (Result, Int), (Result, Int), (Result, Int))</code></pre>
-<p>The nonempty nodes are admitted in order <code>10</code>, <code>20</code>, <code>30</code>. A zero budget stops before testing the first value; a budget of two admits the first two nodes but stops before the target. Three permits the target comparison. With the same budget, the absent query finishes the frontier and returns <code>Missing</code>. The count includes each admitted node even when it contains the answer.</p>
-<p>Change the budget or child order and predict whether the target is reached before exhaustion. This policy limits expansions before they happen; the next Case changes stored links to reduce work on a later lookup.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash bounding-search-work/src/main.ash
+((Exhausted, 0), (Exhausted, 2), (Found(30), 3), (Missing, 3)) : ((Result, Int), (Result, Int), (Result, Int), (Result, Int))</code></pre>
+<p>With two units of work, the search cannot expand <code>30</code>; with three, it can. For query <code>99</code>, three expansions followed by the empty frontier establish <code>Missing</code>. Try query <code>10</code> with budgets zero and one. Trace where the comparison occurs and explain why the two results differ.</p>
 
 
 

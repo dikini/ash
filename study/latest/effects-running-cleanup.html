@@ -93,10 +93,10 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles/ash-tokens.css">
 <link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/study-chrome.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script>
-<title>Running cleanup · Ash</title><meta name="description" content="A calculation may need to record that a scope has finished, even when a handler stops its body early. cleanup action { body } gives the scope one obligation: invoke the retained action when closing it. The action is…"><meta name="robots" content="index, follow"><meta property="og:title" content="Running cleanup · Ash"><meta property="og:description" content="A calculation may need to record that a scope has finished, even when a handler stops its body early. cleanup action { body } gives the scope one obligation: invoke the retained action when closing it. The action is…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Running cleanup · Ash"><meta name="twitter:description" content="A calculation may need to record that a scope has finished, even when a handler stops its body early. cleanup action { body } gives the scope one obligation: invoke the retained action when closing it. The action is…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/effects-running-cleanup.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/effects-running-cleanup.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Running cleanup","headline":"Running cleanup","description":"A calculation may need to record that a scope has finished, even when a handler stops its body early. cleanup action { body } gives the scope one obligation: invoke the retained action when closing it. The action is…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/effects-running-cleanup.html","@id":"https://dikini.github.io/ash/study/latest/effects-running-cleanup.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/content/effects/running-cleanup/README.md","version":"c7884d38a8f839fe155eb2a89da5121543808117"}</script></head>
+<title>Settling completion explicitly · Ash</title><meta name="description" content="A calculation might finish all its work or return a partial result after choosing to stop. Either outcome may owe a completion action. Returning an ordinary outcome makes that choice visible to the code that still…"><meta name="robots" content="index, follow"><meta property="og:title" content="Settling completion explicitly · Ash"><meta property="og:description" content="A calculation might finish all its work or return a partial result after choosing to stop. Either outcome may owe a completion action. Returning an ordinary outcome makes that choice visible to the code that still…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Settling completion explicitly · Ash"><meta name="twitter:description" content="A calculation might finish all its work or return a partial result after choosing to stop. Either outcome may owe a completion action. Returning an ordinary outcome makes that choice visible to the code that still…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/effects-running-cleanup.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/effects-running-cleanup.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Settling completion explicitly","headline":"Settling completion explicitly","description":"A calculation might finish all its work or return a partial result after choosing to stop. Either outcome may owe a completion action. Returning an ordinary outcome makes that choice visible to the code that still…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/effects-running-cleanup.html","@id":"https://dikini.github.io/ash/study/latest/effects-running-cleanup.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/effects/running-cleanup/README.md","version":"54455c88bc20e647604b4408a359a64e2105da11"}</script></head>
 
 <body class="nav-sidebar floating quarto-light">
-<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · ffi-base · Ash <a href="https://github.com/dikini/ash-lang/tree/354c76b391fe4af665cf6a03479a9874a57cb3e3">354c76b</a> · Docs <a href="https://github.com/dikini/ash-doc/tree/c7884d38a8f839fe155eb2a89da5121543808117">c7884d3</a>. Not a published book edition.</aside>
+<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · Ash <a href="https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814">ash-eff-base</a> · ash-doc <a href="https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11">54455c8</a></aside>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -105,7 +105,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./effects-introduction.html">Working with effects and scoped resources</a></li><li class="breadcrumb-item"><a href="./effects-running-cleanup.html"><span class="chapter-title">Running cleanup</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./effects-introduction.html">Working with effects and scoped resources</a></li><li class="breadcrumb-item"><a href="./effects-running-cleanup.html"><span class="chapter-title">Settling completion explicitly</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -313,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a value</span></a>
+  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a native reply</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -328,12 +328,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing a handler</span></a>
+  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selecting an exact native requirement</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Resuming a calculation</span></a>
+  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuing a calculation once</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -343,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Counting with a cell</span></a>
+  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Threading a scoped counter</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -353,22 +353,22 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link active" aria-current="page"><span class="chapter-title">Running cleanup</span></a>
+  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link active" aria-current="page"><span class="chapter-title">Settling completion explicitly</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transforming publications</span></a>
+  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Composing transformations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Acquiring a buffer</span></a>
+  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Building and reading managed Bytes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combining effects and scopes</span></a>
+  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Scoring with scoped state</span></a>
   </div>
 </li>
       </ul>
@@ -479,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a hook pipeline</span></a>
+  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a request pipeline</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -504,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redact before publication</span></a>
+  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redacting before publication</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -519,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-trip a tagged frame</span></a>
+  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-tripping a tagged frame</span></a>
   </div>
 </li>
       </ul>
@@ -530,12 +530,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#preserve-the-body-result-then-observe-the-action" id="toc-preserve-the-body-result-then-observe-the-action" class="nav-link active" data-scroll-target="#preserve-the-body-result-then-observe-the-action">Preserve the body result, then observe the action</a></li>
-  <li><a href="#close-inner-scopes-before-outer-scopes" id="toc-close-inner-scopes-before-outer-scopes" class="nav-link" data-scroll-target="#close-inner-scopes-before-outer-scopes">Close inner scopes before outer scopes</a></li>
-  <li><a href="#close-owned-scopes-when-their-body-is-abandoned" id="toc-close-owned-scopes-when-their-body-is-abandoned" class="nav-link" data-scroll-target="#close-owned-scopes-when-their-body-is-abandoned">Close owned scopes when their body is abandoned</a></li>
-  <li><a href="#do-not-restore-a-handler-that-abandonment-removes" id="toc-do-not-restore-a-handler-that-abandonment-removes" class="nav-link" data-scroll-target="#do-not-restore-a-handler-that-abandonment-removes">Do not restore a handler that abandonment removes</a></li>
-  <li><a href="#an-action-already-running-must-finish" id="toc-an-action-already-running-must-finish" class="nav-link" data-scroll-target="#an-action-already-running-must-finish">An action already running must finish</a></li>
-  <li><a href="#practice-predict-closing-order" id="toc-practice-predict-closing-order" class="nav-link" data-scroll-target="#practice-predict-closing-order">Practice: predict closing order</a></li>
+  <li><a href="#return-the-result-after-settlement" id="toc-return-the-result-after-settlement" class="nav-link active" data-scroll-target="#return-the-result-after-settlement">Return the result after settlement</a></li>
+  <li><a href="#reverse-the-completion-order" id="toc-reverse-the-completion-order" class="nav-link" data-scroll-target="#reverse-the-completion-order">Reverse the completion order</a></li>
   </ul>
 </nav>
 </nav>
@@ -546,9 +542,9 @@ ul.task-list li input[type="checkbox"] {
 <!-- main -->
 <main tabindex="-1" data-pagefind-body="" class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./effects-introduction.html">Working with effects and scoped resources</a></li><li class="breadcrumb-item"><a href="./effects-running-cleanup.html"><span class="chapter-title">Running cleanup</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./effects-introduction.html">Working with effects and scoped resources</a></li><li class="breadcrumb-item"><a href="./effects-running-cleanup.html"><span class="chapter-title">Settling completion explicitly</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">Running cleanup</span></h1>
+<h1 class="title"><span class="chapter-title">Settling completion explicitly</span></h1>
 </div>
 
 
@@ -565,239 +561,88 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>A calculation may need to record that a scope has finished, even when a handler stops its body early. <code>cleanup action { body }</code> gives the scope one obligation: invoke the retained action when closing it. The action is an ordinary function from <code>Unit</code> to <code>Unit</code>; the obligation belongs to the scope.</p>
-<p>We will use a live cell as a log. Appending digit one means multiplying its current value by ten and adding one. This makes action order visible without introducing external output operations.</p>
-<section id="preserve-the-body-result-then-observe-the-action" class="level2">
-<h2 class="anchored" data-anchor-id="preserve-the-body-result-then-observe-the-action">Preserve the body result, then observe the action</h2>
-<p><code>01-normal-completion.ash</code> writes nine in its body and appends one on closing:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.cell as Cell
+<p>A calculation might finish all its work or return a partial result after choosing to stop. Either outcome may owe a completion action. Returning an ordinary outcome makes that choice visible to the code that still owes the action.</p>
+<p>For a small example, use a decimal log. Appending digit one means multiplying the log by ten and adding one. A linear <code>Digit</code> ticket stands for the obligation to append its digit. <code>arm</code> puts the ticket in an action of type <code>linear (Int -&gt; Int)</code>. <code>settle</code> preserves the outcome and invokes that action on the log.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>linear type Digit = Digit(Int)
+type Outcome = Finished(Int)
+    | Stopped(Int)
 
-main : Unit -&gt; (Int, Int)
-main () = resource cell&lt;R&gt; log = 0 {
-    let append_one : Unit -&gt; Unit ! {Cell.Ops&lt;R&gt;} = fn(ignored) {
-        Cell.write (log, (Cell.read log) * 10 + 1)
+arm : Digit -&gt; linear (Int -&gt; Int)
+arm (Digit digit) = {
+    let ticket = Digit(digit)
+    fn(log) {
+        match ticket {
+            Digit(next) =&gt; log * 10 + next
+        }
     }
-    let result = cleanup append_one {
-        let ignored = Cell.write (log, 9)
-        42
+}
+
+settle : ((Outcome, Int), linear (Int -&gt; Int)) -&gt; (Outcome, Int)
+settle ((outcome, log), action) = (outcome, action(log))
+
+settle_both : (Outcome, Int) -&gt; (Outcome, Int)
+settle_both result = {
+    let outer = arm(Digit(1))
+    let inner = arm(Digit(2))
+    settle((settle((result, inner)), outer))
+}
+
+choose : (Bool, affine (Unit -&gt; Outcome)) -&gt; Outcome
+choose (stop, rest) = match stop {
+    true =&gt; Stopped(7)
+    false =&gt; rest(())
+}
+
+main : Unit -&gt; ((Outcome, Int), (Outcome, Int), (Outcome, Int))
+main () = {
+    let rest : affine (Unit -&gt; Outcome) = fn(()) {
+        Finished(42)
     }
-    (result, Cell.read log)
+    (
+        settle(((Finished(42), 9), arm(Digit(1)))),
+        settle_both((Finished(42), 0)),
+        settle_both((choose((true, rest)), 0))
+    )
 }</code></pre>
-<p>On normal completion, cleanup saves the body’s value, invokes the action, and then returns the saved value. Predict the pair’s fields separately: what does the body return, and what does the log contain after <code>append_one</code>? Run from this lesson’s <code>src</code> directory:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 01-normal-completion.ash
-(42, 91) : (Int, Int)</code></pre>
-<p>The body returns <code>42</code> after writing <code>9</code>; the action changes the log to <code>9 * 10 + 1</code>, or <code>91</code>. Its <code>Unit</code> result is set aside, preserving the body’s <code>42</code>. The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#scoped-cleanup-actions">cleanup evaluation rules</a> describe these two steps. The cell owner surrounds the cleanup and the final read, so the action has live access when it runs. Its function type records that access’s operation row. Cleanup does not require its action to be pure.</p>
+<p>Run <code>ash 01-ordered-actions.ash</code> to see the three outcomes and logs:</p>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>((Finished(42), 91), (Finished(42), 21), (Stopped(7), 21)) : ((Outcome, Int), (Outcome, Int), (Outcome, Int))</code></pre>
+<p>The single action appends one to the existing log of nine. The nested call runs <code>inner</code> first, producing two, then runs <code>outer</code> and appends one. The early stop leaves the body continuation unused and produces <code>Stopped(7)</code>. The caller still explicitly settles both actions and gets the same log order.</p>
+<section id="return-the-result-after-settlement" class="level2">
+<h2 class="anchored" data-anchor-id="return-the-result-after-settlement">Return the result after settlement</h2>
+<p>Arming a linear action means the normal return path owes a use of that action. This shortened variant tries to return the result first.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>linear type Digit = Digit(Int)
+type Outcome = Finished(Int)
+    | Stopped(Int)
+
+arm : Digit -&gt; linear (Int -&gt; Int)
+arm (Digit digit) = {
+    let ticket = Digit(digit)
+    fn(log) {
+        match ticket {
+            Digit(next) =&gt; log * 10 + next
+        }
+    }
+}
+
+settle : ((Outcome, Int), linear (Int -&gt; Int)) -&gt; (Outcome, Int)
+settle ((outcome, log), action) = (outcome, action(log))
+
+main : Unit -&gt; (Outcome, Int)
+main () = {
+    let action = arm(Digit(1))
+    (Finished(42), 9)
+}</code></pre>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 02-unsettled.ash
+The value violates a declared copy, drop, or capture permission.
+  --&gt; /path/to/ash-doc/content/effects/running-cleanup/src/02-unsettled.ash:20:5
+20 |     let action = arm(Digit(1))
+   |     ^ The value violates a declared copy, drop, or capture permission.
+reason: type.value-usage</code></pre>
+<p>The label points to the unaccounted-for action. Pass it to <code>settle</code> along with the outcome and current log. The action’s linear capture makes omission a <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#value-usage-permissions">value use violation</a>. The ordering comes from the calls you write. The type checks normal paths through those calls.</p>
 </section>
-<section id="close-inner-scopes-before-outer-scopes" class="level2">
-<h2 class="anchored" data-anchor-id="close-inner-scopes-before-outer-scopes">Close inner scopes before outer scopes</h2>
-<p><code>02-nested-cleanup.ash</code> gives each scope a different closing action:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.cell as Cell
-
-main : Unit -&gt; (Int, Int)
-main () = resource cell&lt;R&gt; log = 0 {
-    let append_one : Unit -&gt; Unit ! {Cell.Ops&lt;R&gt;} = fn(ignored) {
-        Cell.write (log, (Cell.read log) * 10 + 1)
-    }
-    let append_two : Unit -&gt; Unit ! {Cell.Ops&lt;R&gt;} = fn(ignored) {
-        Cell.write (log, (Cell.read log) * 10 + 2)
-    }
-    let result = cleanup append_one {
-        cleanup append_two {
-            42
-        }
-    }
-    (result, Cell.read log)
-}</code></pre>
-<p>An inner cleanup must close before its surrounding body finishes. Trace the two actions in that order and predict the log alongside the saved body result:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 02-nested-cleanup.ash
-(42, 21) : (Int, Int)</code></pre>
-<p>The inner action appends <code>2</code>, then the outer action appends <code>1</code>, producing <code>21</code>. Neither changes the saved <code>42</code>. Copying an action function would copy an ordinary callable value, not the scope’s obligation to invoke it.</p>
-</section>
-<section id="close-owned-scopes-when-their-body-is-abandoned" class="level2">
-<h2 class="anchored" data-anchor-id="close-owned-scopes-when-their-body-is-abandoned">Close owned scopes when their body is abandoned</h2>
-<p><a href="./effects-stopping-a-calculation.html">Stopping a calculation</a> used discard to skip a list calculation’s remaining work. <code>03-discard-cleanup.ash</code> places two cleanup scopes in the waiting computation:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.cell as Cell
-
-effect Stop {
-    now : Unit -&gt; Unit
-}
-
-main : Unit -&gt; (Int, Int)
-main () = resource cell&lt;R&gt; log = 0 {
-    let append_one : Unit -&gt; Unit ! {Cell.Ops&lt;R&gt;} = fn(ignored) {
-        Cell.write (log, (Cell.read log) * 10 + 1)
-    }
-    let append_two : Unit -&gt; Unit ! {Cell.Ops&lt;R&gt;} = fn(ignored) {
-        Cell.write (log, (Cell.read log) * 10 + 2)
-    }
-    let result = handle (cleanup append_one {
-        cleanup append_two {
-            let ignored = perform Stop.now ()
-            let ignored = Cell.write (log, 999)
-            42
-        }
-    }) with Stop {
-        now ignored =&gt; {
-            let ignored = discard
-            7
-        }
-    }
-    (result, Cell.read log)
-}</code></pre>
-<p>The stop request selects the outer clause. Its discard owns the captured cleanup scopes and invokes their actions while closing that abandoned work. Separate the waiting body work from its closing obligations. Which writes belong to the body, and which belong to the owned actions? Predict the log after those actions and the result chosen by the stop clause:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 03-discard-cleanup.ash
-(7, 21) : (Int, Int)</code></pre>
-<p>Discard skips the later write of <code>999</code> and the body result <code>42</code>. It closes the inner cleanup by appending <code>2</code>, then the outer by appending <code>1</code>; only after that does the clause return <code>7</code>. The log cell remains live outside the handler. Cleanup can use it before its own resource scope eventually releases it. Here discard itself has effects because it invokes actions that write the cell. It is not universally pure.</p>
-</section>
-<section id="do-not-restore-a-handler-that-abandonment-removes" class="level2">
-<h2 class="anchored" data-anchor-id="do-not-restore-a-handler-that-abandonment-removes">Do not restore a handler that abandonment removes</h2>
-<p>Cleanup actions can request source effects too. The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#scoped-cleanup-actions">cleanup rules</a> check the nearest matching interpreter at the action’s closing position, including the action’s own handlers and surrounding boundaries. If discard removes the nearest handler needed there, an outer handler for the same instance cannot replace it.</p>
-<p><code>04-removed-handler.ash</code> surrounds an action with a <code>Report</code> handler. Locate that handler relative to the stop handler before deciding what discard removes:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Stop {
-    now : Unit -&gt; Unit
-}
-
-effect Report {
-    closed : Int -&gt; Unit
-}
-
-report_close : Unit -&gt; Unit ! {Report}
-report_close ignored = perform Report.closed 1
-
-main : Unit -&gt; Int
-main () = handle {
-    let ignored = perform Report.closed 0
-    handle {
-        handle (cleanup report_close {
-            let ignored = perform Stop.now ()
-            42
-        }) with Report {
-            closed value =&gt; resume ()
-        }
-    } with Stop {
-        now ignored =&gt; {
-            let ignored = discard
-            7
-        }
-    }
-} with Report {
-    closed value =&gt; resume ()
-}</code></pre>
-<p>There is also an outer <code>Report</code> handler, used by the initial report. Which <code>Report</code> handler is nearest to the cleanup’s closing position? Would it remain available when the stop clause discards?</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 04-removed-handler.ash
-Discard would remove a handler that this cleanup action still needs.
-  --&gt; /path/to/ash-doc/content/effects/running-cleanup/src/04-removed-handler.ash:24:27
-24 |             let ignored = discard
-   |                           ^ Discard would remove a handler that this cleanup action still needs.
-  --&gt; /path/to/ash-doc/content/effects/running-cleanup/src/04-removed-handler.ash:16:16
-16 |         handle (cleanup report_close {
-   |                ^ This cleanup action requires the handler.
-17 |             let ignored = perform Stop.now ()
-   | ^ This cleanup action requires the handler.
-18 |             42
-   | ^ This cleanup action requires the handler.
-19 |         }) with Report {
-   | ^ This cleanup action requires the handler.
-  --&gt; /path/to/ash-doc/content/effects/running-cleanup/src/04-removed-handler.ash:16:9
-16 |         handle (cleanup report_close {
-   |         ^ Discard would abandon this handler.
-17 |             let ignored = perform Stop.now ()
-   | ^ Discard would abandon this handler.
-18 |             42
-   | ^ Discard would abandon this handler.
-19 |         }) with Report {
-   | ^ Discard would abandon this handler.
-20 |             closed value =&gt; resume ()
-   | ^ Discard would abandon this handler.
-21 |         }
-   | ^ Discard would abandon this handler.
-reason: effect.cleanup-context</code></pre>
-<p>The labels connect discard, the action requiring interpretation, and the handler that would be removed. The inner <code>Report</code> governs the action at closing, but lies inside the abandoned work. The surviving outer <code>Report</code> cannot replace it. Cleanup does not restore captured source handlers merely to run an abandoned action.</p>
-<p>In <code>05-surviving-handler.ash</code>, the handler needed by the action surrounds the stop handler and remains available during discard:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.cell as Cell
-
-effect Stop {
-    now : Unit -&gt; Unit
-}
-
-effect Report {
-    closed : Int -&gt; Unit
-}
-
-report_close : Unit -&gt; Unit ! {Report}
-report_close ignored = perform Report.closed 1
-
-main : Unit -&gt; (Int, Int)
-main () = resource cell&lt;R&gt; log = 0 {
-    let result = handle {
-        handle (cleanup report_close {
-            let ignored = perform Stop.now ()
-            42
-        }) with Stop {
-            now ignored =&gt; {
-                let ignored = discard
-                7
-            }
-        }
-    } with Report {
-        closed value =&gt; {
-            let ignored = Cell.write (log, value)
-            resume ()
-        }
-    }
-    (result, Cell.read log)
-}</code></pre>
-<p>Follow the scopes from <code>report_close</code> outward: which handler can interpret its report while discard closes the cleanup? Predict both the stop clause’s result and the log:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 05-surviving-handler.ash
-(7, 1) : (Int, Int)</code></pre>
-<p>The surviving <code>Report</code> handler writes the reported <code>1</code> and resumes the closing action. That action finishes before the stop clause returns <code>7</code>. Another way to give an action its interpretation is to place the needed handler inside the action itself. A handler placed only in the body’s interior does not automatically cover an action that runs after that body has finished. The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#scoped-cleanup-actions">cleanup rules</a> define these closing-position checks.</p>
-</section>
-<section id="an-action-already-running-must-finish" class="level2">
-<h2 class="anchored" data-anchor-id="an-action-already-running-must-finish">An action already running must finish</h2>
-<p>Starting an action does not erase its remaining obligation. In <code>06-running-action.ash</code>, the action itself makes the stop request:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Stop {
-    now : Unit -&gt; Unit
-}
-
-stop_while_closing : Unit -&gt; Unit ! {Stop}
-stop_while_closing ignored = perform Stop.now ()
-
-main : Unit -&gt; Int
-main () = handle (cleanup stop_while_closing {
-    42
-}) with Stop {
-    now ignored =&gt; {
-        let ignored = discard
-        7
-    }
-}</code></pre>
-<p>Here the body has already returned and the action has started. What required completion would the stop clause’s discard skip?</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 06-running-action.ash
-This discard would skip a cleanup action that must complete.
-  --&gt; /path/to/ash-doc/content/effects/running-cleanup/src/06-running-action.ash:13:23
-13 |         let ignored = discard
-   |                       ^ This discard would skip a cleanup action that must complete.
-  --&gt; /path/to/ash-doc/content/effects/running-cleanup/src/06-running-action.ash:6:30
-6 | stop_while_closing ignored = perform Stop.now ()
-  |                              ^ This request or call can capture the continuation.
-  --&gt; /path/to/ash-doc/content/effects/running-cleanup/src/06-running-action.ash:9:18
-9 | main () = handle (cleanup stop_while_closing {
-  |                  ^ This cleanup action must complete.
-10 |     42
-   | ^ This cleanup action must complete.
-11 | }) with Stop {
-   | ^ This cleanup action must complete.
-reason: effect.discard-unsafe</code></pre>
-<p>Discard would skip the rest of the action and its unfinished close operation. The labels identify that required completion and the request that captures it. Use <code>resume ()</code> in the stop clause to let the action finish. Resumption continues that invocation; it does not start the cleanup action again.</p>
-<p>These rules govern normal completion and checked abandonment. They do not promise source cleanup after internal termination or exhaustion, and they do not prove that a diverging action eventually returns.</p>
-</section>
-<section id="practice-predict-closing-order" class="level2">
-<h2 class="anchored" data-anchor-id="practice-predict-closing-order">Practice: predict closing order</h2>
-<p>For each task, make a fresh copy of its named program in a scratch directory outside this lesson’s <code>src</code> tree, then run the copy from that directory.</p>
-<p>Exchange the two actions in <code>02-nested-cleanup.ash</code>. What does the log contain? Predict before running.</p>
-<p>Change the body result in <code>01-normal-completion.ash</code>. Which tuple field changes, and which action still runs?</p>
-<p>Replace the stop clause in <code>03-discard-cleanup.ash</code> with <code>resume ()</code>. In what order do the body write, the inner action, and the outer action run? Trace them before running.</p>
-<p>A cleanup scope retains one action and owns its invocation. Normal return preserves the body’s value; abandonment closes the owned scopes before the clause continues. Both paths must respect the resources and handlers available at closing. Next we will use scoped handlers to transform publications through several registered functions.</p>
+<section id="reverse-the-completion-order" class="level2">
+<h2 class="anchored" data-anchor-id="reverse-the-completion-order">Reverse the completion order</h2>
+<p>Swap the actions’ order in <code>settle_both</code>. Predict both affected log values while keeping the same two body outcomes.</p>
 
 
 </section>
@@ -1172,8 +1017,8 @@ document.addEventListener('DOMContentLoaded', () => {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./effects-transforming-publications.html" class="pagination-link" aria-label="Transforming publications">
-        <span class="nav-page-text"><span class="chapter-title">Transforming publications</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./effects-transforming-publications.html" class="pagination-link" aria-label="Composing transformations">
+        <span class="nav-page-text"><span class="chapter-title">Composing transformations</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

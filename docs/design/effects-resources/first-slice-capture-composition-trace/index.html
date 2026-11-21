@@ -1,0 +1,141 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>First Slice: Request and Capture Composition · Ash</title><meta name="description" content="This working trace covers E10 in the rule catalogue. It connects the request and handler rules with the separate one-shot usage and discard ownership traces. It does not define general function typing, add control…"><meta name="robots" content="index, follow"><meta property="og:title" content="First Slice: Request and Capture Composition · Ash"><meta property="og:description" content="This working trace covers E10 in the rule catalogue. It connects the request and handler rules with the separate one-shot usage and discard ownership traces. It does not define general function typing, add control…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="First Slice: Request and Capture Composition · Ash"><meta name="twitter:description" content="This working trace covers E10 in the rule catalogue. It connects the request and handler rules with the separate one-shot usage and discard ownership traces. It does not define general function typing, add control…"><meta property="og:url" content="https://dikini.github.io/ash/docs/design/effects-resources/first-slice-capture-composition-trace/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/effects-resources/first-slice-capture-composition-trace/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/first-slice-capture-composition-trace.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"First Slice: Request and Capture Composition","headline":"First Slice: Request and Capture Composition","description":"This working trace covers E10 in the rule catalogue. It connects the request and handler rules with the separate one-shot usage and discard ownership traces. It does not define general function typing, add control…","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/effects-resources/first-slice-capture-composition-trace/","@id":"https://dikini.github.io/ash/docs/design/effects-resources/first-slice-capture-composition-trace/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/first-slice-capture-composition-trace.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="first-slice-request-and-capture-composition" data-pagefind-meta="title">First Slice: Request and Capture Composition</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/first-slice-capture-composition-trace.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<p>This working trace covers E10 in the
+<a href="/ash/docs/design/effects-resources/first-slice-catalogue-and-map/#effect-handler-and-control-rules">rule catalogue</a>.
+It connects the request and handler rules with the separate
+<a href="/ash/docs/design/effects-resources/first-slice-continuation-use-trace/">one-shot usage</a> and
+<a href="/ash/docs/design/effects-resources/first-slice-discard-ownership-trace/">discard ownership</a> traces. It does not
+define general function typing, add control syntax, or claim a complete
+type-system calculus. The specification remains the authority for current Ash.</p>
+<h2 id="operational-relationship">Operational relationship</h2>
+<p>The <a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/dynamic-semantics.md#effect-handlers-and-completion">request and completion transitions</a>
+evaluate the request operand and use its saved lexical instantiation to find
+the nearest accepting boundary. A source-handler selection moves the selected
+handler and intervening control into a live clause-owned capture; the clause
+runs outside that capture. A direct request in the clause therefore bypasses
+the moved handler. A builtin cell or native interpreter follows its own
+specified branch rather than introducing an ordinary source clause.</p>
+<p>Resume consumes its matching live capability and restores the selected capture
+in its original order above the clause continuation. The restored computation
+continues from the request; it does not repeat the prefix that preceded the
+request. Discard consumes the capability and starts closing its owned capture,
+subject to separate ownership, completion, interpreter and row requirements.
+The two operations do not have the same obligations.</p>
+<p>The <a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/static-semantics.md#effects">static rules</a> require this
+relationship to account for requests made by known callees and for the caller's
+control. An outward request can encounter live completion owners, including
+owners introduced by caller context. A handler installed inside a live clause
+does not capture the outer owner for requests confined to its own body. Unknown
+relevant higher-order behavior can prevent a discard proof; uncertainty alone
+does not reject resource-free resume-only code.</p>
+<h2 id="what-current-verification-does">What current verification does</h2>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Current check</th>
+<th>Inputs and result</th>
+<th>Judgment requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L5791">Module capture checking</a></td>
+<td>Completed local roots, imported global and method summaries and applicable selected-method routes feed row solving and <code>check_builder</code>. Successful checking publishes callable capture summaries.</td>
+<td>Reuse the established facts of an imported callable and selected declaration; preserve their subject, assumptions and instantiation. A missing summary is not a fact that the callable is pure or independent.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture.rs#L3174">Shared graph entry points</a></td>
+<td><code>check_builder</code> checks source-built roots with imports and routes; <code>check_nodes</code> can analyze Core nodes. Cleanup-row inference is a separate query using the same graph engine.</td>
+<td>Record the facts established by each query and its consumers. Sharing an engine does not prove two queries are the same judgment. Existing summaries are not yet the complete typed certificates required by this design.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/control.rs#L5966">Boundary matching</a></td>
+<td>For an event and active control, specialize relevant request and boundary labels in their own contexts. Track possible matching and possible outward continuation when equality or targets are uncertain. Cell matching also accounts for possible actual target owners.</td>
+<td>The selection rule must use exact declaration identity and applicable argument equalities, preserve lexical instantiation, and account for each relevant possible nearest selection. Different type parameters are not proof of inequality after instantiation.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/control.rs#L6156">Request continuations</a></td>
+<td>Follow each possible selected source handler, resource or native interpreter, as well as possible outward escape. Source selection checks the crossed payload and follows matching operation clauses.</td>
+<td>Each handler or boundary composition must establish its own payload and control premises from the request and context judgments. Static possible selections are distinct from the single boundary selected in an actual runtime step.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/control.rs#L6752">Clause capture</a></td>
+<td>For a source clause, the analysis moves the selected boundary and intervening prefix into a capture and starts the clause outside that boundary.</td>
+<td>Introduce the clause-local owner and its capture relationship while preserving outside obligations and the ordered boundaries in the captured segment. No use of a declaration's interface may reopen its body to reconstruct these facts.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/control.rs#L7458">Resume restoration</a></td>
+<td>Restores the selected captured control above the continuation following resume.</td>
+<td>The resume rule must preserve the relationship and its resource/completion facts, consuming only the selected one-shot availability. The details of a graph copy are not the required logical representation.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/control.rs#L7181">Strict discard analysis</a></td>
+<td>Rejects a selected unknown event when strict safety is required and checks the selected owner and close. The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/control.rs#L5689">outside-clause path</a> can expose an abandonment that skipped a completion.</td>
+<td>Safety must be proved for every relevant possible selected capture; unknown is not a successful proof. Apply the separate discard premises only where discard occurs.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/validate.rs#L13803">Core capture validation</a></td>
+<td>After ordinary Core checks, a conditional gate invokes capture reconstruction on assembled Core with no imported summary inputs.</td>
+<td>The desired checker consumes established typed constituent judgments and checks only the new composition. Exact repeated judgments and all existing Core consumers remain to be accounted for before replacing current validation.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="facts-introduced-preserved-and-discharged">Facts introduced, preserved and discharged</h2>
+<p>The type-system account needs to express the following relationships without
+assuming an effect row is a complete control contract:</p>
+<ol>
+<li>A computation may request a particular operation at a particular exact
+instance, under stated type and row assumptions. Its request can arise in
+a checked opaque callable and must be usable without rechecking that body.</li>
+<li>The enclosing context establishes which boundaries may be selected and
+which control, resources and completion obligations each selection captures
+or leaves outside. A polymorphic context may have multiple possible
+selections until its equality facts are established.</li>
+<li>Source-handler selection introduces a local capability and its ownership
+relationship. The selected handler leaves the active clause context while
+its identity and control remain in the capture; outside obligations remain.</li>
+<li>Resume eliminates that capability's one-shot availability and re-establishes
+the captured control for continuation. Discard instead requires a proof of
+safe owned close and preserves the surviving context. Their separate
+premises are not inferred from the mere occurrence of the effect.</li>
+</ol>
+<p>These are candidate judgment requirements, not an assertion that the current
+source callable type already contains all of them. A declaration can be
+checked under explicit assumptions, and its users must establish those
+assumptions for their new compositions. An unproved premise does not become
+true because an opaque boundary hides its implementation.</p>
+<h2 id="correctness-and-outstanding-rule-design">Correctness and outstanding rule design</h2>
+<p>The <a href="/ash/docs/design/effects-resources/first-slice-request-capture-judgments/">request and capture judgments</a>
+develop a candidate boundary, composition and per-check disposition from this
+trace, including a comparison of the same computation in two contexts.</p>
+<p>The rules need to explain why well-typed composition cannot produce the
+in-scope invalid captures, missing or repeated completion, or unsafe discard
+described by the operational semantics, under the stated boundary and
+environmental premises. This requires more than proving effect-row membership
+or structural one-shot use. It also does not establish narrow correctness for a
+whole program without the other applicable rules and separately justified
+system-level correspondence.</p>
+<p>The detailed rule still needs a sufficient account of request and context
+facts, equality and possible selection under polymorphism, their composition
+through opaque callable interfaces, and how the resulting capture fact is
+supplied to resume and discard. Trace each existing graph output and consumer
+against that account before retiring a check. The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/effect_typing.rs#L205">polymorphic coincidence</a>,
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/effect_typing.rs#L260">known callable</a>,
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/effect_typing.rs#L326">restored-handler</a>, and
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/effect_diagnostics.rs#L233">unknown-call</a> tests are relevant
+evidence to inspect; they were not run for this trace and do not prove
+completeness.</p></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#operational-relationship">Operational relationship</a><a href="#what-current-verification-does">What current verification does</a><a href="#facts-introduced-preserved-and-discharged">Facts introduced, preserved and discharged</a><a href="#correctness-and-outstanding-rule-design">Correctness and outstanding rule design</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

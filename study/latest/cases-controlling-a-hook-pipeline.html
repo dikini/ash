@@ -93,10 +93,10 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles/ash-tokens.css">
 <link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/study-chrome.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script>
-<title>Controlling a hook pipeline · Ash</title><meta name="description" content="A middleware pipeline lets surrounding code choose transformations while the producer publishes one value. Each callback observes the value at its stage, works locally on it, and returns the value for the next…"><meta name="robots" content="index, follow"><meta property="og:title" content="Controlling a hook pipeline · Ash"><meta property="og:description" content="A middleware pipeline lets surrounding code choose transformations while the producer publishes one value. Each callback observes the value at its stage, works locally on it, and returns the value for the next…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Controlling a hook pipeline · Ash"><meta name="twitter:description" content="A middleware pipeline lets surrounding code choose transformations while the producer publishes one value. Each callback observes the value at its stage, works locally on it, and returns the value for the next…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/cases-controlling-a-hook-pipeline.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/cases-controlling-a-hook-pipeline.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Controlling a hook pipeline","headline":"Controlling a hook pipeline","description":"A middleware pipeline lets surrounding code choose transformations while the producer publishes one value. Each callback observes the value at its stage, works locally on it, and returns the value for the next…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/cases-controlling-a-hook-pipeline.html","@id":"https://dikini.github.io/ash/study/latest/cases-controlling-a-hook-pipeline.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/content/cases/controlling-a-hook-pipeline/README.md","version":"c7884d38a8f839fe155eb2a89da5121543808117"}</script></head>
+<title>Controlling a request pipeline · Ash</title><meta name="description" content="A delivery pipeline normalizes a request before consulting its policy. A priority of zero becomes one. Permitted requests may also receive a tag before delivery. A rejected request should leave evidence of the policy…"><meta name="robots" content="index, follow"><meta property="og:title" content="Controlling a request pipeline · Ash"><meta property="og:description" content="A delivery pipeline normalizes a request before consulting its policy. A priority of zero becomes one. Permitted requests may also receive a tag before delivery. A rejected request should leave evidence of the policy…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Controlling a request pipeline · Ash"><meta name="twitter:description" content="A delivery pipeline normalizes a request before consulting its policy. A priority of zero becomes one. Permitted requests may also receive a tag before delivery. A rejected request should leave evidence of the policy…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/cases-controlling-a-hook-pipeline.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/cases-controlling-a-hook-pipeline.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Controlling a request pipeline","headline":"Controlling a request pipeline","description":"A delivery pipeline normalizes a request before consulting its policy. A priority of zero becomes one. Permitted requests may also receive a tag before delivery. A rejected request should leave evidence of the policy…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/cases-controlling-a-hook-pipeline.html","@id":"https://dikini.github.io/ash/study/latest/cases-controlling-a-hook-pipeline.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/cases/controlling-a-hook-pipeline/README.md","version":"54455c88bc20e647604b4408a359a64e2105da11"}</script></head>
 
 <body class="nav-sidebar floating quarto-light">
-<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · ffi-base · Ash <a href="https://github.com/dikini/ash-lang/tree/354c76b391fe4af665cf6a03479a9874a57cb3e3">354c76b</a> · Docs <a href="https://github.com/dikini/ash-doc/tree/c7884d38a8f839fe155eb2a89da5121543808117">c7884d3</a>. Not a published book edition.</aside>
+<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · Ash <a href="https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814">ash-eff-base</a> · ash-doc <a href="https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11">54455c8</a></aside>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -105,7 +105,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./cases-introduction.html">Explore algorithms and effects in Ash</a></li><li class="breadcrumb-item"><a href="./cases-controlling-a-hook-pipeline.html"><span class="chapter-title">Controlling a hook pipeline</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./cases-introduction.html">Explore algorithms and effects in Ash</a></li><li class="breadcrumb-item"><a href="./cases-controlling-a-hook-pipeline.html"><span class="chapter-title">Controlling a request pipeline</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -313,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a value</span></a>
+  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a native reply</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -328,12 +328,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing a handler</span></a>
+  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selecting an exact native requirement</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Resuming a calculation</span></a>
+  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuing a calculation once</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -343,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Counting with a cell</span></a>
+  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Threading a scoped counter</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -353,22 +353,22 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running cleanup</span></a>
+  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Settling completion explicitly</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transforming publications</span></a>
+  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Composing transformations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Acquiring a buffer</span></a>
+  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Building and reading managed Bytes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combining effects and scopes</span></a>
+  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Scoring with scoped state</span></a>
   </div>
 </li>
       </ul>
@@ -479,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link active" aria-current="page"><span class="chapter-title">Controlling a hook pipeline</span></a>
+  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link active" aria-current="page"><span class="chapter-title">Controlling a request pipeline</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -504,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redact before publication</span></a>
+  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redacting before publication</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -519,22 +519,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-trip a tagged frame</span></a>
+  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-tripping a tagged frame</span></a>
   </div>
 </li>
       </ul>
   </li>
     </ul>
     </div>
-    <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Table of contents</h2>
-   
-  <ul>
-  <li><a href="#register-transformations-handle-decisions" id="toc-register-transformations-handle-decisions" class="nav-link active" data-scroll-target="#register-transformations-handle-decisions">Register transformations, handle decisions</a></li>
-  <li><a href="#observe-continuation-and-abandonment" id="toc-observe-continuation-and-abandonment" class="nav-link" data-scroll-target="#observe-continuation-and-abandonment">Observe continuation and abandonment</a></li>
-  <li><a href="#connect-this-to-reactive-programming" id="toc-connect-this-to-reactive-programming" class="nav-link" data-scroll-target="#connect-this-to-reactive-programming">Connect this to reactive programming</a></li>
-  </ul>
-</nav>
+    
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -543,9 +535,9 @@ ul.task-list li input[type="checkbox"] {
 <!-- main -->
 <main tabindex="-1" data-pagefind-body="" class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./cases-introduction.html">Explore algorithms and effects in Ash</a></li><li class="breadcrumb-item"><a href="./cases-controlling-a-hook-pipeline.html"><span class="chapter-title">Controlling a hook pipeline</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./cases-introduction.html">Explore algorithms and effects in Ash</a></li><li class="breadcrumb-item"><a href="./cases-controlling-a-hook-pipeline.html"><span class="chapter-title">Controlling a request pipeline</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">Controlling a hook pipeline</span></h1>
+<h1 class="title"><span class="chapter-title">Controlling a request pipeline</span></h1>
 </div>
 
 
@@ -562,49 +554,8 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>A middleware pipeline lets surrounding code choose transformations while the producer publishes one value. Each callback observes the value at its stage, works locally on it, and returns the value for the next callback. It need not know who produced the request or which callbacks surround it.</p>
-<p>Continue from <a href="./effects-transforming-publications.html">hooks</a>, <a href="./effects-stopping-a-calculation.html">early stopping</a>, and the <a href="./cases-running-a-scripted-session.html">scripted session</a>. Here a callback also requests an ordinary policy operation. The handler decides whether to resume that callback or stop the captured pipeline.</p>
-<p>Our request holds a priority and a Boolean enrichment tag. A zero priority means unspecified. The stages are:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 21%">
-<col style="width: 21%">
-<col style="width: 55%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Trace digit</th>
-<th style="text-align: left;">Stage</th>
-<th style="text-align: left;">Local work</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">1</td>
-<td style="text-align: left;">Normalize</td>
-<td style="text-align: left;">Replace priority zero with one.</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">2</td>
-<td style="text-align: left;">Check policy</td>
-<td style="text-align: left;">Request permission, then return the request if resumed.</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">3</td>
-<td style="text-align: left;">Enrich</td>
-<td style="text-align: left;">Set the tag to <code>true</code>.</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">4</td>
-<td style="text-align: left;">Deliver</td>
-<td style="text-align: left;">Return the transformed request after publication completes.</td>
-</tr>
-</tbody>
-</table>
-<p>The trace is a list of stages actually entered. Delivery here produces ordinary data, so the example needs no external service.</p>
-<section id="register-transformations-handle-decisions" class="level2">
-<h2 class="anchored" data-anchor-id="register-transformations-handle-decisions">Register transformations, handle decisions</h2>
-<p>Keep the shared definitions in <code>pipeline.ash</code>. The first three stages are registered callbacks; delivery follows the publication. Their registration order makes normalization run before the check and enrichment after it.</p>
+<p>A delivery pipeline normalizes a request before consulting its policy. A priority of zero becomes one. Permitted requests may also receive a tag before delivery. A rejected request should leave evidence of the policy check without reaching either enrichment or delivery.</p>
+<p>After <a href="./cases-bounding-search-work.html">bounding search work</a>, put the remaining stages in a <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/dynamic-semantics.md#application">function</a>. <code>next</code> captures the normalized request and the caller’s enrichment setting. If the caller denies permission, the branch returns <code>Rejected</code> and there is no later trace to attach.</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>pub type Request = Request(Int, Bool)
 pub type Steps = End
     | Step(Int, Steps)
@@ -612,116 +563,54 @@ pub type Steps = End
 pub type Result = Delivered(Request)
     | Rejected
 
-effect Pipeline {
-    publish : Request -&gt; Request
+normalize : Request -&gt; Request
+normalize (Request(priority, tagged)) = match priority == 0 {
+    true =&gt; Request(1, tagged)
+    false =&gt; Request(priority, tagged)
 }
 
-effect Policy {
-    check : Request -&gt; Unit
-}
+enrich : Request -&gt; Request
+enrich (Request(priority, tagged)) = Request(priority, true)
 
-effect Trace {
-    stage : Int -&gt; Unit
-}
-
-normalize : Request -&gt; Request ! {Trace}
-normalize (Request(priority, tagged)) = {
-    let ignored = perform Trace.stage 1
-    match priority == 0 {
-        true =&gt; Request(1, tagged)
-        false =&gt; Request(priority, tagged)
-    }
-}
-
-check_policy : Request -&gt; Request ! {Policy, Trace}
-check_policy request = {
-    let ignored = perform Trace.stage 2
-    let ignored = perform Policy.check request
-    request
-}
-
-enrich : Request -&gt; Request ! {Trace}
-enrich (Request(priority, tagged)) = {
-    let ignored = perform Trace.stage 3
-    Request(priority, true)
-}
-
-publish_and_deliver : Request -&gt; Result ! {Pipeline, Trace}
-publish_and_deliver request = {
-    let transformed = perform Pipeline.publish request
-    let ignored = perform Trace.stage 4
-    Delivered(transformed)
-}
-
-pipeline : Bool -&gt; Result ! {Policy, Trace}
-pipeline include_enrichment = hook Pipeline {
-    register Pipeline normalize {
-        register Pipeline check_policy {
-            match include_enrichment {
-                true =&gt; register Pipeline enrich {
-                    publish_and_deliver (Request(0, false))
-                }
-                false =&gt; publish_and_deliver (Request(0, false))
-            }
-        }
-    }
-}
+deliver : (Request, Bool) -&gt; (Result, Steps)
+deliver (request, true) = (Delivered(enrich request), Step(3, Step(4, End)))
+deliver (request, false) = (Delivered(request), Step(4, End))
 
 pub run : (Bool, Bool) -&gt; (Result, Steps)
-run (allow, include_enrichment) = handle {
-    let result = handle (pipeline include_enrichment) with Policy {
-        check request =&gt; match allow {
-            true =&gt; resume ()
-            false =&gt; {
-                let ignored = discard
-                Rejected
-            }
-        }
+run (allow, include_enrichment) = {
+    let request = normalize (Request(0, false))
+    let next : Unit -&gt; (Result, Steps) = fn(()) {
+        deliver (request, include_enrichment)
     }
-    (result, End)
-} with Trace {
-    stage digit =&gt; {
-        let (result, later) = resume ()
-        (result, Step(digit, later))
+    let (result, later) = match allow {
+        true =&gt; next ()
+        false =&gt; (Rejected, End)
     }
+    (result, Step(1, Step(2, later)))
 }</code></pre>
-<p><code>Pipeline.publish</code> returns the transformed request. Its callbacks retain the same <code>Request -&gt; Request</code> shape, with ordinary effects in their rows: <code>check_policy</code> requires both <code>Policy</code> and <code>Trace</code>. The hook discharges only <code>Pipeline</code>; <code>run</code> supplies handlers for the remaining requests.</p>
-<p>The policy handler surrounds the call that establishes the registrations. That placement lets it interpret a callback’s <code>Policy.check</code>. A handler placed only around publication inside a registration would not supply that callback’s context. The callback has no middleware <code>next</code> capability: it requests an operation, and the ordinary handler owns <code>resume</code> or <code>discard</code>.</p>
-<p>The trace handler uses the same technique as the scripted session. It resumes once, receives the later trace, and prepends the current digit. This records execution order without a mutable log.</p>
-</section>
-<section id="observe-continuation-and-abandonment" class="level2">
-<h2 class="anchored" data-anchor-id="observe-continuation-and-abandonment">Observe continuation and abandonment</h2>
-<p>From the Cases directory, enter <code>controlling-a-hook-pipeline/src</code>. Each entry uses the same pipeline definitions. Predict the delivered request and trace before running it.</p>
+<p>Trace digits 1 and 2 stand for normalize and check. Only the branch that calls <code>next</code> reaches stage 3 for selected enrichment and stage 4 for delivery.</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import pipeline as Pipeline
 
 main : Unit -&gt; (Pipeline.Result, Pipeline.Steps)
 main () = Pipeline.run (true, true)</code></pre>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 01-permitted.ash
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash controlling-a-hook-pipeline/src/01-permitted.ash
 (Delivered(Request(1, true)), Step(1, Step(2, Step(3, Step(4, End))))) : (Result, Steps)</code></pre>
-<p>The policy resumes with unit. The callback returns its normalized request, enrichment sets the tag, and delivery runs. The trace contains all four stages.</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import pipeline as Pipeline
 
 main : Unit -&gt; (Pipeline.Result, Pipeline.Steps)
 main () = Pipeline.run (false, true)</code></pre>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 02-rejected.ash
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash controlling-a-hook-pipeline/src/02-rejected.ash
 (Rejected, Step(1, Step(2, End))) : (Result, Steps)</code></pre>
-<p>The policy discards instead. Its captured computation owns the active pipeline registrations and pending work. Closing it skips the rest of the check, enrichment, and delivery. The handler returns <code>Rejected</code>; the surrounding trace handler still records the two stages already entered. Abandonment does not undo work that ran before the decision.</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import pipeline as Pipeline
 
 main : Unit -&gt; (Pipeline.Result, Pipeline.Steps)
 main () = Pipeline.run (true, false)</code></pre>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 03-without-enrichment.ash
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash controlling-a-hook-pipeline/src/03-without-enrichment.ash
 (Delivered(Request(1, false)), Step(1, Step(2, Step(4, End)))) : (Result, Steps)</code></pre>
-<p>The permitted pipeline now has no enrichment registration. The tag remains false and stage three is absent, while the producer and remaining callbacks keep their definitions. This is inversion of control: the calculation requests processing, registrations select local transformations, and an ordinary handler supplies the decision about continuation.</p>
-</section>
-<section id="connect-this-to-reactive-programming" class="level2">
-<h2 class="anchored" data-anchor-id="connect-this-to-reactive-programming">Connect this to reactive programming</h2>
-<p>The arrangement resembles a reactive sequence: a source emits a value, operators transform it, and a consumer uses the result. Here publication is the source boundary, registered callbacks are the transformations, and delivery is the consumer. Each callback observes the value reaching its own stage; the next callback receives its returned value. Registration lifetime follows lexical scope.</p>
-<p>This example is synchronous: publication returns a transformed value to its caller. The callbacks form one transformation chain, rather than broadcasting the original value to independent subscribers. <code>discard</code> abandons captured work; it is not a stream filter that drops one event and automatically continues with the next. Hooks alone supply no asynchronous scheduling, buffering, or backpressure.</p>
-<p>For practice, exchange the check and enrichment registrations. Predict the rejected run’s trace before executing it. Which work has already happened when the policy rejects? A later extension could supply a policy that examines the request’s priority while keeping the callback unchanged.</p>
+<p>The same request reaches priority one in both deliveries. The enrichment setting changes the tag and the trace, while denial always stops after digit 2. This is synchronous middleware. Each stage receives the value produced by the preceding stage.</p>
+<p>Make delivery itself require a second decision. Predict where a fourth trace can appear and which facts a second continuation must retain.</p>
 
 
-</section>
 
 </main> <!-- /main -->
 <script>

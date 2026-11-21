@@ -1,0 +1,715 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>DN-0063: Effects and Resources through Typed Interfaces · Ash</title><meta name="description" content="The concept reference indexes related explorations, reusable results, theorem names and their premises. The common typing judgments develop the 2026-11-12 foundation, including early close, general usage/capture…"><meta name="robots" content="index, follow"><meta property="og:title" content="DN-0063: Effects and Resources through Typed Interfaces · Ash"><meta property="og:description" content="The concept reference indexes related explorations, reusable results, theorem names and their premises. The common typing judgments develop the 2026-11-12 foundation, including early close, general usage/capture…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="DN-0063: Effects and Resources through Typed Interfaces · Ash"><meta name="twitter:description" content="The concept reference indexes related explorations, reusable results, theorem names and their premises. The common typing judgments develop the 2026-11-12 foundation, including early close, general usage/capture…"><meta property="og:url" content="https://dikini.github.io/ash/docs/design/dn-0063-resources-through-typed-capabilities-and-handlers/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/dn-0063-resources-through-typed-capabilities-and-handlers/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/DN-0063-resources-through-typed-capabilities-and-handlers.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"DN-0063: Effects and Resources through Typed Interfaces","headline":"DN-0063: Effects and Resources through Typed Interfaces","description":"The concept reference indexes related explorations, reusable results, theorem names and their premises. The common typing judgments develop the 2026-11-12 foundation, including early close, general usage/capture…","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/dn-0063-resources-through-typed-capabilities-and-handlers/","@id":"https://dikini.github.io/ash/docs/design/dn-0063-resources-through-typed-capabilities-and-handlers/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"creativeWorkStatus":"exploring","isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/DN-0063-resources-through-typed-capabilities-and-handlers.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="dn-0063-effects-and-resources-through-typed-interfaces" data-pagefind-meta="title">DN-0063: Effects and Resources through Typed Interfaces</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/DN-0063-resources-through-typed-capabilities-and-handlers.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<ul>
+<li>ID: <code>DN-0063</code></li>
+<li>Status: exploring</li>
+<li>Related: <a href="/ash/docs/design/dn-0061-effects-and-resources-first-slice/">DN-0061</a>,
+<a href="/ash/docs/design/dn-0060-typed-data-and-control-roadmap/">DN-0060</a>,
+<a href="/ash/docs/design/dn-0059-compositional-contracts-and-evidence/">DN-0059</a>,
+<a href="/ash/docs/design/dn-0055-algebra-of-regions-lifetimes-and-ownership/">DN-0055</a>,
+<a href="/ash/docs/design/dn-0038-resource-properties-and-mutable-variable-usage/">DN-0038</a>,
+<a href="/ash/docs/design/dn-0062-hygienic-surface-macros/">DN-0062</a>,
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/proposals/CP-0032-row-indexed-handler-contexts.md">CP-0032</a>.</li>
+</ul>
+<blockquote>
+<p>This note records an exploratory direction and open questions. It does not
+define current Ash, accept new syntax or typing rules, or authorize changes to
+the effects implementation. Examples using value capability annotations are
+design notation, not currently executable Ash.</p>
+</blockquote>
+<p>The <a href="/ash/docs/design/effects-logic/redesign-catalogue-and-proof-plan/#concept-reference">concept reference</a>
+indexes related explorations, reusable results, theorem names and their premises.
+The <a href="/ash/docs/design/effects-logic/common-typing-judgments/">common typing judgments</a> develop
+the 2026-11-12 foundation, including early close, general usage/capture rules,
+authority transitions, worked derivations and current-check dispositions.</p>
+<h2 id="shared-design-and-delivery-split">Shared design and delivery split</h2>
+<p>On 2026-11-05 the user combined the effects and resources-as-effects work in
+this design record, with <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/proposals/CP-0032-row-indexed-handler-contexts.md">CP-0032</a>
+as its follow-up foundation proposal. Resources are a primary use case that
+guides the effect contracts, not a later adapter onto a completed effect design.
+The stable DN-0063 ID, path, resource examples and research references are retained.</p>
+<p>This direction incorporates the user-owned discussion <strong>Review resources
+elaboration</strong>, thread <code>01a1a804-3138-7c13-9e4e-070e56a6cf88</code>, inspected again
+for this revision. Its central requirements are lexically scoped services,
+typed dependencies and access decomposition, many allocations under one
+arena, fixed binding types and an explicit general usage gap.</p>
+<p>Separate the work into two layers:</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Layer</th>
+<th>Scope and owning record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Common foundation</td>
+<td>Explicit Ash values, interfaces, implementations, functions and continuations, with general scope/dependency/completion contracts; CP-0032 and <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/tasks/TASK-0065-effects-through-ordinary-interface-composition.md">TASK-0065</a></td>
+</tr>
+<tr>
+<td>Syntax sugar and DX</td>
+<td>Effect/resource notation, syntax-directed expansion, idempotency and sugar-oriented diagnostics over the demonstrated base; <a href="/ash/docs/design/effects-resources/effect-interface-elaboration-proposal/">follow-up design</a> and <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/tasks/TASK-0066-effects-resources-syntax-and-dx.md">TASK-0066</a></td>
+</tr>
+</tbody>
+</table>
+<p>The base does not require new <code>effect</code>, <code>perform</code>, <code>handle</code>, <code>resume</code>, <code>discard</code>
+or <code>let mut</code> sugar. Its positive and negative programs must work as explicit
+ordinary code. General language extensions may be needed; identify them by
+the contract and consumer they enable. They must not be hidden in a privileged
+effects/resource expander. The split and shared direction are agreed; the
+complete general rules and source transition are not yet accepted.</p>
+<h2 id="question">Question</h2>
+<p>Can effects and lexical resources share an ordinary interface/function
+foundation in which Ash-authored service implementations and general typing
+express and check access, retained dependencies and completion, without a
+primitive resource type, resource kind or resource-specific compiler analysis?</p>
+<p>The objective is a smaller surface-to-Core pipeline. Expanded expressions should
+state their constraints through types, rows and evidence, and ordinary checking
+should establish the resulting guarantees. Checked constituent contracts should
+be sufficient at composition boundaries; the compiler should not reopen opaque
+bodies to reconstruct behavior.</p>
+<p>The earlier effects delivery is paused following withdrawal of its worker
+assumptions. This joint design does not accept its proposed type extensions,
+resume delivery or authorize retiring existing resource, cleanup or Store
+obligations. The syntax follow-up consumes the foundation rather than defining
+another base contract.</p>
+<h2 id="context">Context</h2>
+<h3 id="current-language-and-implementation-boundaries">Current language and implementation boundaries</h3>
+<p>The <a href="/ash/spec/static-semantics/#kinds-monotypes-and-schemes">current type system</a>
+has nominal types, constrained schemes and effectful function arrows. Its
+<a href="/ash/spec/static-semantics/#computation-types-and-effect-rows">effect rows</a>
+are computation requirements. It does not provide the general value annotations
+used below, associated types, or general linear or affine typing.</p>
+<p>Current resources have dedicated treatment. The
+<a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/spec/static-semantics.md#generic-cell-foundation">generic cell</a> combines
+<code>Cell&lt;R,T&gt;</code>, sealed provider evidence, an exact operation effect, a scoped owner
+and dependency admission. Ordinary construction now uses managed backing,
+without Source region/allocation-provider selection or implicit allocation
+rows. It preserves actual field/capture support and explicit foreign Scope obligations.
+The completed <a href="/ash/docs/design/dn-0054-base-lexical-region-memory-contracts/">lexical-region design</a>
+remains historical evidence for separating allocation access from release
+ownership; its finite proof is not a proof of managed storage. The
+<a href="/ash/docs/design/effects-resources/first-slice-resource-rules/">resource rules under DN-0061</a>
+map the existing obligations; they are exploratory replacements, not language
+truth.</p>
+<p>Per-variable cells are useful implementation tests but are not the desired
+primary programming model. A region should support many mutable allocations
+without each variable requiring a separate storage owner and lifecycle.</p>
+<h3 id="effects-as-interfaces">Effects as interfaces</h3>
+<p>Keep three roles distinct:</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Role</th>
+<th>Arena example</th>
+<th>File example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interface</td>
+<td>Allocation and access contracts between types</td>
+<td>Read, write and completion contracts between types</td>
+</tr>
+<tr>
+<td>Impl</td>
+<td>Methods for an arena implementation type</td>
+<td>Methods for a file implementation type</td>
+</tr>
+<tr>
+<td>Installed values</td>
+<td>A particular arena's backing state and access</td>
+<td>A particular open file's state and access</td>
+</tr>
+</tbody>
+</table>
+<p>Interfaces are not values. An impl establishes a relation between types and
+provides methods. Handler installation associates the actual values and
+implementation evidence with a scoped service. Many installations can share an
+impl while supplying different state. There is no need to introduce a parallel
+service-binding mechanism just for resources.</p>
+<p>The revised <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/proposals/CP-0032-row-indexed-handler-contexts.md">CP-0032 foundation proposal</a>
+uses ordinary typed interface and continuation composition. In explicit code,
+a service parameter is supplied at invocation, while a service deliberately
+captured by a closure follows its lexical binding. Defining a function inside
+a service scope does not alone require retaining that service. The types must
+express the dependencies actually retained. A later sugar contract must state
+its service-selection rules rather than infer them from where an ordinary
+function was defined. This direction is not integrated current Ash.</p>
+<p>For an operation <code>op : P -&gt; Q</code>, the ordinary method contract is schematically:</p>
+<pre tabindex="0"><code class="language-text">op : (H, P, Q -&gt; A ! E) -&gt; A ! E
+</code></pre>
+<p><code>H</code> supplies the installed handler value; applicable interface evidence selects
+its implementation. The actual boundary supplies answer type <code>A</code> and outward
+row <code>E</code>, while <code>Q</code> remains the operation reply type. Owner and completion
+obligations remain additional premises where required. This is explanatory
+notation for the ordinary contract, not a selected surface expansion or a claim
+that the remaining resource and lifetime rules are implemented.</p>
+<p>The paused worktree uses a worker/<code>Comp</code> representation. That representation is
+withdrawn from the governing effects design and does not constrain this note's
+resource direction. The revised boundary map must distinguish invocation-time
+requirements, retained service dependencies and backing validity without
+assuming worker types or computation-wrapped construction. See the
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/proposals/CP-0032-row-indexed-handler-contexts.md#ordinary-operation-and-callable-contracts">ordinary operation contracts</a>.</p>
+<h3 id="explicit-library-baseline">Explicit library baseline</h3>
+<p>The following skeleton shows the ordinary interface shape before effect or
+resource sugar. It omits outward rows and still-open lifetime/completion
+premises to isolate operations and value passing; it is not the complete
+accepted resource API.</p>
+<pre tabindex="0"><code class="language-text">interface Memory&lt;H, Ref, T, A&gt; {
+    allocate : (H, T, Ref -&gt; A) -&gt; A
+    read     : (H, Ref, T -&gt; A) -&gt; A
+    write    : (H, (Ref, T), Unit -&gt; A) -&gt; A
+}
+
+read_after_allocate(handler, initial, after) =
+    allocate(handler, initial, fn(reference) {
+        read(handler, reference, after)
+    })
+</code></pre>
+<p>An impl provides methods for the related types; <code>handler</code> supplies the actual
+arena state. One instance can allocate many references. A lexical binding and
+ordinary parameter passing supply the selected service; the interface is not
+itself an installed value. Calling a method requests an operation, and calling
+its supplied continuation resumes the computation. No special installation
+or operation-capture form is needed merely to express these calls.</p>
+<p>A file or endpoint should use the same general account, with its own access
+and completion contracts. Concrete memory/file primitives can remain runtime
+or FFI facilities, while policies and composition belong in Ash. The open
+question is whether the general types establish the required scope and
+completion facts, not whether a macro can construct these method calls.</p>
+<h3 id="what-the-paper-contributes">What the paper contributes</h3>
+<p><a href="https://pl.cs.uni-tuebingen.de/publications/brachthaeuser22effects.pdf">Effects, Capabilities, and Boxes</a>
+connects lexical capability availability with type-level capability dependencies.
+Its blocks use scoped capabilities; boxing exposes requirements in a value's
+type so functions can be returned or stored. Its region extension supports
+multiple mutable allocations under one capability (§5.2).</p>
+<p>The transferable idea is explicit dependency information, rather than a required
+adoption of its block/box distinction. Ash can investigate expressing that
+information through effect-row annotations on values. Invocation requirements
+and retained capability dependencies must remain distinguishable. The paper's
+repeated resumption and backtrackable state are future Ash pressure, deliberately
+deferred pending usage typing; they are not rejected design goals.</p>
+<p>Its region extension adds region/reference operations and rules, and its
+prototype's implicit region introduction is a separate choice. Do not infer
+that arbitrary resource lifetime or disposal follows from plain CPS, or adopt
+an implicit arena for every Ash function. The transferable requirement is a
+typed account of scoped dependencies; System C's block/box split is not selected.</p>
+<h2 id="constraints">Constraints</h2>
+<ol>
+<li>Prefer general types, effects, constraints and elaboration to recognizing
+resource categories in the compiler. This is a hypothesis to test, not a
+claim that the replacement rules are already complete.</li>
+<li>Policies should be implementable in Ash, with FFI or small runtime operations
+where necessary. Do not require an arena, reference-counting policy, collector
+or file wrapper to become a compiler-recognized resource family.</li>
+<li>Begin with lexical lifetime bounds and bulk scope completion. Independent
+processes later require relations between otherwise independent scopes.</li>
+<li>A binding's type remains fixed. Decomposing or restricting a capability
+explicitly produces outputs; it does not silently change the type of the
+original name.</li>
+<li>Usage remains unrestricted for ordinary values. General linear or affine
+typing is a known missing guarantee, not an assumption of these examples.
+Existing structural restrictions on <code>resume</code> and <code>discard</code> are a separate
+current mechanism.</li>
+<li>Semantic simplification is permitted. Compare lost useful programs and reduced
+compiler machinery explicitly rather than assuming all current precision must
+be preserved.</li>
+</ol>
+<h2 id="candidate-directions">Candidate directions</h2>
+<h3 id="working-direction-no-special-resource-construct">Working direction: no special resource construct</h3>
+<p>Use ordinary values for identity and representation, interfaces for relations and
+operations, effects for service requirements and access, and handlers for scoped
+binding and interpretation. Acquisition, allocation, capability decomposition
+and disposal are functions or effect operations with ordinary contracts.</p>
+<p>Nominal types can distinguish implementation types, identities and access roles.
+Associated types could expose relationships selected by impls, but are not a
+prerequisite already established by this discussion. Multi-parameter interfaces
+and current determination rules supply an existing comparison. Associated types
+vary with impl type arguments, not independently with each runtime value.</p>
+<p>Compare three possibilities:</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Candidate</th>
+<th>Benefit</th>
+<th>Cost or unresolved requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ordinary types, value capability rows, effects and handlers</td>
+<td>One common account for memory and other services; working direction</td>
+<td>Specify row rules, lexical dependencies and control guarantees</td>
+</tr>
+<tr>
+<td>Nominal access types and interface relations without general value rows</td>
+<td>Uses more existing Ash; useful baseline encodings</td>
+<td>May require wrappers or many relations; test generic decomposition and inference</td>
+</tr>
+<tr>
+<td>A primitive resource category or kind</td>
+<td>Could make some guarantees direct</td>
+<td>Additional language/compiler machinery; identify a concrete case the general account cannot express before selecting it</td>
+</tr>
+</tbody>
+</table>
+<p>"Is there a resource kind?" remains an explicit question. No example so far
+establishes that one is necessary. Similarly, the design has not selected a
+built-in permission lattice or associated-type facility.</p>
+<h3 id="value-capability-rows-and-computation-effect-rows">Value capability rows and computation effect rows</h3>
+<p>The following is exploratory notation. <code>A{C}</code> annotates a value with capability
+row <code>C</code>; <code>X -&gt; {E} Y</code> states the effects of calling a function. An empty value
+row states that no capabilities are carried in that annotation. It is not by
+itself a claim that the value has no backing-storage lifetime dependencies.</p>
+<pre tabindex="0"><code class="language-text">sig : A{Read} -&gt; {Read} A{}
+</code></pre>
+<p>This signature explicitly states a transformation: the input carries <code>Read</code>, the
+computation may use <code>Read</code>, and the result does not carry it. It does not mutate
+the input binding's type or establish consumption of that input.</p>
+<p>Two uses should be expressible:</p>
+<ul>
+<li>Compute an independent result by using a capability now.</li>
+<li>Preserve underlying objects while exposing a restricted access view.</li>
+</ul>
+<p>The latter need not copy storage or erase a physical reference. Its contract
+restricts accessible operations. Ordinary type checking must establish the
+declared contract; no special inspection of "resource-like" representations is
+intended. The precise relationship between access annotations and retained
+lifetime dependencies remains to be specified.</p>
+<h3 id="a-returned-reader-invocation-is-not-retention">A returned reader: invocation is not retention</h3>
+<pre tabindex="0"><code class="language-text">make_reader : Ref&lt;Int&gt;{Read} -&gt; {|R} (Unit -&gt; {Read} Int{}){}
+</code></pre>
+<p>The positions describe different facts:</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Position</th>
+<th>Intended meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ref&lt;Int&gt;{Read}</code></td>
+<td>Input access includes <code>Read</code></td>
+</tr>
+<tr>
+<td><code>{|R}</code></td>
+<td>Effects incurred while constructing the reader</td>
+</tr>
+<tr>
+<td><code>Unit -&gt; {Read} Int{}</code></td>
+<td>Calling the reader requires <code>Read</code> and returns an integer without that capability</td>
+</tr>
+<tr>
+<td>Final <code>{}</code></td>
+<td>The function value does not retain a read service capability</td>
+</tr>
+</tbody>
+</table>
+<p>The function may retain the ordinary reference while resolving the read service
+at invocation. Requiring an effect on an arrow does not force capture of a
+particular handler. Conversely, a function deliberately retaining a particular
+installed capability needs that dependency expressed in its value contract.
+The syntax for that second form is not selected here.</p>
+<p>For comparison, schematic bodies distinguish a delayed read from a snapshot:</p>
+<pre tabindex="0"><code class="language-text">make_reader reference = fn() { read reference }
+
+make_snapshot_reader reference = {
+    let n = read reference
+    fn() { n }
+}
+</code></pre>
+<p>The first callback needs a read service when called. The second performs the
+read during construction and returns the saved value without reading again.
+Current Ash already distinguishes these invocation effects through nested arrow
+types. General value capability annotations and a fully typed account of scoped
+retention are the proposed extension.</p>
+<p>Absence of <code>Read</code> is not an automatic proof that an opaque value or callable
+has no retained dependency. Current large integers use managed digit backing;
+the old integer-residency argument depended on the retired
+<a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/spec/static-semantics.md#lexical-regions-and-construction-dependencies">construction dependency rules</a>.
+Actual fields/captures and explicit foreign Scope support still require their
+own contracts.</p>
+<h3 id="capability-decomposition-and-access-polarity">Capability decomposition and access polarity</h3>
+<pre tabindex="0"><code class="language-text">polarities : Variable&lt;A&gt;{Read, Write} -&gt; {} (ReadAccess&lt;A&gt;, WriteAccess&lt;A&gt;)
+
+let (v_read, v_write) = polarities v
+</code></pre>
+<p>This is a contract sketch, not selected result-row syntax. Each result's type
+describes its operations. An impl or type relation must describe how those parts
+relate to the original capability and the same underlying objects. The operation
+decomposes authority; it need not copy or relocate the objects. No automatic
+change to <code>v</code>'s type follows.</p>
+<p>With ordinary values, the caller may retain <code>v</code>. With a future consuming usage
+contract, the split can consume the original combined capability. Both are
+meaningful operations; the usage rule is separate from the decomposition.
+Read/write coexistence or exclusive access is the particular access contract's
+choice. Neither linearity alone nor the labels <code>Read</code> and <code>Write</code> select that
+policy.</p>
+<p>The same question applies to a channel split into send and receive endpoints, or
+a connection split into inspect, send and administer capabilities. General
+ACL-like access should be expressible through type and effect relations, without
+assuming that all permissions form a built-in ordered lattice. Revocation,
+recombination and time-dependent access remain tests, not established features.
+See <a href="/ash/docs/design/dn-0055-algebra-of-regions-lifetimes-and-ownership/#access-polarity-and-lifetime-indexed-permissions">DN-0055's polarity analysis</a>
+for distinctions among storage ownership, polarity ownership and access grants.</p>
+<h3 id="memory-allocation-and-mutable-bindings">Memory allocation and mutable bindings</h3>
+<p>An arena service can expose allocation and memory access as effect operations.
+One installation can support many allocations. Allocating a value does not
+require creating a separate owner and release protocol for that variable.</p>
+<pre tabindex="0"><code class="language-text">let mut v = initial             -- default arena service
+let mut [arena selection] v = initial
+</code></pre>
+<p>The second line deliberately leaves arena-selection syntax unspecified. The
+earlier <code>let mut&lt;a&gt;</code> spelling is not selected: <code>&lt;...&gt;</code> already suggests type
+arguments in Ash, while the intended selection names a value/service.</p>
+<p>The long form allocates through the selected service and binds mutable access
+through a handler expression. The allocation capability must be available in the
+definition's lexical context, including through captured bindings. Knowing an
+arena type alone does not supply its service.</p>
+<p>The binding scope and arena scope are distinct. Leaving the binding scope does
+not necessarily dispose of its containing arena; arena scope completion can
+release many allocations together. An escaping access must satisfy the general
+dependency contract. The precise expansion is unchosen; syntax sugar, or a macro
+when available, must generate an ordinarily checked expression. See
+<a href="/ash/docs/design/dn-0062-hygienic-surface-macros/">DN-0062</a>.</p>
+<p>Any selected resource-sugar expansion must also be idempotent: expanding its
+ordinary output again leaves it unchanged, including its contracts and source
+origins. This follows the effects package's
+<a href="/ash/docs/design/effects-resources/effect-interface-elaboration-proposal/#idempotent-expansion">fixed-point requirement</a>;
+it does not select the still-open mutable-binding expansion.</p>
+<h3 id="a-non-memory-example-a-file-service">A non-memory example: a file service</h3>
+<p>An open file is an ordinary value supplied by a handler installation. Its
+implementation can expose reading, writing and flushing, with types and effects
+distinguishing access. An opening function can acquire the backing descriptor;
+the scoped handler can arrange disposal on completion.</p>
+<pre tabindex="0"><code class="language-text">restrict : File{Read, Write} -&gt; {} File{Read}
+snapshot : File{Read} -&gt; {Read} Bytes{}
+</code></pre>
+<p>These proposed signatures express different operations. <code>restrict</code> exposes a
+read-only view of the same file; <code>snapshot</code> performs a read and returns data
+without file-read authority. Neither implies consumption under today's usage
+rules, and <code>Bytes{}</code> still needs whatever storage validity its representation
+requires. The file example does not select an FFI ABI or filesystem API.</p>
+<h3 id="disposal-ownership-and-policy">Disposal, ownership and policy</h3>
+<p>Handlers can implement acquisition, scoped service installation and disposal.
+There is no selected requirement for a universal compiler-recognized resource
+interface. Common library interfaces may still be useful conventions.</p>
+<p>The general handler/control contract must account for normal completion,
+resumption, discard and any later transfer of control. Writing cleanup after a
+normal return is not evidence that every admitted exit runs it. The goal is to
+express those obligations through general rules and contracts, replacing the
+current dedicated mechanisms only when their guarantees are accounted for.
+Current <a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/spec/static-semantics.md#scoped-cleanup-actions">cleanup rules</a>
+remain authoritative in the meantime.</p>
+<p>Ownership, placement and access remain separate relationships. Allocating inside
+an arena bounds the validity of arena-dependent access, but does not alone decide
+ownership of the stored value or of its access capabilities. Values can include
+other service objects; borrowing and nested acquisition need explicit contracts.</p>
+<h3 id="policy-and-process-pressure">Policy and process pressure</h3>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Example</th>
+<th>What the common account must express</th>
+<th>What is not established</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bulk arena</td>
+<td>Many allocations depend on one scoped service</td>
+<td>Complete allocation, layout and lifetime contracts</td>
+</tr>
+<tr>
+<td>Reference-counted region</td>
+<td>Ash-authored retention/release policy within a region</td>
+<td>Cycle policy and interaction with bulk completion</td>
+</tr>
+<tr>
+<td>Collected region</td>
+<td>A collection policy beneath a scoped service</td>
+<td>Tracing, roots, cross-region edges and finalization contracts</td>
+</tr>
+<tr>
+<td>File or connection</td>
+<td>Restricted operations and scoped disposal</td>
+<td>Wider FFI contracts and all completion paths</td>
+</tr>
+<tr>
+<td>Shared queue</td>
+<td>Endpoint access and a third-party owner supporting both endpoints</td>
+<td>Relations between independent process scopes</td>
+</tr>
+<tr>
+<td>Chatroom</td>
+<td>Several participants with related access and temporal obligations</td>
+<td>Dynamic membership, revocation and completion rules</td>
+</tr>
+</tbody>
+</table>
+<p>For the initial lexical model, a third-party owner can enclose the endpoint uses.
+The longer-term question is how endpoint lifetimes constrain a shared service
+when the endpoint processes have independent scopes. No dynamic last-endpoint
+reclamation or general concurrent lifetime inference is selected.</p>
+<h3 id="known-gap-usage">Known gap: usage</h3>
+<p>Ordinary values are not currently governed by general linear or affine typing.
+A signature can describe restricted or decomposed access without proving that
+the caller relinquished the original authority. The same gap matters for
+continuation consumption and disposal obligations.</p>
+<p>Choose a suitable usage foundation later; do not assume both linear and affine
+systems are required. The intended use includes qualifying arrows so permissions
+to resume, discard or repeat control follow from types and their constraints.
+Repeated resumption and backtrackable state remain intentionally deferred. Their
+sound interaction with captured values and services must be established before
+being admitted. The current effects elaboration's acknowledged one-shot checking
+gap must not be described as solved by ordinary function types.</p>
+<h2 id="evidence-and-experiments">Evidence and experiments</h2>
+<h3 id="joint-foundation-cases-before-sugar">Joint foundation cases before sugar</h3>
+<p>The first evidence must use explicit ordinary functions, continuations and
+interface contracts. Effect-syntax tests may supply comparison observations,
+but cannot substitute for the library foundation's own evidence.</p>
+<ul>
+<li>One actual arena backs at least two mutable objects accessed through one
+service; copied access does not acquire release ownership.</li>
+<li>A returned reader takes either of two invocation services while its enclosing
+backing stays valid. A corresponding younger-backing escape rejects even if
+a read service remains available. Compare a deliberately captured service.</li>
+<li>A snapshot removes later read requirements while preserving any backing
+dependency of its result. Restriction/decomposition preserves shared referents
+and fixed binding types without claiming consumption or revocation.</li>
+<li>Normal completion, resume and admitted abandonment preserve disposal order,
+method work after resume and unfinished completion. Test the same contract
+with a non-memory resource; closing after ordinary return alone is not enough.</li>
+<li>An imported opaque helper, interface evidence, linking, transforms and native
+execution consume the same declared facts without reopening its body.</li>
+<li>Classify double invocation, dropping and escape of an ordinary continuation
+against the explicit usage gap and any retained scope rules. Do not infer
+one-shot or nonescape guarantees from the CPS arrow alone.</li>
+</ul>
+<h3 id="observed-returned-callback-behavior">Observed returned-callback behavior</h3>
+<p>On 2026-11-05, a small probe ran using the existing executable in
+<code>/home/dikini/Projects/ash-lang-effects-interfaces</code>. The following is its complete
+source, using that worktree's syntax rather than the proposed value annotations:</p>
+<pre tabindex="0"><code class="language-ash">newtype Ref = Ref(Int)
+
+effect Read&lt;H&gt; {
+    read : H -&gt; Int
+}
+
+make_reader : Ref -&gt; (Unit -&gt; Int ! {Read&lt;Ref&gt;})
+make_reader reference = fn(ignored) {
+    perform Read&lt;Ref&gt;.read reference
+}
+
+main : Unit -&gt; (Int, Int)
+main () = {
+    let reader = handle ({
+        let _ = perform Read&lt;Ref&gt;.read (Ref(0))
+        make_reader (Ref(40))
+    }) with Read&lt;Ref&gt; {
+        read reference =&gt; resume 999
+    }
+    let first = handle (reader ()) with Read&lt;Ref&gt; {
+        read reference =&gt; match reference {
+            Ref(value) =&gt; resume (value + 1)
+        }
+    }
+    let second = handle (reader ()) with Read&lt;Ref&gt; {
+        read reference =&gt; match reference {
+            Ref(value) =&gt; resume (value + 2)
+        }
+    }
+    (first, second)
+}
+</code></pre>
+<p>The construction scope explicitly performs a request because Ash rejects a
+handler whose handled computation does not require that exact effect. The probe
+returned <code>(41, 42) : (Int, Int)</code>, rather than retaining the construction handler's
+reply of <code>999</code>. Two variants were rejected:</p>
+<ul>
+<li>Change the returned arrow to <code>Unit -&gt; Int</code>, omitting its <code>Read&lt;Ref&gt;</code> effect.</li>
+<li>Call the returned function without a matching handler or outward requirement.</li>
+</ul>
+<p>The existing worktree test
+<code>returned_captured_callback_uses_each_invocation_handler</code>, in
+<code>tests/effect_runtime.rs</code>, also passed when run directly from its existing test
+binary. It captures an integer and observes <code>(true, 42)</code> under two handlers.</p>
+<p>This is bounded implementation evidence. The probe's <code>Ref</code> is a nominal integer
+wrapper, not a real mutable reference or scoped arena allocation. Existing
+binaries were used without rebuilding; correspondence to the exact then-current
+source was not established. The observations prove neither the proposed value
+annotations nor general lifetime or retention rules. No product regression test
+for the full scoped-reference case was added.</p>
+<h3 id="cases-that-must-distinguish-candidate-rules">Cases that must distinguish candidate rules</h3>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Case</th>
+<th>Required distinction or question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Returned reader invoked under two services</td>
+<td>Retain the argument while resolving the service at invocation</td>
+</tr>
+<tr>
+<td>Reader deliberately retaining an installation</td>
+<td>Express the selected capability dependency; reject uses outside its validity</td>
+</tr>
+<tr>
+<td>Snapshot callback</td>
+<td>No repeated read requirement; preserve any actual storage dependencies</td>
+</tr>
+<tr>
+<td>Restricted view with the same representation</td>
+<td>Hide operations through its contract without requiring storage copying</td>
+</tr>
+<tr>
+<td>Attempt to recover write access from a read-only view</td>
+<td>Reject unless an explicit available contract grants that authority</td>
+</tr>
+<tr>
+<td>Decomposition under unrestricted usage</td>
+<td>Permit retained original access without claiming consumption</td>
+</tr>
+<tr>
+<td>Future consuming decomposition</td>
+<td>Enforce the chosen usage discipline on original and resulting capabilities</td>
+</tr>
+<tr>
+<td>Reference from an enclosing arena</td>
+<td>Permit use while the actual arena dependency remains valid</td>
+</tr>
+<tr>
+<td>Reference escaping a completed arena</td>
+<td>Reject even if its callback uses an invocation-time read handler</td>
+</tr>
+<tr>
+<td>File completion through discard</td>
+<td>Establish required disposal through general control contracts</td>
+</tr>
+<tr>
+<td>Opaque imported helper and selected method evidence</td>
+<td>Check composition from retained contracts without reopening bodies</td>
+</tr>
+</tbody>
+</table>
+<p>For any later bounded prototype, retain results only as evidence for its named
+questions. Compare accepted and rejected programs, inferred contracts and removed
+compiler machinery. Discard experiment-specific mechanisms unless separately
+accepted. Include examples admitted by current dependency analysis but rejected
+by a simpler proposed rule, and explain the expressiveness lost.</p>
+<h2 id="open-questions">Open questions</h2>
+<p>The common foundation must first settle the ordinary callable/interface types,
+the admitted heterogeneous boundaries and the introduction/abstraction of
+lexically scoped service and backing identities. Each missing general rule
+needs a concrete positive/negative case and an actual consumer. Any remaining
+compiler-only authority or compatibility bridge must be named and justified;
+neither syntax sugar nor the old worker implementation supplies that rule.</p>
+<ol>
+<li>What are the exact formation, equality, inference and checking rules for
+value capability rows? Which existing row rules transfer, and which need an
+explicit extension?</li>
+<li>How do the types distinguish permitted operations, retained service values
+and storage/lifetime dependencies? Can these relationships all be expressed
+through row annotations and ordinary type parameters without conflating them?</li>
+<li>How does a row identify a particular service installation where needed,
+including distinct installations of the same exact effect? How are those
+identities introduced and abstracted?</li>
+<li>What constraints justify restriction, decomposition, delegation and
+recombination? How do they propagate through data, nested arrows, interface
+evidence, aliases, recursion and opaque module boundaries?</li>
+<li>Can nominal types and current interface relations express the needed
+associations ergonomically? Would associated types add useful expressiveness
+or mainly notation? Is there a resource kind at all?</li>
+<li>What is the exact <code>let mut</code> expansion, and how does explicit arena selection
+name a lexically available allocation service? Which parts are surface sugar
+and which require typed elaboration?</li>
+<li>How are borrowing and access to the same underlying objects represented?
+Is an operator such as <code>&amp;</code> useful? No representation or reference operator
+is selected by capability decomposition alone.</li>
+<li>Which general handler and usage contracts establish disposal through every
+admitted control path? What is expressible before general usage checking,
+and what must remain a stated gap?</li>
+<li>Which usage foundation should Ash adopt? What obligations must arrows express
+before one-shot checking, discard, repeated resumption and backtracking can
+rely on the type system?</li>
+<li>How do nested service objects, region ownership and borrowed values interact
+without equating placement, ownership and access? What changes for
+reference-counted or collected regions?</li>
+<li>How are temporal relations between independent process scopes expressed for
+shared queues and larger groups? Which lexical subset is sufficient first?</li>
+<li>Which current resource, cleanup, capture and Core validation obligations
+become ordinary typing, which remain operational contracts, and which useful
+programs would a smaller rule set reject?</li>
+</ol>
+<h2 id="research-references-and-transfer-limits">Research references and transfer limits</h2>
+<p>These sources guide comparisons; none establishes the proposed Ash system's
+soundness. The list is selected for this direction rather than a complete survey.</p>
+<ul>
+<li>Brachthäuser, Schuster, Lee and Boruch-Gruszecki,
+<a href="https://pl.cs.uni-tuebingen.de/publications/brachthaeuser22effects.pdf">Effects, Capabilities, and Boxes</a>
+(OOPSLA 2022), especially §§3–4 and §§5.2–5.4. Compare typed scoped dependencies,
+higher-order functions and region capabilities. Its calculus does not establish
+arbitrary Ash FFI, disposal or memory-policy correctness.</li>
+<li>Yanovski, Dang, Jung and Dreyer,
+<a href="https://plv.mpi-sws.org/rustbelt/ghostcell/paper.pdf">GhostCell</a>
+(ICFP 2021). Compare separating access permission from data and controlling many
+objects with one permission token. This does not select per-variable cells for
+Ash or establish an arbitrary read/write split. Its §3.2 separates a
+permission brand from arena lifetime; the safety account also relies on
+fresh brands and shared/exclusive borrowing, not unrestricted write tokens.</li>
+<li>Tang, Hillerström, Lindley and Morris,
+<a href="https://arxiv.org/abs/2307.09383">Soundly Handling Linearity</a>
+(POPL 2024). Control-flow linearity is relevant to the known usage gap: handling
+must respect the usage requirements of captured values.</li>
+<li>Radanne, Saffrich and Thiemann,
+<a href="https://arxiv.org/abs/1908.09681">Kindly Bent to Free Us</a>
+(ICFP 2020). Affe supplies a comparison for constrained usage kinds, borrowing
+and inference. Its inclusion of both linearity and affinity does not decide
+whether Ash should have both.</li>
+<li>Spiwack, Kiss, Bernardy, Wu and Eisenberg,
+<a href="https://arxiv.org/abs/2604.21467">Linear Constraints</a>
+(2026 extended preprint). Compare qualified constraints elaborating to implicit
+linear arguments, including the simpler revised solver. This is a future usage
+comparison, not evidence of present Ash support.</li>
+<li>Ahman and Bauer,
+<a href="https://arxiv.org/abs/1910.11629">Runners in Action</a>
+(ESOP 2020). Compare effect-based service implementation and structured
+finalization. Its guarantees depend on its calculus; ordinary arbitrary
+handlers do not inherit them automatically. The finalization result uses
+restricted continuation behavior and has explicit interruption limits;
+it is guidance for Ash's common completion contract, not a selected runner
+construct or proof for an ordinary post-return callback.</li>
+<li>Arvidsson and colleagues,
+<a href="https://arxiv.org/abs/2309.02983">Reference Capabilities for Flexible Memory Management</a>
+(OOPSLA 2023). Compare per-region policies under reference-capability rules.
+Region isolation and a controlled mutability window are substantive assumptions,
+not general Ash guarantees.</li>
+<li>Elsman and Hallenberg,
+<a href="https://elsman.com/mlkit/pdf/jfp2021.pdf">Integrating Region Memory Management and Tag-Free Generational Garbage Collection</a>
+(JFP 2021). An implemented comparison for lexical regions combined with GC; it
+does not show that collection and foreign finalization require no extra contract.</li>
+<li>He, Jia, Bao and Rompf,
+<a href="https://arxiv.org/abs/2509.04253v3">When Lifetimes Liberate</a>
+(2026 revision). Compare arena-scale higher-order reachability and scoped
+allocation with a uniform reference type. Its broader lifetime choices are
+comparison pressure, not the initial lexical-only policy selected here.</li>
+</ul></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#shared-design-and-delivery-split">Shared design and delivery split</a><a href="#question">Question</a><a href="#context">Context</a><a href="#constraints">Constraints</a><a href="#candidate-directions">Candidate directions</a><a href="#evidence-and-experiments">Evidence and experiments</a><a href="#open-questions">Open questions</a><a href="#research-references-and-transfer-limits">Research references and transfer limits</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div><nav class="spec-pagination" aria-label="Adjacent design notes"><a rel="prev" href="/ash/docs/design/dn-0062-hygienic-surface-macros/">← DN-0062: Hygienic Surface Macros</a><a rel="next" href="/ash/docs/design/dn-0064-logical-account-of-ash-effects/">DN-0064: A Logical Account of Ash Effects and Delimited Control →</a></nav></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
-</style><title>The ash Executable · Ash</title><meta name="description" content="ash loads and runs one modular Ash program:"><meta name="robots" content="index, follow"><meta property="og:title" content="The ash Executable · Ash"><meta property="og:description" content="ash loads and runs one modular Ash program:"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="The ash Executable · Ash"><meta name="twitter:description" content="ash loads and runs one modular Ash program:"><meta property="og:url" content="https://dikini.github.io/ash/docs/tools/ash/"><link rel="canonical" href="https://dikini.github.io/ash/docs/tools/ash/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/9a8b73bb6495612cbd1521a3b1cc6e0c3e1b1c9b/docs/tools/ash.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"The ash Executable","headline":"The ash Executable","description":"ash loads and runs one modular Ash program:","inLanguage":"en","url":"https://dikini.github.io/ash/docs/tools/ash/","@id":"https://dikini.github.io/ash/docs/tools/ash/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/9a8b73bb6495612cbd1521a3b1cc6e0c3e1b1c9b/docs/tools/ash.md","version":"9a8b73bb6495612cbd1521a3b1cc6e0c3e1b1c9b"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+</style><title>The ash Executable · Ash</title><meta name="description" content="ash loads and runs one modular Ash program:"><meta name="robots" content="index, follow"><meta property="og:title" content="The ash Executable · Ash"><meta property="og:description" content="ash loads and runs one modular Ash program:"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="The ash Executable · Ash"><meta name="twitter:description" content="ash loads and runs one modular Ash program:"><meta property="og:url" content="https://dikini.github.io/ash/docs/tools/ash/"><link rel="canonical" href="https://dikini.github.io/ash/docs/tools/ash/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/tools/ash.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"The ash Executable","headline":"The ash Executable","description":"ash loads and runs one modular Ash program:","inLanguage":"en","url":"https://dikini.github.io/ash/docs/tools/ash/","@id":"https://dikini.github.io/ash/docs/tools/ash/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/tools/ash.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
 .sequent-document { display: grid; gap: 1.5rem; }
 .sequent-family { display: grid; gap: .75rem; }
 .sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
@@ -13,7 +13,7 @@
 .sequent-formula { white-space: pre-wrap; }
 .sequent-proof-container { overflow-x: auto; }
 .sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
-</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Tools</p><h1 id="the-ash-executable" data-pagefind-meta="title">The ash Executable</h1><p class="spec-source">Development tool documentation · <a href="https://github.com/dikini/ash-lang/blob/9a8b73bb6495612cbd1521a3b1cc6e0c3e1b1c9b/docs/tools/ash.md">ash-lang <code>9a8b73b</code></a></p></header><nav class="spec-chapters" aria-label="Tool documentation"><a href="/ash/docs/tools/">Overview</a><a href="/ash/docs/tools/ash/" aria-current="page">The ash Executable</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Tools</p><h1 id="the-ash-executable" data-pagefind-meta="title">The ash Executable</h1><p class="spec-source">Development tool documentation · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/tools/ash.md">ash-lang <code>ash-eff-base</code></a></p></header><nav class="spec-chapters" aria-label="Tool documentation"><a href="/ash/docs/tools/">Overview</a><a href="/ash/docs/tools/ash/" aria-current="page">The ash Executable</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
 <p><code>ash</code> loads and runs one modular Ash program:</p>
 <pre tabindex="0"><code class="language-text">ash [--message-format human|short|json] [--locale NAME] [--root name=path]... &lt;entry-file&gt;
 </code></pre>
@@ -23,7 +23,8 @@ a program from standard input.</p>
 <h2 id="building-an-executable">Building an executable</h2>
 <p>The program-build path generates a Rust host containing private checked Core,
 the existing evaluator and typed native bridges on Linux x86-64 GNU. Foreign
-calls support Address/Bytes pointer arguments, Address results and Unit as C void:</p>
+calls support Address/Bytes pointer arguments, Address or flat Address-pair
+results and Unit as C void:</p>
 <pre tabindex="0"><code class="language-text">ash build --output ./program [--target TARGET] [--cargo-target-dir PATH] \
     [--native-static PATH]... [--native-shared PATH]... entry.ash
 ./program
@@ -34,8 +35,9 @@ configure imports as in ordinary execution. Diagnostic options may precede
 Build options must precede the entry path; <code>--output</code> is required exactly once.
 Success prints the executable's absolute path. The resulting program prints its
 result value on one line. It can run after the original Ash source files are
-removed. Startup reconstructs fresh Core identities, independently validates
-the construction data, and invokes the evaluator without source compilation.</p>
+removed. The compiler validates the final Core representation before packaging.
+Startup reconstructs it with fresh identities and invokes the evaluator without
+repeating source or Core validation.</p>
 <p>Building requires the matching Ash checkout, Rust toolchain and cached Cargo
 dependencies. Native tools run offline with one build job. <code>--cargo-target-dir</code>
 selects a reusable build cache; otherwise the tool uses <code>CARGO_TARGET_DIR</code> or a
@@ -108,8 +110,8 @@ canonicalizes the paths and checks the supported file kind: a regular static
 archive or an ELF64 little-endian x86-64 shared library. It preserves input
 order, including archive dependency order. These inputs do not supply Ash
 contract facts or prove that a binary follows the authored signature and foreign
-assumptions. The generated host checks its supplied linked bridge registrations against
-its independently validated original contracts before Ash execution.</p>
+assumptions. The generated host sets up the linked bridge registrations and their
+compiler-established associations before Ash execution.</p>
 <p>Shared dependencies use the system loader. The build emits no automatic rpath
 and provides no runtime library-name resolver. Install dependencies in the
 loader's search path or set <code>LD_LIBRARY_PATH</code> explicitly for the generated
@@ -121,26 +123,40 @@ symbols with source signatures and native link names. For example:</p>
 
 pub foreign library Fixture {
     profile "x86_64-unknown-linux-gnu"
-    symbol Make : Unit -&gt; F.Address { name "fixture_make" }
-    symbol Echo : F.Address -&gt; F.Address { name "fixture_echo" }
-    symbol EchoBytes : Bytes -&gt; F.Address { name "fixture_echo_bytes" }
-    symbol Release : F.Address -&gt; Unit { name "fixture_release" }
+    symbol Make : Unit -&gt; F.Address {
+        name "fixture_make"
+        callable make
+    }
+    symbol Echo : F.Address -&gt; F.Address {
+        name "fixture_echo"
+        callable echo
+    }
+    symbol EchoBytes : Bytes -&gt; F.Address {
+        name "fixture_echo_bytes"
+        callable echo_bytes
+    }
+    symbol Release : F.Address -&gt; Unit {
+        name "fixture_release"
+        callable release
+    }
 }
 </code></pre>
-<p>A client imports the module and calls <code>perform Fixture.Make.call ()</code>. Each symbol
-is an ordinary effect with a <code>call</code> operation; source handlers may implement it
-under the normal handler and continuation rules. The generated host interprets
-remaining required symbol effects. Imports are passive and compilation alone
-supplies no native binding.</p>
+<p>A client importing this module as <code>Raw</code> calls <code>Raw.make ()</code>. The ordinary
+callable retains its exact native requirement and signature. Generated hosts
+interpret required native symbols synchronously. Imports are passive and
+compilation alone supplies no executable binding.</p>
 <p><code>@builtin.foreign</code> exports opaque nominal <code>Address</code> and pure <code>null</code>, <code>is_null</code>
 and <code>equal</code>. Pointer equality proves neither allocation identity nor validity.
 Address has no constructor, integer conversion, arithmetic, dereference or
 automatic release. It carries no ownership or resource escape authority.</p>
 <p>Whole Unit means zero C arguments. Whole Address or Bytes means one pointer;
 a flat tuple of Address/Bytes supplies pointers in source order. Address results
-preserve pointers including null; Unit results use actual C void. Bytes is
-argument-only. Numeric inputs/results, String inputs, Unit tuple slots, nested
-tuples, out-pointers, callbacks, variadics and structs by value are unsupported.</p>
+preserve pointers including null; Unit results use actual C void. A flat
+<code>(Address, Address)</code> result uses the supported two-pointer ABI. Its actual
+managed fields and heap slot are prepared before C; after a successful call,
+publication is infallible. Exact symbol bindings, ABI and explicit Scope checks
+still apply. Bytes is argument-only. Numeric inputs/results, String inputs,
+Unit tuple slots, nested tuples, out-pointers, callbacks, variadics and structs by value are unsupported.</p>
 <p>Bytes supplies a readonly pointer whose backing is held through the synchronous
 call. No length, terminator or encoding is implicit. Empty Bytes promises no
 readable byte. Native code must not mutate or free managed backing. If it retains
@@ -149,22 +165,22 @@ for every subsequent use; returning Address does not infer that relation.
 There is no Address-to-Bytes/String or arbitrary memory-access API.</p>
 <p>The signature and link name assume the C ABI and behavior; the compiler does
 not verify them. Binding authors express null/length checks, ordinary errors
-and scoped cleanup in Ash. A returned Address alone is no allocation witness.
+and explicit release calls in Ash. A returned Address alone is no allocation witness.
 Internal work/storage failures remain terminal. Failure after a completed native
-call neither retries it nor undoes external effects. Existing cell, handler,
-cleanup, capture, image-validation and work/depth rules remain in force.</p>
+call neither retries it nor undoes external effects. Ordinary capture, lexical
+authority, compiler validation and work/depth rules remain in force.</p>
 <h3 id="execution-support">Execution support</h3>
-<p>The interpreter supports cells, lexical regions, retained control, scheduling
-and pinned-worker networks. Native calls require admitted host callbacks or a
-generated linked host. Generated executable images support cells, regions,
-retained control, scheduling and the pointer/void FFI. They do not support
-Network scopes or operations; <code>ash build</code> rejects those programs.</p>
+<p>The interpreter and generated hosts support ordinary managed values, explicit
+typed continuation protocols and the supported pointer/void/pair native calls.
+Native calls require admitted callbacks or a generated linked host. The build
+path retains checked generic metadata and concrete method/adapter evidence.
+Legacy cell, Store, worker, handler and cleanup facilities are not admitted.</p>
 <h3 id="generated-host-linkage-checks">Generated-host linkage checks</h3>
 <p><code>tests/program_build_native.rs</code> exercises the same pointer/Bytes/void fixture
 with static and shared native inputs, source-independent embedded Core startup,
 repeated execution and loader/linker refusals. It observes real allocation,
-null return, pointer identity, readonly Bytes and ordinary Ash cleanup, including
-body error and checked discard. These checks establish observed behavior rather
+null return, pointer identity, readonly Bytes and explicit Ash release calls.
+These checks establish observed behavior rather
 than native validity or lifetime guarantees.</p>
 <p>The required SQLite canary links the runtime library directly and calls
 <code>sqlite3_libversion(void)</code> and <code>sqlite3_sourceid(void)</code> as Address-returning
@@ -191,6 +207,12 @@ with <code>schema_version: 1</code>, the original reason, responsibility, named 
 causal labels. Runtime records retain resource details, the first teardown
 failure and cleanup status. Output remains on standard error; selecting a format
 does not change success output or exit status.</p>
+<p>Contextual unknown-type and unknown-constructor diagnostics retain the actual
+name and lookup scope. When available, their labels also identify the syntax
+invocation and definition. For a presentable missing-profile or unsupported-member
+foreign-library failure, the JSON <code>contract_cause</code> fact records the existing
+cause; a duplicate profile follows the unsupported-member path. These facts
+describe the original failure and do not change admission.</p>
 <p>Diagnostic options must precede the entry path and may each occur only once.
 An explicit locale overrides the first nonempty <code>LC_ALL</code>, <code>LC_MESSAGES</code> or
 <code>LANG</code>. English and Bulgarian are supported. POSIX locale spelling and parent
@@ -213,17 +235,128 @@ as a named root. For example, <code>import @std.collections.list as List</code> 
 distinct. The executable canonicalizes configured roots and loaded sources,
 rejects targets outside their owning roots, and loads each canonical source
 once.</p>
-<p><code>import @builtin.cell as Cell</code> loads the compiler-owned cell API without a
-<code>--root</code> option or filesystem lookup. <code>builtin</code> cannot be configured as a root:
-<code>--root builtin=path</code> reports <code>invocation.reserved-root</code> before inspecting
-configured paths. <code>@builtin.cell</code>, <code>@builtin.generic_cell</code>, <code>@builtin.bytes</code>,
-<code>@builtin.string</code>, <code>@builtin.integer</code>, <code>@builtin.foreign</code>, <code>@builtin.regions</code>,
-<code>@builtin.retained_control</code> and <code>@builtin.network</code> are the public fixed modules
-beneath this root; another path
-reports <code>module.unknown-builtin</code>. Ordinary aliases, targeted imports and
-facade re-exports preserve the API's identity. Legacy lowercase <code>resource cell</code>
-acquisition requires a direct builtin import. Named generic family acquisition
-follows its defining identity through aliases and facades.</p>
+<p><code>builtin</code> cannot be configured as a root: <code>--root builtin=path</code> reports
+<code>invocation.reserved-root</code>. Its fixed public modules are Bytes, String, integer,
+foreign and compiler Syntax; other paths report <code>module.unknown-builtin</code>.
+Aliases, targeted imports and re-exports preserve defining identity.</p>
+<p>Source <code>region</code> and allocation-selection <code>using</code> are no longer admitted.
+<code>@builtin.regions</code>, including targeted and facade import routes, reports
+<code>module.unknown-builtin</code>. Ordinary construction uses managed backing and adds
+no <code>DefaultAlloc</code> row or source-selectable lifetime. Declaration-macro
+<code>=&gt; using transformer</code> remains an ordinary macro form.
+Actual field/capture support and explicit foreign Scope obligations remain.</p>
+<h2 id="imported-expression-syntax">Imported expression syntax</h2>
+<p>A module may export a public expression matcher as a template or a checked
+Ash transformer. An importing module activates it with a targeted <code>syntax</code>
+item; a complete import alone does not. The following files are the
+parenthesized application and precedence case checked by
+<code>imported_if_preserves_boundaries_nesting_and_line_endings</code>:</p>
+<pre tabindex="0"><code class="language-ash">pub syntax if $condition:expr then $yes:expr else $no:expr =&gt; {
+    match $condition {
+        true =&gt; $yes
+        false =&gt; $no
+    }
+}
+</code></pre>
+<p>Save that file as <code>acceptance_if_forms.ash</code> beside this entry module:</p>
+<pre tabindex="0"><code class="language-ash">import acceptance_if_forms (syntax if)
+apply : Int -&gt; Int
+apply value = value
+main : Unit -&gt; Int
+main () = apply (if true then 40 else 0 + 1) + 2
+</code></pre>
+<p>Running <code>ash entry.ash</code> prints <code>42 : Int</code>. The final capture includes <code>0 + 1</code>;
+the enclosing parentheses make the invocation an argument to <code>apply</code>.
+Malformed captures and missing matcher literals report syntax failures rather
+than falling back to ordinary application. An unused template is checked for
+syntax, while its free names resolve in the defining context when expanded.
+An unbound template splice reports <code>parse.unknown-template-capture</code> with the
+capture spelling and source location in human and JSON diagnostics.</p>
+<p>Computed transformers use the canonical <code>@builtin.compiler.syntax</code> interface.
+Its data, operations, input ownership, and execution boundary are specified in
+<a href="/ash/spec/syntax-expansion/#canonical-syntax-interface">syntax expansion</a>.
+Compiler diagnostics retain their ordinary reasons and facts with relevant
+syntax invocation, definition, and causal labels; <code>--message-format json</code>
+exposes these relationships for tools. Authored rejection text remains the
+transformer's message. Expansion happens during compilation and the generated
+executable does not run syntax services.</p>
+<h2 id="imported-declaration-syntax">Imported declaration syntax</h2>
+<p>A declaration form can capture caller syntax and emit ordinary module
+declarations. For example, save this as <code>forms.ash</code>:</p>
+<pre tabindex="0"><code class="language-ash">pub syntax declaration: (ones) $( $name:ident ),+ =&gt; {
+    $(
+        pub $name : Unit -&gt; Int
+        $name () = 1
+    )+
+}
+</code></pre>
+<p>Then run this entry module:</p>
+<pre tabindex="0"><code class="language-ash">import forms (syntax ones)
+ones first, second
+main : Unit -&gt; Int
+main () = 40 + first(()) + second(())
+</code></pre>
+<p>It returns <code>42 : Int</code>. A matcher can also capture an expression, type, pattern,
+or one complete braced declaration. Repetitions may be nested. The compiler
+reports an ambiguous matcher, missing template driver, unequal driver lengths,
+empty one-or-more matcher, or trailing separator at the relevant source; JSON
+diagnostics retain the invocation and definition relationships where applicable.
+An introduced signature can use a nominal visible to its defining module
+without importing the nominal into the caller.
+An imported declaration syntax template or one of its repetitions can bind
+state-threaded generators with a <code>with</code> clause. A step receives its state and
+returns the next state and an expression fragment; repeated reads in one
+iteration reuse the fragment. The step needs no compiler input parameter;
+helpers receive their values as ordinary arguments. The
+<a href="/ash/spec/syntax-expansion/#imported-declaration-syntax">declaration syntax specification</a>
+describes generator scope, checking, and the caller-quotation boundary.</p>
+<p>A procedural declaration transformer can inspect nested repeated captures and
+use <code>declaration_syntax</code> and <code>parse_declaration</code> to traverse or parse a complete
+declaration. Parsing syntax does not expand macros, resolve names, or type-check
+it. A transformer can handle <code>ParseRejected</code> or return its <code>ParseFailure</code> as a
+<code>SyntaxDiagnostic</code>; the latter preserves the parser reason and relevant source
+labels. An invalid or exhausted invocation does not publish partial output.</p>
+<h2 id="imported-derives">Imported derives</h2>
+<p>The compiler also accepts imported derives on top-level types and newtypes.
+For example, the fixed <a href="/ash/docs/design/macros/fixtures/derives/">derive fixture</a>
+imports <code>marker</code> and <code>tagged</code> and applies both to the original subject:</p>
+<pre tabindex="0"><code class="language-ash">type Color = Red
+    | Blue
+    deriving (marker, tagged)
+</code></pre>
+<p>A derive definition uses <code>pub syntax derive: (name)</code> and can bind the subject
+name with an optional <code>$target:ident</code>. A checked transformer receives the
+complete Declaration at capture 0 and that optional Identifier at capture 1.
+Derives run in list order; their declarations are checked by the ordinary
+compiler. The <a href="/ash/spec/syntax-expansion/#derive-syntax">derive specification</a>
+describes capture behavior and ordering.
+An introduced implementation method head uses its authenticated syntax
+context; the <a href="/ash/spec/syntax-expansion/#names-and-hygiene">name rules</a>
+describe how an unbound head selects an interface member.
+Generator clauses and matcher-capture reads in escaped derive code remain
+under development.</p>
+<h2 id="quotation-in-declaration-expansion">Quotation in declaration expansion</h2>
+<p>During checked declaration expansion, an ordinary helper can construct an
+expression fragment with <code>syntax { ... }</code>. A <code>$name</code> inside the quote inserts
+the fragment stored in that ordinary variable. An imported declaration
+syntax template can run a single inline expression or a multiline block in
+<code>${ ... }</code>. The inline form does not change ordinary block syntax. Escaped
+code can read in-scope captures and generator values and pass them to ordinary
+helpers. Its result can be an expression, identifier with origin,
+type, pattern, or declaration fragment, and is admitted in its actual output
+position. The code is checked as ordinary Ash; integers and other primitive
+values are not implicitly converted to syntax.</p>
+<p>A reached quotation needs the compile-time syntax host. Running it in an
+ordinary program without that host fails. A procedural expression transformer
+can return the token and group view of a quoted capture for reparsing. The
+supported protected quote round trip preserves its syntax boundary. A
+caller-owned quoted seed can retain ordinary caller references when its output
+is resolved in the completed caller. A checked imported transformer can call an
+ordinary helper that constructs a quote, including a helper retained in a parsed
+and emitted declaration. Some nested syntax invocation and quotation paths
+remain under development. See
+<a href="/ash/spec/syntax-expansion/#quotation-and-template-escapes">quotation and template escapes</a>
+for the current boundary.</p>
 <h2 id="complete-module-tree-example">Complete module-tree example</h2>
 <p>Given this tree:</p>
 <pre tabindex="0"><code class="language-text">example/
@@ -290,153 +423,6 @@ main : Unit -&gt; Int
 main () = double (increment 20)
 </code></pre>
 <p>Its exact standard output is <code>42 : Int</code> followed by a newline.</p>
-<p>The executable test
-<code>handled_effect_prints_the_resumed_value_and_pure_entry_type</code> runs one handled
-request through the same command-line path:</p>
-<pre tabindex="0"><code class="language-ash">effect Ask {
-ask : Int -&gt; Int
-}
-
-main : Unit -&gt; Int
-main () = handle (perform Ask.ask 1) with Ask {
-ask value =&gt; resume (value + 41)
-}
-</code></pre>
-<p>Its exact standard output is also <code>42 : Int</code> followed by a newline. Effect rows
-are checked computation requirements, not an additional success-output field;
-the executable prints the resulting value and its ordinary value type.</p>
-<p>The executable test <code>resource_cell_documentation_example_has_exact_cli_output</code>
-checks this complete resource program:</p>
-<pre tabindex="0"><code class="language-ash">import @builtin.cell as Cell
-
-main : Unit -&gt; Int
-main () = resource cell&lt;R&gt; c = 41 {
-    let _ = Cell.write (c, 42)
-    Cell.read c
-}
-</code></pre>
-<p>Run it with <code>ash entry.ash</code>, without a builtin root option. It prints
-<code>42 : Int</code> followed by a newline and releases the cell before observation.
-Handles and captured cell access cannot escape the scope; the returned integer
-is an ordinary copy.</p>
-<p>The separate <code>@builtin.generic_cell</code> API stores an ordinary fixed-type value.
-The executable test <code>generic_cell_documentation_example_has_exact_cli_output</code>
-checks this program:</p>
-<pre tabindex="0"><code class="language-ash">import @builtin.generic_cell as Cell
-
-main : Unit -&gt; Bool
-main () = resource Cell.Cell&lt;R,Bool&gt; c = false {
-    let _ = Cell.write (c, true)
-    Cell.read c
-}
-</code></pre>
-<p>It prints <code>true : Bool</code> followed by a newline. Reads preserve ordinary value
-sharing and earlier snapshots; replacing the slot does not change an earlier
-read. Handles and values depending on the scope still cannot escape it.
-Interpreted execution and generated executables require the same independent
-source/Core dependency proof.</p>
-<p>The executable test <code>synchronous_hooks_documentation_example_has_exact_cli_output</code>
-checks this complete hook program:</p>
-<pre tabindex="0"><code class="language-ash">effect Adjust {
-    publish : Int -&gt; Int
-}
-
-increment : Int -&gt; Int
-increment value = value + 1
-
-double : Int -&gt; Int
-double value = value * 2
-
-main : Unit -&gt; Int
-main () = hook Adjust {
-    register Adjust increment {
-        register Adjust double {
-            perform Adjust.publish 3
-        }
-    }
-}
-</code></pre>
-<p>It prints <code>8 : Int</code> followed by a newline, with empty standard error. The outer
-registration increments first; the inner registration doubles that result.
-Reversing them produces <code>7</code>. Each transformer is evaluated once before its
-scope begins, and normal scope return removes its registration. Subscriber
-effects require handlers around the registration, not merely around the
-publication site. Hooks add no automatic module registration or cleanup.</p>
-<p><code>cleanup action { body }</code> retains one <code>Unit -&gt; Unit</code> action. Normal return
-invokes it and preserves the body value. Checked <code>discard</code> invokes actions in
-its owned abandoned control before continuing the clause; it does not replay
-the body or remaining publication callbacks.</p>
-<p>The following complete example uses ordinary source declarations to retain
-cleanup failures separately from an application failure. Its collector resumes
-each report, then prepends that error to the returned list, preserving emission
-order. Save it as <code>cleanup.ash</code> and run <code>ash cleanup.ash</code>:</p>
-<pre tabindex="0"><code class="language-ash">type Outcome&lt;T, P&gt; = Success(T)
-| Failed(P)
-type CloseResult&lt;E&gt; = Closed
-| CloseFailed(E)
-type Failures&lt;E&gt; = NoFailures
-| FailureItem(E, Failures&lt;E&gt;)
-type Report&lt;A, E&gt; = Report(A, Failures&lt;E&gt;)
-
-effect CleanupFailure&lt;E&gt; {
-    report : E -&gt; Unit
-}
-effect Stop {
-    stop : Int -&gt; Unit
-}
-
-reportClose&lt;E&gt; : CloseResult&lt;E&gt; -&gt; Unit ! {CleanupFailure&lt;E&gt;}
-reportClose result = match result {
-    Closed =&gt; ()
-    CloseFailed(error) =&gt; perform CleanupFailure&lt;E&gt;.report error
-}
-
-outer : Unit -&gt; Unit ! {CleanupFailure&lt;Int&gt;}
-outer ignored = reportClose (CloseFailed 11)
-inner : Unit -&gt; Unit ! {CleanupFailure&lt;Int&gt;}
-inner ignored = reportClose (CloseFailed 22)
-
-main : Unit -&gt; Int
-main () = {
-    let observed : Report&lt;Outcome&lt;Int, Int&gt;, Int&gt; = handle {
-        let outcome : Outcome&lt;Int, Int&gt; = handle (cleanup outer {
-            cleanup inner {
-                let ignored = perform Stop.stop 7
-                Success 42
-            }
-        }) with Stop {
-            stop primary =&gt; {
-                let done = discard
-                Failed primary
-            }
-        }
-        Report(outcome, NoFailures)
-    } with CleanupFailure&lt;Int&gt; {
-        report error =&gt; match (resume ()) {
-            Report(outcome, errors) =&gt; Report(outcome, FailureItem(error, errors))
-        }
-    }
-    match observed {
-        Report(
-            Failed(primary),
-            FailureItem(first, FailureItem(second, NoFailures))
-        ) =&gt; primary * 10000 + first * 100 + second
-        _ =&gt; 0
-    }
-}
-</code></pre>
-<p>It prints <code>72211 : Int</code> followed by a newline, with empty standard error:
-application failure <code>7</code>, inner cleanup failure <code>22</code>, then outer failure <code>11</code>.
-Removing the <code>Stop</code> request and its handler leaves normal <code>Success 42</code>, with
-the same ordered failures. These constructors and the reporting effect are not
-builtins. Ignoring an ordinary <code>CloseFailed</code> value does not report it, and no
-adapter or runtime step implicitly retries a failed release.</p>
-<p>The collector must survive the abandonment. Cleanup cannot use a captured
-source or generated hook handler that has been removed, nor silently substitute
-an outer handler for a nearer matching removed handler. It can use its own
-handlers, surviving outer handlers and still-live unshadowed builtin cells.
-Internal exhaustion and process termination do not promise source cleanup or
-successful native release.</p>
 <p>Global functions have module-wide recursive scope. The executable test
 <code>tool_recursive_example_has_exact_cli_observation</code> runs this mutually recursive
 module, in which the earlier equational definition refers forward to the later
@@ -487,6 +473,11 @@ unary type constructor such as bare <code>Option</code>; omitted kind annotation
 fixed at <code>Type</code>, and the current language does not infer function kinds from
 use. This is a phase-dependent language constraint rather than a permanent
 restriction on future declaration-local inference.</p>
+<p>Explicit type parameters emitted by a declaration template retain their syntax
+contexts when references in the declaration are resolved. The
+<code>declaration_type_capture</code> tests exercise the public driver with generated and
+handwritten globals, nominal types, interfaces, implementations and effects,
+and check that an unrelated caller type is not captured.</p>
 <p>The executable test <code>tool_higher_kinded_example_has_exact_cli_observation</code>
 runs a higher-kinded interface, implementation, constrained global, and
 operational global through the same command-line path:</p>
@@ -615,7 +606,7 @@ main : Unit -&gt; (Int -&gt; Int)
 main () = identity
 </code></pre>
 <p>Its exact standard output is:</p>
-<pre tabindex="0"><code class="language-text">&lt;function&gt; : Int -&gt; Int ! {DefaultAlloc}
+<pre tabindex="0"><code class="language-text">&lt;function&gt; : Int -&gt; Int
 </code></pre>
 <p>The executable test <code>tool_cyclic_data_uses_structural_rendering</code> runs:</p>
 <pre tabindex="0"><code class="language-ash">type Stream =
@@ -659,11 +650,12 @@ selector that established the rejection. An unavailable private or unselected
 implementation is reported without exposing that declaration's metadata.</p>
 <p>Entry failures are ordered as <code>entry.missing-main</code>, <code>entry.main-polymorphic</code>,
 <code>entry.main-domain</code>, <code>entry.main-effects</code>, <code>entry.main-open-result</code>, and
-<code>entry.main-constrained</code>. The generated root discharges the default allocation
-requirement, and exact native interpretation discharges required admitted symbols.
+<code>entry.main-constrained</code>. Ordinary construction adds no allocation requirement;
+exact native interpretation discharges required admitted symbols.
 Any residual ordinary effect requirement or open entry row is a source rejection.
-Supplied native callback entries are checked against original symbols before
-Ash execution. A selected native invocation requires its exact entry; a missing
+Separately supplied native callback entries are checked against original symbols
+before Ash execution; generated hosts set up their compiler-established bridge
+associations. A selected native invocation requires its exact entry; a missing
 entry is a terminal runtime failure after operand evaluation and boundary
 selection. Ordinary execution refuses entries requiring native interpretation
 rather than building or linking implicitly. Execution has no source-level
@@ -682,12 +674,6 @@ a callback's row. Human output explains the exclusion; JSON identifies the
 offending requirement as <code>excluded_effect_requirement</code> and, when available,
 the expected type as <code>expected_type</code>. Exclusion uses exact instances, including
 their type arguments.</p>
-<p>An otherwise well-formed hook target that lacks exactly one declared
-<code>publish : P -&gt; P</code> operation reports <code>type.hook-api</code>. Callback mismatches use
-ordinary type errors identifying the registration's payload contract. Kind,
-type/row and structural continuation failures retain precedence. An unused
-registration still requires its callback's latent effects and the forwarded
-hook effect to be handled.</p>
 <p>Kind failures use <code>kind.not-applicable</code> when an applied type does not have a
 function kind, <code>kind.argument</code> when a type or interface argument has the wrong
 kind, and <code>kind.expected-type</code> when a value-type position receives a residual
@@ -725,22 +711,6 @@ uses status <code>2</code>.</p>
 <code>internal.resource.constraint-work</code> with status <code>2</code>. Invalid retained evidence
 reports an <code>evidence.validation.*</code> internal failure. Both are compiler
 failures, not runtime selection failures.</p>
-<p>The effect machine reports cumulative captured-control exhaustion as
-<code>runtime.captured-control-capacity</code>. Reaching an impossible request or resume
-state after validated Core is <code>runtime.invalid-control-state</code>. Both are
-runtime-internal status-<code>2</code> failures, not source outcomes.</p>
-<p>Resource-dependent escape reports <code>type.resource-escape</code> with status <code>1</code> and
-labels the escaping expression and known acquisition/capture causes. Discard
-that skips required outside completion or abandons a running cleanup or close
-operation reports <code>effect.discard-unsafe</code>. A cleanup action requiring a removed
-interpreter reports <code>effect.cleanup-context</code>, with discard, action and handler
-labels. Safely owned cells, registrations and armed actions can be closed.
-The effect machine's live-cell, registration or cleanup capacity failure is <code>runtime.resource-capacity</code>,
-an internal status-<code>2</code> failure. It publishes no partial acquisition. Cell
-acquisition has no source-level allocation-failure branch. A foreign allocation
-returning null is an ordinary Address result; any error constructor or cleanup
-policy belongs to the binding module. Raw Address supplies no use-after-release
-check or lifetime guarantee.</p>
 <p>Detectable runtime resource failures terminate with status <code>2</code>, without source
 continuation, source cleanup, retry or rollback. Their bounded diagnostic keeps
 the original reason code and identifies the resource cause, phase and resource,
@@ -778,4 +748,4 @@ arguments. Update exact-wording assertions where applicable; do not change JSON
 reasons or facts just because the prose changed.</p>
 <p>Run the catalogue tests and the affected phase's human/JSON tests together.
 Runtime messages additionally require pre-execution preparation and tests of the
-separate allocation-independent reporter; do not format them after failure.</p></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#building-an-executable">Building an executable</a><a href="#diagnostic-formats-and-locales">Diagnostic formats and locales</a><a href="#complete-module-tree-example">Complete module-tree example</a><a href="#successful-output">Successful output</a><a href="#failures">Failures</a><a href="#maintaining-diagnostic-messages">Maintaining diagnostic messages</a></nav><div class="aside-note"><p>These commands describe the source revision linked above. It may be newer than the compiler used by the tour.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/design/">Explore the design notes ↗</a></p><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div><nav class="spec-pagination" aria-label="Adjacent tool documents"><a rel="prev" href="/ash/docs/tools/">← Overview</a></nav></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>
+separate allocation-independent reporter; do not format them after failure.</p></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#building-an-executable">Building an executable</a><a href="#diagnostic-formats-and-locales">Diagnostic formats and locales</a><a href="#imported-expression-syntax">Imported expression syntax</a><a href="#imported-declaration-syntax">Imported declaration syntax</a><a href="#imported-derives">Imported derives</a><a href="#quotation-in-declaration-expansion">Quotation in declaration expansion</a><a href="#complete-module-tree-example">Complete module-tree example</a><a href="#successful-output">Successful output</a><a href="#failures">Failures</a><a href="#maintaining-diagnostic-messages">Maintaining diagnostic messages</a></nav><div class="aside-note"><p>These commands describe the source revision linked above.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/design/">Explore the design notes ↗</a></p><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div><nav class="spec-pagination" aria-label="Adjacent tool documents"><a rel="prev" href="/ash/docs/tools/">← Overview</a></nav></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

@@ -93,10 +93,10 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles/ash-tokens.css">
 <link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/study-chrome.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script>
-<title>Choosing implementation evidence · Ash</title><meta name="description" content="Suppose a library needs to compare two values. It could accept a comparison function every time, but then every caller must carry that choice as an ordinary value. Sometimes the library instead needs to state, “this…"><meta name="robots" content="index, follow"><meta property="og:title" content="Choosing implementation evidence · Ash"><meta property="og:description" content="Suppose a library needs to compare two values. It could accept a comparison function every time, but then every caller must carry that choice as an ordinary value. Sometimes the library instead needs to state, “this…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Choosing implementation evidence · Ash"><meta name="twitter:description" content="Suppose a library needs to compare two values. It could accept a comparison function every time, but then every caller must carry that choice as an ordinary value. Sometimes the library instead needs to state, “this…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/libraries-choosing-implementation-evidence.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/libraries-choosing-implementation-evidence.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Choosing implementation evidence","headline":"Choosing implementation evidence","description":"Suppose a library needs to compare two values. It could accept a comparison function every time, but then every caller must carry that choice as an ordinary value. Sometimes the library instead needs to state, “this…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/libraries-choosing-implementation-evidence.html","@id":"https://dikini.github.io/ash/study/latest/libraries-choosing-implementation-evidence.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/content/libraries/choosing-implementation-evidence/README.md","version":"c7884d38a8f839fe155eb2a89da5121543808117"}</script></head>
+<title>Choosing implementation evidence · Ash</title><meta name="description" content="Suppose a library needs to compare two values. It could accept a comparison function every time, but then every caller must carry that choice as an ordinary value. Sometimes the library instead needs to state, “this…"><meta name="robots" content="index, follow"><meta property="og:title" content="Choosing implementation evidence · Ash"><meta property="og:description" content="Suppose a library needs to compare two values. It could accept a comparison function every time, but then every caller must carry that choice as an ordinary value. Sometimes the library instead needs to state, “this…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Choosing implementation evidence · Ash"><meta name="twitter:description" content="Suppose a library needs to compare two values. It could accept a comparison function every time, but then every caller must carry that choice as an ordinary value. Sometimes the library instead needs to state, “this…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/libraries-choosing-implementation-evidence.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/libraries-choosing-implementation-evidence.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Choosing implementation evidence","headline":"Choosing implementation evidence","description":"Suppose a library needs to compare two values. It could accept a comparison function every time, but then every caller must carry that choice as an ordinary value. Sometimes the library instead needs to state, “this…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/libraries-choosing-implementation-evidence.html","@id":"https://dikini.github.io/ash/study/latest/libraries-choosing-implementation-evidence.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/libraries/choosing-implementation-evidence/README.md","version":"54455c88bc20e647604b4408a359a64e2105da11"}</script></head>
 
 <body class="nav-sidebar floating quarto-light">
-<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · ffi-base · Ash <a href="https://github.com/dikini/ash-lang/tree/354c76b391fe4af665cf6a03479a9874a57cb3e3">354c76b</a> · Docs <a href="https://github.com/dikini/ash-doc/tree/c7884d38a8f839fe155eb2a89da5121543808117">c7884d3</a>. Not a published book edition.</aside>
+<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · Ash <a href="https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814">ash-eff-base</a> · ash-doc <a href="https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11">54455c8</a></aside>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -313,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a value</span></a>
+  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a native reply</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -328,12 +328,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing a handler</span></a>
+  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selecting an exact native requirement</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Resuming a calculation</span></a>
+  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuing a calculation once</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -343,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Counting with a cell</span></a>
+  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Threading a scoped counter</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -353,22 +353,22 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running cleanup</span></a>
+  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Settling completion explicitly</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transforming publications</span></a>
+  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Composing transformations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Acquiring a buffer</span></a>
+  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Building and reading managed Bytes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combining effects and scopes</span></a>
+  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Scoring with scoped state</span></a>
   </div>
 </li>
       </ul>
@@ -479,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a hook pipeline</span></a>
+  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a request pipeline</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -504,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redact before publication</span></a>
+  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redacting before publication</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -519,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-trip a tagged frame</span></a>
+  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-tripping a tagged frame</span></a>
   </div>
 </li>
       </ul>
@@ -576,7 +576,7 @@ pub impl Equal&lt;Int&gt; {
 
 pub same : (A, A) -&gt; Bool where Equal&lt;A&gt;
 same pair = equal pair</code></pre>
-<p><code>Equal&lt;A&gt;</code> names a capability for a type <code>A</code>. Its method says that equality behavior accepts two values of that type and produces a boolean. The implementation supplies the complete method set for <code>Equal&lt;Int&gt;</code>; it does not introduce an ordinary source name for the implementation itself. These are the <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#interfaces-and-constrained-schemes">interface and implementation forms</a> that the checker verifies.</p>
+<p><code>Equal&lt;A&gt;</code> names a capability for a type <code>A</code>. Its method says that equality behavior accepts two values of that type and produces a boolean. The implementation supplies the complete method set for <code>Equal&lt;Int&gt;</code>; it does not introduce an ordinary source name for the implementation itself. These are the <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#interfaces-and-constrained-schemes">interface and implementation forms</a> that the checker verifies.</p>
 <p>The signature of <code>same</code> keeps its dependency explicit:</p>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>pub same : (A, A) -&gt; Bool where Equal&lt;A&gt;</code></pre>
 <p>The value type still says that <code>same</code> accepts a pair and returns a boolean. The <code>where Equal&lt;A&gt;</code> clause adds the evidence <code>same</code> needs in order to use <code>equal</code>. While Ash checks the body of <code>same</code>, that declared requirement is the abstract evidence for the call. The library does not have to choose a concrete implementation for every possible <code>A</code>.</p>
@@ -615,7 +615,7 @@ No available evidence satisfies this interface requirement.
 reason: constraint.unsatisfied</code></pre>
 <p>Ash exits with status <code>1</code> and writes this message on standard error.</p>
 <p>The import made the spelling <code>same</code> available, so name resolution reached the call and its constrained scheme. Ordinary typing also fixed <code>A</code> to <code>Int</code> from the pair of integer arguments. The remaining obligation is therefore the complete application <code>Equal&lt;Int&gt;</code>.</p>
-<p>But a targeted name item selects no implementation facts. Ash reports the unsatisfied obligation at the call and relates it to the imported <code>same</code> item, the declaration that introduced the requirement, and the owning <code>Equal</code> interface. It does not expose the public but unselected implementation as though that fact were ambient. This behavior follows the separate <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/name-resolution.md#imports-and-namespaces">name and implementation import channels</a> and the rules for an <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#constraint-satisfaction-and-checked-evidence">unsatisfied evidence obligation</a>.</p>
+<p>But a targeted name item selects no implementation facts. Ash reports the unsatisfied obligation at the call and relates it to the imported <code>same</code> item, the declaration that introduced the requirement, and the owning <code>Equal</code> interface. It does not expose the public but unselected implementation as though that fact were ambient. This behavior follows the separate <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/name-resolution.md#imports-and-namespaces">name and implementation import channels</a> and the rules for an <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#constraint-satisfaction-and-checked-evidence">unsatisfied evidence obligation</a>.</p>
 </section>
 <section id="select-the-required-fact" class="level2">
 <h2 class="anchored" data-anchor-id="select-the-required-fact">Select the required fact</h2>
@@ -630,7 +630,7 @@ main () = same((21, 21))</code></pre>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>true : Bool</code></pre>
 <p>The selected method compares <code>21 == 21</code>, which produces <code>true</code>. <code>same</code> uses that method to compare its pair and returns the boolean unchanged.</p>
 <p>The two clients differ only by <code>, impl Equal</code>. The item resolves the public interface spelling in <code>equality.ash</code> and selects its public implementation facts, but it binds no source name. Once ordinary typing fixes the call’s requirement to <code>Equal&lt;Int&gt;</code>, the selected <code>Equal&lt;Int&gt;</code> fact is the unique matching concrete evidence.</p>
-<p>That order matters. <code>impl Equal</code> does not choose a result by inspecting the values at runtime. Checking first determines the complete interface application and then selects evidence from the facts explicitly available in the client module. After validation, Ash <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/elaboration.md#interface-evidence-lowering">lowers selected evidence to ordinary Core functions and applications</a>. Imports, implementation identities, and checking registries do not become runtime operations; evaluation performs <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#generated-interface-evidence">no runtime interface lookup</a>.</p>
+<p>That order matters. <code>impl Equal</code> does not choose a result by inspecting the values at runtime. Checking first determines the complete interface application and then selects evidence from the facts explicitly available in the client module. After validation, Ash <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/elaboration.md#interface-evidence-lowering">lowers selected evidence to ordinary Core functions and applications</a>. Imports, implementation identities, and checking registries do not become runtime operations; evaluation performs <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/dynamic-semantics.md#generated-interface-evidence">no runtime interface lookup</a>.</p>
 <p>The cost of this boundary is one explicit requirement on the library definition and one explicit selection channel at the client. In return, the library can describe the behavior it needs without accepting a comparator in every value-level call, and the importing module makes its available implementation evidence visible in source.</p>
 </section>
 <section id="practice-change-one-boundary-at-a-time" class="level2">

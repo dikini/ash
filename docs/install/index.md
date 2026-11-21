@@ -4,8 +4,8 @@
 
 Page: https://dikini.github.io/ash/docs/install/  
 Authority: website-guidance  
-Source revision: 5e5cb9b6c145a1b8ee66299e63e150628e7832fb  
-Updated: 2026-10-18
+Source revision: eb268c057262ababb7ef3df54cedee461a2e687d  
+Updated: 2026-11-21
 
 You need Git and a Rust toolchain managed by rustup. The repository's `rust-toolchain.toml` selects Rust 1.97.1. Cargo may download the selected toolchain and dependencies during the build.
 
@@ -13,12 +13,12 @@ These instructions target the website's examples. For ash-doc lessons, use [that
 
 ## Get the source
 
-Clone with the public HTTPS URL, then select the exact checkpoint:
+Clone with the public HTTPS URL, then select the [ash-eff-base checkpoint](https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814).
 
 ```sh
 git clone https://github.com/dikini/ash-lang.git
 cd ash-lang
-git switch --detach bade38c635755a608695dd58c8cbef1254aace4c
+git switch --detach 931aaebd2cf2ec874d705e8e6b61b6de6f67f814
 cargo build --locked --bin ash
 ```
 
@@ -51,4 +51,4 @@ The `42` is the returned value; `Int` is its type. This output comes from the co
 
 Run the complete programs from the [tour](/ash/learn/tour/). In each case, give the tool the entry file's path. Relative module imports are resolved from source files; additional named module roots use `--root` options before the entry path.
 
-The [pinned tool guide](https://github.com/dikini/ash-lang/blob/bade38c635755a608695dd58c8cbef1254aace4c/docs/tools/ash.md) describes all options and diagnostic formats. If an example fails, compare the exact source and checkpoint before changing it.
+The [pinned tool guide](https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/tools/ash.md) describes all options and diagnostic formats. If an example fails, compare the exact source and checkpoint before changing it.

@@ -1,0 +1,373 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>Captured support, replay and close · Ash</title><meta name="description" content="Related: DN-0064: Logical account of Ash effects, structural witnesses, and guarded use."><meta name="robots" content="index, follow"><meta property="og:title" content="Captured support, replay and close · Ash"><meta property="og:description" content="Related: DN-0064: Logical account of Ash effects, structural witnesses, and guarded use."><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Captured support, replay and close · Ash"><meta name="twitter:description" content="Related: DN-0064: Logical account of Ash effects, structural witnesses, and guarded use."><meta property="og:url" content="https://dikini.github.io/ash/docs/design/effects-logic/context-support-and-close/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/effects-logic/context-support-and-close/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/context-support-and-close.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Captured support, replay and close","headline":"Captured support, replay and close","description":"Related: DN-0064: Logical account of Ash effects, structural witnesses, and guarded use.","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/effects-logic/context-support-and-close/","@id":"https://dikini.github.io/ash/docs/design/effects-logic/context-support-and-close/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/context-support-and-close.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="captured-support-replay-and-close" data-pagefind-meta="title">Captured support, replay and close</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/context-support-and-close.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<p>Related: <a href="/ash/docs/design/dn-0064-logical-account-of-ash-effects/">DN-0064: Logical account of Ash effects</a>,
+<a href="/ash/docs/design/effects-logic/multishot-structural-witnesses/">structural witnesses</a>, and
+<a href="/ash/docs/design/effects-logic/guarded-use-derivation/">guarded use</a>.</p>
+<p>This is a design derivation, not current Ash semantics or an accepted change.
+It answers the missing captured-context premise in the earlier witness rule.
+The rules below describe a candidate reference model and the obligations of an
+implementation; they do not establish that current Ash can derive its premises.</p>
+<h2 id="1-separate-evidence-one-guarded-rule">1. Separate evidence, one guarded rule</h2>
+<p>Yes: evidence can come separately from the continuation and its captured
+context. Let <code>C = Cont(Q, A, eta)</code> describe the reply, answer and outward
+requirements, and let <code>K</code> be the actual captured segment. The following are
+separate inputs:</p>
+<ul>
+<li><code>w_k</code> witnesses the structural rule for the continuation subject and usage
+policy. In particular it says what contraction or weakening is permitted to
+mean for this kind of continuation.</li>
+<li><code>w_chi</code> witnesses that the actual capture's support <code>chi</code> permits the
+demanded operation under a specified ownership and interpreter semantics.
+It may itself combine evidence for values, owners, frames and interpreters.</li>
+<li><code>link</code> relates both witnesses to the <em>same</em> capture, usage policy and
+execution mode. It includes their dependencies on each other. For example,
+an owner clone must rebind a saved reference to that owner's new identity.</li>
+</ul>
+<p>The continuation witness need not carry all context witnesses as its fields.
+A compiler could construct the combination at capture, selection or another
+checked boundary. These are logical evidence sources; this note does not
+require first-class source continuations or a particular evidence representation.</p>
+<p>The schematic contraction judgment is:</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">J; Gamma ⊢ K : Cont(Q, A, η)</span><span class="sequent-formula">J; Gamma ⊢ w_k : Witness(contraction, Cont(Q, A, η), P)</span><span class="sequent-formula">J; I ⊢ K derives chi &amp; w_chi : Supports(chi, P, M)</span><span class="sequent-formula">J; I ⊢ link(K, w_k, w_chi, P, M)</span><span class="sequent-formula">J; Gamma; Delta, k_1 : C, k_2 : C ⊢ e : B ! ε</span><span class="sequent-formula">ε and realization_effects(M) admitted by ε'</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">Context-Guarded-Contraction</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">J; Gamma; Delta, k : C ⊢ e[k_1,k_2 := uses(k)] : B ! ε'</span></figcaption></figure></div></div>
+<p>Here <code>C</code> abbreviates the continuation subject above; <code>P</code> admits the uses in
+<code>e</code>; <code>M</code> defines those uses; and <code>epsilon'</code> admits any effects of realizing
+them as well as <code>epsilon</code>. <code>uses(k)</code> is metanotation for capabilities governed
+by <code>M</code>, not an implicit source duplication. The actual rule would need the
+usual context-splitting, evaluation-order and substitution premises. In
+particular, repeating binary contraction requires the <em>resulting</em> capabilities
+and context evidence to remain valid. A witness for two uses is not
+necessarily one for arbitrarily many.</p>
+<p>For weakening, substitute <code>Witness(weakening, C, P)</code> and a support witness for
+close. Its conclusion sequences <code>close(k)</code> before the remaining expression,
+with a row admitting the close requirements. Only when close is proved pure
+and unobservable can that conclusion be identified with erasing an unused
+assumption. Neither contraction nor weakening by itself specifies a resource
+policy.</p>
+<h2 id="2-what-the-support-describes">2. What the support describes</h2>
+<p>Take a concrete runtime cut <code>K = F_1 :: ... :: F_n</code>, inner frame first,
+including the selected handler. <code>I_out</code> is the actual control and interpreter
+context outside the selected boundary. Define <code>chi(K; I_out)</code> as an ordered,
+finite support graph, rooted in this cut. It records:</p>
+<ol>
+<li>Each frame's kind, saved values and environments, pending control, lexical
+type instantiation, and exact effect instances relevant to future execution.</li>
+<li>Transitive dependencies of saved values and pending control, including
+captured closure environments and references to owners outside the cut.</li>
+<li>Owned scopes, identity, phase and completion obligations, with ownership
+edges. A contained live clause recursively contributes its own captured
+support; an already consumed clause has no live nested capture to close.</li>
+<li>Handler and native/cell boundaries in lexical order, plus the saved
+identities and substitutions used to select them. Their availability for
+replay and their availability at each close position are distinct facts.</li>
+<li>Close actions, their saved environments and required effect instances,
+enclosing owner dependencies, and any requirements on the actual interpreter
+and lifetime at the point each action runs.</li>
+<li>References to relevant outside owners and interpreter assumptions. These
+are dependencies, not owners of <code>K</code>; closing the cut does not close them.</li>
+</ol>
+<p>This is a reference descriptor, not a proposal to materialize the full graph
+in every source type. It preserves order and identity; set union of value types
+or an effect row loses essential information. The graph is finite for a finite
+runtime cut, although cyclic heap references require identities/back-edges
+rather than recursive unfolding. A static representation may use sound
+abstraction, recursive summaries, or linked reconstruction. Its adequacy is a
+separate obligation.</p>
+<h2 id="3-compositional-derivation">3. Compositional derivation</h2>
+<p>Write <code>J; I |- K =&gt; (chi, w)</code> for derivation of a support descriptor and
+its evidence under assumptions <code>J</code> and outside context <code>I</code>. It is indexed by a
+specified policy and semantics <code>(P, M)</code>, suppressed below. The base describes
+the empty segment and its outside dependencies. For a frame, first derive the
+outer tail, then extend it with the frame's local descriptor and evidence:</p>
+<div class="spec-notation-source"><p>Inference rule source (diagram unavailable)</p><pre tabindex="0"><code>Support-Empty :=
+  J; I |- outside(I) : valid_for(P, M)
+  ===&gt;
+  J; I |- [] =&gt; (empty(I), empty_witness(I))
+
+Support-Frame :=
+  J; I |- K =&gt; (chi_tail, w_tail)
+  J; I, chi_tail |- F =&gt; (chi_F, w_F)
+  J; I |- compatible(F, chi_F, w_F, chi_tail, w_tail, P, M)
+  ===&gt;
+  J; I |- F :: K =&gt; (compose(chi_F, chi_tail), combine(w_F, w_tail))
+</code></pre></div>
+<p>The frame judgment examines the saved frame, its actual environment and its
+local owner obligations. <code>compatible</code> preserves shared identities and
+ownership edges across the boundary, checks exact handler selection and
+interpreter availability at each execution/close point, and relates the chosen
+strategies. It also accounts for cycles and shared references without treating
+one owner as two. Composition is therefore not merely a conjunction of
+individually valid interface instances. <code>combine</code> is sound only if each frame
+witness satisfies its contract and compatibility is preserved by composition.
+The derivation is a structural induction over finite control frames and owned
+nested captures; graph references to already visited identities are recorded
+rather than followed indefinitely.</p>
+<p>This fold is schematic: resolving all cross-frame references during the fold
+is not justified. The <a href="/ash/docs/design/effects-logic/generic-support-composition/">generic composition derivation</a>
+refines it with open ports, jointly linked dependencies and explicit
+interference conditions. In particular, graph cycles may require a joint
+contract or staged construction.</p>
+<p>For replay, <code>w_F</code> describes how to realize the frame in a branch while keeping
+all future permitted uses valid. For close, it describes the owned obligations
+and their close position. The relevant ingredients include:</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Frame or dependency</th>
+<th>Contribution and required evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strict <code>let</code>, argument, match or pending construction</td>
+<td>Saved environments and pending control. Evidence covers the actual values and transitive dependencies, initialization phase and any not-yet-published storage; completed prefix effects are not rerun.</td>
+</tr>
+<tr>
+<td>Saved value or closure</td>
+<td>A value witness such as <code>Duplicable&lt;T&gt;</code> may supply a valid copy or sharing strategy, but captured closure dependencies and aliases must also satisfy that strategy. Ordinary arrow type alone does not establish them.</td>
+</tr>
+<tr>
+<td>Handler or interpretation boundary</td>
+<td>Save the exact effect instance, lexical environment and nesting; replay reinstalls the branch's boundaries in order. Close uses the actual surviving interpreter context under the close rules, not the replay stack.</td>
+</tr>
+<tr>
+<td>Cleanup owner</td>
+<td>Save its phase, evaluated action, lexical environment and owner dependencies. Supply a policy-specific owner witness and a close witness for each created obligation. The action's effect requirements must be admitted where it runs.</td>
+</tr>
+<tr>
+<td>Live nested clause or Store-owned capture</td>
+<td>Include the recursively owned capture and its phase; evidence must preserve unique ownership, retained slots, recursive close order and dependencies. A non-owning reference does not create a second close obligation.</td>
+</tr>
+<tr>
+<td>Outside owner or interpreter</td>
+<td>Supply a lifetime and access assumption for every branch and close that depends on it. Do not clone or close it merely because it is referenced by the cut.</td>
+</tr>
+<tr>
+<td>Running cleanup or unfinished close</td>
+<td>Record its progress and mandatory completion. Current rules do not permit abandoning it; any reusable semantics must explicitly justify every additional operation on that progress.</td>
+</tr>
+</tbody>
+</table>
+<p>A frame-specific witness can itself be assembled from generic relations, such
+as a value's duplication witness, an owner replay witness and an interpreter
+availability witness. This gives a small <em>rule shape</em>, while each owner kind
+still needs truthful operational contracts. A witness for one <code>T</code> does not
+certify unrelated saved values or owner state. Nor must every valid strategy
+copy every value: immutable sharing, reconstruction, or an owner-specific
+interpretation can satisfy the same support judgment under different <code>M</code>.</p>
+<p>For parametric code, retain assumptions for unknown <code>T</code> and unknown effect
+instances; specialize the witnesses and graph together. Equality of instances
+must be established under the saved substitutions; unknown equality is not
+inequality. Open-row union must respect existing lacks facts. At a call, the
+saved context may extend into the caller, so a callee-local witness is
+insufficient without an abstract caller obligation, a compositional summary,
+or reconstruction at a suitable linked boundary. An imported implementation
+must be validated against the same contract. The present derivation does not
+choose among those boundaries or provide a complete inference algorithm.</p>
+<h2 id="4-one-explicit-replay-semantics-independent-owned-branches">4. One explicit replay semantics: independent owned branches</h2>
+<p>To make the obligations testable, choose a sequential <strong>clone-owned</strong> model.
+This is a candidate, not a decision that all multi-shot continuations clone
+resources. <code>K0</code> is a retained template; <code>Omega</code> is the owner graph and its
+phases. An owner-specific <code>prepare</code> is partial and may itself have effects.
+For well-supported <code>K0</code>, one branch is specified as follows:</p>
+<ol>
+<li><code>prepare(w_chi, K0, Omega)</code> either fails before transfer according to its
+stated contract, or returns a branch <code>Ki</code>, updated <code>Omega</code>, and the still
+usable <code>K0</code>. Each cloned owned obligation has a fresh dynamic identity;
+all references to that obligation in <code>Ki</code> are consistently remapped. The
+template's owners remain owned by the template. References to shared outside
+owners continue to refer to those owners. Already performed computation and
+observable prefix effects are not repeated by copying the control graph.</li>
+<li>Enter <code>Ki</code> with a well-typed reply. Restore the selected handler and crossed
+boundaries in the saved order, under the branch's rebinding, above the clause
+continuation. Evaluate the resumed suffix; its actual operations and writes
+occur for this entry. Return the handler answer to the clause under the
+preserved answer and effect contracts.</li>
+<li>Ordinary completion, checked abandonment, or another allowed transfer
+discharges or transfers each <em>branch</em> owner according to its own semantics.
+Completion of a branch does not close <code>K0</code> or shared outside owners. If a
+branch transfers an obligation elsewhere, its new owner must remain live;
+a result may not escape with an invalid dependency.</li>
+<li>The context witness remains valid for another <code>prepare</code> only if its contract
+guarantees that after this branch's actual effects and transfers. A two-use
+contract may instead be consumed. Arbitrary finite reuse requires an
+invariant for every finite permitted prefix, not just a successful first
+clone.</li>
+</ol>
+<p>The successful sequential case can be written as the following abstract
+transition, where labels are ordered observable traces and <code>T</code> retains the
+template and its support evidence:</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">prepare(T, Omega) -[p]→ (T, K_i, Omega_1)</span><span class="sequent-formula">run(K_i, q, Omega_1) -[r]*→ (a, Omega_2)</span><span class="sequent-formula">settle_branch(K_i, Omega_2) -[s]→ Omega_3</span><span class="sequent-formula">invariant(T, Omega_3, remaining_policy)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">Replay-Branch</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">(T, Omega) -[p ++ r ++ s]→ (T, a, Omega_3)</span></figcaption></figure></div></div>
+<p><code>settle_branch</code> only discharges obligations due at that point; the premise may
+instead retain a valid transfer, accounted for by <code>invariant</code>. The relation
+abstracts the internal steps of <code>prepare</code>, execution and settlement. It is not
+an atomicity guarantee and does not specify their failure transitions. The
+premises must be established by the frame and owner contracts, not postulated
+by a user annotation.</p>
+<p><code>prepare</code> is an abstract operation, not byte-copying an arbitrary runtime
+stack. For a unique file or external registration, creating an independent
+owner may require a legitimate resource-specific operation or may be
+impossible. Preparation effects and failures belong in the model and row; a
+<code>Duplicable&lt;T&gt;</code> annotation cannot manufacture a second external resource.
+This candidate leaves concurrency, branch interleaving and arbitrary control
+capture during preparation open. It also gives no automatic rollback of shared
+state. Backtracking with isolated state needs an additional state strategy and
+proof.</p>
+<h2 id="5-close-semantics-and-cleanup">5. Close semantics and cleanup</h2>
+<p>When no active branch or transferred obligation still requires <code>K0</code>, close the
+template once. The candidate <code>close(K0, I_close, Omega)</code> first checks and
+prepares the owned close against the <em>actual</em> surviving context; after a
+successful initial preflight it consumes the template capability and traverses
+owned obligations in structural innermost-to-outermost order. A live nested
+clause contributes its capture at its position. An owner may release storage,
+remove a registration, or invoke an armed cleanup action according to its own
+contract. Non-owning references and outside owners do not add close actions.</p>
+<p>For an armed cleanup, the owner changes from armed to running; invoke its
+once-evaluated action with its saved lexical environment. The running action
+and the enclosing unfinished close remain required control. When the action
+finishes, mark that owner complete and proceed to the next obligation. The
+close effect row includes action effects and any other effectful owner
+operations; their union with the clause remainder must be defined and admitted.
+The precise required interpreter must survive at the point of invocation:
+captured source handlers are not restored just to run cleanup, and a different
+outer handler is not automatically a replacement for a missing required
+lexical interpreter. Still-enclosing built-in owners remain available until
+their actual close positions. Already-run close effects are not rolled back if
+a later action or internal step fails.</p>
+<p>The following abstract rules fix the successful close sequence. <code>O</code> is the
+ordered list of still-owned obligations obtained from the graph, with nested
+captures expanded at their positions. <code>I_j</code> denotes the <em>actual</em> environment
+when the next owner is closed; it can change as enclosing built-in owners are
+removed.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">no_active_branch_requires(T, Omega)</span><span class="sequent-formula">preflight(T, I_close, Omega) = O, Omega_1</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">Close-Begin</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">(T, I_close, Omega) → (closing(O), I_close, Omega_1)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">close_owner(o, I_j, Omega) -[t]*→ (I_next, Omega_next)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">Close-Next</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">(closing(o :: O), I_j, Omega) -[t]*→ (closing(O), I_next, Omega_next)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">Close-Done</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">(closing([]), I, Omega) → (closed, I, Omega)</span></figcaption></figure></div></div>
+<p>Successful preflight consumes the template capability at the transition to
+<code>closing</code>; initial failure leaves it available under the stated preflight
+contract. <code>close_owner</code> invokes an armed cleanup at most once and returns only
+after that action completes. Other owner obligations can transfer only under
+their own contracts and while preserving the remaining close dependencies. Its
+trace includes the action's effects. A suspended or failing action cannot be
+silently skipped by <code>Close-Next</code>. These rules are a contract for successful close, not a proof that
+preflight or a particular <code>close_owner</code> implementation exists.</p>
+<p>This follows the <em>shape</em> of current <a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/dynamic-semantics.md#effect-handlers-and-completion">discard</a>
+and <a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/dynamic-semantics.md#scoped-cleanup-actions">cleanup</a>
+for each owned segment. It extends the story with independently created branch
+owners and a retained template, neither provided by that specification.
+Whether template close should invoke an original cleanup, transfer it to a
+branch, or use a different release is fixed by the selected owner witness; it
+cannot be inferred merely from the number of resumptions. In the particular
+clone-owned model above, a successful clone creates its own completion
+obligation and leaves the original template's obligation to be closed once.
+The branch closes exactly the obligations it owns, at their proper boundaries;
+not every call to resume automatically means one immediate cleanup.</p>
+<p>As an alternative, an owner may remain outside the cut and be shared while its
+lifetime covers all branches. Then no per-branch clone or close follows from
+sharing, and mutations are shared unless a separate state interpretation says
+otherwise. A move-only owner inside the cut may support a single move and
+close, yet lack the independent-owner witness needed for this clone-owned
+policy. Those outcomes can use the same generic support rule with different
+premises and contracts.</p>
+<h2 id="6-two-captures-with-the-same-visible-interface">6. Two captures with the same visible interface</h2>
+<p>Let both captures have <code>Cont(Bool, Int, eta)</code>. The saved remainder of each
+uses an immutable <code>x : T</code>. Assume <code>w_T : Duplicable&lt;T&gt;</code> has the necessary
+value contract, and a common <code>w_k</code> admits two sequential entries.</p>
+<ul>
+<li><code>K_pure</code> has only supported frames and <code>x</code>. Compose <code>w_T</code>, frame and
+interpreter evidence into <code>w_pure</code>; if compatibility holds, contraction
+admits both uses.</li>
+<li><code>K_owned</code> has the same visible interface and additionally contains an armed
+owner <code>o</code>. Its support contains <code>o</code> and its close dependencies. The same
+<code>w_T</code> and <code>w_k</code> do not establish <code>w_owned</code>: the selected policy also needs
+a suitable replay witness for <code>o</code>, a close witness for every resulting
+owner, and evidence for their interpreters and aliases. If those exist and
+compose, this capture can also be replayed; if they do not, this policy is
+unproved. A one-use owner is not declared inherently incompatible with
+every possible reusable interpretation.</li>
+</ul>
+<p>Thus evidence from the continuation and evidence about the actual context
+work together. The distinction discriminates the captures without introducing
+a separate logical contraction rule for every resource type.</p>
+<h3 id="worked-cleanup-derivation">Worked cleanup derivation</h3>
+<p>Consider the candidate cut, written inner to outer, <code>K = F_x :: O_o :: H</code>.
+<code>F_x</code> is a pending frame retaining immutable <code>x : T</code>; <code>O_o</code> is an armed
+cleanup owner with saved action <code>a</code>; <code>H</code> is the selected handler. The action
+performs audit effect <code>E</code>, interpreted by a surviving outside handler in
+<code>I_out</code>. Assume the original action and its environment depend on no other
+owners, and the resumed suffix completes normally in each branch.</p>
+<p>The support fold yields <code>chi_H = compose(desc(H), empty(I_out))</code>,
+<code>chi_o = compose(desc(O_o, a, E, armed), chi_H)</code>, and
+<code>chi_K = compose(desc(F_x, x), chi_o)</code>. Its witnesses are constructed in
+the same order:</p>
+<ol>
+<li><code>w_H</code> preserves <code>H</code>'s exact identity and reinstatement order and records
+the outside interpreter dependency.</li>
+<li><code>w_o</code> supplies a <em>legitimate</em> operation for creating a fresh armed owner
+with its own action obligation, plus a close contract. It proves <code>E</code> is
+interpreted at each actual close point. Combining it with <code>w_H</code> requires
+the owner and handler environments to agree on identities and lifetimes.</li>
+<li><code>w_x</code> supplies the permitted strategy for <code>x</code>. Combining it with the
+previous evidence checks that all saved references still point to the
+correct branch or outside owners. For this example <code>x</code> has no such owner
+references.</li>
+<li><code>w_k</code> and the resulting <code>w_chi</code> satisfy <code>link</code> for two sequential uses,
+including evidence that the first use leaves the template reusable.</li>
+</ol>
+<p>The resulting replay creates <code>o_1</code> and <code>o_2</code>, with fresh, distinct owner
+identities. Each branch runs to its cleanup boundary and invokes its own
+action once. Closing the retained template subsequently invokes the original
+owner <code>o</code> once. If each action appends <code>cleanup</code> to an outside audit log and
+there are no other audit events, its observed suffix is
+<code>[cleanup, cleanup, cleanup]</code>. These three events follow from this explicitly
+chosen owner-creation policy, not from contraction alone. Copying the saved
+callable without acquiring two new invocation obligations would not justify
+the result.</p>
+<p>If <code>E</code> instead requires a captured source handler that is removed during
+template close and has no valid surviving interpreter, <code>w_o</code> cannot discharge
+the template-close premise. Replaying the branches under restored <code>H</code> would
+not repair that missing close premise. A different owner policy may be
+possible, but needs its own contract and evidence.</p>
+<h2 id="7-what-the-derivation-establishes">7. What the derivation establishes</h2>
+<p>The support judgment gives a reference decomposition and states concrete
+contracts for replay and close. It does <strong>not</strong> yet prove support construction
+for all reachable Ash states, source-level inference, validity of any
+implementation witness, a full simulation, or preservation of the proposed
+multi-shot machine. To establish those claims one must define each actual
+frame and owner contract, interpreter and ownership compatibility, prove the
+fold sound including nested captures and aliases, and prove preservation and
+simulation for branch preparation, execution and close. Separate proofs must
+cover polymorphic substitution, linked code, partial initialization, running
+cleanup, and the effects and failure behavior of cloning. The current
+assumed-total fragment does not prove those premises or imply termination of
+arbitrary Ash programs.</p>
+<h2 id="8-bounded-ownership-experiment">8. Bounded ownership experiment</h2>
+<p>Question: does retaining a template and separately closing each successfully
+created branch support any finite number of sequential entries followed by one
+template close, without closing the same template twice? A tiny Lean ledger
+will model one atomic successful clone/run/branch-close step and a final
+close. It must prove that property for every natural number of entries and
+reject a second template close, with no proof holes or custom axioms. Retain it
+only if those claims check. The ledger assumes the owner-specific clone and
+branch close are valid; it does not model actual Ash frames, distinct owner
+identities, interpreters, cleanup actions, failures or aliasing.</p>
+<p><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/ReplayClose.lean">ReplayClose.lean</a> proves <code>sequential_branches</code> and
+<code>branches_then_close</code> for every natural number of entries, plus <code>close_twice</code>
+and <code>no_branch_after_close</code>. The results use the standard <code>propext</code> axiom and
+contain no proof holes. Reproduce the file check with:</p>
+<pre tabindex="0"><code class="language-sh">cd docs/design/retained-control
+lean -DwarningAsError=true ../effects-logic/ReplayClose.lean
+</code></pre>
+<p>The subsequent <a href="/ash/docs/design/effects-logic/single-cleanup-preservation/">single-cleanup preservation derivation</a>
+refines this ledger with owner identities, a saved owner reference, separate
+cleanup phases and interpreter selection.</p></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#1-separate-evidence-one-guarded-rule">1. Separate evidence, one guarded rule</a><a href="#2-what-the-support-describes">2. What the support describes</a><a href="#3-compositional-derivation">3. Compositional derivation</a><a href="#4-one-explicit-replay-semantics-independent-owned-branches">4. One explicit replay semantics: independent owned branches</a><a href="#5-close-semantics-and-cleanup">5. Close semantics and cleanup</a><a href="#6-two-captures-with-the-same-visible-interface">6. Two captures with the same visible interface</a><a href="#7-what-the-derivation-establishes">7. What the derivation establishes</a><a href="#8-bounded-ownership-experiment">8. Bounded ownership experiment</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

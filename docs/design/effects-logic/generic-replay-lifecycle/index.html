@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>Captured support through replay · Ash</title><meta name="description" content="Related: completed product traces, the replay witness obligations, the generic witness calculus, and DN-0064: Logical account of Ash effects."><meta name="robots" content="index, follow"><meta property="og:title" content="Captured support through replay · Ash"><meta property="og:description" content="Related: completed product traces, the replay witness obligations, the generic witness calculus, and DN-0064: Logical account of Ash effects."><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Captured support through replay · Ash"><meta name="twitter:description" content="Related: completed product traces, the replay witness obligations, the generic witness calculus, and DN-0064: Logical account of Ash effects."><meta property="og:url" content="https://dikini.github.io/ash/docs/design/effects-logic/generic-replay-lifecycle/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/effects-logic/generic-replay-lifecycle/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/generic-replay-lifecycle.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Captured support through replay","headline":"Captured support through replay","description":"Related: completed product traces, the replay witness obligations, the generic witness calculus, and DN-0064: Logical account of Ash effects.","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/effects-logic/generic-replay-lifecycle/","@id":"https://dikini.github.io/ash/docs/design/effects-logic/generic-replay-lifecycle/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/generic-replay-lifecycle.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="captured-support-through-replay" data-pagefind-meta="title">Captured support through replay</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/generic-replay-lifecycle.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<p>Related: <a href="/ash/docs/design/effects-logic/completed-product-traces/">completed product traces</a>, the
+<a href="/ash/docs/design/effects-logic/lifecycle-witness-obligations/">replay witness obligations</a>, the
+<a href="/ash/docs/design/effects-logic/generic-witness-calculus/">generic witness calculus</a>, and
+<a href="/ash/docs/design/dn-0064-logical-account-of-ash-effects/">DN-0064: Logical account of Ash effects</a>.</p>
+<p>This is an exploratory lifecycle for the proposed continuation model, not a
+rule of current Ash. Current Ash checks a structural resume capability as a
+one-shot resource; see the <a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/static-semantics.md#effects">current handler and resume rules</a>.
+The question is whether a single account of captured support can describe both
+a move and retained replay, including an owner temporarily transferred to the
+running branch. Compare the cases by authority, reference validity, branch
+freshness, return and outside-frame obligations, not merely by equality of a
+holder map.</p>
+<h2 id="support-and-worlds">Support and worlds</h2>
+<p>Let a world <code>W</code> include live authority, the ownership and access relations for
+resources, references and their validity, interpreter context, and control
+identities. A captured support <code>χ</code> describes all obligations needed to run and
+close the captured continuation in that world. It can contain resources, access
+rights, cleanup actions and references between them, including references to
+outside resources. It must account for aliases and the scope and lifetime of
+each permission. It is a description indexed by its actual world, not a claim
+that an interface type alone determines the captured resources. <code>Valid(W, χ)</code>
+means the chosen representation satisfies these obligations; its concrete
+definition is a model obligation.</p>
+<p>A support is not necessarily a list of independent owners. For example, two
+references may alias one owner, a resource may depend on another for cleanup,
+and a resource can be reachable from both captured and outside code. Replay
+must preserve the corresponding access and lifetime rules. A copying instance
+needs a correspondence from source identities and references to the fresh
+branch graph, preserving internal aliasing; copying each occurrence separately
+would not suffice. A sharing instance needs a coherent nonexclusive access
+protocol. A single exclusive-holder map cannot represent that protocol.</p>
+<p>The recorded support and the authoritative runtime state must agree. Captures
+and branches require fresh control identities even if their supports are empty.
+Fresh branch identities alone do not imply fresh owners, references or access
+permissions; those are separate obligations when an operation allocates them.
+A capture must not be retired while live aliases can still use its authority.</p>
+<h2 id="entry-execution-and-return">Entry, execution and return</h2>
+<p>Write an abstract admitted entry as</p>
+<pre tabindex="0"><code>Enter_m(c, χ, W; b, χt, χb, ρ, W1)
+</code></pre>
+<p>where <code>m</code> is a use mode, <code>c</code> is the capture, <code>b</code> is a fresh running branch,
+<code>χt</code> describes any residual template support, <code>χb</code> describes branch support,
+and <code>ρ</code> relates their identities and permissions to the original support. The
+relation is not defined by the spelling of <code>m</code>: a model must supply its actual
+transition and prove it meets the contract. It does not assert that an entry
+is available or that the branch can finish.</p>
+<p>For a <strong>move</strong>, entry consumes the replay authority of <code>c</code> and moves or
+otherwise accounts for the required support in the branch. There is no
+replayable residual template. A completed branch may return authority to the
+caller or transfer it into its result; these outcomes must be accounted for
+by output support <code>χout</code> rather than silently discarded. The saved clause can
+still have administrative work after the capability has been consumed.</p>
+<p>For <strong>retained</strong> replay, entry reserves the capability for a later use. One
+valid sequential instance temporarily moves the original exclusive authority
+into the branch: while it runs the template is suspended and cannot be replayed
+again. On return, settlement restores a valid template. A different instance
+may create a fresh independent branch while keeping a usable template; this
+requires an operation and proof for the actual captured resources and their
+aliases. Yet another instance may share resources under an access protocol.
+Retained replay alone does not imply copying, rollback, concurrent entry, or
+unchanged owner state.</p>
+<p>Represent a completed branch and settlement as a relation</p>
+<pre tabindex="0"><code>Return_m(c, b, χt, χb, ρ, W2; χ', χout, W3)
+</code></pre>
+<p>with explicit branch outcome and observations in the instantiated relation.
+For a retained return, the residual invariant and witnesses for <code>χ'</code> must
+justify each subsequently admitted use or close, if any, under the residual
+policy; this does not require <code>χ'</code> to be identical to <code>χ</code> or prove that an
+operation is available. A finish-only residual must separately account for
+any remaining obligations.
+For a moved return, there is no restored replayable template. In both cases
+<code>χout</code> accounts for obligations and references transferred to the result or
+caller. If returned references still depend on template resources, either their
+lifetimes and access remain valid through later close or the return/close must
+be rejected, delay retirement, or transfer sufficient authority. Merely keeping
+the owner identity live at the instant of return is not enough.</p>
+<p>Branch evaluation is a separate relation between <code>W1</code> and <code>W2</code>, with its own
+outcome and ordered effects. Entry and return safety do not imply that this
+relation terminates, delivers an answer, or preserves support. A proof of a
+completed path must supply the branch run and show that it maintains the rely
+conditions needed by settlement. A witness that establishes safety for every
+admitted transition is different from one that establishes the existence of a
+transition for each world satisfying its rely.</p>
+<h2 id="frame-and-close">Frame and close</h2>
+<p>Each operation must state a footprint or a protected frame relation, and
+preserve unrelated authority, identities and references. That frame does not
+require every external state component to be unchanged: an authorized branch or
+cleanup can perform observable effects on outside state. Its effect permission,
+interpreter context and ordered observations need their own accounting.
+Conversely, framing an outside owner does not make an outside alias safe if
+its target was moved or retired. Access and lifetime conditions cover that
+boundary.</p>
+<p>After a retained return, <code>Close(c, χ', W3; W4, log)</code> consumes or transfers the
+remaining obligations according to the close contract, records cleanup
+observations and leaves no unjustified authority or live dangling reference.
+Close may have multiple microsteps, suspend, and resume. A path that only
+summarizes an admitted completed micro-run atomically is not a proof of that
+interactive behavior. A close contract must identify how outputs and aliases
+are handled, how the cleanup interpreter is selected at each request, and how
+failure or noncompletion affects obligations. No universal automatic close
+operation is assumed.</p>
+<h2 id="checked-transfer-instance">Checked transfer instance</h2>
+<p><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/GenericReplayLifecycle.lean">GenericReplayLifecycle.lean</a> instantiates just an
+exclusive-holder fragment. Its world has two owners in capture <code>5</code>, an outside
+owner, and two aliases of the first captured owner. Entry transfers both owners
+to branch <code>7</code>; retained return transfers them back, whereas moved return
+transfers them outside. Both preserve the outside owner's holder and the weak
+property that every reference points to some live owner. General lemmas show
+that uniform holder relocation preserves this weak liveness property and frames
+every owner not held by its source. A separate checked toy access predicate
+requires that the referenced owner be held by the template; it holds initially
+and fails during lending even though reference liveness still holds.</p>
+<p>This comparison demonstrates temporary owner movement and two different return
+outcomes without duplicating an owner. It does not implement the abstract
+relations above, establish branch freshness, enforce capability consumption,
+model actual result transfer, or prove access or lifetime safety. It also does
+not exercise copying or sharing. In particular, preserving a reference's target
+and live owner does not establish permission to use that reference while the
+owner is in another principal. The generic obligations above remain requirements
+for a richer model, not consequences of this small instance.</p>
+<p><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/GenericLifecycleTransferLaws.lean">GenericLifecycleTransferLaws.lean</a> proves
+the corresponding conditional law for arbitrary owner and reference types:
+if the initial references are live, and a branch preserves that property,
+the reference map, and all initially outside-held owners, then a return to the
+capture followed by transfer outside keeps those properties. A partial
+function gives each owner at most one holder by construction. This is a law
+of the exclusive-holder instance, not a proof of the branch premises, fresh
+identities, sharing, or access and lifetime safety. A further theorem tracks
+every initially captured owner to the outside holder if the branch returns
+each one still branch-held. Without that premise, weak reference liveness
+does not prevent an unreferenced captured owner from disappearing.</p>
+<p><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/GenericLifecycleProductExample.lean">GenericLifecycleProductExample.lean</a>
+constructs a guarded product path that enters the same two-owner branch,
+returns, closes and finishes. The close transfers the owners to the outside
+holder and establishes that no owner remains held by the capture. The result
+keeps the other owner's holder and the weak reference-liveness condition. Its
+branch is an identity step, its effect log is one opaque event, and the
+outside holder has no modeled identity or acceptance obligation. It does not
+authenticate capture identity: the product subject's capture is unit-valued,
+while the holder transition hard-codes capture <code>5</code>. It does not prove cleanup
+completion or safe reference access. The general transfer law
+and this concrete product path are separate results; neither establishes
+generic phase-indexed product preservation.</p>
+<p>Retain the example while it compiles with warnings denied and distinguishes
+these two return outcomes. From <code>docs/design/retained-control</code>:</p>
+<pre tabindex="0"><code class="language-sh">lean -DwarningAsError=true -R ../effects-logic ../effects-logic/GenericReplayLifecycle.lean
+</code></pre>
+<p>For the dependent experiments, first compile the shared modules using the
+<a href="/ash/docs/design/effects-logic/machine-invariant-bridges/#5-evidence-and-retention">machine invariant evidence block</a>
+in the same shell, and then run:</p>
+<pre tabindex="0"><code class="language-sh">LEAN_PATH="$ash_proof_dir" lean -DwarningAsError=true -R ../effects-logic -o "$ash_proof_dir/GenericReplayLifecycle.olean" ../effects-logic/GenericReplayLifecycle.lean
+for ash_module in GenericLifecycleTransferLaws GenericLifecycleProductExample; do
+    LEAN_PATH="$ash_proof_dir" lean -DwarningAsError=true -R ../effects-logic "../effects-logic/$ash_module.lean"
+done
+</code></pre></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#support-and-worlds">Support and worlds</a><a href="#entry-execution-and-return">Entry, execution and return</a><a href="#frame-and-close">Frame and close</a><a href="#checked-transfer-instance">Checked transfer instance</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

@@ -93,10 +93,10 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles/ash-tokens.css">
 <link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/study-chrome.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script>
-<title>Measuring tree-search comparisons · Ash</title><meta name="description" content="An ordered lookup needs comparisons. After ordered tree search and scoped cells, you can count them by handling Compare.keys with the same pure ordering and a counter increment. The lookup algorithm carries only its…"><meta name="robots" content="index, follow"><meta property="og:title" content="Measuring tree-search comparisons · Ash"><meta property="og:description" content="An ordered lookup needs comparisons. After ordered tree search and scoped cells, you can count them by handling Compare.keys with the same pure ordering and a counter increment. The lookup algorithm carries only its…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Measuring tree-search comparisons · Ash"><meta name="twitter:description" content="An ordered lookup needs comparisons. After ordered tree search and scoped cells, you can count them by handling Compare.keys with the same pure ordering and a counter increment. The lookup algorithm carries only its…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/cases-measuring-tree-search.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/cases-measuring-tree-search.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Measuring tree-search comparisons","headline":"Measuring tree-search comparisons","description":"An ordered lookup needs comparisons. After ordered tree search and scoped cells, you can count them by handling Compare.keys with the same pure ordering and a counter increment. The lookup algorithm carries only its…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/cases-measuring-tree-search.html","@id":"https://dikini.github.io/ash/study/latest/cases-measuring-tree-search.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/content/cases/measuring-tree-search/README.md","version":"c7884d38a8f839fe155eb2a89da5121543808117"}</script></head>
+<title>Measuring tree-search comparisons · Ash</title><meta name="description" content="The same query can find the same value by two paths. In a balanced tree with Middle at the root, locating High needs one comparison to choose a branch and another to find the key. In a chain starting at Low it needs…"><meta name="robots" content="index, follow"><meta property="og:title" content="Measuring tree-search comparisons · Ash"><meta property="og:description" content="The same query can find the same value by two paths. In a balanced tree with Middle at the root, locating High needs one comparison to choose a branch and another to find the key. In a chain starting at Low it needs…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Measuring tree-search comparisons · Ash"><meta name="twitter:description" content="The same query can find the same value by two paths. In a balanced tree with Middle at the root, locating High needs one comparison to choose a branch and another to find the key. In a chain starting at Low it needs…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/cases-measuring-tree-search.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/cases-measuring-tree-search.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Measuring tree-search comparisons","headline":"Measuring tree-search comparisons","description":"The same query can find the same value by two paths. In a balanced tree with Middle at the root, locating High needs one comparison to choose a branch and another to find the key. In a chain starting at Low it needs…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/cases-measuring-tree-search.html","@id":"https://dikini.github.io/ash/study/latest/cases-measuring-tree-search.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/cases/measuring-tree-search/README.md","version":"54455c88bc20e647604b4408a359a64e2105da11"}</script></head>
 
 <body class="nav-sidebar floating quarto-light">
-<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · ffi-base · Ash <a href="https://github.com/dikini/ash-lang/tree/354c76b391fe4af665cf6a03479a9874a57cb3e3">354c76b</a> · Docs <a href="https://github.com/dikini/ash-doc/tree/c7884d38a8f839fe155eb2a89da5121543808117">c7884d3</a>. Not a published book edition.</aside>
+<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · Ash <a href="https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814">ash-eff-base</a> · ash-doc <a href="https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11">54455c8</a></aside>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -313,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a value</span></a>
+  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a native reply</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -328,12 +328,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing a handler</span></a>
+  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selecting an exact native requirement</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Resuming a calculation</span></a>
+  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuing a calculation once</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -343,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Counting with a cell</span></a>
+  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Threading a scoped counter</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -353,22 +353,22 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running cleanup</span></a>
+  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Settling completion explicitly</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transforming publications</span></a>
+  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Composing transformations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Acquiring a buffer</span></a>
+  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Building and reading managed Bytes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combining effects and scopes</span></a>
+  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Scoring with scoped state</span></a>
   </div>
 </li>
       </ul>
@@ -479,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a hook pipeline</span></a>
+  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a request pipeline</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -504,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redact before publication</span></a>
+  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redacting before publication</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -519,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-trip a tagged frame</span></a>
+  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-tripping a tagged frame</span></a>
   </div>
 </li>
       </ul>
@@ -554,11 +554,9 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>An ordered lookup needs comparisons. After <a href="./cases-searching-ordered-tree.html">ordered tree search</a> and <a href="./effects-counting-with-a-cell.html">scoped cells</a>, you can count them by handling <code>Compare.keys</code> with the same pure ordering and a counter increment. The lookup algorithm carries only its comparison requirement; the handler owns the measurement.</p>
-<p>The balanced tree and chain contain the same three keys and values. Searching for <code>High</code> should find 30 after two and three comparisons respectively. An empty tree needs no comparisons. These counts measure this program’s comparison requests, not elapsed time or a general complexity guarantee.</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.cell as Cell
-
-type Key = Low
+<p>The same query can find the same value by two paths. In a balanced tree with <code>Middle</code> at the root, locating <code>High</code> needs one comparison to choose a branch and another to find the key. In a chain starting at <code>Low</code> it needs three.</p>
+<p>The <a href="./cases-searching-ordered-tree.html">ordered lookup</a> already leaves the comparison operation to its caller. Extend the comparator’s result from an ordering to a pair of ordering and cost. <code>counted_order</code> uses the same ordering and attaches one unit of work to each call. The search follows the ordering as before and adds the current cost to the chosen branch’s cost. The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#patterns-matches-and-coverage">match</a> selects one branch, and the empty tree returns without invoking the supplied function.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>type Key = Low
     | Middle
     | High
 
@@ -572,10 +570,6 @@ type Tree = Empty
 type Result = Missing
     | Found(Int)
 
-effect Compare {
-    keys : (Key, Key) -&gt; Ordering
-}
-
 order : (Key, Key) -&gt; Ordering
 order (Low, Low) = Same
 order (Low, Middle) = Before
@@ -587,25 +581,24 @@ order (High, Low) = After
 order (High, Middle) = After
 order (High, High) = Same
 
-lookup : (Tree, Key) -&gt; Result ! {Compare}
-lookup (Empty, query) = Missing
-lookup (Node(left, key, value, right), query) = match perform Compare.keys (query, key) {
-        Before =&gt; lookup (left, query)
-        Same =&gt; Found(value)
-        After =&gt; lookup (right, query)
+
+lookup : (Tree, Key, (Key, Key) -&gt; (Ordering, Int)) -&gt; (Result, Int)
+lookup (Empty, query, compare) = (Missing, 0)
+lookup (Node(left, key, value, right), query, compare) = {
+    let (relation, comparisons) = compare (query, key)
+    let (result, later) = match relation {
+        Before =&gt; lookup (left, query, compare)
+        Same =&gt; (Found(value), 0)
+        After =&gt; lookup (right, query, compare)
     }
+    (result, comparisons + later)
+}
+
+counted_order : (Key, Key) -&gt; (Ordering, Int)
+counted_order pair = (order pair, 1)
 
 measure : (Tree, Key) -&gt; (Result, Int)
-measure (tree, query) = resource cell&lt;R&gt; comparisons = 0 {
-    let result = handle (lookup (tree, query)) with Compare {
-        keys pair =&gt; {
-            let count = Cell.read comparisons
-            let ignored = Cell.write (comparisons, count + 1)
-            resume (order pair)
-        }
-    }
-    (result, Cell.read comparisons)
-}
+measure (tree, query) = lookup (tree, query, counted_order)
 
 main : Unit -&gt; ((Result, Int), (Result, Int), (Result, Int))
 main () = {
@@ -615,12 +608,9 @@ main () = {
         Node(Empty, Middle, 20, Node(Empty, High, 30, Empty)))
     (measure (balanced, High), measure (chain, High), measure (Empty, High))
 }</code></pre>
-<p>Run the program from the Cases directory:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>ash measuring-tree-search/src/main.ash</code></pre>
-<p>The result is:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>((Found(30), 2), (Found(30), 3), (Missing, 0)) : ((Result, Int), (Result, Int), (Result, Int))</code></pre>
-<p>The balanced tree visits <code>Middle</code>, then <code>High</code>; the chain visits <code>Low</code>, <code>Middle</code>, then <code>High</code>. Each visited node makes one comparison request. The empty tree returns <code>Missing</code> before any request, so its counter stays at zero.</p>
-<p>Change the query to <code>Low</code> and predict how the two shapes change the count. The handler supplies a fixed ordering while measuring its use. In the next Case, changing the supplied responses changes the calculation’s result.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash measuring-tree-search/src/main.ash
+((Found(30), 2), (Found(30), 3), (Missing, 0)) : ((Result, Int), (Result, Int), (Result, Int))</code></pre>
+<p>The balanced and chained trees both find <code>30</code>. The counts differ by one. The empty lookup confirms that only visited nodes with keys count. Change <code>counted_order</code> to charge two units when the left key is <code>High</code>. Predict which counts change and explain why the paths stay the same.</p>
 
 
 

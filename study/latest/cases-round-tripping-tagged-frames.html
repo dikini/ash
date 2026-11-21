@@ -92,10 +92,10 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles/ash-tokens.css">
 <link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/study-chrome.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script>
-<title>Round-trip a tagged frame · Ash</title><meta name="description" content="An encoder and a decoder can agree with each other while both use the wrong format. A second boundary can hide the mistake: a buffer may have room for more bytes than the input actually contains. A decoder that…"><meta name="robots" content="index, follow"><meta property="og:title" content="Round-trip a tagged frame · Ash"><meta property="og:description" content="An encoder and a decoder can agree with each other while both use the wrong format. A second boundary can hide the mistake: a buffer may have room for more bytes than the input actually contains. A decoder that…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Round-trip a tagged frame · Ash"><meta name="twitter:description" content="An encoder and a decoder can agree with each other while both use the wrong format. A second boundary can hide the mistake: a buffer may have room for more bytes than the input actually contains. A decoder that…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/cases-round-tripping-tagged-frames.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/cases-round-tripping-tagged-frames.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Round-trip a tagged frame","headline":"Round-trip a tagged frame","description":"An encoder and a decoder can agree with each other while both use the wrong format. A second boundary can hide the mistake: a buffer may have room for more bytes than the input actually contains. A decoder that…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/cases-round-tripping-tagged-frames.html","@id":"https://dikini.github.io/ash/study/latest/cases-round-tripping-tagged-frames.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/content/cases/round-tripping-tagged-frames/README.md","version":"c7884d38a8f839fe155eb2a89da5121543808117"}</script></head>
+<title>Round-tripping a tagged frame · Ash</title><meta name="description" content="A frame begins with a tag. Zero means Ping, one means Reading followed by one byte, and two means Pair followed by two bytes in field order. If an encoder and decoder both swap the fields, their round trip can still…"><meta name="robots" content="index, follow"><meta property="og:title" content="Round-tripping a tagged frame · Ash"><meta property="og:description" content="A frame begins with a tag. Zero means Ping, one means Reading followed by one byte, and two means Pair followed by two bytes in field order. If an encoder and decoder both swap the fields, their round trip can still…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Round-tripping a tagged frame · Ash"><meta name="twitter:description" content="A frame begins with a tag. Zero means Ping, one means Reading followed by one byte, and two means Pair followed by two bytes in field order. If an encoder and decoder both swap the fields, their round trip can still…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/cases-round-tripping-tagged-frames.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/cases-round-tripping-tagged-frames.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Round-tripping a tagged frame","headline":"Round-tripping a tagged frame","description":"A frame begins with a tag. Zero means Ping, one means Reading followed by one byte, and two means Pair followed by two bytes in field order. If an encoder and decoder both swap the fields, their round trip can still…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/cases-round-tripping-tagged-frames.html","@id":"https://dikini.github.io/ash/study/latest/cases-round-tripping-tagged-frames.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/cases/round-tripping-tagged-frames/README.md","version":"54455c88bc20e647604b4408a359a64e2105da11"}</script></head>
 
 <body class="nav-sidebar floating quarto-light">
-<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · ffi-base · Ash <a href="https://github.com/dikini/ash-lang/tree/354c76b391fe4af665cf6a03479a9874a57cb3e3">354c76b</a> · Docs <a href="https://github.com/dikini/ash-doc/tree/c7884d38a8f839fe155eb2a89da5121543808117">c7884d3</a>. Not a published book edition.</aside>
+<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · Ash <a href="https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814">ash-eff-base</a> · ash-doc <a href="https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11">54455c8</a></aside>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -104,7 +104,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./cases-introduction.html">Explore algorithms and effects in Ash</a></li><li class="breadcrumb-item"><a href="./cases-round-tripping-tagged-frames.html"><span class="chapter-title">Round-trip a tagged frame</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./cases-introduction.html">Explore algorithms and effects in Ash</a></li><li class="breadcrumb-item"><a href="./cases-round-tripping-tagged-frames.html"><span class="chapter-title">Round-tripping a tagged frame</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -312,7 +312,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a value</span></a>
+  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a native reply</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -327,12 +327,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing a handler</span></a>
+  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selecting an exact native requirement</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Resuming a calculation</span></a>
+  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuing a calculation once</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -342,7 +342,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Counting with a cell</span></a>
+  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Threading a scoped counter</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -352,22 +352,22 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running cleanup</span></a>
+  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Settling completion explicitly</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transforming publications</span></a>
+  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Composing transformations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Acquiring a buffer</span></a>
+  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Building and reading managed Bytes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combining effects and scopes</span></a>
+  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Scoring with scoped state</span></a>
   </div>
 </li>
       </ul>
@@ -478,7 +478,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a hook pipeline</span></a>
+  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a request pipeline</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -503,7 +503,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redact before publication</span></a>
+  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redacting before publication</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -518,7 +518,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link active" aria-current="page"><span class="chapter-title">Round-trip a tagged frame</span></a>
+  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link active" aria-current="page"><span class="chapter-title">Round-tripping a tagged frame</span></a>
   </div>
 </li>
       </ul>
@@ -529,14 +529,9 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#derive-the-format-from-its-messages" id="toc-derive-the-format-from-its-messages" class="nav-link active" data-scroll-target="#derive-the-format-from-its-messages">Derive the format from its messages</a></li>
-  <li><a href="#write-supplied-values-then-read-only-supplied-input" id="toc-write-supplied-values-then-read-only-supplied-input" class="nav-link" data-scroll-target="#write-supplied-values-then-read-only-supplied-input">Write supplied values, then read only supplied input</a></li>
-  <li><a href="#check-both-directions-before-relying-on-a-round-trip" id="toc-check-both-directions-before-relying-on-a-round-trip" class="nav-link" data-scroll-target="#check-both-directions-before-relying-on-a-round-trip">Check both directions before relying on a round trip</a></li>
-  <li><a href="#find-logical-end-before-looking-at-spare-storage" id="toc-find-logical-end-before-looking-at-spare-storage" class="nav-link" data-scroll-target="#find-logical-end-before-looking-at-spare-storage">Find logical end before looking at spare storage</a></li>
-  <li><a href="#keep-acquisition-access-and-format-failures-separate" id="toc-keep-acquisition-access-and-format-failures-separate" class="nav-link" data-scroll-target="#keep-acquisition-access-and-format-failures-separate">Keep acquisition, access, and format failures separate</a></li>
-  <li><a href="#a-well-typed-encoder-can-still-reverse-the-fields" id="toc-a-well-typed-encoder-can-still-reverse-the-fields" class="nav-link" data-scroll-target="#a-well-typed-encoder-can-still-reverse-the-fields">A well-typed encoder can still reverse the fields</a></li>
-  <li><a href="#keep-the-cursors-access-inside-its-owner" id="toc-keep-the-cursors-access-inside-its-owner" class="nav-link" data-scroll-target="#keep-the-cursors-access-inside-its-owner">Keep the cursor’s access inside its owner</a></li>
-  <li><a href="#practice-separate-agreement-from-access" id="toc-practice-separate-agreement-from-access" class="nav-link" data-scroll-target="#practice-separate-agreement-from-access">Practice: separate agreement from access</a></li>
+  <li><a href="#read-within-the-frame" id="toc-read-within-the-frame" class="nav-link active" data-scroll-target="#read-within-the-frame">Read within the frame</a></li>
+  <li><a href="#compare-with-independent-golden-frames" id="toc-compare-with-independent-golden-frames" class="nav-link" data-scroll-target="#compare-with-independent-golden-frames">Compare with independent golden frames</a></li>
+  <li><a href="#return-data-across-a-lexical-boundary" id="toc-return-data-across-a-lexical-boundary" class="nav-link" data-scroll-target="#return-data-across-a-lexical-boundary">Return data across a lexical boundary</a></li>
   </ul>
 </nav>
 </nav>
@@ -547,9 +542,9 @@ ul.task-list li input[type="checkbox"] {
 <!-- main -->
 <main tabindex="-1" data-pagefind-body="" class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./cases-introduction.html">Explore algorithms and effects in Ash</a></li><li class="breadcrumb-item"><a href="./cases-round-tripping-tagged-frames.html"><span class="chapter-title">Round-trip a tagged frame</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./cases-introduction.html">Explore algorithms and effects in Ash</a></li><li class="breadcrumb-item"><a href="./cases-round-tripping-tagged-frames.html"><span class="chapter-title">Round-tripping a tagged frame</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">Round-trip a tagged frame</span></h1>
+<h1 class="title"><span class="chapter-title">Round-tripping a tagged frame</span></h1>
 </div>
 
 
@@ -566,66 +561,30 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>An encoder and a decoder can agree with each other while both use the wrong format. A second boundary can hide the mistake: a buffer may have room for more bytes than the input actually contains. A decoder that treats unwritten, zeroed storage as input could invent a missing field or report trailing data that was never supplied.</p>
-<p>Continue from <a href="./cases-reading-a-bounded-message.html">bounded messages</a>, <a href="./effects-acquiring-a-buffer.html">buffer acquisition</a>, and <a href="./effects-keeping-access-in-scope.html">scoped access</a>. Here we will check one small format independently in both directions, keep logical input length separate from capacity, and return only ordinary decoded data after buffer access ends.</p>
-<section id="derive-the-format-from-its-messages" class="level2">
-<h2 class="anchored" data-anchor-id="derive-the-format-from-its-messages">Derive the format from its messages</h2>
-<p>A <code>Ping</code> has no fields. A <code>Reading</code> has one integer field, and a <code>Pair</code> has two ordered integer fields. Give each constructor a tag, then write its fields in order. The whole input must contain exactly one frame:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Message</th>
-<th style="text-align: left;">Wire integers</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><code>Ping</code></td>
-<td style="text-align: left;"><code>[0]</code></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>Reading(n)</code></td>
-<td style="text-align: left;"><code>[1,n]</code></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>Pair(x,y)</code></td>
-<td style="text-align: left;"><code>[2,x,y]</code></td>
-</tr>
-</tbody>
-</table>
-<p>Square brackets in this chapter are non-executable list notation. The Ash programs represent these sequences as <code>Byte(value, rest)</code> ending in <code>End</code>. The name <code>ByteValues</code> denotes this ordinary list of integers. It is not the primitive immutable byte type, and its element type does not establish a byte range. Admitted payload fields must be in <code>0..255</code>; checked native writes will enforce that condition.</p>
-<p>Keep the ordinary data in <code>frames.ash</code>:</p>
+<p>A frame begins with a tag. Zero means <code>Ping</code>, one means <code>Reading</code> followed by one byte, and two means <code>Pair</code> followed by two bytes in field order. If an encoder and decoder both swap the fields, their round trip can still preserve the original message. Compare each direction against an independent byte list as well.</p>
+<p>A reader can receive a backing value larger than the actual frame. After <a href="./cases-reading-a-bounded-message.html">reading a bounded byte message</a>, keep the supplied extent separate from the backing’s byte count. <code>Codec.run_frame</code> fills any spare backing slots with zero so the tests can catch a decoder that takes a byte beyond the supplied extent. Only the <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/dynamic-semantics.md#byte-and-string-execution">managed Bytes operations</a> build and read that backing.</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>pub type Message = Ping
     | Reading(Int)
     | Pair(Int, Int)
 pub type ByteValues = End
     | Byte(Int, ByteValues)
-pub type Next = EndOfFrame
-    | Value(Int)
 pub type DecodeResult = Decoded(Message)
     | BadTag
     | Truncated
-    | TrailingData</code></pre>
-<p><code>Next</code> distinguishes a supplied integer from logical end of frame. End is not a special byte value: zero is meaningful as both a tag and a payload. The decoder returns <code>Decoded(message)</code> only after reading all expected fields and confirming that no supplied byte remains. An unknown tag gives <code>BadTag</code>, a missing tag or field gives <code>Truncated</code>, and extra input after a complete message gives <code>TrailingData</code>.</p>
-<p>These are application results. Buffer acquisition and operations have their own outcome family, declared by the source buffer library. Derive the public operation as non-executable contract notation:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>run_frame : (capacity, supplied_integers)
-         -&gt; Buffer.Outcome&lt;Buffer.Outcome&lt;DecodeResult&gt;&gt;</code></pre>
-<p>The outer outcome answers whether acquisition succeeded and its body returned normally. The inner outcome is the body’s checked-operation result. For example, <code>Success(Success(Truncated))</code> means the buffer and operations succeeded but the supplied frame was incomplete. <code>Success(Failure(InvalidIndex))</code> means acquisition succeeded but an operation failed. Keep both layers even though they use the same constructors.</p>
-</section>
-<section id="write-supplied-values-then-read-only-supplied-input" class="level2">
-<h2 class="anchored" data-anchor-id="write-supplied-values-then-read-only-supplied-input">Write supplied values, then read only supplied input</h2>
-<p><code>encode</code> follows the constructor cases directly. The tag distinguishes the case; the fields follow it in their declared order. <code>write_all</code> traverses the resulting integer list, matching each checked write before proceeding to the next index. A failed write stops that path before decoding begins.</p>
-<p>For decoding, count the supplied list itself. After successful writes, start a cursor at position zero inside the live buffer owner. <code>read_next</code> returns <code>EndOfFrame</code> when position equals that count. Otherwise it performs a checked read and advances only after success. The cursor invariant is that position counts the supplied values already returned, from zero through logical length. Capacity governs access bounds; it does not tell the decoder how much input was supplied.</p>
-<p>Separate choosing a tag case from obtaining its bytes. <code>decode</code> requests the first value; <code>decode_tag</code> chooses <code>Ping</code>, <code>Reading</code>, or <code>Pair</code>. The two payload helpers request their fields in order. <code>finish</code> then requests one more value to distinguish logical end from trailing input.</p>
-<p>This direct decoder consumes cursor results and returns a <code>Message</code>. Another design could first materialize a token representation, then interpret it. That extra representation and pass could help if a later operation needed to inspect or transform tokens independently. For this finite format it would add work and make the supplied-length boundary harder to see. Revisit that choice when a concrete consumer needs the intermediate form.</p>
-<p><code>codec.ash</code> connects those operations:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.cell as Cell
-import @ffi.native_buffer as Buffer
-import frames as Frames
+    | TrailingData
 
-pub effect Cursor {
-    next : Unit -&gt; Buffer.Outcome&lt;Frames.Next&gt;
-}
+pub type FrameError = InvalidLength
+    | InvalidIndex
+    | InvalidByte
+
+pub type Outcome&lt;A&gt; = Success(A)
+    | Failure(FrameError)</code></pre>
+<section id="read-within-the-frame" class="level2">
+<h2 class="anchored" data-anchor-id="read-within-the-frame">Read within the frame</h2>
+<p>The encoder writes bytes in the order given by the message. The decoder begins at offset zero and reads only as many fields as the tag calls for. <code>read_at</code> is used at consecutive offsets. At the logical end it yields <code>InvalidIndex</code> even when the backing has padding at that offset. A missing field is <code>Truncated</code>. An unused byte inside the extent is <code>TrailingData</code>. The unsigned byte mismatch is decided when building the backing.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.bytes as Raw
+import @builtin.integer as Number
+import frames as Frames
 
 pub encode : Frames.Message -&gt; Frames.ByteValues
 encode Frames.Ping = Frames.Byte(0, Frames.End)
@@ -634,118 +593,127 @@ encode (Frames.Pair(first, second)) = Frames.Byte (
     2, Frames.Byte(first, Frames.Byte(second, Frames.End))
 )
 
-pub byte_count : Frames.ByteValues -&gt; Int
-byte_count Frames.End = 0
-byte_count (Frames.Byte(value, rest)) = 1 + byte_count rest
 
-write_all&lt;R&gt; : (
-    (Buffer.Buffer&lt;R&gt;, Frames.ByteValues, Int) -&gt;
-    Buffer.Outcome&lt;Unit&gt; ! {Buffer.Ops&lt;Buffer.Buffer&lt;R&gt;&gt;}
-) where Buffer.Provider&lt;Buffer.Buffer&lt;R&gt;&gt;
-write_all (buffer, Frames.End, index) = Buffer.Success ()
-write_all (buffer, Frames.Byte(value, rest), index) = {
-    match Buffer.write (buffer, index, value) {
-        Buffer.Failure(error) =&gt; Buffer.Failure error
-        Buffer.Success(()) =&gt; write_all (buffer, rest, index + 1)
-    }
+pub opaque type Cursor&lt;S : Scope&gt; = Cursor(Bytes, Int)
+
+pub cursor&lt;S : Scope&gt; : (Bytes, Int) -&gt; Cursor&lt;S&gt;
+cursor (bytes, count) = Cursor(bytes, count)
+
+finish&lt;S : Scope&gt; : (Cursor&lt;S&gt;, Int, Frames.Message) -&gt; Frames.DecodeResult
+finish (Cursor(bytes, count), index, message) = match index == count {
+    true =&gt; Frames.Decoded message
+    false =&gt; Frames.TrailingData
 }
 
-finish : Frames.Message -&gt; Buffer.Outcome&lt;Frames.DecodeResult&gt; ! {Cursor}
-finish message = match perform Cursor.next () {
-    Buffer.Failure(error) =&gt; Buffer.Failure error
-    Buffer.Success(Frames.EndOfFrame) =&gt; Buffer.Success (Frames.Decoded message)
-    Buffer.Success(Frames.Value(extra)) =&gt; Buffer.Success Frames.TrailingData
+read_at&lt;S : Scope&gt; : (Cursor&lt;S&gt;, Int) -&gt; Raw.ReadResult
+read_at (Cursor(bytes, count), index) = match index == count {
+    true =&gt; Raw.InvalidIndex
+    false =&gt; Raw.at (bytes, index)
 }
 
-decode_reading : Unit -&gt; Buffer.Outcome&lt;Frames.DecodeResult&gt; ! {Cursor}
-decode_reading () = match perform Cursor.next () {
-    Buffer.Failure(error) =&gt; Buffer.Failure error
-    Buffer.Success(Frames.EndOfFrame) =&gt; Buffer.Success Frames.Truncated
-    Buffer.Success(Frames.Value(value)) =&gt; finish (Frames.Reading value)
+read_second&lt;S : Scope&gt; : (Cursor&lt;S&gt;, Int) -&gt; Frames.DecodeResult
+read_second (input, first) = match read_at (input, 2) {
+    Raw.InvalidIndex =&gt; Frames.Truncated
+    Raw.ByteAt(second) =&gt; finish (input, 3, Frames.Pair(first, second))
 }
 
-decode_pair : Unit -&gt; Buffer.Outcome&lt;Frames.DecodeResult&gt; ! {Cursor}
-decode_pair () = match perform Cursor.next () {
-    Buffer.Failure(error) =&gt; Buffer.Failure error
-    Buffer.Success(Frames.EndOfFrame) =&gt; Buffer.Success Frames.Truncated
-    Buffer.Success(Frames.Value(first)) =&gt; match perform Cursor.next () {
-        Buffer.Failure(error) =&gt; Buffer.Failure error
-        Buffer.Success(Frames.EndOfFrame) =&gt; Buffer.Success Frames.Truncated
-        Buffer.Success(Frames.Value(second)) =&gt; finish (Frames.Pair(first, second))
-    }
+read_pair&lt;S : Scope&gt; : Cursor&lt;S&gt; -&gt; Frames.DecodeResult
+read_pair input = match read_at (input, 1) {
+    Raw.InvalidIndex =&gt; Frames.Truncated
+    Raw.ByteAt(first) =&gt; read_second (input, first)
 }
 
-decode_tag : Int -&gt; Buffer.Outcome&lt;Frames.DecodeResult&gt; ! {Cursor}
-decode_tag tag = match tag == 0 {
-    true =&gt; finish Frames.Ping
+read_reading&lt;S : Scope&gt; : Cursor&lt;S&gt; -&gt; Frames.DecodeResult
+read_reading input = match read_at (input, 1) {
+    Raw.InvalidIndex =&gt; Frames.Truncated
+    Raw.ByteAt(value) =&gt; finish (input, 2, Frames.Reading value)
+}
+
+decode_other&lt;S : Scope&gt; : (Cursor&lt;S&gt;, Int) -&gt; Frames.DecodeResult
+decode_other (input, tag) = match tag == 2 {
+    true =&gt; read_pair input
+    false =&gt; Frames.BadTag
+}
+
+decode_tag&lt;S : Scope&gt; : (Cursor&lt;S&gt;, Int) -&gt; Frames.DecodeResult
+decode_tag (input, tag) = match tag == 0 {
+    true =&gt; finish (input, 1, Frames.Ping)
     false =&gt; match tag == 1 {
-        true =&gt; decode_reading ()
-        false =&gt; match tag == 2 {
-            true =&gt; decode_pair ()
-            false =&gt; Buffer.Success Frames.BadTag
+        true =&gt; read_reading input
+        false =&gt; decode_other (input, tag)
+    }
+}
+
+pub decode&lt;S : Scope&gt; : Cursor&lt;S&gt; -&gt; Frames.DecodeResult
+decode input = match read_at (input, 0) {
+    Raw.InvalidIndex =&gt; Frames.Truncated
+    Raw.ByteAt(tag) =&gt; decode_tag (input, tag)
+}
+
+write_all : (Frames.ByteValues, Bytes, Int, Int) -&gt; Frames.Outcome&lt;Bytes&gt;
+write_all (Frames.End, bytes, index, capacity) = Frames.Success bytes
+write_all (Frames.Byte(value, rest), bytes, index, capacity) = {
+    match index == capacity {
+        true =&gt; Frames.Failure Frames.InvalidIndex
+        false =&gt; match Raw.append_byte (bytes, value) {
+            Raw.InvalidByte =&gt; Frames.Failure Frames.InvalidByte
+            Raw.BytesAppended(next) =&gt; write_all (rest, next, index + 1, capacity)
         }
     }
 }
 
-pub decode : Unit -&gt; Buffer.Outcome&lt;Frames.DecodeResult&gt; ! {Cursor}
-decode () = match perform Cursor.next () {
-    Buffer.Failure(error) =&gt; Buffer.Failure error
-    Buffer.Success(Frames.EndOfFrame) =&gt; Buffer.Success Frames.Truncated
-    Buffer.Success(Frames.Value(tag)) =&gt; decode_tag tag
+pad : (Bytes, Int, Int) -&gt; Bytes
+pad (bytes, index, capacity) = match index == capacity {
+    true =&gt; bytes
+    false =&gt; match Raw.append_byte (bytes, 0) {
+        Raw.InvalidByte =&gt; bytes
+        Raw.BytesAppended(next) =&gt; pad (next, index + 1, capacity)
+    }
 }
 
-read_next&lt;R, C&gt; : (
-    (Buffer.Buffer&lt;R&gt;, Cell.Handle&lt;C&gt;, Int) -&gt;
-    Buffer.Outcome&lt;Frames.Next&gt; ! {Buffer.Ops&lt;Buffer.Buffer&lt;R&gt;&gt;, Cell.Ops&lt;C&gt;}
-) where Buffer.Provider&lt;Buffer.Buffer&lt;R&gt;&gt;, Cell.Provider&lt;C&gt;
-read_next (buffer, position, logical_length) = {
-    let index = Cell.read position
-    match index == logical_length {
-        true =&gt; Buffer.Success Frames.EndOfFrame
-        false =&gt; match Buffer.read (buffer, index) {
-            Buffer.Failure(error) =&gt; Buffer.Failure error
-            Buffer.Success(value) =&gt; {
-                let ignored = Cell.write (position, index + 1)
-                Buffer.Success (Frames.Value value)
-            }
-        }
+decode_padded : (Bytes, Int) -&gt; Frames.DecodeResult
+decode_padded (written, capacity) = scope&lt;S&gt; {
+    let extent = Raw.length written
+    let backing = pad (written, extent, capacity)
+    let input : Cursor&lt;S&gt; = cursor (backing, extent)
+    decode input
+}
+
+decode_written : (Frames.Outcome&lt;Bytes&gt;, Int) -&gt; Frames.Outcome&lt;Frames.DecodeResult&gt;
+decode_written (Frames.Failure(error), capacity) = Frames.Failure error
+decode_written (Frames.Success(written), capacity) = {
+    Frames.Success (decode_padded (written, capacity))
+}
+
+prepare_frame : (
+    Int, Frames.ByteValues
+) -&gt; Frames.Outcome&lt;Frames.Outcome&lt;Frames.DecodeResult&gt;&gt;
+prepare_frame (capacity, values) = match capacity == 0 {
+    true =&gt; Frames.Failure Frames.InvalidLength
+    false =&gt; {
+        let written = write_all (values, Raw.empty (), 0, capacity)
+        Frames.Success (decode_written (written, capacity))
     }
 }
 
 pub run_frame : (
     Int, Frames.ByteValues
-) -&gt; Buffer.Outcome&lt;Buffer.Outcome&lt;Frames.DecodeResult&gt;&gt;
-run_frame (capacity, byte_values) = {
-    let logical_length = byte_count byte_values
-    resource Buffer.Buffer&lt;R&gt; buffer = capacity {
-        match write_all (buffer, byte_values, 0) {
-            Buffer.Failure(error) =&gt; Buffer.Failure error
-            Buffer.Success(()) =&gt; resource cell&lt;C&gt; position = 0 {
-                handle (decode ()) with Cursor {
-                    next () =&gt; resume (
-                        read_next (buffer, position, logical_length)
-                    )
-                }
-            }
-        }
-    }
+) -&gt; Frames.Outcome&lt;Frames.Outcome&lt;Frames.DecodeResult&gt;&gt;
+run_frame (capacity, values) = match Number.split_base256 capacity {
+    Number.Negative =&gt; Frames.Failure Frames.InvalidLength
+    Number.Parts(ignored) =&gt; prepare_frame (capacity, values)
 }</code></pre>
-<p>The type parameters <code>R</code> and <code>C</code> identify the buffer and position cell. The helpers’ provider requirements carry access already established by those owners; they do not acquire another buffer. <code>run_frame</code> has one buffer scope, with the cursor scope inside it. The handler resumes each <code>Cursor.next</code> with an ordinary outcome from <code>read_next</code>. Neither an access handle nor an access-retaining function leaves those scopes.</p>
-<p>The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#scoped-native-buffers">buffer rules</a> define the resource family, exact provider, operation outcomes, and acquisition wrapper. The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#scoped-native-buffer-execution">execution rules</a> define initially zeroed storage and checked reads and writes. Our logical-end rule is an additional application invariant. In particular, <code>run_frame</code> never uses buffer capacity as a frame length or accepts a caller-supplied length.</p>
-<p>For any admitted message, the encoder’s tag selects the corresponding decoder case. <code>Reading</code> consumes its one field; <code>Pair</code> consumes first and then second. With successful acquisition, enough capacity, successful checked operations, and no added input, the final cursor request reaches logical end. The returned ordinary constructor therefore has the original fields in their original positions. Those premises matter: <code>Message</code> permits arbitrary integers, while a native byte write permits only <code>0..255</code>.</p>
-<p>Counting and writing <code>b</code> supplied values take linear source work in <code>b</code>. This decoder examines at most the three bytes of a valid frame and one extra byte when checking for trailing data. Its message representation has fixed size. Native allocation has its separate zero-initialization cost for the chosen capacity; a short logical frame does not make a larger allocation free. These source bounds are not elapsed-time measurements.</p>
 </section>
-<section id="check-both-directions-before-relying-on-a-round-trip" class="level2">
-<h2 class="anchored" data-anchor-id="check-both-directions-before-relying-on-a-round-trip">Check both directions before relying on a round trip</h2>
-<p>Use distinct pair fields so a reversal cannot pass unnoticed. The five hand-calculated goldens are <code>Ping</code>, <code>Reading(0)</code>, <code>Reading(255)</code>, <code>Pair(0,255)</code>, and <code>Pair(255,0)</code>. In <code>01-round-trips.ash</code>, the first result group encodes those messages. The second decodes independent literal golden lists. Only the third feeds the encoder’s results into the decoder.</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @ffi.native_buffer as Buffer
-import frames as Frames
+<section id="compare-with-independent-golden-frames" class="level2">
+<h2 class="anchored" data-anchor-id="compare-with-independent-golden-frames">Compare with independent golden frames</h2>
+<p>Make the hand-written byte lists without calling <code>encode</code>. Decode them and compare with the expected messages. Then decode the encoder’s output. Neither round trip alone would check the actual tag and field order.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import frames as Frames
 import codec as Codec
 
 type FrameInputs = NoFrames
     | Frame(Int, Frames.ByteValues, FrameInputs)
 type Checks = Done
-    | Checked(Buffer.Outcome&lt;Buffer.Outcome&lt;Frames.DecodeResult&gt;&gt;, Checks)
+    | Checked(Frames.Outcome&lt;Frames.Outcome&lt;Frames.DecodeResult&gt;&gt;, Checks)
 
 check_frames : FrameInputs -&gt; Checks
 check_frames NoFrames = Done
@@ -754,7 +722,8 @@ check_frames (Frame(capacity, byte_values, rest)) = Checked (
 )
 
 main : Unit -&gt; (
-    (Frames.ByteValues, Frames.ByteValues, Frames.ByteValues, Frames.ByteValues, Frames.ByteValues),
+    (Frames.ByteValues, Frames.ByteValues, Frames.ByteValues,
+        Frames.ByteValues, Frames.ByteValues),
     Checks,
     Checks
 )
@@ -764,15 +733,16 @@ main () = {
     let reading_max = Frames.Byte(1, Frames.Byte(255, Frames.End))
     let pair_forward = Frames.Byte(2, Frames.Byte(0, Frames.Byte(255, Frames.End)))
     let pair_reverse = Frames.Byte(2, Frames.Byte(255, Frames.Byte(0, Frames.End)))
-    let golden_frames = Frame (1, ping,
-        Frame (2, reading_zero,
-            Frame (2, reading_max,
-                Frame (3, pair_forward, Frame (3, pair_reverse, NoFrames)))))
-    let encoded_frames = Frame (1, Codec.encode Frames.Ping,
-        Frame (2, Codec.encode (Frames.Reading 0),
-            Frame (2, Codec.encode (Frames.Reading 255),
-                Frame (3, Codec.encode (Frames.Pair(0, 255)),
-                    Frame (3, Codec.encode (Frames.Pair(255, 0)), NoFrames)))))
+    let golden_end = Frame(3, pair_reverse, NoFrames)
+    let golden_end = Frame(3, pair_forward, golden_end)
+    let golden_end = Frame(2, reading_max, golden_end)
+    let golden_end = Frame(2, reading_zero, golden_end)
+    let golden_frames = Frame(1, ping, golden_end)
+    let encoded_end = Frame(3, Codec.encode (Frames.Pair(255, 0)), NoFrames)
+    let encoded_end = Frame(3, Codec.encode (Frames.Pair(0, 255)), encoded_end)
+    let encoded_end = Frame(2, Codec.encode (Frames.Reading 255), encoded_end)
+    let encoded_end = Frame(2, Codec.encode (Frames.Reading 0), encoded_end)
+    let encoded_frames = Frame(1, Codec.encode Frames.Ping, encoded_end)
     (
         (
             Codec.encode Frames.Ping,
@@ -785,61 +755,16 @@ main () = {
         check_frames encoded_frames
     )
 }</code></pre>
-<p>Enter <code>round-tripping-tagged-frames/src</code> from the Cases directory. These buffer programs use generated native executables, as in the buffer lesson. With the shared <code>ASH_LIBRARIES</code> and native cache setup, build and run the first entry:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="sh"><code>ash build --output ./frames \
-    --cargo-target-dir "$ASH_NATIVE_CACHE" \
-    --root ffi="$ASH_LIBRARIES" 01-round-trips.ash
-./frames</code></pre>
-<p>Building reports the executable path. Running prints one value without a <code>: Type</code> suffix; the source signature supplies the checked result type. The entry groups encoded lists in a tuple and each sequence of decoder results in <code>Checked(outcome, rest)</code> ending with <code>Done</code>. Its private <code>check_frames</code> visits each explicit fixture once. The following table selects the encoded integers from the first group of that one captured value. It uses the chapter’s list notation; the surrounding fixture grouping is omitted:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Message</th>
-<th style="text-align: left;">Encoded integers</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><code>Ping</code></td>
-<td style="text-align: left;"><code>[0]</code></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>Reading(0)</code></td>
-<td style="text-align: left;"><code>[1,0]</code></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>Reading(255)</code></td>
-<td style="text-align: left;"><code>[1,255]</code></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>Pair(0,255)</code></td>
-<td style="text-align: left;"><code>[2,0,255]</code></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>Pair(255,0)</code></td>
-<td style="text-align: left;"><code>[2,255,0]</code></td>
-</tr>
-</tbody>
-</table>
-<p>The literal-golden decoder group and encoded-result decoder group each contain these five complete outcomes in the same order. These are selected components of that same captured value, with the <code>Checked</code> and <code>Done</code> grouping omitted. Both outcome layers remain visible:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>Success(Success(Decoded(Ping)))
-Success(Success(Decoded(Reading(0))))
-Success(Success(Decoded(Reading(255))))
-Success(Success(Decoded(Pair(0, 255))))
-Success(Success(Decoded(Pair(255, 0))))</code></pre>
-<p>Each direction agrees with the format independently. Round-trip agreement then checks their connection. These five observations do not prove the general argument, but they exercise every constructor, both payload boundaries, and the order of distinct pair fields.</p>
-</section>
-<section id="find-logical-end-before-looking-at-spare-storage" class="level2">
-<h2 class="anchored" data-anchor-id="find-logical-end-before-looking-at-spare-storage">Find logical end before looking at spare storage</h2>
-<p>Use the same build/run pair with <code>02-malformed.ash</code>. Predict which inputs supply a complete frame, which omit required input, and which supply too much:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @ffi.native_buffer as Buffer
-import frames as Frames
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash round-tripping-tagged-frames/src/01-round-trips.ash
+((Byte(0, End), Byte(1, Byte(0, End)), Byte(1, Byte(255, End)), Byte(2, Byte(0, Byte(255, End))), Byte(2, Byte(255, Byte(0, End)))), Checked(Success(Success(Decoded(Ping))), Checked(Success(Success(Decoded(Reading(0)))), Checked(Success(Success(Decoded(Reading(255)))), Checked(Success(Success(Decoded(Pair(0, 255)))), Checked(Success(Success(Decoded(Pair(255, 0)))), Done))))), Checked(Success(Success(Decoded(Ping))), Checked(Success(Success(Decoded(Reading(0)))), Checked(Success(Success(Decoded(Reading(255)))), Checked(Success(Success(Decoded(Pair(0, 255)))), Checked(Success(Success(Decoded(Pair(255, 0)))), Done)))))) : ((ByteValues, ByteValues, ByteValues, ByteValues, ByteValues), Checks, Checks)</code></pre>
+<p>The malformed inputs cover an unknown tag, missing fields, extra input, an absent tag and padding beyond the end. In the last two examples with padding, the extent of <code>[1]</code> ends too soon and the extent of <code>[0]</code> ends at exactly the end of a valid <code>Ping</code>.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import frames as Frames
 import codec as Codec
 
 type FrameInputs = NoFrames
     | Frame(Int, Frames.ByteValues, FrameInputs)
 type Checks = Done
-    | Checked(Buffer.Outcome&lt;Buffer.Outcome&lt;Frames.DecodeResult&gt;&gt;, Checks)
+    | Checked(Frames.Outcome&lt;Frames.Outcome&lt;Frames.DecodeResult&gt;&gt;, Checks)
 
 check_frames : FrameInputs -&gt; Checks
 check_frames NoFrames = Done
@@ -849,129 +774,45 @@ check_frames (Frame(capacity, byte_values, rest)) = Checked (
 
 main : Unit -&gt; Checks
 main () = {
-    let inputs = Frame (1, Frames.Byte(9, Frames.End),
-        Frame (1, Frames.Byte(1, Frames.End),
-            Frame (2, Frames.Byte(2, Frames.Byte(7, Frames.End)),
-                Frame (2, Frames.Byte(0, Frames.Byte(9, Frames.End)),
-                    Frame (1, Frames.End,
-                        Frame (2, Frames.Byte(1, Frames.End),
-                            Frame (3, Frames.Byte(0, Frames.End), NoFrames)))))))
+    let inputs = Frame(3, Frames.Byte(0, Frames.End), NoFrames)
+    let inputs = Frame(2, Frames.Byte(1, Frames.End), inputs)
+    let inputs = Frame(1, Frames.End, inputs)
+    let inputs = Frame(2, Frames.Byte(0, Frames.Byte(9, Frames.End)), inputs)
+    let inputs = Frame(2, Frames.Byte(2, Frames.Byte(7, Frames.End)), inputs)
+    let inputs = Frame(1, Frames.Byte(1, Frames.End), inputs)
+    let inputs = Frame(1, Frames.Byte(9, Frames.End), inputs)
     check_frames inputs
 }</code></pre>
-<p>The generated program returns seven nested outcomes, grouped by <code>Checked</code> and <code>Done</code>. The table lists the supplied inputs in source order:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Capacity</th>
-<th style="text-align: left;">Supplied integers</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><code>1</code></td>
-<td style="text-align: left;"><code>[9]</code></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>1</code></td>
-<td style="text-align: left;"><code>[1]</code></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>2</code></td>
-<td style="text-align: left;"><code>[2,7]</code></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>2</code></td>
-<td style="text-align: left;"><code>[0,9]</code></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>1</code></td>
-<td style="text-align: left;"><code>[]</code></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>2</code></td>
-<td style="text-align: left;"><code>[1]</code></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>3</code></td>
-<td style="text-align: left;"><code>[0]</code></td>
-</tr>
-</tbody>
-</table>
-<p>These seven complete outcomes are selected from that one captured result in the same order, with the surrounding <code>Checked</code> and <code>Done</code> grouping omitted:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>Success(Success(BadTag))
-Success(Success(Truncated))
-Success(Success(Truncated))
-Success(Success(TrailingData))
-Success(Success(Truncated))
-Success(Success(Truncated))
-Success(Success(Decoded(Ping)))</code></pre>
-<p>Tag <code>9</code> names no case. Tag <code>1</code> needs one field, and tag <code>2</code> needs two, so the next two inputs are truncated. <code>Ping</code> needs no payload, making the supplied <code>9</code> in <code>[0,9]</code> trailing data.</p>
-<p>The final three cases distinguish input from storage. Empty input reaches logical end immediately, even though capacity is one. A lone Reading tag is still truncated at capacity two: the unwritten zero at index one is not its payload. Conversely, <code>[0]</code> is a valid Ping at capacity three: spare zeroed storage is not trailing input. Both outcomes follow from list-derived logical length, without reading those unused bytes.</p>
-</section>
-<section id="keep-acquisition-access-and-format-failures-separate" class="level2">
-<h2 class="anchored" data-anchor-id="keep-acquisition-access-and-format-failures-separate">Keep acquisition, access, and format failures separate</h2>
-<p>A capacity can also be too small to store all supplied integers. That failure occurs during writing, before the decoder establishes its logical-end result. <code>03-buffer-failures.ash</code> compares that operation failure with invalid acquisition and invalid byte values:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.cell as Cell
-import @ffi.native_buffer as Buffer
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash round-tripping-tagged-frames/src/02-malformed.ash
+Checked(Success(Success(BadTag)), Checked(Success(Success(Truncated)), Checked(Success(Success(Truncated)), Checked(Success(Success(TrailingData)), Checked(Success(Success(Truncated)), Checked(Success(Success(Truncated)), Checked(Success(Success(Decoded(Ping))), Done))))))) : Checks</code></pre>
+<p>Backing preparation and decoding have different failures. The first attempt exceeds the declared capacity. The second refuses a zero-capacity frame before any preparation. The integer split also rejects negative capacities before any padding. The third uses an integer outside the range of byte values. The last control attempts the same invalid append to existing bytes and reads the original value.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.bytes as Raw
+import @builtin.string as Text
 import frames as Frames
 import codec as Codec
 
-type WriteControl = WriteControl(Buffer.Outcome&lt;Unit&gt;, Buffer.Outcome&lt;Int&gt;)
-
-invalid_acquisition : Unit -&gt; (Buffer.Outcome&lt;Buffer.Outcome&lt;Unit&gt;&gt;, Int)
-invalid_acquisition () = resource cell&lt;C&gt; entered = 0 {
-    let result = resource Buffer.Buffer&lt;R&gt; buffer = 0 {
-        let ignored = Cell.write (entered, 1)
-        Buffer.Success ()
-    }
-    (result, Cell.read entered)
-}
-
-unchanged_byte : Unit -&gt; Buffer.Outcome&lt;Buffer.Outcome&lt;WriteControl&gt;&gt;
-unchanged_byte () = resource Buffer.Buffer&lt;R&gt; buffer = 1 {
-    match Buffer.write (buffer, 0, 42) {
-        Buffer.Failure(error) =&gt; Buffer.Failure error
-        Buffer.Success(()) =&gt; {
-            let refused = Buffer.write (buffer, 0, 256)
-            Buffer.Success (WriteControl(refused, Buffer.read (buffer, 0)))
-        }
-    }
+unchanged_byte : Unit -&gt; (Raw.AppendResult, Raw.ReadResult)
+unchanged_byte () = {
+    let original = Text.to_utf8 "*"
+    (Raw.append_byte (original, 256), Raw.at (original, 0))
 }
 
 main : Unit -&gt; (
-    Buffer.Outcome&lt;Buffer.Outcome&lt;Frames.DecodeResult&gt;&gt;,
-    Buffer.Outcome&lt;Buffer.Outcome&lt;Frames.DecodeResult&gt;&gt;,
-    (Buffer.Outcome&lt;Buffer.Outcome&lt;Unit&gt;&gt;, Int),
-    Buffer.Outcome&lt;Buffer.Outcome&lt;Frames.DecodeResult&gt;&gt;,
-    Buffer.Outcome&lt;Buffer.Outcome&lt;WriteControl&gt;&gt;
+    Frames.Outcome&lt;Frames.Outcome&lt;Frames.DecodeResult&gt;&gt;,
+    Frames.Outcome&lt;Frames.Outcome&lt;Frames.DecodeResult&gt;&gt;,
+    Frames.Outcome&lt;Frames.Outcome&lt;Frames.DecodeResult&gt;&gt;,
+    (Raw.AppendResult, Raw.ReadResult)
 )
 main () = (
     Codec.run_frame (1, Frames.Byte(1, Frames.Byte(0, Frames.End))),
     Codec.run_frame (0, Frames.Byte(0, Frames.End)),
-    invalid_acquisition (),
     Codec.run_frame (1, Frames.Byte(256, Frames.End)),
     unchanged_byte ()
 )</code></pre>
-<p>Build this entry with the same native command and run <code>./frames</code>. Predict which wrapper each failure belongs to. The five fields of its one captured result are:</p>
-<p>Capacity one, two supplied values:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>Success(Failure(InvalidIndex))</code></pre>
-<p>Public <code>run_frame</code> at capacity zero:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>Failure(InvalidLength)</code></pre>
-<p>Independent zero-capacity body-entry check:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>(Failure(InvalidLength), 0)</code></pre>
-<p>Write <code>256</code> at valid index zero:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>Success(Failure(InvalidByte))</code></pre>
-<p>Write <code>42</code>, reject <code>256</code>, then read:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>Success(Success(WriteControl(Failure(InvalidByte), Success(42))))</code></pre>
-<p>The first result is not logical truncation. Its second write has no valid index, so <code>write_all</code> returns that operation failure. The decoder never runs. At zero capacity, acquisition instead refuses entry. The independent cell sentinel remains zero because its write is inside the skipped buffer body. The public operation and the sentinel control both retain the outer failure.</p>
-<p>For a valid index, writing <code>256</code> fails byte conversion. The independent control first checks a successful write of <code>42</code>, then records the rejected write and reads the same index. The byte remains <code>42</code>; no native read produces <code>256</code>. The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#scoped-native-buffer-execution">buffer execution rules</a> specify that refusal leaves storage unchanged. In the control, the inner success contains a record of both access outcomes; its embedded failure is ordinary data rather than an exception.</p>
-<p>All of these generated programs return ordinary values with exit status zero. The two-success format errors, inner operation failures, and outer acquisition failures answer different questions. The library can also report allocation failure; no observation here attempts to force it.</p>
-</section>
-<section id="a-well-typed-encoder-can-still-reverse-the-fields" class="level2">
-<h2 class="anchored" data-anchor-id="a-well-typed-encoder-can-still-reverse-the-fields">A well-typed encoder can still reverse the fields</h2>
-<p><code>04-swapped-pair.ash</code> deliberately puts the second pair field before the first. The integer list still fits the data types and all writes fit the byte range:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @ffi.native_buffer as Buffer
-import frames as Frames
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash round-tripping-tagged-frames/src/03-buffer-failures.ash
+(Success(Failure(InvalidIndex)), Failure(InvalidLength), Success(Failure(InvalidByte)), (InvalidByte, ByteAt(42))) : (Outcome&lt;Outcome&lt;DecodeResult&gt;&gt;, Outcome&lt;Outcome&lt;DecodeResult&gt;&gt;, Outcome&lt;Outcome&lt;DecodeResult&gt;&gt;, (AppendResult, ReadResult))</code></pre>
+<p>Swapping the fields still produces a valid frame. The independently specified frame for <code>Pair(0, 255)</code> determines whether the result is right.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import frames as Frames
 import codec as Codec
 
 swapped_pair : (Int, Int) -&gt; Frames.ByteValues
@@ -980,97 +821,62 @@ swapped_pair (first, second) = Frames.Byte (
 )
 
 main : Unit -&gt; (
-    Frames.ByteValues, Buffer.Outcome&lt;Buffer.Outcome&lt;Frames.DecodeResult&gt;&gt;
+    Frames.ByteValues, Frames.Outcome&lt;Frames.Outcome&lt;Frames.DecodeResult&gt;&gt;
 )
 main () = {
     let wrong_bytes = swapped_pair (0, 255)
     (wrong_bytes, Codec.run_frame (3, wrong_bytes))
 }</code></pre>
-<p>Build and run this entry after predicting its byte order and decoded fields:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>(Byte(2, Byte(255, Byte(0, End))), Success(Success(Decoded(Pair(255, 0)))))</code></pre>
-<p>The first field is <code>[2,255,0]</code>, which disagrees with the golden for <code>Pair(0,255)</code>. The correct decoder reads those supplied bytes as <code>Pair(255,0)</code>. This accepted program violates field-order agreement, despite using valid byte values and scoped access. Testing only a round trip with a similarly reversed decoder could hide that mistake.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash round-tripping-tagged-frames/src/04-swapped-pair.ash
+(Byte(2, Byte(255, Byte(0, End))), Success(Success(Decoded(Pair(255, 0))))) : (ByteValues, Outcome&lt;Outcome&lt;DecodeResult&gt;&gt;)</code></pre>
 </section>
-<section id="keep-the-cursors-access-inside-its-owner" class="level2">
-<h2 class="anchored" data-anchor-id="keep-the-cursors-access-inside-its-owner">Keep the cursor’s access inside its owner</h2>
-<p>Successful access does not give a function permission to outlive a buffer. <code>05-escaping-cursor.ash</code> tries to return a cursor closure that retains both the buffer and its position cell:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.cell as Cell
-import @ffi.native_buffer as Buffer
+<section id="return-data-across-a-lexical-boundary" class="level2">
+<h2 class="anchored" data-anchor-id="return-data-across-a-lexical-boundary">Return data across a lexical boundary</h2>
+<p>The cursor type carries a lexical Scope name, but its fields contain only managed Bytes and the extent. That index identifies which lexical decoding session owns the cursor. It does not authorize native access or allocate storage. <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#qualified-values-and-lexical-authority">Scope exit</a> checks the type of the block result for that name, even though <code>Cursor&lt;S&gt;</code> has no live support to retire. Try returning the cursor from the block. Run this rejection from the chapter’s <code>src</code> directory.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.string as Text
+import codec as Codec
 
 main : Unit -&gt; Int
-main () = resource cell&lt;C&gt; position = 0 {
-    let escaped = resource Buffer.Buffer&lt;R&gt; buffer = 1 {
-        let next : (
-            Unit -&gt; Buffer.Outcome&lt;Int&gt; ! {Cell.Ops&lt;C&gt;, Buffer.Ops&lt;Buffer.Buffer&lt;R&gt;&gt;}
-        ) = fn(ignored) {
-            Buffer.read (buffer, Cell.read position)
-        }
-        next
+main () = {
+    let escaped = scope&lt;S&gt; {
+        let input : Codec.Cursor&lt;S&gt; = Codec.cursor (Text.to_utf8 "\0", 1)
+        input
     }
     0
 }</code></pre>
-<p>The position cell surrounds the buffer, but the buffer would close before the returned function could be used. Predict that lifetime boundary, then run this source check from the same <code>src</code> directory:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en --root ffi="$ASH_LIBRARIES" 05-escaping-cursor.ash
-This value or computation depends on a resource that would be out of scope.
-  --&gt; /path/to/ash-doc/content/cases/round-tripping-tagged-frames/src/05-escaping-cursor.ash:6:56
-6 |     let escaped = resource Buffer.Buffer&lt;R&gt; buffer = 1 {
-  |                                                        ^ This value or computation depends on a resource that would be out of scope.
-7 |         let next : (
-  | ^ This value or computation depends on a resource that would be out of scope.
-8 |             Unit -&gt; Buffer.Outcome&lt;Int&gt; ! {Cell.Ops&lt;C&gt;, Buffer.Ops&lt;Buffer.Buffer&lt;R&gt;&gt;}
-  | ^ This value or computation depends on a resource that would be out of scope.
-9 |         ) = fn(ignored) {
-  | ^ This value or computation depends on a resource that would be out of scope.
-10 |             Buffer.read (buffer, Cell.read position)
-   | ^ This value or computation depends on a resource that would be out of scope.
-11 |         }
-   | ^ This value or computation depends on a resource that would be out of scope.
-12 |         next
-   | ^ This value or computation depends on a resource that would be out of scope.
-13 |     }
-   | ^ This value or computation depends on a resource that would be out of scope.
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 05-escaping-cursor.ash
+This type or effect row exposes a local nominal type outside its scope.
+  --&gt; /path/to/ash-doc/content/cases/round-tripping-tagged-frames/src/05-escaping-cursor.ash:8:9
+8 |         input
+  |         ^ This type or effect row exposes a local nominal type outside its scope.
   --&gt; /path/to/ash-doc/content/cases/round-tripping-tagged-frames/src/05-escaping-cursor.ash:6:19
-6 |     let escaped = resource Buffer.Buffer&lt;R&gt; buffer = 1 {
-  |                   ^ This resource is acquired here and must remain within its scope.
-7 |         let next : (
-  | ^ This resource is acquired here and must remain within its scope.
-8 |             Unit -&gt; Buffer.Outcome&lt;Int&gt; ! {Cell.Ops&lt;C&gt;, Buffer.Ops&lt;Buffer.Buffer&lt;R&gt;&gt;}
-  | ^ This resource is acquired here and must remain within its scope.
-9 |         ) = fn(ignored) {
-  | ^ This resource is acquired here and must remain within its scope.
-10 |             Buffer.read (buffer, Cell.read position)
-   | ^ This resource is acquired here and must remain within its scope.
-11 |         }
-   | ^ This resource is acquired here and must remain within its scope.
-12 |         next
-   | ^ This resource is acquired here and must remain within its scope.
-13 |     }
-   | ^ This resource is acquired here and must remain within its scope.
-reason: type.resource-escape</code></pre>
-<p>The primary label covers the buffer body that returns <code>next</code>. The related label begins at the buffer acquisition owning that access. Inside the function, <code>Buffer.read</code> still needs <code>buffer</code>; capturing the enclosing position cell does not preserve the buffer’s lifetime. Even leaving <code>escaped</code> unused cannot make that returned dependency valid. The secondary reason is <code>type.resource-escape</code>.</p>
-<p>The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#scoped-cells-and-resource-dependencies">dependency rules</a> follow retained access through closures and outcome wrappers. A result type without an explicit handle field is not enough to erase that dependency. Keep the reads and cursor updates inside their live owners and return the copied integers in ordinary message data instead. <code>06-decode-in-scope.ash</code> uses <code>run_frame</code>, whose decoding happens before those scopes close:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @ffi.native_buffer as Buffer
-import frames as Frames
+6 |     let escaped = scope&lt;S&gt; {
+  |                   ^ This scope owns the local nominal type.
+7 |         let input : Codec.Cursor&lt;S&gt; = Codec.cursor (Text.to_utf8 "\0", 1)
+  | ^ This scope owns the local nominal type.
+8 |         input
+  | ^ This scope owns the local nominal type.
+9 |     }
+  | ^ This scope owns the local nominal type.
+reason: type.local-nominal-escape</code></pre>
+<p>The escaping value has type <code>Cursor&lt;S&gt;</code>, which mentions the name opened by the scope. <code>decode_padded</code> uses it before leaving the block and returns an ordinary decoded value. The result can leave because its type and fields carry no <code>S</code>.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import frames as Frames
 import codec as Codec
 
-main : Unit -&gt; Buffer.Outcome&lt;Buffer.Outcome&lt;Frames.DecodeResult&gt;&gt;
+main : Unit -&gt; Frames.Outcome&lt;Frames.Outcome&lt;Frames.DecodeResult&gt;&gt;
 main () = Codec.run_frame (
     3, Frames.Byte(2, Frames.Byte(0, Frames.Byte(255, Frames.End)))
 )</code></pre>
-<p>Build and run the repaired entry:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>Success(Success(Decoded(Pair(0, 255))))</code></pre>
-<p>The returned <code>Pair(0,255)</code> retains only ordinary integer fields. The outer and inner success wrappers remain visible after access ends. The complete human message records this edition’s tool presentation; its wording and printed layout are not a language contract.</p>
-</section>
-<section id="practice-separate-agreement-from-access" class="level2">
-<h2 class="anchored" data-anchor-id="practice-separate-agreement-from-access">Practice: separate agreement from access</h2>
-<p>Make scratch copies outside this lesson’s <code>src</code> directory. Keep <code>frames.ash</code> and <code>codec.ash</code> beside the entries that import them. Predict each result, then build and run with the same native root and cache settings.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash round-tripping-tagged-frames/src/06-decode-in-scope.ash
+Success(Success(Decoded(Pair(0, 255)))) : Outcome&lt;Outcome&lt;DecodeResult&gt;&gt;</code></pre>
+<p>Try these variations before reading the new observations.</p>
 <ol type="1">
-<li>Change the Pair tag in the encoder only. Explain which independent golden check and which round-trip observation can distinguish the change.</li>
-<li>Add another supplied integer after a valid Reading. Predict the decoder’s result without changing capacity to represent logical length.</li>
-<li>Give <code>[2,7]</code> capacity three instead of two. Trace the cursor’s logical-end test before predicting whether the spare zero becomes a field.</li>
-<li>Change the invalid write control from <code>256</code> to <code>255</code>. Predict both the write result and the later read while preserving all outcome layers.</li>
-<li>In a scratch cursor closure, perform the read before returning the function and capture only the copied integer. Explain which owner is still needed.</li>
+<li>Change the Pair tag in the encoder alone. Which golden checks catch it?</li>
+<li>Add a byte inside the supplied extent of a valid Reading.</li>
+<li>Give <code>[2, 7]</code> three backing slots instead of two. Trace <code>read_at</code> at offset 2.</li>
+<li>Change the invalid append from <code>256</code> to <code>255</code>. Predict both results.</li>
+<li>Copy the escape example and call <code>Codec.decode</code> while <code>S</code> is in scope. Predict what type leaves the block.</li>
 </ol>
-<p>Golden bytes establish the chosen format, logical length establishes which input belongs to the frame, and scoped access establishes where buffer operations may run. A round trip connects those boundaries only when its payload and successful-operation premises hold. A larger format would next need an explicit policy for framing several messages or reporting where a failed parse stopped; those are additional questions to design separately.</p>
 
 
 </section>

@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>Generator fixture · Ash</title><meta name="description" content="This is a fixed I17 source graph for historical CP-0034. forms.ash defines the subtemplate variant; procedural_forms.ash uses ordinary functions and the syntax service to select protected fragments. Both use the…"><meta name="robots" content="index, follow"><meta property="og:title" content="Generator fixture · Ash"><meta property="og:description" content="This is a fixed I17 source graph for historical CP-0034. forms.ash defines the subtemplate variant; procedural_forms.ash uses ordinary functions and the syntax service to select protected fragments. Both use the…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Generator fixture · Ash"><meta name="twitter:description" content="This is a fixed I17 source graph for historical CP-0034. forms.ash defines the subtemplate variant; procedural_forms.ash uses ordinary functions and the syntax service to select protected fragments. Both use the…"><meta property="og:url" content="https://dikini.github.io/ash/docs/design/macros/fixtures/generators/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/macros/fixtures/generators/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/macros/fixtures/generators/README.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Generator fixture","headline":"Generator fixture","description":"This is a fixed I17 source graph for historical CP-0034. forms.ash defines the subtemplate variant; procedural_forms.ash uses ordinary functions and the syntax service to select protected fragments. Both use the…","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/macros/fixtures/generators/","@id":"https://dikini.github.io/ash/docs/design/macros/fixtures/generators/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/macros/fixtures/generators/README.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="generator-fixture" data-pagefind-meta="title">Generator fixture</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/macros/fixtures/generators/README.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<p>This is a fixed I17 source graph for historical
+<a href="https://github.com/dikini/ash-lang/blob/79c2d0723baa218a127640903f522694580bfc1e/docs/proposals/CP-0034-top-level-declaration-macros.md">CP-0034</a>.
+<code>forms.ash</code> defines the subtemplate variant; <code>procedural_forms.ash</code> uses
+ordinary functions and the syntax service to select protected fragments. Both
+use the agreed fragment-returning steps. The expected outputs and failures
+below are acceptance requirements.
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/tasks/TASK-0068-top-level-declaration-macros.md">TASK-0068</a> records
+the delivery evidence and remaining gates.</p>
+<h2 id="construction-details-needed-for-transcription">Construction details needed for transcription</h2>
+<p>The proposal selected both construction paths and required ordinary state-only
+steps. CP-0034 describes a
+<a href="https://github.com/dikini/ash-lang/blob/79c2d0723baa218a127640903f522694580bfc1e/docs/proposals/CP-0034-top-level-declaration-macros.md#executable-template-escapes-and-expression-subtemplates">subtemplate and escape spelling</a>
+and describes construction by the macro subsystem. The subtemplate source
+graph and unused malformed-subtemplate cases are written below.</p>
+<p>The procedural variant uses quotation to construct its input fragments, then
+uses <code>Syntax.expression_syntax</code> and ordinary Ash traversal of <code>Syntax</code> nodes to
+select one. The selected fragment keeps its original context and origin. This
+exercises procedural syntax-service traversal, but does not demonstrate
+constructing a fresh fragment from raw <code>Syntax</code> nodes. That distinct case has
+a concrete limitation:</p>
+<ul>
+<li>The retained <a href="/ash/spec/syntax-expansion/#canonical-syntax-interface">syntax service</a>
+and its <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/compiler_syntax.ash">source declarations</a>
+expose <code>make_token</code>, which returns a token result, and <code>parse_expression</code>,
+which returns a fragment result but requires an invocation-owned <code>Input</code> and
+syntax nodes carrying an <code>Origin</code>. <code>Input</code>, <code>Origin</code>, and
+<code>ExpressionFragment</code> are opaque. An <code>Int</code> seed supplies none of them.
+<code>expression_syntax</code> can expose origins from an existing quoted fragment,
+but it does not construct a fragment or supply an <code>Input</code>. The listed
+operations do not show how this state-only step can parse arbitrary raw
+syntax into a fresh fragment.</li>
+</ul>
+<p>This limitation is not an alternative design or an added API requirement.
+Fallible syntax operations are handled by ordinary function code under the
+existing rules; they require no generator-specific error protocol. C3
+independently reviewed this coverage before the later delivery evidence.</p>
+<h2 id="fixed-generator-behavior">Fixed generator behavior</h2>
+<p>The construction approaches are already selected in CP-0034. The revised I17
+inputs must exercise both with the same bounded values and ordinary function
+contract:</p>
+<pre tabindex="0"><code class="language-text">next_number : Int -&gt; (Int, Syntax.ExpressionFragment)
+is_first : Int -&gt; (Int, Syntax.ExpressionFragment)
+</code></pre>
+<p>For each <code>state</code> in <code>0</code> through <code>5</code>, <code>next_number</code> returns the next state
+<code>state + 1</code> and a fragment representing the corresponding integer literal. The
+fixed mapping is <code>0 -&gt; syntax 0</code>, <code>1 -&gt; syntax 1</code>, <code>2 -&gt; syntax 2</code>,
+<code>3 -&gt; syntax 3</code>, <code>4 -&gt; syntax 4</code>, and <code>5 -&gt; syntax 5</code>. <code>is_first</code> returns
+<code>(state + 1, syntax true)</code> for state <code>0</code> and <code>(state + 1, syntax false)</code> for
+states <code>1</code> through <code>5</code>. Here <code>syntax 0</code> describes a fragment's content; it is
+not an Ash source spelling or an implicit integer conversion.</p>
+<p>Run each of the following two variants with the same callers and assertions
+listed below:</p>
+<ul>
+<li><strong>Subtemplate:</strong> construct the literal fragment, then insert it into a
+subtemplate through a fragment-valued hole. The resulting fragment contains
+that literal. This does not require interpolating an <code>Int</code> as syntax.</li>
+<li><strong>Procedural:</strong> build a tuple of quote-created fragments and use ordinary Ash
+functions and syntax-service operations to select a protected fragment.
+This does not establish raw-syntax construction from the service alone.</li>
+</ul>
+<p>Both variants use the same state, cache, nesting, origin and failure assertions.
+A compiler test must identify the actual syntax-definition and invocation
+origins in a generated-code error; ordinary downstream checking owns that error.
+The <code>forms.ash</code> graph provides the subtemplate source. The matching
+<code>procedural_*.ash</code> callers use <code>procedural_forms.ash</code> and run the same cases.
+The <code>zero_iterations</code>, <code>duplicate</code>, <code>invalid_step</code>, <code>diverging</code>, and malformed
+quote cases are shared because they do not depend on the construction variant.</p>
+<h2 id="caller-cases">Caller cases</h2>
+<ul>
+<li><code>main.ash</code> supplies an inline seed. <code>imported.ash</code> supplies the same seed
+through the checked <code>seeds.ash</code> dependency. Each must generate functions
+returning <code>100</code>, <code>1</code>, and <code>2</code>, and the weighted result must be <code>310 : Int</code>.</li>
+<li><code>all_values.ash</code> exercises both generators at every state from <code>0</code> through
+<code>5</code>. It must produce <code>100, 1, 2, 3, 4, 5</code> and return <code>543310 : Int</code>, as in
+<code>control_all_values.ash</code>.</li>
+<li><code>local.ash</code> uses the caller's own <code>starting_number</code> global in its seed. It
+must fail at that reference with the declaration-expansion staging cause and
+must publish no generated function.</li>
+<li><code>wrong_type.ash</code> supplies <code>true</code> to a generator whose state is <code>Int</code>. Normal
+Ash checking must report the mismatch at the supplied expression and retain
+the macro invocation and definition as related origins.</li>
+<li><code>bad_fragment.ash</code> uses a valid expression fragment, representing <code>0</code>, in
+the type position of the generated signature (<code>pub $name : $wrong</code>). The
+ordinary declaration parser must reject that syntax without publishing the
+function. <code>duplicate.ash</code> must reject the two <code>$number</code> declarations in
+<code>duplicate_forms.ash</code> even though the macro is not invoked. That file's
+step has the required return type and diverges if called; the duplicate case
+must fail at definition before it calls the step.</li>
+<li><code>global.ash</code> generates <code>0, 1, 2, 3</code> and returns <code>3210 : Int</code>;
+<code>reset.ash</code> generates <code>0, 1, 0, 1</code> and returns <code>1010 : Int</code>. These distinguish
+a template-level generator from one owned by the outer repetition.</li>
+<li><code>mixed_depth.ash</code> uses one generator at outer and inner repetition depths.
+The generated values in source order are <code>0, 1, 2, 0, 3, 4, 5, 3</code>; an outer
+iteration's cached value survives its inner iterations. Its weighted result
+and <code>control_mixed_depth.ash</code> must be <code>546210 : Int</code>.</li>
+<li>The two generators have independent states; each advances once per name.
+Both references to <code>$number</code> in the match body use the same iteration value.</li>
+<li><code>zero_iterations.ash</code> invokes a <code>*</code> repetition with no groups. Its generator
+belongs to the outer repetition and has a diverging seed, so the program
+returns <code>42 : Int</code> only if zero iterations create no generator instance.</li>
+</ul>
+<p>These additional negative cases use the same caller shape:</p>
+<ul>
+<li><code>invalid_step.ash</code> and <code>invalid_step_forms.ash</code> supply a step with signature
+<code>Int -&gt; Int</code>. Ordinary checking must report that it does not return the
+required state/value pair.</li>
+<li><code>diverging.ash</code> and <code>diverging_forms.ash</code> use the correct fragment-returning
+step type but recurse indefinitely. Checked execution must stop at its
+configured bound, retain the invocation and step-function origins, and
+publish no generated declarations.</li>
+<li><code>generated_type_error.ash</code> and <code>generated_type_error_forms.ash</code> return a
+fragment representing <code>true</code> while still returning <code>state + 1</code> as the next
+state. Ordinary checking must reject its use where the generated <code>Int</code>
+function needs an integer. The diagnostic identifies the actual syntax
+definition and invocation origins. Apply the same mutation to the procedural
+variant in <code>procedural_generated_type_error.ash</code> using its own <code>type_error</code>
+macro. Its diagnostic must identify the invocation in that file, the macro
+definition in <code>procedural_forms.ash</code>, and the <code>true</code> quotation in
+<code>boolean_bank</code>. <code>control_generated_type_error.ash</code> is the corresponding
+handwritten ordinary-Ash type error.</li>
+<li><code>malformed_helper.ash</code> imports an unused macro whose defining module contains
+a malformed quote in an ordinary helper. <code>malformed_generator.ash</code> imports an
+unused macro whose generator contains the same malformed quote. Both must
+fail when their defining modules compile, without invoking a macro.</li>
+</ul>
+<p>The inline, global, reset, and mixed-depth controls contain handwritten
+ordinary-Ash outputs. The earlier expression-slice compiler returned <code>310 : Int</code>,
+<code>3210 : Int</code>, <code>1010 : Int</code>, and <code>546210 : Int</code>, respectively.
+<code>control_service.ash</code> runs on slice 1: its procedural expression
+macro constructs a group containing two protected captures, parses it and uses
+the selector to return the second fragment. It returns <code>42 : Int</code>. Its
+transformer uses the <code>Input</code> supplied by slice 1; the generator steps in
+<code>procedural_forms.ash</code> do not receive one. This control checks the service's
+group and fragment behavior, not the proposed quotation or declaration macros.</p>
+<p>The <code>digit</code> helper constructs fragments only for the fixed states <code>0</code> through
+<code>5</code> needed here; it is not a general integer-to-syntax library. The subtemplate
+variant passes each resulting fragment through <code>as_subtemplate</code> before use.</p>
+<p>The previous ordinary Ash generator and interface-implementation bodies were
+checked using a temporary stand-in for the now-superseded interface. That
+historical check does not validate the selected fragment-returning step, macro
+header, generator adapter, splice admission, staging or runtime results.</p></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#construction-details-needed-for-transcription">Construction details needed for transcription</a><a href="#fixed-generator-behavior">Fixed generator behavior</a><a href="#caller-cases">Caller cases</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

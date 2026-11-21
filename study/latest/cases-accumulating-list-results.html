@@ -93,10 +93,10 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles/ash-tokens.css">
 <link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/study-chrome.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script>
-<title>Accumulating list results · Ash</title><meta name="description" content="The preceding case used an unfold to carry the state needed to produce the next element. It did not retain a result derived from elements that had already been produced. Reversing a finite list creates that need:…"><meta name="robots" content="index, follow"><meta property="og:title" content="Accumulating list results · Ash"><meta property="og:description" content="The preceding case used an unfold to carry the state needed to produce the next element. It did not retain a result derived from elements that had already been produced. Reversing a finite list creates that need:…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Accumulating list results · Ash"><meta name="twitter:description" content="The preceding case used an unfold to carry the state needed to produce the next element. It did not retain a result derived from elements that had already been produced. Reversing a finite list creates that need:…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/cases-accumulating-list-results.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/cases-accumulating-list-results.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Accumulating list results","headline":"Accumulating list results","description":"The preceding case used an unfold to carry the state needed to produce the next element. It did not retain a result derived from elements that had already been produced. Reversing a finite list creates that need:…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/cases-accumulating-list-results.html","@id":"https://dikini.github.io/ash/study/latest/cases-accumulating-list-results.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/content/cases/accumulating-list-results/README.md","version":"c7884d38a8f839fe155eb2a89da5121543808117"}</script></head>
+<title>Accumulating list results · Ash</title><meta name="description" content="The preceding case used an unfold to carry the state needed to produce the next element. It did not retain a result derived from elements that had already been produced. Reversing a finite list creates that need:…"><meta name="robots" content="index, follow"><meta property="og:title" content="Accumulating list results · Ash"><meta property="og:description" content="The preceding case used an unfold to carry the state needed to produce the next element. It did not retain a result derived from elements that had already been produced. Reversing a finite list creates that need:…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Accumulating list results · Ash"><meta name="twitter:description" content="The preceding case used an unfold to carry the state needed to produce the next element. It did not retain a result derived from elements that had already been produced. Reversing a finite list creates that need:…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/cases-accumulating-list-results.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/cases-accumulating-list-results.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Accumulating list results","headline":"Accumulating list results","description":"The preceding case used an unfold to carry the state needed to produce the next element. It did not retain a result derived from elements that had already been produced. Reversing a finite list creates that need:…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/cases-accumulating-list-results.html","@id":"https://dikini.github.io/ash/study/latest/cases-accumulating-list-results.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/cases/accumulating-list-results/README.md","version":"54455c88bc20e647604b4408a359a64e2105da11"}</script></head>
 
 <body class="nav-sidebar floating quarto-light">
-<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · ffi-base · Ash <a href="https://github.com/dikini/ash-lang/tree/354c76b391fe4af665cf6a03479a9874a57cb3e3">354c76b</a> · Docs <a href="https://github.com/dikini/ash-doc/tree/c7884d38a8f839fe155eb2a89da5121543808117">c7884d3</a>. Not a published book edition.</aside>
+<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · Ash <a href="https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814">ash-eff-base</a> · ash-doc <a href="https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11">54455c8</a></aside>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -313,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a value</span></a>
+  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a native reply</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -328,12 +328,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing a handler</span></a>
+  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selecting an exact native requirement</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Resuming a calculation</span></a>
+  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuing a calculation once</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -343,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Counting with a cell</span></a>
+  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Threading a scoped counter</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -353,22 +353,22 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running cleanup</span></a>
+  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Settling completion explicitly</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transforming publications</span></a>
+  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Composing transformations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Acquiring a buffer</span></a>
+  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Building and reading managed Bytes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combining effects and scopes</span></a>
+  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Scoring with scoped state</span></a>
   </div>
 </li>
       </ul>
@@ -479,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a hook pipeline</span></a>
+  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a request pipeline</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -504,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redact before publication</span></a>
+  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redacting before publication</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -519,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-trip a tagged frame</span></a>
+  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-tripping a tagged frame</span></a>
   </div>
 </li>
       </ul>
@@ -631,8 +631,8 @@ fold_left_visits combine accumulated visits More(first, rest) = {
 pub reverse_with_accumulator_and_visits : List&lt;A&gt; -&gt; (List&lt;A&gt;, Int)
 reverse_with_accumulator_and_visits list = fold_left_visits prepend Empty 0 list</code></pre>
 <p>The equations for <code>append</code> are controlled by its left operand. At <code>Empty</code>, the function returns <code>right</code> unchanged. At <code>More(first, rest)</code>, it follows <code>rest</code> and constructs a new <code>More</code> containing <code>first</code> after the recursive result is available. The source therefore inspects the left spine and constructs one new <code>More</code> for each left-hand <code>More</code>; it does not traverse the right list. This describes these equations and does not infer a physical pointer-sharing strategy.</p>
-<p>The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#patterns-matches-and-coverage">static pattern and equation rules</a> check the <code>Empty</code> and <code>More</code> cases, while the <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#globals-and-modules">global-definition rules</a> make a definition available in its own body. Those Ash rules support the recursive definitions; the traversal account comes from the particular equations shown here.</p>
-<p>In <code>reverse_through_append</code>, the nonempty equation first binds <code>reversed_rest</code>. A binding evaluates its initializer before the rest of its block, according to the pinned <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#bindings">dynamic binding rules</a>. The recursive reverse of <code>rest</code> is therefore a value before <code>append</code> begins to traverse that already-built result. Append places the singleton containing <code>first</code> on its right.</p>
+<p>The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#patterns-matches-and-coverage">static pattern and equation rules</a> check the <code>Empty</code> and <code>More</code> cases, while the <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#globals-and-modules">global-definition rules</a> make a definition available in its own body. Those Ash rules support the recursive definitions; the traversal account comes from the particular equations shown here.</p>
+<p>In <code>reverse_through_append</code>, the nonempty equation first binds <code>reversed_rest</code>. A binding evaluates its initializer before the rest of its block, according to the pinned <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/dynamic-semantics.md#bindings">dynamic binding rules</a>. The recursive reverse of <code>rest</code> is therefore a value before <code>append</code> begins to traverse that already-built result. Append places the singleton containing <code>first</code> on its right.</p>
 <p>The first entry runs both reverse definitions on the same four-element input.</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import lists as Lists
 
@@ -649,11 +649,11 @@ main () = {
 <p>Run it from <code>content/cases</code>:</p>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>ash accumulating-list-results/src/01-same-result.ash</code></pre>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>(More(4, More(3, More(2, More(1, Empty)))), More(4, More(3, More(2, More(1, Empty))))) : (List&lt;Int&gt;, List&lt;Int&gt;)</code></pre>
-<p>Both fields are <code>More(4, More(3, More(2, More(1, Empty))))</code>. The complete line follows the pinned tool’s <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/docs/tools/ash.md#successful-output">successful-output contract</a>: one observed value, its checked type, and a newline.</p>
+<p>Both fields are <code>More(4, More(3, More(2, More(1, Empty))))</code>. The complete line follows the pinned tool’s <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/tools/ash.md#successful-output">successful-output contract</a>: one observed value, its checked type, and a newline.</p>
 </section>
 <section id="counting-the-revisited-left-operands" class="level2">
 <h2 class="anchored" data-anchor-id="counting-the-revisited-left-operands">Counting the revisited left operands</h2>
-<p>The next entry uses the counted variants. <code>append_revisits</code> adds one only when it encounters a <code>More</code> in the left operand; its <code>Empty</code> equation returns zero. <code>reverse_revisits</code> adds the counts from all the append calls. <code>fold_left_visits</code> separately counts one visit to each input <code>More</code> handled by the accumulator traversal. The pinned <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#tuples-constructors-and-matches">dynamic constructor and match rules</a> govern constructor values and equational-clause selection. The counters remain instrumentation defined by this module, not language operations.</p>
+<p>The next entry uses the counted variants. <code>append_revisits</code> adds one only when it encounters a <code>More</code> in the left operand; its <code>Empty</code> equation returns zero. <code>reverse_revisits</code> adds the counts from all the append calls. <code>fold_left_visits</code> separately counts one visit to each input <code>More</code> handled by the accumulator traversal. The pinned <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/dynamic-semantics.md#tuples-constructors-and-matches">dynamic constructor and match rules</a> govern constructor values and equational-clause selection. The counters remain instrumentation defined by this module, not language operations.</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import lists as Lists
 
 main : Unit -&gt; ((Lists.List&lt;Int&gt;, Int), (Lists.List&lt;Int&gt;, Int))
@@ -680,7 +680,7 @@ main () = {
 <h2 class="anchored" data-anchor-id="carrying-the-reversed-prefix">Carrying the reversed prefix</h2>
 <p><code>fold_left</code> is the <em>left fold</em> matching the preceding case’s right fold: it carries its result into the next recursive call instead of combining after the recursive result returns. The extra parameter carrying that result is called an <em>accumulator</em>. In the signature, <code>List&lt;A&gt;</code> supplies elements of type <code>A</code>, while <code>B</code> is the type of the accumulated result. The <code>combine</code> function accepts the current <code>B</code>, then the current <code>A</code>, and returns the next <code>B</code>:</p>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>(B -&gt; A -&gt; B) -&gt; B -&gt; List&lt;A&gt; -&gt; B</code></pre>
-<p>At <code>Empty</code>, <code>fold_left</code> returns the accumulated <code>B</code>. At <code>More(first, rest)</code>, the strict <code>next_accumulated</code> binding completes <code>combine accumulated first</code> before recursion continues with <code>rest</code>. The pinned <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#functions-and-application">static function and application rules</a> connect each supplied argument to the corresponding function domain.</p>
+<p>At <code>Empty</code>, <code>fold_left</code> returns the accumulated <code>B</code>. At <code>More(first, rest)</code>, the strict <code>next_accumulated</code> binding completes <code>combine accumulated first</code> before recursion continues with <code>rest</code>. The pinned <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#functions-and-application">static function and application rules</a> connect each supplied argument to the corresponding function domain.</p>
 <p>For reverse, <code>B</code> is <code>List&lt;A&gt;</code>. <code>prepend</code> constructs <code>More(first, accumulated)</code>, so each element moves in front of the result retained from earlier elements. <code>reverse_with_accumulator</code> specializes the fold by choosing <code>prepend</code> and an initial <code>Empty</code>.</p>
 </section>
 <section id="what-the-accumulator-means" class="level2">
@@ -727,7 +727,7 @@ main () = {
 </section>
 <section id="what-tail-position-says-here" class="level2">
 <h2 class="anchored" data-anchor-id="what-tail-position-says-here">What tail position says here</h2>
-<p>In the nonempty <code>fold_left</code> equation, the initializer for <code>next_accumulated</code> completes first under the pinned <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#bindings">dynamic binding rules</a>. The recursive <code>fold_left combine next_accumulated rest</code> application is then the result expression of the block under the pinned <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#blocks">static block rules</a>: no later source operation waits for that recursive result. The pinned <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#application">dynamic application rules</a> describe strict function and argument evaluation; <em>tail position</em> here names only the recursive application’s placement in this source.</p>
+<p>In the nonempty <code>fold_left</code> equation, the initializer for <code>next_accumulated</code> completes first under the pinned <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/dynamic-semantics.md#bindings">dynamic binding rules</a>. The recursive <code>fold_left combine next_accumulated rest</code> application is then the result expression of the block under the pinned <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#blocks">static block rules</a>: no later source operation waits for that recursive result. The pinned <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/dynamic-semantics.md#application">dynamic application rules</a> describe strict function and argument evaluation; <em>tail position</em> here names only the recursive application’s placement in this source.</p>
 <p>That placement does not promise tail-call optimization, constant host-stack use, or a particular stack representation. The program uses no mutation and makes no in-place reversal claim. This case also leaves aside lazy or infinite lists, fold laws or fusion, built-in or library status, runtime timing, machine instructions, exact heap bytes, garbage collection, and a type-level proof of the invariant. Structural output does not establish physical pointer sharing.</p>
 </section>
 <section id="practice-retain-a-three-element-prefix" class="level2">

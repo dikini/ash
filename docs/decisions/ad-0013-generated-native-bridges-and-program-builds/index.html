@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
-</style><title>AD-0013: Generated native bridges and program builds · Ash</title><meta name="description" content="Build whole Ash programs as native executables containing compiler-private checked Core, the existing evaluator and generated typed Rust bridges for passive foreign declarations. The specification defines the…"><meta name="robots" content="index, follow"><meta property="og:title" content="AD-0013: Generated native bridges and program builds · Ash"><meta property="og:description" content="Build whole Ash programs as native executables containing compiler-private checked Core, the existing evaluator and generated typed Rust bridges for passive foreign declarations. The specification defines the…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="AD-0013: Generated native bridges and program builds · Ash"><meta name="twitter:description" content="Build whole Ash programs as native executables containing compiler-private checked Core, the existing evaluator and generated typed Rust bridges for passive foreign declarations. The specification defines the…"><meta property="og:url" content="https://dikini.github.io/ash/docs/decisions/ad-0013-generated-native-bridges-and-program-builds/"><link rel="canonical" href="https://dikini.github.io/ash/docs/decisions/ad-0013-generated-native-bridges-and-program-builds/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/9a8b73bb6495612cbd1521a3b1cc6e0c3e1b1c9b/docs/decisions/AD-0013-generated-native-bridges-and-program-builds.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"AD-0013: Generated native bridges and program builds","headline":"AD-0013: Generated native bridges and program builds","description":"Build whole Ash programs as native executables containing compiler-private checked Core, the existing evaluator and generated typed Rust bridges for passive foreign declarations. The specification defines the…","inLanguage":"en","url":"https://dikini.github.io/ash/docs/decisions/ad-0013-generated-native-bridges-and-program-builds/","@id":"https://dikini.github.io/ash/docs/decisions/ad-0013-generated-native-bridges-and-program-builds/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"creativeWorkStatus":"accepted","isBasedOn":"https://github.com/dikini/ash-lang/blob/9a8b73bb6495612cbd1521a3b1cc6e0c3e1b1c9b/docs/decisions/AD-0013-generated-native-bridges-and-program-builds.md","version":"9a8b73bb6495612cbd1521a3b1cc6e0c3e1b1c9b"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+</style><title>AD-0013: Generated native bridges and program builds · Ash</title><meta name="description" content="Build whole Ash programs as native executables containing compiler-private checked Core, the existing evaluator and generated typed Rust bridges for passive foreign declarations. The specification defines the…"><meta name="robots" content="index, follow"><meta property="og:title" content="AD-0013: Generated native bridges and program builds · Ash"><meta property="og:description" content="Build whole Ash programs as native executables containing compiler-private checked Core, the existing evaluator and generated typed Rust bridges for passive foreign declarations. The specification defines the…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="AD-0013: Generated native bridges and program builds · Ash"><meta name="twitter:description" content="Build whole Ash programs as native executables containing compiler-private checked Core, the existing evaluator and generated typed Rust bridges for passive foreign declarations. The specification defines the…"><meta property="og:url" content="https://dikini.github.io/ash/docs/decisions/ad-0013-generated-native-bridges-and-program-builds/"><link rel="canonical" href="https://dikini.github.io/ash/docs/decisions/ad-0013-generated-native-bridges-and-program-builds/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/decisions/AD-0013-generated-native-bridges-and-program-builds.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"AD-0013: Generated native bridges and program builds","headline":"AD-0013: Generated native bridges and program builds","description":"Build whole Ash programs as native executables containing compiler-private checked Core, the existing evaluator and generated typed Rust bridges for passive foreign declarations. The specification defines the…","inLanguage":"en","url":"https://dikini.github.io/ash/docs/decisions/ad-0013-generated-native-bridges-and-program-builds/","@id":"https://dikini.github.io/ash/docs/decisions/ad-0013-generated-native-bridges-and-program-builds/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"creativeWorkStatus":"accepted","isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/decisions/AD-0013-generated-native-bridges-and-program-builds.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
 .sequent-document { display: grid; gap: 1.5rem; }
 .sequent-family { display: grid; gap: .75rem; }
 .sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
@@ -13,7 +13,7 @@
 .sequent-formula { white-space: pre-wrap; }
 .sequent-proof-container { overflow-x: auto; }
 .sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
-</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Architectural decisions</p><h1 id="ad-0013-generated-native-bridges-and-program-builds" data-pagefind-meta="title">AD-0013: Generated native bridges and program builds</h1><p class="spec-source">Development architectural decisions · <a href="https://github.com/dikini/ash-lang/blob/9a8b73bb6495612cbd1521a3b1cc6e0c3e1b1c9b/docs/decisions/AD-0013-generated-native-bridges-and-program-builds.md">ash-lang <code>9a8b73b</code></a></p><p class="decision-status">Architectural decisions record non-language choices. Each document retains its recorded status and scope. Read the <a href="/ash/spec/">language specification</a> for current language rules.</p></header><nav class="spec-chapters" aria-label="Architectural decisions"><a href="/ash/docs/decisions/">All architectural decisions</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Architectural decisions</p><h1 id="ad-0013-generated-native-bridges-and-program-builds" data-pagefind-meta="title">AD-0013: Generated native bridges and program builds</h1><p class="spec-source">Development architectural decisions · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/decisions/AD-0013-generated-native-bridges-and-program-builds.md">ash-lang <code>ash-eff-base</code></a></p><p class="decision-status">Architectural decisions record non-language choices. Each document retains its recorded status and scope. Read the <a href="/ash/spec/">language specification</a> for current language rules.</p></header><nav class="spec-chapters" aria-label="Architectural decisions"><a href="/ash/docs/decisions/">All architectural decisions</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
 <ul>
 <li>ID: <code>AD-0013</code></li>
 <li>Status: accepted</li>
@@ -31,8 +31,8 @@ defines the supported source boundary; the <a href="/ash/docs/tools/ash/">tool g
 build inputs and invocation.</p>
 <p>The target is <code>x86_64-unknown-linux-gnu</code>. Link static archives and ordinary shared
 dependencies through the native linker. Generate <code>extern "C"</code> pointer calls and
-actual void returns from the supported signatures. Do not introduce a generic
-ABI engine, native Ash backend, stable Core wire format, compiled Ash library
+actual void or flat pointer-pair returns from the supported signatures. Do not
+introduce a generic ABI engine, native Ash backend, stable Core wire format, compiled Ash library
 format or runtime library resolver.</p>
 <h3 id="compiler-library-and-program-responsibilities">Compiler, library and program responsibilities</h3>
 <p>The front end checks a passive source graph and independently validates typed
@@ -44,23 +44,36 @@ The compiler does not verify native behavior or manage foreign ownership.</p>
 <p>Program build takes the checked graph and explicit native inputs, emits typed
 Rust bridges and an evaluator host, then compiles and links an executable.
 Private images require the matching compiler/runtime version; no cross-version
-compatibility is promised. Startup independently reconstructs and validates Core
-and exact bridge registrations before evaluation. No live pointer is an image
-constant. Ordinary source handlers retain nearest-handler precedence.</p>
-<p>Generated images support generic cells, lexical regions and retained control.
-They do not support Network scopes or operations. Pinned-worker programs execute
-through the source-native interpreter, including admitted host callbacks.</p>
+compatibility is promised. The compiler validates the final Core representation
+before serialization and linking. Its generated executable trusts that
+representation, reconstructs it with fresh runtime identities, and sets up its
+generated bridge registrations before evaluation. Startup does not repeat the
+source, Core or capture proof. No live pointer is an image constant. Ordinary
+source handlers retain nearest-handler precedence.</p>
+<p>Generated images support ordinary managed construction, generic cells and
+retained control. The build path admits checked Pure and Effect images within
+their supported representations; supported generic metadata and concrete
+method/adapter evidence are retained by the Effect image path. Network scopes
+and operations remain unsupported. Pinned-worker programs execute through the
+source-native interpreter, including admitted host callbacks.</p>
 <p>Bytes exposes one readonly pointer with managed backing retained through the
 synchronous call. Address preserves a data pointer without integer conversion;
 Unit results use actual void. Retention of a Bytes pointer beyond a call requires
 the module to retain the original backing, and managed backing must not be
 mutated or freed. No hidden length, terminator or inferred ownership is supplied.</p>
+<p>Flat Address-pair replies reserve their actual managed fields and heap slot
+before the native callback. Successful return fills the prepared fields and
+publishes without further fallible work; a preparation failure cannot invoke C.
+Exact defining symbols, bindings, ABI and explicit Scope checks remain required.
+This supplies ordinary result storage, not proof of native behavior or lifetime
+correctness. Failure after C does not retry or roll back external effects.</p>
 <h3 id="one-canonical-contract-and-explicit-phases">One canonical contract and explicit phases</h3>
 <p>Keep compile, prepare and build phases explicit. Immutable checked symbol facts
 remain shared authority for module summaries, Core operands and generated bridge
-plans. Binding tables authenticate the original symbol allocation and exact
-signature rather than selecting by native link name alone. Independent Core
-validation rejects stale or transformed correspondence.</p>
+plans. Separately supplied callback tables authenticate the original symbol
+allocation and exact signature rather than selecting by native link name alone.
+Independent compiler Core validation rejects stale or transformed correspondence;
+generated bridge registrations retain their compiler-established associations.</p>
 <p>Reuse keys include exact source/dependency identities, profile, compiler version
 and native build inputs. Phase completion or cache reuse does not establish
 external binary validity. Ordinary non-native execution remains available;
@@ -69,7 +82,7 @@ foreign execution requires an explicitly generated and linked host.</p>
 <p>Use input-derived cumulative work allowances at the modular compiler phase
 owners and for native preparation and startup. The accepted policy is:</p>
 <pre tabindex="0"><code class="language-text">preparation gas = 850 * (admitted source UTF8 bytes + validated main Core nodes)
-resolution gas  = max(327680, 80 * (canonical loaded source UTF8 bytes, including builtins))
+resolution gas  = max(655360, 80 * (canonical loaded source UTF8 bytes, including builtins))
 source gas      = 10000 * (canonical loaded source UTF8 bytes, including builtins)
 final gas       = 800 * (the same canonical source UTF8 closure)
 builder gas     = max(327680, 12 * (the same canonical source UTF8 closure)), per program arena
@@ -173,11 +186,18 @@ selected policy passes the original cycle witness with all three reported phases
 complete at the same measured costs, all 25 driver tests, four policy tests,
 57 builder tests and the exact/short/retry cleanup-row replay test.</p>
 <p>Program resolution receives a fresh independent graph-wide allowance
-<code>max(327680, 80*S)</code> after the existing paid canonical source census. Check the
+<code>max(655360, 80*S)</code> after the existing paid canonical source census. Check the
 multiplication before applying the floor. Standalone resolvers and explicit
 caller budgets keep their existing limits; Source/Final/Core reports do not
 absorb resolution work. The existing Structural diagnostic override and
 resolution calibration report use this owner's selected allowance.</p>
+<p>The 2026-11-14 legacy removal raises only this default floor from 327680 to
+655360. Moving the same nineteen compiler Syntax operations into typed metadata
+removed 3337 canonical Source bytes and their default work credit. Two retained
+macro graphs previously received 510880 and 589920 units; both fell to the old
+327680 floor despite retaining the import workload. The new floor is a bounded
+default-policy choice, not a derived minimum. Every actual charge, explicit
+caller limit, standalone limit and other phase coefficient remains unchanged.</p>
 <p>The unchanged depth-48, width-4 public-route test completed resolution at
 643,634 cells with S = 11,791 under a temporary finite 655,360-cell diagnostic.
 Its normal Source/Final/Core budgets and 320 KiB worker remained unchanged,
@@ -214,19 +234,22 @@ image construction. Pay one unit per source and one for the node count using a
 finite source-count-derived sizing allowance; carry those charges inside the
 computed total. Native-input validation and all subsequent emission work consume
 that same meter. Refuse checked-arithmetic overflow or a total below spent work.</p>
-<p>Startup derives only a private provisional meter from actual resident payload
-lengths. Complete paid canonical decoding, bounds/end-of-input checks and the
-independently emitted expected-facts comparison before semantic reconstruction.
-Keep all framing, source/original/Core/capture and final native-binding admission
-charges in the same meter. Invalid framing cannot reach semantic admission or C.
-There are no per-module resets, spent-work top-ups or static overall gas ceiling.</p>
+<p>Startup derives a private meter from actual resident payload lengths. Paid
+decoding, bounds/end-of-input checks, generated expected-facts comparison,
+representation reconstruction and native-binding setup share that meter.
+The generated executable uses the representation already verified by the
+compiler; startup does not rerun source, Core or capture validation. There are
+no per-module resets, spent-work top-ups or static overall gas ceiling.</p>
 <p>These estimates do not prove a universal complexity bound or grant authority.
 The actual meter still refuses amplified work. Valid unused framed records or
 source whitespace can increase estimates linearly; compact DAGs cannot obtain
-exponential credit. Standalone Core validation defaults, depth, stack, fallible
-allocation and all identity/semantic checks remain unchanged. The compiler Core
+exponential credit. Compiler Core validation defaults, runtime semantics, depth,
+stack and fallible allocation remain unchanged. The compiler Core
 formula does not grant additional startup work or alter generic validator APIs.
 The established non-native Pure build policy is separate.</p>
+<p>The following calibration history records the checks performed at each
+checkpoint. Earlier startup measurements include repeated Core validation;
+the current reconstruction boundary is the decision above.</p>
 <p>The user approved preparation <code>24P</code>, then source <code>100S</code> / startup <code>11B</code>, and
 subsequently preparation <code>51P</code>, final elaboration <code>33S</code> and compiler Core <code>108S</code>,
 then startup <code>22B</code>, final elaboration <code>161S</code> and compiler Core <code>345S</code> on 2026-10-15 after the bounded calibration and larger-workload and compact-generic observations in
@@ -365,7 +388,8 @@ native inputs. A new ABI shape or target requires separately authorized work.</l
 <li>Native validity, retention and release remain binding assumptions. Address is
 neither a resource nor proof of allocation or lifetime.</li>
 <li>Ordinary resources, cells, cleanup, handlers, work/depth limits and independent
-source/Core/image validation retain their existing responsibilities.</li>
+compiler source/Core validation retain their existing responsibilities.
+Generated executables reconstruct the validated representation for execution.</li>
 <li>There is no mandatory header-checking tool, FFI-specific artifact protocol,
 protected approval or security receipt gate.</li>
 <li>Numeric ABI, out-pointers, callbacks, structs and foreign text/memory
@@ -375,8 +399,8 @@ interpretation remain unsupported gaps.</li>
 <p>Require real pointer/void/Bytes calls, ordinary source-handler overrides, missing
 binding refusal, null/equality, unsupported-signature rejection and ordinary
 cleanup on normal, error and checked-discard paths. Exercise static/shared native
-inputs, repeated source-independent embedded-image startup and malformed
-Core/image/registration rejection without weakening validation.</p>
+inputs, repeated source-independent embedded-image startup, bounded structural
+reconstruction, and independent compiler Core rejection of invalid inputs.</p>
 <p>The direct SQLite version/source-id getter canary is required. Non-null/equality
 observations do not read its text or establish full database coverage. Numeric
 and out-pointer requirements of open/prepare remain gaps. Inspect generated Rust

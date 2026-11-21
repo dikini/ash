@@ -1,0 +1,363 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>Constructing and transporting structural evidence · Ash</title><meta name="description" content="Related: DN-0064: Logical account of Ash effects, DN-0059: Compositional contracts and evidence, generic support composition, and guarded use."><meta name="robots" content="index, follow"><meta property="og:title" content="Constructing and transporting structural evidence · Ash"><meta property="og:description" content="Related: DN-0064: Logical account of Ash effects, DN-0059: Compositional contracts and evidence, generic support composition, and guarded use."><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Constructing and transporting structural evidence · Ash"><meta name="twitter:description" content="Related: DN-0064: Logical account of Ash effects, DN-0059: Compositional contracts and evidence, generic support composition, and guarded use."><meta property="og:url" content="https://dikini.github.io/ash/docs/design/effects-logic/evidence-construction/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/effects-logic/evidence-construction/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/evidence-construction.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Constructing and transporting structural evidence","headline":"Constructing and transporting structural evidence","description":"Related: DN-0064: Logical account of Ash effects, DN-0059: Compositional contracts and evidence, generic support composition, and guarded use.","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/effects-logic/evidence-construction/","@id":"https://dikini.github.io/ash/docs/design/effects-logic/evidence-construction/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/evidence-construction.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="constructing-and-transporting-structural-evidence" data-pagefind-meta="title">Constructing and transporting structural evidence</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/evidence-construction.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<p>Related: <a href="/ash/docs/design/dn-0064-logical-account-of-ash-effects/">DN-0064: Logical account of Ash effects</a>,
+<a href="/ash/docs/design/dn-0059-compositional-contracts-and-evidence/">DN-0059: Compositional contracts and evidence</a>,
+<a href="/ash/docs/design/effects-logic/generic-support-composition/">generic support composition</a>, and
+<a href="/ash/docs/design/effects-logic/guarded-use-derivation/">guarded use</a>.</p>
+<p>This is a design investigation. It does not change Ash semantics, select a
+source syntax or authorize product implementation. It asks whether the generic
+witness rule can have constructible, independently checkable premises, rather
+than merely assuming that a capture is safe.</p>
+<h2 id="bounded-experiment-question-and-retention-conditions">Bounded experiment: question and retention conditions</h2>
+<p>Use a small executable model of <em>generic</em> control support and owner references,
+not an Ash parser, compiler or resource implementation. Can one common
+certificate check admit resource-free replay and two different owner strategies,
+track bounded residual use, and reject incompatible links or missing cleanup
+interpreters? Compare the actual observed branch and close traces with the
+claimed support. Include both successful and deliberately invalid instances.</p>
+<p>The experiment must exercise: an exact two-entry budget which rejects a third;
+a resource-free repeated choice; independent branch owners with consistent
+references; a shared outside owner with the stated lifetime; rejection of an
+alias mismatch and of a missing close interpreter; and a zero-use case that
+requires an admitted close. It must reject an invalid demand or link <em>before</em>
+using that certificate. The model may restrict itself to finite sequential
+normal runs and atomic, successful owner preparation, but must state that
+restriction and must not treat those results as Ash execution, a general
+semantic-law checker, an inference algorithm, or a proof for failures,
+suspension or arbitrary polymorphism. Retain the experiment only if all named
+positive and negative checks pass, its scope is documented, and it distinguishes
+its component-contract assumptions from properties it actually checks.</p>
+<h2 id="1-existing-support-and-missing-authority">1. Existing support and missing authority</h2>
+<p>Current Ash interfaces provide fixed-kinded parameters, generic requirements,
+implementation prerequisites, scoped and imported evidence, and selection of
+an available implementation. The checker retains exact occurrence selections;
+linked Core validation authenticates identities, substitutions, prerequisites
+and import routes. See <a href="/ash/spec/static-semantics/#interfaces-and-constrained-schemes">interface checking</a>,
+<a href="/ash/spec/static-semantics/#constraint-satisfaction-and-checked-evidence">selection</a>,
+and <a href="/ash/spec/elaboration/#module-linking-and-entry-generation">module evidence validation</a>.
+These are useful precedents for finding and transporting evidence. They do not
+establish a semantic law or a per-capture ownership/interpreter contract.</p>
+<p>Several details prevent treating the earlier sketch as existing Ash syntax or
+machinery:</p>
+<ul>
+<li>Current interfaces require a nonempty method list. An empty marker interface
+and a <code>witnesses</code> annotation would require a language change. See
+<a href="/ash/spec/static-semantics/#interfaces-and-constrained-schemes">interface well-formedness</a>.</li>
+<li>Effect-row variables cannot appear as ordinary interface arguments, and
+source types do not provide a capture-polymorphic continuation subject. See
+<a href="/ash/spec/static-semantics/#kinds-monotypes-and-schemes">kinds</a> and
+<a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/static-semantics.md#effects">effect admission</a>.</li>
+<li>Generic implementation headers have variable-head, prerequisite, orphan and
+decrease restrictions. The proposed evidence relationships cannot be assumed
+to fit every current implementation head. See
+<a href="/ash/spec/static-semantics/#implementations">implementation headers</a>.</li>
+<li>Evidence methods lower to ordinary Core functions; selection and type
+checking authenticate the application and methods, not a general proof of
+their behavioral laws. See
+<a href="/ash/spec/elaboration/#interface-evidence-lowering">evidence lowering</a>.</li>
+</ul>
+<p>Current analysis already preserves some resource dependencies and call/control
+relationships across modules, with linked reconstruction; see
+<a href="/ash/spec/elaboration/#module-linking-and-entry-generation">resource summary validation</a>
+and <a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/static-semantics.md#effects">effect admission</a>. These are
+possible starting points, not an existing multi-shot support producer.</p>
+<h2 id="2-what-must-be-constructed">2. What must be constructed</h2>
+<p>Use four separate logical objects. They may share representation, but their
+meanings and trust conditions differ:</p>
+<ol>
+<li>A <strong>rule identity and contract</strong>, controlled by the language or its trusted
+extension mechanism, defines the rule's subject, admissible evidence,
+assumptions, operational interpretation and observable guarantee. A name
+alone does not define a law.</li>
+<li>A <strong>rule witness</strong> says that a particular continuation subject and policy
+meet that rule's contract. Its evidence may be selected parametrically.</li>
+<li>A <strong>context certificate</strong> describes the relevant actual or abstract support
+graph, the local witnesses and unresolved boundary ports. It is indexed by
+the capture and current phase, not just its ordinary reply and answer types.</li>
+<li>A <strong>link certificate</strong> relates those subjects, ports, owners, interpreter
+requirements, permitted interference and residual use. It establishes the
+joint premises described in <a href="/ash/docs/design/effects-logic/generic-support-composition/#4-linking-judgment-and-conditions">generic composition</a>.</li>
+</ol>
+<p>A candidate checking flow is: derive clause demand; obtain and authenticate the
+rule witness; derive or instantiate a support summary; select local evidence;
+link the shared subjects and outside requirements; and check demand against the
+remaining policy. The result is an internal certificate tied to the actual
+selection and capture. This is one generic rule shape, not a claim that every
+step is already decidable or implemented. Code may need to execute a runtime
+operation to realize a witness even if its authority is established statically.</p>
+<h3 id="evidence-validity-and-assumptions">Evidence validity and assumptions</h3>
+<p>The compiler must distinguish evidence <em>selection</em> from evidence <em>validity</em>.
+Possible sources of a semantic contract include a compiler-defined primitive
+with a specified contract, a proof or derivation accepted by an appropriate
+checker, and an explicitly identified assumption. A runtime check can establish
+a fact only within the property and executions it actually checks. These are
+possible trust boundaries, not a decision to introduce a proof language or to
+trust arbitrary declarations.</p>
+<p>For example, an implementation that returns a value of the expected type does
+not thereby prove that replaying a unique external owner creates an independent
+obligation or that two actions do not interfere. If a law is assumed rather
+than proved, its identity and assumptions must remain visible in the claimed
+result. A language design must decide which assumptions are admissible for a
+particular guarantee. Merely marking an implementation as a witness must not
+silently promote an unverified assertion into a soundness theorem.</p>
+<h2 id="3-residual-use-not-a-reusable-label">3. Residual use, not a reusable label</h2>
+<p>A witness has a policy and a remaining-use state. For a small sequential
+normal-run comparison let <code>R</code> mean a returned replay, <code>C</code> a completed close,
+and <code>F</code> clause completion. Let <code>P</code> be a language of permitted traces and
+<code>P / a = { t | a followed by t is in P }</code> its residual after action <code>a</code>.
+A transition can use <code>a</code> only if this residual is nonempty, and must produce
+context evidence valid for the resulting world and residual policy. Closing
+also requires the relevant close contract and effects.</p>
+<p>For example, take <code>P_2 = { R R C F }</code>. Its successive residuals after the
+first and second replay are <code>{ R C F }</code> and <code>{ C F }</code>; after a third <code>R</code> the
+residual is empty. Thus a witness admitting exactly two uses cannot be applied
+recursively as though it were unrestricted contraction. By contrast, a policy
+<code>{ R^n C F | n &gt;= 0 }</code> admits every finite replay count followed by close,
+provided the context witness is re-established after every permitted use.
+Neither example identifies <code>C</code> with current Ash's implicit completion or
+prescribes source syntax.</p>
+<p>More generally a demand judgment overapproximates actual control. Exclusive
+branch alternatives combine possible traces; sequential evaluation composes
+them in order, respecting the residual state. Evidence itself may carry
+unique authority and must not be copied merely because the interface name is
+reusable. A <code>resume</code> operand is evaluated before the capability is consumed;
+its effects and possible control capture require corresponding intermediate
+states in a full account. The alphabet above deliberately omits those states,
+failures and interleavings and proves no property of them.</p>
+<p>A schematic guarded step is:</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">J; Gamma ⊢ w_k authenticates rule, continuation subject and policy P</span><span class="sequent-formula">J; Omega ⊢ k has capture K and current support witness w for (P, M)</span><span class="sequent-formula">J; Gamma; Omega ⊢ remaining clause demand U is covered by P</span><span class="sequent-formula">J; Omega ⊢ operation a is permitted and P / a is nonempty</span><span class="sequent-formula">J; Omega ⊢ link(w_k, w, K, a, P, M)</span><span class="sequent-formula">the operation contract covers every actual outcome of a from Omega
+  under its stated assumptions</span><span class="sequent-formula">for every such outcome,
+  the contract accounts for its result, effects and remaining obligations</span><span class="sequent-formula">for each outcome that continues &amp; K' in Omega',
+  it supplies w' supporting K' for residual policy P / a under M</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">Guarded-Use-Step</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">J; Omega ⊢ use(k, a) is admitted &amp; its specified outcomes and residual evidence</span></figcaption></figure></div></div>
+<p><code>w_k</code> is the continuation rule witness; <code>w</code> is the linked context evidence.
+The operational premise is a contract for the chosen semantics, including
+what is preserved, consumed or transferred. It must cover actual behavior;
+an excluded failure or suspension needs evidence that it cannot arise under
+the stated assumptions. The separate demand premise covers all possible
+remaining clause traces, not just the existence of one viable next action.
+These premises do not by themselves prove progress or eventual completion.
+The final premise is a proof
+obligation about the result, not something guaranteed by an annotation. For
+close, the result may no longer include a reusable continuation; its residual
+certificate accounts for any still-required completion. A typing derivation
+must additionally type operands, answers and every effect of the action.</p>
+<h2 id="4-deriving-evidence-at-a-capture">4. Deriving evidence at a capture</h2>
+<p>Assume a finite abstract representation is available at an admission point.
+A bounded producer can construct a candidate certificate by:</p>
+<ol>
+<li>deriving a control-demand approximation and identifying the rule and
+subject, retaining exact effect-instance and delimiter constraints for each
+possible selection;</li>
+<li>extracting frame fragments with ports for values, owners, phases,
+dependencies and handler contexts;</li>
+<li>obtaining contracts for the known fragments and preserving unknown ports as
+explicit assumptions rather than assuming they are empty;</li>
+<li>linking equal subjects and required aliases under a single policy-specific
+realization relation; checking access, lifetimes, interpreter positions,
+close order, interference and effects;</li>
+<li>checking the use demand against the policy and retaining the rule witness,
+component evidence, link proof, substitutions and residual obligations.</li>
+</ol>
+<p>The list describes dependencies of an abstract derivation. It does not require
+one particular pass order or a runtime graph. In particular, a graph can contain
+cycles, a component can own multiple related nodes, and a summary can retain
+abstract or recursive ports. A sound finite implementation could use an
+explicit joint contract, a checked fixed point or conservative rejection; the
+note does not establish a terminating solver for the full language.</p>
+<p>At the validation boundary, the consumer must check the certificate's exact
+subject, trusted rule and evidence provenance; substitutions and authenticated
+implementation identities; graph/port and alias links; handler/owner authority;
+the use policy and residual transitions; effect and close requirements; and
+all outstanding assumptions. Authentication of an implementation is not a
+proof of its semantic law. If linked Core or an intermediate transform changes
+control, captures or evidence, the applicable proof or checked summary must
+still establish the same contract for the resulting code. This is the role to
+be achieved, not an assertion that the current validator already checks it.</p>
+<h2 id="5-a-parametric-caller-boundary">5. A parametric caller boundary</h2>
+<p>Consider a generic helper with <code>x : T</code>. On one path it performs an operation
+with reply <code>Bool</code>, and its remaining local frame examines <code>x</code> and returns an
+answer. A handler outside the helper supplies the selected clause. For this
+case assume there is no earlier matching handler between the request and that
+outside handler. The saved segment includes both the helper's frame and the
+caller's continuation up to the selected delimiter:</p>
+<p><code>chi_capture = frame(x, remaining_local_control) ++ alpha_caller ++ handler</code>.</p>
+<p><code>alpha_caller</code> is an abstract support port, not a current Ash source type or a
+claim that the entire caller stack is captured. The selected delimiter decides
+where the actual cut ends. A candidate helper summary records a conditional
+request/control relationship, the local value and callable dependencies, and
+its open caller port. At the actual selection it can be instantiated with the
+relevant caller segment and a policy supplied by the selected clause.</p>
+<p>A hypothetical <code>Duplicable&lt;T&gt;</code> requirement can contribute value evidence for
+<code>x</code>; it is insufficient if the called observer is a closure with its own
+capture, or if <code>alpha_caller</code> contains an owner, alias or interpreter dependency.
+The linked certificate needs evidence for those subjects and their
+relationships as well. Requiring multi-shot support of every caller at every
+call would be a sound possible overapproximation only under suitable contracts,
+but would unnecessarily exclude paths that never perform the operation or
+whose selected clause uses it once. A precise summary should retain the
+selection and demand conditions, or admit a documented conservative loss of
+precision.</p>
+<p>If a matching handler is inside the helper, or a nested request captures a live
+clause, the decomposition and selected support differ. The summary therefore
+cannot fix the above cut for every call; it must cover each admitted selection
+or conservatively reject an unproved case. The current helper control summaries
+show why the question arises, but do not already supply this hypothetical
+support parameter.</p>
+<h2 id="6-specialization-linking-and-proof-obligations">6. Specialization, linking and proof obligations</h2>
+<p>At instantiation, apply one substitution to the helper's type and row
+parameters, effect instances, evidence subjects and open ports, and carry the
+resulting equality, alias and lacks constraints into selection and linking.
+For example, two effect instances involving abstract parameters may become
+equal after specialization. A producer must not have assumed they were
+unequal merely because their parameters had different names; nearest-handler
+selection must remain valid under the actual substitution. Similarly, two
+ports can become the same owner and must not be independently given
+incompatible branch realizations.</p>
+<p>For a sound abstract representation, the intended substitution obligation is:
+every actual specialized capture and transition admitted by the source program
+is represented by the specialized summary and its constraints. Exact
+syntactic equality of summaries is not required if a conservative
+abstraction covers those states. Open-row union must use justified lacks facts;
+unknown equality or a missing fact is not evidence of inequality. Recursive
+and higher-order calls require a sound invariant or checked fixed point, or a
+conservative rejection. These are properties to establish, not properties of
+the schema by definition.</p>
+<h3 id="selection-sensitive-specialization">Selection-sensitive specialization</h3>
+<p>As a symbolic example, let the request be <code>Ask&lt;A&gt;.op</code>, with an inner handler
+for <code>Ask&lt;B&gt;</code> and an outer handler for <code>Ask&lt;A&gt;</code>. The handler boundaries are in
+the caller context, and <code>A</code> and <code>B</code> are initially distinct binders with no
+proof that their instantiations differ. Write <code>F</code> for the intervening request
+frames. The table describes the cuts for these two substitutions, assuming no
+other accepting boundary:</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Substitution</th>
+<th>Nearest matching handler</th>
+<th>Captured segment, inner to outer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A = Int</code>, <code>B = Bool</code></td>
+<td>outer <code>Ask&lt;Int&gt;</code></td>
+<td><code>F</code>, inner <code>Ask&lt;Bool&gt;</code>, outer <code>Ask&lt;Int&gt;</code></td>
+</tr>
+<tr>
+<td><code>A = Int</code>, <code>B = Int</code></td>
+<td>inner <code>Ask&lt;Int&gt;</code></td>
+<td><code>F</code>, inner <code>Ask&lt;Int&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<p>The outer handler belongs to the outside context in the second row. A generic
+summary that commits to the first cut solely because <code>A</code> and <code>B</code> have
+different names is unsound for the second substitution. A suitable summary
+can preserve conditional selection and support alternatives, or make a sound
+conservative approximation; after substitution its certificate must describe
+the cut actually selected. The table is a hand derivation from exact-instance
+selection, not a test of a new compiler summary or a complete source program.</p>
+<p>The supporting results still required are:</p>
+<ul>
+<li><strong>Producer:</strong> the inferred summary covers all actual selections, captures,
+uses and relevant outcomes of its checked code under its explicit assumptions.</li>
+<li><strong>Specialization:</strong> substitution preserves that coverage and exact instance,
+identity and alias constraints.</li>
+<li><strong>Linking:</strong> actual caller support satisfies the open assumptions, and local
+witness contracts jointly establish the invariant for the selected policy.</li>
+<li><strong>Transitions:</strong> replay, suspension, transfer and close preserve the
+invariant and produce or consume residual evidence for every admitted case.</li>
+<li><strong>Boundary validation:</strong> checked summaries and certificates remain bound to
+their subjects and assumptions through modules, imports and transformations;
+an independent validator checks the properties entrusted to it.</li>
+<li><strong>Correspondence:</strong> the validated operational semantics preserves the
+chosen observations and the effect/context typing judgment. Stronger
+equations, such as moving or duplicating effectful preparation, require
+additional evidence about effects and failure; a structural rule alone does
+not justify them.</li>
+</ul>
+<p>Assumed totality does not prove any of these properties. Nor does a sound
+conservative checker have to accept every semantically safe higher-order
+program. Completeness and implementation cost remain separate questions.</p>
+<h2 id="7-bounded-experiment-results">7. Bounded experiment results</h2>
+<p>The subsequent <a href="/ash/docs/design/effects-logic/generic-witness-calculus/">generic witness calculus</a> makes
+the bounded control and linking judgments explicit and checks additional
+generic alias and residual-demand sublemmas.</p>
+<p><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/witness_construction_experiment.py">witness_construction_experiment.py</a>
+implements the finite comparison above. The same <code>construct</code> function checks
+links and budgets for three trusted model strategies and creates a certificate for a
+resource-free, independently owned, or shared-outside strategy. It then runs
+these positive and negative cases:</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Case</th>
+<th>Checked observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exactly two resource-free entries</td>
+<td>Replies <code>true</code> and <code>false</code> produce <code>1</code> and <code>2</code>; their sum is <code>3</code>. The shared trace is <code>prefix, true, false</code>. Early close and a third entry reject.</td>
+</tr>
+<tr>
+<td>Aliased certificate</td>
+<td>Shallow copies consult the same residual-use and close ledger; they cannot each spend the original budget.</td>
+</tr>
+<tr>
+<td>Independent owners</td>
+<td>Each branch's two saved reference occurrences select its fresh owner; the branch closes it once and the retained template closes separately. An existing owner name is not overwritten.</td>
+</tr>
+<tr>
+<td>Shared outside owner</td>
+<td>Both entries use the same outside owner; closing the capture leaves that owner live. An expired outside owner rejects before entry.</td>
+</tr>
+<tr>
+<td>Evidence subject</td>
+<td>Duplicate issuance for the modeled capture rejects; replacing the owner at its name rejects at entry or close without spending the remaining budget or emitting effects.</td>
+</tr>
+<tr>
+<td>Incompatible link</td>
+<td>A branch-local reference and a cleanup reference mapped to the template reject at certificate construction, before any trace or owner mutation.</td>
+</tr>
+<tr>
+<td>Missing support</td>
+<td>A missing close interpreter, excessive use demand, or missing close witness rejects before use.</td>
+</tr>
+<tr>
+<td>Zero entries</td>
+<td>With close evidence, closing discharges the retained template without an entry. Without it, certificate construction rejects.</td>
+</tr>
+</tbody>
+</table>
+<p>All eight printed assertion groups pass with:</p>
+<pre tabindex="0"><code class="language-sh">python3 docs/design/effects-logic/witness_construction_experiment.py
+</code></pre>
+<p>This is evidence that those fixed checks and policies can coexist in one small
+model. The constructor's known strategies are hard-coded trusted instances;
+it is not a general witness implementation resolver or a proof that their
+contracts apply to an Ash owner. Its interpreter evidence is a Boolean, not
+actual nearest-handler selection. Its residual state is an exact finite count,
+not an implementation of arbitrary trace derivatives or structural
+contraction. In particular it does not check source typing, generic
+specialization or separate modules. The Boolean checks assume atomic successful
+preparation and completion and say nothing about cleanup suspension or partial
+failure. The model has no source-level rollback and does not claim that these
+observations characterize all legal owner policies. Its API assumes callers do
+not forge or directly mutate certificate and issuance fields or deep-copy the
+world. Python does not enforce linearity or supply a security boundary; the
+shallow-alias check is not a proof of unforgeability.</p></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#bounded-experiment-question-and-retention-conditions">Bounded experiment: question and retention conditions</a><a href="#1-existing-support-and-missing-authority">1. Existing support and missing authority</a><a href="#2-what-must-be-constructed">2. What must be constructed</a><a href="#3-residual-use-not-a-reusable-label">3. Residual use, not a reusable label</a><a href="#4-deriving-evidence-at-a-capture">4. Deriving evidence at a capture</a><a href="#5-a-parametric-caller-boundary">5. A parametric caller boundary</a><a href="#6-specialization-linking-and-proof-obligations">6. Specialization, linking and proof obligations</a><a href="#7-bounded-experiment-results">7. Bounded experiment results</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

@@ -93,10 +93,10 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles/ash-tokens.css">
 <link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/study-chrome.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script>
-<title>Transforming publications · Ash</title><meta name="description" content="A score may pass through several adjustments: add one point, then double the result. We could compose two functions directly. A hook gives surrounding scopes a way to register those transformations while the…"><meta name="robots" content="index, follow"><meta property="og:title" content="Transforming publications · Ash"><meta property="og:description" content="A score may pass through several adjustments: add one point, then double the result. We could compose two functions directly. A hook gives surrounding scopes a way to register those transformations while the…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Transforming publications · Ash"><meta name="twitter:description" content="A score may pass through several adjustments: add one point, then double the result. We could compose two functions directly. A hook gives surrounding scopes a way to register those transformations while the…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/effects-transforming-publications.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/effects-transforming-publications.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Transforming publications","headline":"Transforming publications","description":"A score may pass through several adjustments: add one point, then double the result. We could compose two functions directly. A hook gives surrounding scopes a way to register those transformations while the…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/effects-transforming-publications.html","@id":"https://dikini.github.io/ash/study/latest/effects-transforming-publications.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/content/effects/transforming-publications/README.md","version":"c7884d38a8f839fe155eb2a89da5121543808117"}</script></head>
+<title>Composing transformations · Ash</title><meta name="description" content="Suppose a score goes through two adjustments before publication. One adjustment adds one. The next doubles its input. Which order gives eight when the original score is three? Make that order a parameter of the…"><meta name="robots" content="index, follow"><meta property="og:title" content="Composing transformations · Ash"><meta property="og:description" content="Suppose a score goes through two adjustments before publication. One adjustment adds one. The next doubles its input. Which order gives eight when the original score is three? Make that order a parameter of the…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Composing transformations · Ash"><meta name="twitter:description" content="Suppose a score goes through two adjustments before publication. One adjustment adds one. The next doubles its input. Which order gives eight when the original score is three? Make that order a parameter of the…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/effects-transforming-publications.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/effects-transforming-publications.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Composing transformations","headline":"Composing transformations","description":"Suppose a score goes through two adjustments before publication. One adjustment adds one. The next doubles its input. Which order gives eight when the original score is three? Make that order a parameter of the…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/effects-transforming-publications.html","@id":"https://dikini.github.io/ash/study/latest/effects-transforming-publications.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/effects/transforming-publications/README.md","version":"54455c88bc20e647604b4408a359a64e2105da11"}</script></head>
 
 <body class="nav-sidebar floating quarto-light">
-<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · ffi-base · Ash <a href="https://github.com/dikini/ash-lang/tree/354c76b391fe4af665cf6a03479a9874a57cb3e3">354c76b</a> · Docs <a href="https://github.com/dikini/ash-doc/tree/c7884d38a8f839fe155eb2a89da5121543808117">c7884d3</a>. Not a published book edition.</aside>
+<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · Ash <a href="https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814">ash-eff-base</a> · ash-doc <a href="https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11">54455c8</a></aside>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -105,7 +105,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./effects-introduction.html">Working with effects and scoped resources</a></li><li class="breadcrumb-item"><a href="./effects-transforming-publications.html"><span class="chapter-title">Transforming publications</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./effects-introduction.html">Working with effects and scoped resources</a></li><li class="breadcrumb-item"><a href="./effects-transforming-publications.html"><span class="chapter-title">Composing transformations</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -313,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a value</span></a>
+  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a native reply</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -328,12 +328,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing a handler</span></a>
+  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selecting an exact native requirement</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Resuming a calculation</span></a>
+  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuing a calculation once</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -343,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Counting with a cell</span></a>
+  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Threading a scoped counter</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -353,22 +353,22 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running cleanup</span></a>
+  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Settling completion explicitly</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link active" aria-current="page"><span class="chapter-title">Transforming publications</span></a>
+  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link active" aria-current="page"><span class="chapter-title">Composing transformations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Acquiring a buffer</span></a>
+  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Building and reading managed Bytes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combining effects and scopes</span></a>
+  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Scoring with scoped state</span></a>
   </div>
 </li>
       </ul>
@@ -479,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a hook pipeline</span></a>
+  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a request pipeline</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -504,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redact before publication</span></a>
+  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redacting before publication</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -519,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-trip a tagged frame</span></a>
+  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-tripping a tagged frame</span></a>
   </div>
 </li>
       </ul>
@@ -530,13 +530,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#transform-in-registration-order" id="toc-transform-in-registration-order" class="nav-link active" data-scroll-target="#transform-in-registration-order">Transform in registration order</a></li>
-  <li><a href="#a-nested-root-starts-a-separate-chain" id="toc-a-nested-root-starts-a-separate-chain" class="nav-link" data-scroll-target="#a-nested-root-starts-a-separate-chain">A nested root starts a separate chain</a></li>
-  <li><a href="#callbacks-use-the-context-around-registration" id="toc-callbacks-use-the-context-around-registration" class="nav-link" data-scroll-target="#callbacks-use-the-context-around-registration">Callbacks use the context around registration</a></li>
-  <li><a href="#qualify-the-api-before-specializing-it" id="toc-qualify-the-api-before-specializing-it" class="nav-link" data-scroll-target="#qualify-the-api-before-specializing-it">Qualify the API before specializing it</a></li>
-  <li><a href="#abandon-a-registration-without-calling-its-transformer" id="toc-abandon-a-registration-without-calling-its-transformer" class="nav-link" data-scroll-target="#abandon-a-registration-without-calling-its-transformer">Abandon a registration without calling its transformer</a></li>
-  <li><a href="#resume-with-the-registration-still-owned" id="toc-resume-with-the-registration-still-owned" class="nav-link" data-scroll-target="#resume-with-the-registration-still-owned">Resume with the registration still owned</a></li>
-  <li><a href="#practice-trace-the-value-and-the-lifetime" id="toc-practice-trace-the-value-and-the-lifetime" class="nav-link" data-scroll-target="#practice-trace-the-value-and-the-lifetime">Practice: trace the value and the lifetime</a></li>
+  <li><a href="#build-a-pipeline-from-ordinary-functions" id="toc-build-a-pipeline-from-ordinary-functions" class="nav-link active" data-scroll-target="#build-a-pipeline-from-ordinary-functions">Build a pipeline from ordinary functions</a></li>
+  <li><a href="#choose-whether-to-invoke-a-prepared-publication" id="toc-choose-whether-to-invoke-a-prepared-publication" class="nav-link" data-scroll-target="#choose-whether-to-invoke-a-prepared-publication">Choose whether to invoke a prepared publication</a></li>
+  <li><a href="#connect-like-types-throughout-the-chain" id="toc-connect-like-types-throughout-the-chain" class="nav-link" data-scroll-target="#connect-like-types-throughout-the-chain">Connect like types throughout the chain</a></li>
+  <li><a href="#build-an-independent-chain" id="toc-build-an-independent-chain" class="nav-link" data-scroll-target="#build-an-independent-chain">Build an independent chain</a></li>
   </ul>
 </nav>
 </nav>
@@ -547,9 +544,9 @@ ul.task-list li input[type="checkbox"] {
 <!-- main -->
 <main tabindex="-1" data-pagefind-body="" class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./effects-introduction.html">Working with effects and scoped resources</a></li><li class="breadcrumb-item"><a href="./effects-transforming-publications.html"><span class="chapter-title">Transforming publications</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./effects-introduction.html">Working with effects and scoped resources</a></li><li class="breadcrumb-item"><a href="./effects-transforming-publications.html"><span class="chapter-title">Composing transformations</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">Transforming publications</span></h1>
+<h1 class="title"><span class="chapter-title">Composing transformations</span></h1>
 </div>
 
 
@@ -566,199 +563,98 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>A score may pass through several adjustments: add one point, then double the result. We could compose two functions directly. A hook gives surrounding scopes a way to register those transformations while the calculation publishes an ordinary typed value.</p>
-<p>A hook API is an effect with exactly one operation named <code>publish</code>, whose input and result types are structurally equal under the declaration’s own parameters, before substituting arguments at a use. <code>hook</code> establishes a root with an identity transformation. Each <code>register</code> adds a transformer for its body’s scope.</p>
-<section id="transform-in-registration-order" class="level2">
-<h2 class="anchored" data-anchor-id="transform-in-registration-order">Transform in registration order</h2>
-<p>In <code>01-transform-order.ash</code>, the outer registration increments and the inner registration doubles:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Adjust {
-    publish : Int -&gt; Int
+<p>Suppose a score goes through two adjustments before publication. One adjustment adds one. The next doubles its input. Which order gives eight when the original score is three? Make that order a parameter of the publication step.</p>
+<section id="build-a-pipeline-from-ordinary-functions" class="level2">
+<h2 class="anchored" data-anchor-id="build-a-pipeline-from-ordinary-functions">Build a pipeline from ordinary functions</h2>
+<p><code>then</code> takes the current pipeline and the next transformation. It returns a closure which calls the first function and feeds its result to the second. The pipeline starts with <code>unchanged</code>, the identity function.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>unchanged : Int -&gt; Int
+unchanged score = score
+
+increase : Int -&gt; Int
+increase score = score + 1
+
+scale : Int -&gt; (Int -&gt; Int)
+scale factor = fn(score) {
+    score * factor
 }
 
-increment : Int -&gt; Int
-increment value = value + 1
+then : (Int -&gt; Int, Int -&gt; Int) -&gt; (Int -&gt; Int)
+then (before, after) = fn(score) {
+    after(before(score))
+}
 
-double : Int -&gt; Int
-double value = value * 2
+main : Unit -&gt; (Int, Int, Int, Int)
+main () = {
+    let outer = then((unchanged, increase))
+    let doubled = then((outer, scale(2)))
+    let reverse = then((scale(2), outer))
+    let offset = 2
+    let local = then((scale(offset), increase))
+    (doubled(3), reverse(3), outer(3), local(2))
+}</code></pre>
+<p>Run <code>ash 01-compose.ash</code>. The result is <code>(8, 7, 4, 5) : (Int, Int, Int, Int)</code>. The first pipeline feeds four into doubling. The reverse pipeline feeds six into incrementing. Extending the initial pipeline to either one preserves the earlier <code>outer</code> value, which still increments. The last result shows a scale function that captures its chosen factor.</p>
+</section>
+<section id="choose-whether-to-invoke-a-prepared-publication" class="level2">
+<h2 class="anchored" data-anchor-id="choose-whether-to-invoke-a-prepared-publication">Choose whether to invoke a prepared publication</h2>
+<p>A function can hold a pipeline and its input until a decision arrives. In this example, <code>prepare</code> returns an affine closure. Each call to <code>publish</code> can use its closure at most once. Passing <code>false</code> bypasses the transformation entirely.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>type Outcome = Published(Int)
+    | Withheld(Int)
+
+increase : Int -&gt; Int
+increase score = score + 1
+
+prepare : (Int, Int -&gt; Int) -&gt; affine (Unit -&gt; Int)
+prepare (score, transform) = fn(()) {
+    transform(score)
+}
+
+publish : (Bool, Int, affine (Unit -&gt; Int)) -&gt; Outcome
+publish (allowed, fallback, ready) = match allowed {
+    true =&gt; Published(ready(()))
+    false =&gt; Withheld(fallback)
+}
+
+main : Unit -&gt; (Outcome, Outcome, Int)
+main () = (
+    publish((true, 7, prepare((3, increase)))),
+    publish((false, 7, prepare((3, increase)))),
+    increase(4)
+)</code></pre>
+<p>Run <code>ash 02-optional.ash</code>. The result is <code>(Published(4), Withheld(7), 5) : (Outcome, Outcome, Int)</code>. The last calculation runs independently after either choice. There is no shared chain to restore after bypassing the first one.</p>
+</section>
+<section id="connect-like-types-throughout-the-chain" class="level2">
+<h2 class="anchored" data-anchor-id="connect-like-types-throughout-the-chain">Connect like types throughout the chain</h2>
+<p>The pipeline takes <code>Int</code> and yields <code>Int</code> at each stage. Try passing a function that computes a Boolean.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>then : (Int -&gt; Int, Int -&gt; Int) -&gt; (Int -&gt; Int)
+then (before, after) = fn(score) {
+    after(before(score))
+}
+
+increase : Int -&gt; Int
+increase score = score + 1
+
+is_zero : Int -&gt; Bool
+is_zero score = score == 0
 
 main : Unit -&gt; Int
-main () = hook Adjust {
-    register Adjust increment {
-        register Adjust double {
-            perform Adjust.publish 3
-        }
-    }
-}</code></pre>
-<p>Publication uses ordinary <code>perform</code> syntax. It applies the outer transformation first, then the inner one. Predict the two intermediate values for payload <code>3</code> before running from this lesson’s <code>src</code> directory:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 01-transform-order.ash
-8 : Int</code></pre>
-<p>Increment changes <code>3</code> to <code>4</code>; double changes <code>4</code> to <code>8</code>. The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#synchronous-hook-execution">hook evaluation rules</a> describe this outer-to-inner chain. Each transformer is an ordinary <code>Int -&gt; Int</code> function. Registration evaluates the transformer expression once and retains the resulting function for that scope. It does not call the transformer until a publication reaches it.</p>
+main () = then((increase, is_zero))(3)</code></pre>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 03-wrong-stage.ash
+This function argument must have type `(Int -&gt; Int, Int -&gt; Int)`, but has type `(Int -&gt; Int, Int -&gt; Bool)`.
+  --&gt; /path/to/ash-doc/content/effects/transforming-publications/src/03-wrong-stage.ash:13:15
+13 | main () = then((increase, is_zero))(3)
+   |               ^ This has type `(Int -&gt; Int, Int -&gt; Bool)`.
+  --&gt; /path/to/ash-doc/content/effects/transforming-publications/src/03-wrong-stage.ash:1:8
+1 | then : (Int -&gt; Int, Int -&gt; Int) -&gt; (Int -&gt; Int)
+  |        ^ This function requires an argument of type `(Int -&gt; Int, Int -&gt; Int)`.
+  --&gt; /path/to/ash-doc/content/effects/transforming-publications/src/03-wrong-stage.ash:13:11
+13 | main () = then((increase, is_zero))(3)
+   |           ^ This is the containing function application.
+reason: type.argument</code></pre>
+<p>Compare the argument’s found type with the indicated function domain. The Boolean output cannot enter the next stage of this pipeline. Keep the Boolean as a separate check or make the stage return a score.</p>
 </section>
-<section id="a-nested-root-starts-a-separate-chain" class="level2">
-<h2 class="anchored" data-anchor-id="a-nested-root-starts-a-separate-chain">A nested root starts a separate chain</h2>
-<p><code>02-nested-root.ash</code> publishes before, inside, and after a nested root for the same exact effect instance:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Adjust {
-    publish : Int -&gt; Int
-}
-
-increment : Int -&gt; Int
-increment value = value + 1
-
-double : Int -&gt; Int
-double value = value * 2
-
-main : Unit -&gt; (Int, Int, Int)
-main () = hook Adjust {
-    register Adjust increment {
-        let before = perform Adjust.publish 3
-        let inside = hook Adjust {
-            perform Adjust.publish 3
-        }
-        (before, inside, perform Adjust.publish 3)
-    }
-}</code></pre>
-<p>The nested root starts a fresh identity chain for this exact instance. For each publication, locate its nearest root and the registrations inside that root. Predict the three fields before running:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 02-nested-root.ash
-(4, 3, 4) : (Int, Int, Int)</code></pre>
-<p>The first publication uses increment and returns <code>4</code>. Inside the nested root there is no registration, so publication returns <code>3</code>. After it closes, the outer registration is still active and produces <code>4</code> again. A root does not accumulate every registration in the program. Its exact instance and lexical nesting determine the chain used by a publication.</p>
-</section>
-<section id="callbacks-use-the-context-around-registration" class="level2">
-<h2 class="anchored" data-anchor-id="callbacks-use-the-context-around-registration">Callbacks use the context around registration</h2>
-<p>A transformer can itself request an effect. In <code>03-callback-context.ash</code>, <code>adjust</code> asks for a bonus. Callbacks run through a generated handler clause outside handlers placed only around publication. The <a href="./effects-choosing-a-handler.html">handler-selection lesson</a> distinguished body requests from clause requests; use that distinction to locate the context surrounding registration:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Adjust {
-    publish : Int -&gt; Int
-}
-
-effect Bonus {
-    amount : Unit -&gt; Int
-}
-
-adjust : Int -&gt; Int ! {Bonus}
-adjust value = value + (perform Bonus.amount ())
-
-main : Unit -&gt; Int
-main () = hook Adjust {
-    handle (register Adjust adjust {
-        handle {
-            let ignored = perform Bonus.amount ()
-            perform Adjust.publish 3
-        } with Bonus {
-            amount ignored =&gt; resume 100
-        }
-    }) with Bonus {
-        amount ignored =&gt; resume 2
-    }
-}</code></pre>
-<p>Trace the direct bonus request and the request made by <code>adjust</code> separately. Which handler answers each, and which answer contributes to the published result?</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 03-callback-context.ash
-5 : Int</code></pre>
-<p>The direct request receives <code>100</code>, which its binding ignores. The callback’s request receives <code>2</code> from the handler surrounding registration, so <code>adjust</code> computes <code>3 + 2</code>. The callback runs through the registration’s generated clause, outside the handler installed only around publication. An ordinary closure keeps lexical values; creating it under a handler does not store that handler. Here the registration’s clause determines the callback’s handler context.</p>
-<p>Callback effects remain requirements of the registration even when one input never publishes. A hook root handles its own target, not every effect used by subscribers. The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#synchronous-typed-hooks">hook rules</a> define these contexts and outward rows.</p>
-</section>
-<section id="qualify-the-api-before-specializing-it" class="level2">
-<h2 class="anchored" data-anchor-id="qualify-the-api-before-specializing-it">Qualify the API before specializing it</h2>
-<p><code>04-invalid-api.ash</code> declares a conversion with different input and result parameters:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Convert&lt;A, B&gt; {
-    publish : A -&gt; B
-}
-
-main : Unit -&gt; Int
-main () = hook Convert&lt;Int, Int&gt; {
-    perform Convert&lt;Int, Int&gt;.publish 3
-}</code></pre>
-<p>Compare <code>A</code> and <code>B</code> in the declaration before substituting <code>Int</code>. Does this API meet the hook requirement, regardless of this particular use?</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 04-invalid-api.ash
-An API used by `hook` or `register` must declare exactly one operation, `publish`, whose parameter and result types are equal before type arguments are substituted.
-  --&gt; /path/to/ash-doc/content/effects/transforming-publications/src/04-invalid-api.ash:6:16
-6 | main () = hook Convert&lt;Int, Int&gt; {
-  |                ^ An API used by `hook` or `register` must declare exactly one operation, `publish`, whose parameter and result types are equal before type arguments are substituted.
-reason: type.hook-api</code></pre>
-<p>Even though this use supplies <code>Int</code> for both parameters, the declaration does not promise one unchanged payload type. Its domain is <code>A</code> and its result is <code>B</code>. Qualification happens before use-site substitution. Use a declaration such as <code>Adjust</code>, whose <code>publish : Int -&gt; Int</code> has equal input and result types, or a one-parameter API with <code>publish : A -&gt; A</code>.</p>
-<p>The diagnostic points at the target that fails qualification. Changing only the callback or publication value would not repair the API declaration.</p>
-</section>
-<section id="abandon-a-registration-without-calling-its-transformer" class="level2">
-<h2 class="anchored" data-anchor-id="abandon-a-registration-without-calling-its-transformer">Abandon a registration without calling its transformer</h2>
-<p>A registration has a lifetime as well as a transformation. In <code>05-discard-registration.ash</code>, a cell counts actual callback invocations:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.cell as Cell
-
-effect Adjust {
-    publish : Int -&gt; Int
-}
-
-effect Stop {
-    now : Unit -&gt; Unit
-}
-
-main : Unit -&gt; (Int, Int, Int)
-main () = resource cell&lt;R&gt; calls = 0 {
-    let change : Int -&gt; Int ! {Cell.Ops&lt;R&gt;} = fn(value) {
-        let ignored = Cell.write (calls, (Cell.read calls) + 1)
-        value + 1
-    }
-    hook Adjust {
-        let result = handle (register Adjust change {
-            let ignored = perform Stop.now ()
-            perform Adjust.publish 3
-        }) with Stop {
-            now ignored =&gt; {
-                let ignored = discard
-                7
-            }
-        }
-        let later = perform Adjust.publish 5
-        (result, later, Cell.read calls)
-    }
-}</code></pre>
-<p>Discard can close an owned registration without invoking its transformer. The stop request arrives before publication. Predict the three fields: the clause’s result, the later publication after closing, and the number of actual calls to <code>change</code>:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 05-discard-registration.ash
-(7, 5, 0) : (Int, Int, Int)</code></pre>
-<p>The remaining publication is skipped and the clause returns <code>7</code>. The registration is gone before the later publication, which returns the root’s unchanged <code>5</code>. No callback ran, so the count is <code>0</code>. The callback captures cell access, but its owner surrounds the whole hook and all callback uses. The dependency rules from the <a href="./effects-keeping-access-in-scope.html">resource-scope lesson</a> still apply. Registration is not permission to return access beyond the cell’s lifetime.</p>
-</section>
-<section id="resume-with-the-registration-still-owned" class="level2">
-<h2 class="anchored" data-anchor-id="resume-with-the-registration-still-owned">Resume with the registration still owned</h2>
-<p><code>06-resume-registration.ash</code> instead resumes the stopped work:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.cell as Cell
-
-effect Adjust {
-    publish : Int -&gt; Int
-}
-
-effect Stop {
-    now : Unit -&gt; Unit
-}
-
-main : Unit -&gt; (Int, Int, Int)
-main () = resource cell&lt;R&gt; calls = 0 {
-    let change : Int -&gt; Int ! {Cell.Ops&lt;R&gt;} = fn(value) {
-        let ignored = Cell.write (calls, (Cell.read calls) + 1)
-        value + 1
-    }
-    hook Adjust {
-        let result = handle (register Adjust change {
-            let ignored = perform Stop.now ()
-            perform Adjust.publish 3
-        }) with Stop {
-            now ignored =&gt; {
-                resume ()
-            }
-        }
-        let later = perform Adjust.publish 5
-        (result, later, Cell.read calls)
-    }
-}</code></pre>
-<p>Resumption preserves the waiting registration and continues after the stop request. Predict the callback count and both publication results, accounting for where normal completion removes the registration:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 06-resume-registration.ash
-(4, 5, 1) : (Int, Int, Int)</code></pre>
-<p>The resumed publication invokes <code>change</code> once and produces <code>4</code>. Its scope then closes normally; the later publication returns <code>5</code> from the identity root. The counter records that one invocation. Removing a registration does not run its transformer as a destructor. Cleanup actions are a separate feature. As with other completion owners, discard may close a registration inside its owned abandoned segment; it cannot skip a required owner outside that segment. Hooks introduce no escaping registration token or arbitrary removal operation.</p>
-</section>
-<section id="practice-trace-the-value-and-the-lifetime" class="level2">
-<h2 class="anchored" data-anchor-id="practice-trace-the-value-and-the-lifetime">Practice: trace the value and the lifetime</h2>
-<p>Start each task with a fresh copy of its named program in a scratch directory outside this lesson’s <code>src</code> tree. Run the copy from that directory.</p>
-<p>Reverse the two registrations in <code>01-transform-order.ash</code>. Apply the functions in their new order to predict the result.</p>
-<p>Put a registration inside the nested root of <code>02-nested-root.ash</code>. Which tuple field changes?</p>
-<p>In <code>03-callback-context.ash</code>, change only the publication-body bonus handler. Which request uses it? Answer before predicting the final result.</p>
-<p>Move the stop request after publication in <code>05-discard-registration.ash</code>. What is the callback count, and which later work is abandoned?</p>
-<p>Hook roots and registrations organize ordinary typed transformations within scopes. Their order, callback context, and completion obligations determine what a publication does. Next we will use the same resource-lifetime model with a provider whose acquisition can fail before its body begins.</p>
+<section id="build-an-independent-chain" class="level2">
+<h2 class="anchored" data-anchor-id="build-an-independent-chain">Build an independent chain</h2>
+<p>Start another chain with <code>unchanged</code> and append doubling twice. Predict its output with input three. Then run both that chain and <code>outer</code> and explain why extending one pipeline leaves the other one’s result unchanged.</p>
 
 
 </section>
@@ -1128,13 +1024,13 @@ document.addEventListener('DOMContentLoaded', () => {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./effects-running-cleanup.html" class="pagination-link" aria-label="Running cleanup">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Running cleanup</span></span>
+      <a href="./effects-running-cleanup.html" class="pagination-link" aria-label="Settling completion explicitly">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Settling completion explicitly</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./effects-acquiring-a-buffer.html" class="pagination-link" aria-label="Acquiring a buffer">
-        <span class="nav-page-text"><span class="chapter-title">Acquiring a buffer</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./effects-acquiring-a-buffer.html" class="pagination-link" aria-label="Building and reading managed Bytes">
+        <span class="nav-page-text"><span class="chapter-title">Building and reading managed Bytes</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

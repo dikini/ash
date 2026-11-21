@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>Completed product traces and cleanup evidence · Ash</title><meta name="description" content="Related: machine invariant bridges, the bounded generic witness calculus, and DN-0064: Logical account of Ash effects."><meta name="robots" content="index, follow"><meta property="og:title" content="Completed product traces and cleanup evidence · Ash"><meta property="og:description" content="Related: machine invariant bridges, the bounded generic witness calculus, and DN-0064: Logical account of Ash effects."><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Completed product traces and cleanup evidence · Ash"><meta name="twitter:description" content="Related: machine invariant bridges, the bounded generic witness calculus, and DN-0064: Logical account of Ash effects."><meta property="og:url" content="https://dikini.github.io/ash/docs/design/effects-logic/completed-product-traces/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/effects-logic/completed-product-traces/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/completed-product-traces.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Completed product traces and cleanup evidence","headline":"Completed product traces and cleanup evidence","description":"Related: machine invariant bridges, the bounded generic witness calculus, and DN-0064: Logical account of Ash effects.","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/effects-logic/completed-product-traces/","@id":"https://dikini.github.io/ash/docs/design/effects-logic/completed-product-traces/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/completed-product-traces.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="completed-product-traces-and-cleanup-evidence" data-pagefind-meta="title">Completed product traces and cleanup evidence</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/completed-product-traces.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<p>Related: <a href="/ash/docs/design/effects-logic/machine-invariant-bridges/">machine invariant bridges</a>, the
+<a href="/ash/docs/design/effects-logic/generic-witness-calculus/">bounded generic witness calculus</a>, and
+<a href="/ash/docs/design/dn-0064-logical-account-of-ash-effects/">DN-0064: Logical account of Ash effects</a>.</p>
+<p>This note asks how much of the proposed continuation, owner and effect evidence
+can be connected to the <em>same completed product execution</em>. The experiments
+compare the full ordered cleanup trace with an effects-only projection and
+with independently supplied interpreter-context evidence. They are design
+evidence, not Ash semantics. The product remains sequential and its cleanup
+step summarizes an already completed micro-run atomically.</p>
+<h2 id="use-and-cleanup-observations-on-one-path">Use and cleanup observations on one path</h2>
+<p><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/GenericProductMicrotrace.lean">GenericProductMicrotrace.lean</a> audits every
+step of a supplied product path using the single-owner microstep-backed close
+contract. For each close it records the actual keyed step, its support,
+before and after worlds, and its complete cleanup observations. The product
+cleanup log is exactly the ordered concatenation of those records. Each
+recorded close has a modeled discharge, a start and a finish, and a required
+completion obligation at every started but unfinished micro-prefix. This
+applies to any supplied completed product path as well as to prefixes.</p>
+<p><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/GenericProductCleanupAccounting.lean">GenericProductCleanupAccounting.lean</a>
+relates those observations to the product's continuation-use events. Along
+any supplied product path, the number of cleanup starts and cleanup finishes
+each equals the number of product close events. For a finished path whose
+initial demand is tracked and whose finite policy passes the retained-mode
+check, the same path's use trace is accepted by the retained automaton and
+contains exactly one close; its cleanup log has exactly one start and finish.
+The theorem checks policy compatibility, not that the subject itself has
+retained mode. Cleanup finish and clause finish are distinct observations.</p>
+<p>These statements do not establish that a path exists or that replay, a reply
+or cleanup is available. The product log accounts for explicit close
+observations only; arbitrary branch effects are not recorded. The permitted
+observation predicate is supplied, and no compiler effect-row check follows
+from these results. A finite policy still cannot represent all of <code>R* D F</code>.</p>
+<h2 id="requests-and-interpreter-context">Requests and interpreter context</h2>
+<p><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/GenericProductProvenance.lean">GenericProductProvenance.lean</a> connects the
+cleanup log of a supplied product path to request records. Its generic
+theorem assumes that each close has an instrumented micro-run whose ordered
+observations recover that close log. Under that assumption, the product log's
+request identities, order and multiplicity are recovered, and every recorded
+request has a labeled microstep and a candidate list obtained from its modeled
+pre-step state. Its chronology encoding round-trips the supplied recording.</p>
+<p>For the existing microstep-backed close, the file derives the instrumentation
+premise from its admitted cleanup path. That instrumented state consists of a
+cleanup phase and the prior cleanup history. The request identifiers are
+natural-number keys; operation identity, arguments and reply payloads are
+not modeled. History is local to each close, and the combined result is not
+a single contiguous run through intervening product or branch activity. The
+exported combined invariant retains request-step origins; it does not assert
+an independent origin theorem for every emitted event.</p>
+<p>The candidate extractor remains a parameter. A checked example pairs an
+existing completed product path with a compatible instrumented cleanup run
+whose supplied nearest candidate is a removed source handler. The separate
+context test rejects that request even though the permissive close contract
+accepts the path. This shows that recording requests does not by itself prove
+interpreter admissibility. It does not show that every possible instrumentation
+or candidate extractor rejects that path, or that the path is reachable in Ash.</p>
+<h2 id="captured-owner-through-a-completed-path">Captured owner through a completed path</h2>
+<p><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/GenericOwnedCleanup.lean">GenericOwnedCleanup.lean</a> connects the abstract
+owner-to-holder map to a one-owner cleanup action. Its selection lemma derives
+an armed action and an exact single-owner captured footprint from fresh modeled
+transfer, provided exactly that owner was selected. Its completed-path theorem
+starts from a supplied product state satisfying that owner invariant, follows a
+supplied guarded replay-only prefix to ready close, executes a supplied admitted
+cleanup micro-run, and finishes the clause.</p>
+<p>Preservation of the owner invariant across replay entry, branch execution and
+settlement is required separately for each stage. This particular invariant
+requires the selected holder to remain in the capture and the action to remain
+armed at each stage; it does not cover a replay that temporarily moves that
+holder. The close updates the holder
+map by setting that owner's holder to <code>none</code> and leaves all other holder slots
+unchanged. The theorem records one cleanup start and finish. To apply the
+selection lemma, the product's initial world must be shown to be the world
+constructed by selection; the completed-path theorem does not perform selection.
+It also assumes an appropriate initial product ledger and control rather than
+deriving them from that transfer.</p>
+<p><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/GenericOwnedCleanupExample.lean">GenericOwnedCleanupExample.lean</a> inhabits
+the construction: a modeled selection moves owner <code>4</code> into a fresh capture,
+then a product execution replays once, closes and finishes. Its cleanup trace
+contains an effect and a request/reply pair; the selected owner is removed
+from its holder slot and an owner of another capture keeps its holder. The
+example constructs the product's initial state from the selected world rather
+than taking a product-selection transition. Its separately constructed
+product ledger does not contain the other capture's earlier ledger entry, so
+the example does not show that entry's preservation. Its replay stages
+preserve the entire world by equality, and its observation predicate is always
+true.</p>
+<p>This is a singleton-footprint experiment, not a general owner-collection or
+alias-safety proof. Closing does not remove opaque owner state, unregister the
+capture or invalidate references in this model; references can still point at
+the removed owner. The example checks such a dangling reference after close.
+The model does not derive replay framing from witnesses,
+authenticate source-level references, or show that an Ash cleanup implements
+the specified holder-map update.</p>
+<p><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/GenericOwnedProductProvenance.lean">GenericOwnedProductProvenance.lean</a>
+connects this owned close contract to the request recorder. It extracts the
+admitted micro-run embedded in that very close, then derives request records
+for the same completed product path that supplies the owner accounting. The
+combined theorem keeps the explicit replay-frame, policy-guard and admitted
+micro-run premises. The candidate extractor is supplied, so a recorded
+resolution is a result for that extractor, not a proof of an Ash handler
+selection.</p>
+<p>The concrete selection, replay, close and finish example is also used in a
+checked same-path result: owner <code>4</code> is removed, owner <code>9</code> retains its holder,
+and the recorded request is <code>7</code>. Its constant toy candidate list resolves the
+request to candidate <code>40</code>; the observation predicate remains always true.
+This does not add a product-selection transition, validate references, or
+account for branch effects.</p>
+<p><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/GenericOwnedProductAccounting.lean">GenericOwnedProductAccounting.lean</a>
+extends the use-policy and cleanup-count result to that owned close contract.
+For the same supplied completed path, initial tracking and a finite policy
+that passes the retained-mode check give an automaton-accepted use trace, one
+close, one cleanup start and one cleanup finish. The theorem also recovers the
+path's request records under a supplied candidate extractor. The generic
+accounting theorem does not derive initial or final owner-holder equalities;
+those require the separate framed-prefix premises above.</p>
+<p>An additional checked result instantiates the joint accounting and request
+theorem on the selected-owner replay-and-close example. Its candidate list is
+empty, so it does not establish a usable handler. This is a different supplied
+extractor from the constant list used in the previous paragraph; neither
+extractor is derived from Ash's interpreter context.</p>
+<h2 id="evidence-and-retention">Evidence and retention</h2>
+<p>Retain these experiments while their stated path, ordering, owner and negative
+context results compile with warnings denied. They depend on supplied
+component relations, finished micro-runs, and context extractors; the checked
+results do not establish a simulation, interactive atomicity or progress.</p>
+<p>From <code>docs/design/retained-control</code>, run the evidence block in
+<a href="/ash/docs/design/effects-logic/machine-invariant-bridges/#5-evidence-and-retention">machine invariant bridges</a>
+in the same shell, then run the following commands. The first block creates
+<code>ash_proof_dir</code> and compiles the shared dependencies there.</p>
+<pre tabindex="0"><code class="language-sh">LEAN_PATH="$ash_proof_dir" lean -DwarningAsError=true -R ../effects-logic -o "$ash_proof_dir/GenericRegularCompletion.olean" ../effects-logic/GenericRegularCompletion.lean
+LEAN_PATH="$ash_proof_dir" lean -DwarningAsError=true -R ../effects-logic -o "$ash_proof_dir/GenericProvenanceLog.olean" ../effects-logic/GenericProvenanceLog.lean
+LEAN_PATH="$ash_proof_dir" lean -DwarningAsError=true -R ../effects-logic -o "$ash_proof_dir/GenericCleanupProductExample.olean" ../effects-logic/GenericCleanupProductExample.lean
+LEAN_PATH="$ash_proof_dir" lean -DwarningAsError=true -R ../effects-logic -o "$ash_proof_dir/GenericAuthorityBridge.olean" ../effects-logic/GenericAuthorityBridge.lean
+LEAN_PATH="$ash_proof_dir" lean -DwarningAsError=true -R ../effects-logic -o "$ash_proof_dir/GenericOwnedCleanup.olean" ../effects-logic/GenericOwnedCleanup.lean
+for ash_module in GenericProductCleanupAccounting GenericProductProvenance GenericOwnedCleanupExample; do
+    LEAN_PATH="$ash_proof_dir" lean -DwarningAsError=true -R ../effects-logic -o "$ash_proof_dir/$ash_module.olean" "../effects-logic/$ash_module.lean"
+done
+LEAN_PATH="$ash_proof_dir" lean -DwarningAsError=true -R ../effects-logic -o "$ash_proof_dir/GenericOwnedProductProvenance.olean" ../effects-logic/GenericOwnedProductProvenance.lean
+for ash_module in GenericProductMicrotrace GenericOwnedProductAccounting; do
+    LEAN_PATH="$ash_proof_dir" lean -DwarningAsError=true -R ../effects-logic "../effects-logic/$ash_module.lean"
+done
+</code></pre></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#use-and-cleanup-observations-on-one-path">Use and cleanup observations on one path</a><a href="#requests-and-interpreter-context">Requests and interpreter context</a><a href="#captured-owner-through-a-completed-path">Captured owner through a completed path</a><a href="#evidence-and-retention">Evidence and retention</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

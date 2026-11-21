@@ -93,10 +93,10 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles/ash-tokens.css">
 <link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/study-chrome.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script>
-<title>Giving a method local type parameters · Ash</title><meta name="description" content="The previous lesson gave F the kind Type -> Type, so a definition could accept a type constructor and apply it to an element type. A reusable mapping operation needs another degree of freedom: the same operation must…"><meta name="robots" content="index, follow"><meta property="og:title" content="Giving a method local type parameters · Ash"><meta property="og:description" content="The previous lesson gave F the kind Type -> Type, so a definition could accept a type constructor and apply it to an element type. A reusable mapping operation needs another degree of freedom: the same operation must…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Giving a method local type parameters · Ash"><meta name="twitter:description" content="The previous lesson gave F the kind Type -> Type, so a definition could accept a type constructor and apply it to an element type. A reusable mapping operation needs another degree of freedom: the same operation must…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/libraries-giving-method-local-type-parameters.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/libraries-giving-method-local-type-parameters.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Giving a method local type parameters","headline":"Giving a method local type parameters","description":"The previous lesson gave F the kind Type -> Type, so a definition could accept a type constructor and apply it to an element type. A reusable mapping operation needs another degree of freedom: the same operation must…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/libraries-giving-method-local-type-parameters.html","@id":"https://dikini.github.io/ash/study/latest/libraries-giving-method-local-type-parameters.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/content/libraries/giving-method-local-type-parameters/README.md","version":"c7884d38a8f839fe155eb2a89da5121543808117"}</script></head>
+<title>Giving a method local type parameters · Ash</title><meta name="description" content="The previous lesson gave F the kind Type -> Type, so a definition could accept a type constructor and apply it to an element type. A reusable mapping operation needs another degree of freedom: the same operation must…"><meta name="robots" content="index, follow"><meta property="og:title" content="Giving a method local type parameters · Ash"><meta property="og:description" content="The previous lesson gave F the kind Type -> Type, so a definition could accept a type constructor and apply it to an element type. A reusable mapping operation needs another degree of freedom: the same operation must…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Giving a method local type parameters · Ash"><meta name="twitter:description" content="The previous lesson gave F the kind Type -> Type, so a definition could accept a type constructor and apply it to an element type. A reusable mapping operation needs another degree of freedom: the same operation must…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/libraries-giving-method-local-type-parameters.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/libraries-giving-method-local-type-parameters.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Giving a method local type parameters","headline":"Giving a method local type parameters","description":"The previous lesson gave F the kind Type -> Type, so a definition could accept a type constructor and apply it to an element type. A reusable mapping operation needs another degree of freedom: the same operation must…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/libraries-giving-method-local-type-parameters.html","@id":"https://dikini.github.io/ash/study/latest/libraries-giving-method-local-type-parameters.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/libraries/giving-method-local-type-parameters/README.md","version":"54455c88bc20e647604b4408a359a64e2105da11"}</script></head>
 
 <body class="nav-sidebar floating quarto-light">
-<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · ffi-base · Ash <a href="https://github.com/dikini/ash-lang/tree/354c76b391fe4af665cf6a03479a9874a57cb3e3">354c76b</a> · Docs <a href="https://github.com/dikini/ash-doc/tree/c7884d38a8f839fe155eb2a89da5121543808117">c7884d3</a>. Not a published book edition.</aside>
+<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · Ash <a href="https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814">ash-eff-base</a> · ash-doc <a href="https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11">54455c8</a></aside>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -313,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a value</span></a>
+  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a native reply</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -328,12 +328,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing a handler</span></a>
+  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selecting an exact native requirement</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Resuming a calculation</span></a>
+  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuing a calculation once</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -343,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Counting with a cell</span></a>
+  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Threading a scoped counter</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -353,22 +353,22 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running cleanup</span></a>
+  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Settling completion explicitly</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transforming publications</span></a>
+  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Composing transformations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Acquiring a buffer</span></a>
+  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Building and reading managed Bytes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combining effects and scopes</span></a>
+  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Scoring with scoped state</span></a>
   </div>
 </li>
       </ul>
@@ -479,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a hook pipeline</span></a>
+  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a request pipeline</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -504,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redact before publication</span></a>
+  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redacting before publication</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -519,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-trip a tagged frame</span></a>
+  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-tripping a tagged frame</span></a>
   </div>
 </li>
       </ul>
@@ -581,7 +581,7 @@ to_int false = 0
 pub map_pair&lt;F : Type -&gt; Type&gt; : (F&lt;Int&gt;, F&lt;Bool&gt;) -&gt; (F&lt;Bool&gt;, F&lt;Int&gt;) where Functor&lt;F&gt;
 map_pair (numbers, flags) = (map((to_bool, numbers)), map((to_int, flags)))</code></pre>
 <p><code>F</code> belongs to the interface. The complete application <code>Functor&lt;F&gt;</code> records the implementation requirement. By contrast, <code>A</code> and <code>B</code> belong only to <code>map</code>. They describe one occurrence’s input and output element types and create no separate interface requirement.</p>
-<p><code>map_pair</code> uses <code>map</code> once with each transformation function. The function and container arguments determine each occurrence’s element types. Both occurrences retain the same <code>Functor&lt;F&gt;</code> requirement. Ash gives the interface vector and then the method’s ordered parameters fresh type choices at each occurrence, as specified by the <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#interfaces-and-constrained-schemes">interface method typing rule</a>.</p>
+<p><code>map_pair</code> uses <code>map</code> once with each transformation function. The function and container arguments determine each occurrence’s element types. Both occurrences retain the same <code>Functor&lt;F&gt;</code> requirement. Ash gives the interface vector and then the method’s ordered parameters fresh type choices at each occurrence, as specified by the <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#interfaces-and-constrained-schemes">interface method typing rule</a>.</p>
 <p>Supply one implementation in <code>carrier.ash</code>:</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>pub import api (Functor, map)
 
@@ -602,7 +602,7 @@ main () = map_pair((Box(42), Box(true)))</code></pre>
 <p>Ash reports:</p>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>(Box(true), Box(42)) : (Box&lt;Bool&gt;, Box&lt;Int&gt;)</code></pre>
 <p>The first call unwraps <code>Box(42)</code>, compares its integer with <code>42</code>, and wraps <code>true</code>. Its method arguments are <code>A = Int</code> and <code>B = Bool</code>. The second unwraps <code>Box(true)</code>, maps that boolean to <code>42</code>, and wraps the integer; there <code>A = Bool</code> and <code>B = Int</code>. This accounts for both the values and the tuple’s reported type.</p>
-<p>The entry selects one <code>Functor&lt;Box&gt;</code> fact. That evidence supplies <code>map</code> for both method-local instantiations; it does not select a new implementation for each element-type pair. The method’s type operations and the selected interface evidence are static. After checking, generated evidence lowers to ordinary functions and erased type operations, not runtime type inspection or dynamic interface lookup. The boundary is described by Ash’s <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/elaboration.md#interface-evidence-lowering">interface evidence lowering</a> and <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#generated-interface-evidence">generated evidence evaluation</a>.</p>
+<p>The entry selects one <code>Functor&lt;Box&gt;</code> fact. That evidence supplies <code>map</code> for both method-local instantiations; it does not select a new implementation for each element-type pair. The method’s type operations and the selected interface evidence are static. After checking, generated evidence lowers to ordinary functions and erased type operations, not runtime type inspection or dynamic interface lookup. The boundary is described by Ash’s <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/elaboration.md#interface-evidence-lowering">interface evidence lowering</a> and <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/dynamic-semantics.md#generated-interface-evidence">generated evidence evaluation</a>.</p>
 </section>
 <section id="an-omitted-list-binds-no-local-types" class="level2">
 <h2 class="anchored" data-anchor-id="an-omitted-list-binds-no-local-types">An omitted list binds no local types</h2>
@@ -621,7 +621,7 @@ Method type parameters must be explicitly declared in the method's parameter lis
   |                   ^ An interface parameter is declared here.
 reason: interface.method-parameter</code></pre>
 <p>Ash exits with status <code>1</code> and writes this message on standard error.</p>
-<p>An omitted method parameter list is not an inference request: it binds no method-local type parameters. The signature therefore contains the unlisted names <code>A</code> and <code>B</code>. The diagnostic’s primary label covers the complete <code>map</code> signature, and its related label points to the declared interface parameter <code>F</code>. Adding <code>&lt;A, B&gt;</code> makes the method type’s non-interface variables an ordered declared set. These binding rules come from <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/name-resolution.md#type-binder-identity-and-scope">method parameter resolution</a>.</p>
+<p>An omitted method parameter list is not an inference request: it binds no method-local type parameters. The signature therefore contains the unlisted names <code>A</code> and <code>B</code>. The diagnostic’s primary label covers the complete <code>map</code> signature, and its related label points to the declared interface parameter <code>F</code>. Adding <code>&lt;A, B&gt;</code> makes the method type’s non-interface variables an ordered declared set. These binding rules come from <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/name-resolution.md#type-binder-identity-and-scope">method parameter resolution</a>.</p>
 <p>This is rank-1 method polymorphism at an interface boundary. Each occurrence instantiates the method scheme to a monotype; source code cannot store an uninstantiated method scheme in a value, write <code>forall</code>, or pass a polymorphic method as an ordinary argument.</p>
 </section>
 <section id="practice-separate-the-two-parameter-roles" class="level2">

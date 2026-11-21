@@ -93,10 +93,10 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles/ash-tokens.css">
 <link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/study-chrome.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script>
-<title>Working with effects and scoped resources · Ash</title><meta name="description" content="A function can request behavior that a surrounding handler supplies. This path begins with that exchange, then develops how a program describes its effects and keeps control and resource access within their scopes."><meta name="robots" content="index, follow"><meta property="og:title" content="Working with effects and scoped resources · Ash"><meta property="og:description" content="A function can request behavior that a surrounding handler supplies. This path begins with that exchange, then develops how a program describes its effects and keeps control and resource access within their scopes."><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Working with effects and scoped resources · Ash"><meta name="twitter:description" content="A function can request behavior that a surrounding handler supplies. This path begins with that exchange, then develops how a program describes its effects and keeps control and resource access within their scopes."><meta property="og:url" content="https://dikini.github.io/ash/study/latest/effects-introduction.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/effects-introduction.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Working with effects and scoped resources","headline":"Working with effects and scoped resources","description":"A function can request behavior that a surrounding handler supplies. This path begins with that exchange, then develops how a program describes its effects and keeps control and resource access within their scopes.","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/effects-introduction.html","@id":"https://dikini.github.io/ash/study/latest/effects-introduction.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/content/effects/README.md","version":"c7884d38a8f839fe155eb2a89da5121543808117"}</script></head>
+<title>Working with effects and scoped resources · Ash</title><meta name="description" content="A function can require a reply from linked native code, call a function supplied by a reader, or carry work that will continue after a decision. This path follows the types of those functions and uses them to express…"><meta name="robots" content="index, follow"><meta property="og:title" content="Working with effects and scoped resources · Ash"><meta property="og:description" content="A function can require a reply from linked native code, call a function supplied by a reader, or carry work that will continue after a decision. This path follows the types of those functions and uses them to express…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Working with effects and scoped resources · Ash"><meta name="twitter:description" content="A function can require a reply from linked native code, call a function supplied by a reader, or carry work that will continue after a decision. This path follows the types of those functions and uses them to express…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/effects-introduction.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/effects-introduction.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Working with effects and scoped resources","headline":"Working with effects and scoped resources","description":"A function can require a reply from linked native code, call a function supplied by a reader, or carry work that will continue after a decision. This path follows the types of those functions and uses them to express…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/effects-introduction.html","@id":"https://dikini.github.io/ash/study/latest/effects-introduction.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/effects/README.md","version":"54455c88bc20e647604b4408a359a64e2105da11"}</script></head>
 
 <body class="nav-sidebar floating quarto-light">
-<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · ffi-base · Ash <a href="https://github.com/dikini/ash-lang/tree/354c76b391fe4af665cf6a03479a9874a57cb3e3">354c76b</a> · Docs <a href="https://github.com/dikini/ash-doc/tree/c7884d38a8f839fe155eb2a89da5121543808117">c7884d3</a>. Not a published book edition.</aside>
+<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · Ash <a href="https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814">ash-eff-base</a> · ash-doc <a href="https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11">54455c8</a></aside>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -313,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a value</span></a>
+  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a native reply</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -328,12 +328,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing a handler</span></a>
+  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selecting an exact native requirement</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Resuming a calculation</span></a>
+  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuing a calculation once</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -343,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Counting with a cell</span></a>
+  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Threading a scoped counter</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -353,22 +353,22 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running cleanup</span></a>
+  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Settling completion explicitly</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transforming publications</span></a>
+  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Composing transformations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Acquiring a buffer</span></a>
+  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Building and reading managed Bytes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combining effects and scopes</span></a>
+  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Scoring with scoped state</span></a>
   </div>
 </li>
       </ul>
@@ -479,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a hook pipeline</span></a>
+  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a request pipeline</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -504,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redact before publication</span></a>
+  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redacting before publication</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -519,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-trip a tagged frame</span></a>
+  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-tripping a tagged frame</span></a>
   </div>
 </li>
       </ul>
@@ -530,7 +530,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#lessons-in-order" id="toc-lessons-in-order" class="nav-link active" data-scroll-target="#lessons-in-order">Lessons in order</a></li>
+  <li><a href="#build-a-native-example" id="toc-build-a-native-example" class="nav-link active" data-scroll-target="#build-a-native-example">Build a native example</a></li>
+  <li><a href="#lessons-in-order" id="toc-lessons-in-order" class="nav-link" data-scroll-target="#lessons-in-order">Lessons in order</a></li>
   </ul>
 </nav>
 </nav>
@@ -560,28 +561,34 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>A function can request behavior that a surrounding handler supplies. This path begins with that exchange, then develops how a program describes its effects and keeps control and resource access within their scopes.</p>
-<p>Finish <a href="./learn-introduction.html">Learn Ash</a> first. The opening lesson uses its functions, signatures, values, and pattern bindings; it needs no library or algorithm Case as a prerequisite. The lessons are written for readers growing from beginner toward intermediate.</p>
-<p>Use the <code>ash</code> command from the repository’s <a href="./setup.html#prepare-ash">shared setup</a>. The buffer chapter builds native executables; earlier chapters use ordinary <code>ash</code> execution. Each lesson keeps complete programs in its <code>src</code> directory. Change into that directory before running the commands shown in the lesson. For the first one:</p>
+<p>A function can require a reply from linked native code, call a function supplied by a reader, or carry work that will continue after a decision. This path follows the types of those functions and uses them to express when a caller must complete work and how long a resource remains available.</p>
+<p>Finish <a href="./learn-introduction.html">Learn Ash</a> first. The opening chapter builds on ordinary functions and signatures. Use the repository’s <a href="./setup.html#prepare-ash">shared setup</a> for the <code>ash</code> command.</p>
+<p>Each chapter keeps complete programs in its <code>src</code> directory. Change into that directory before running its commands. For the first chapter:</p>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>cd /path/to/ash-doc/content/effects/requesting-a-value/src</code></pre>
-<p>Read the calculation, predict its result, and run it. When the result differs from your prediction, follow the request and the answer before changing the program. The <a href="./setup.html#read-a-diagnostic">diagnostic reading notes</a> explain the command prompt, English messages, and displayed source paths.</p>
+<p>Predict what a calculation will do before running it. The <a href="./setup.html#read-a-diagnostic">diagnostic reading notes</a> explain English messages and displayed source paths.</p>
+<section id="build-a-native-example" class="level2">
+<h2 class="anchored" data-anchor-id="build-a-native-example">Build a native example</h2>
+<p>The native examples link a small <a href="https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/effects/fixtures/observations.c">C fixture</a>. They use Linux x86-64 GNU, a C compiler (<code>cc</code>), an archiver (<code>ar</code>), and the matching Rust toolchain with cached Cargo dependencies. From the first chapter’s <code>src</code> directory, prepare the archive once:</p>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>export ASH_EFFECTS_ARCHIVE="$PWD/observations.a"
+bash ../../checks/native-archive.sh "$ASH_EFFECTS_ARCHIVE"</code></pre>
+<p>Keep that terminal. <code>ASH_EFFECTS_ARCHIVE</code> is an absolute path you can use in the later chapters’ directories. The ordinary examples use <code>ash file.ash</code> and print the result with its type. Native commands use <code>ash build</code> to check and link the program. The executable then prints the result value. <code>ASH_NATIVE_CACHE</code> from the shared setup reuses the build dependencies.</p>
+</section>
 <section id="lessons-in-order" class="level2">
 <h2 class="anchored" data-anchor-id="lessons-in-order">Lessons in order</h2>
 <ol type="1">
-<li><a href="./effects-requesting-a-value.html">Requesting a value</a> — declare an effect, read a closed effect row, request a value, and supply it through a handler.</li>
-<li><a href="./effects-following-effect-contracts.html">Following effect contracts</a> — follow effects through calls and distinguish requesting now from returning a function that requests later.</li>
-<li><a href="./effects-preserving-callback-effects.html">Preserving callback effects</a> — give a callback’s effect row a parameter and explain known effects beside an open tail.</li>
-<li><a href="./effects-choosing-a-handler.html">Choosing a handler</a> — trace nested handlers, exact effect instances, and later closure calls.</li>
-<li><a href="./effects-resuming-a-calculation.html">Resuming a calculation</a> — separate operation answers from results and consume continuations once.</li>
-<li><a href="./effects-stopping-a-calculation.html">Stopping a calculation</a> — compare pure outcomes, resumption, and discard on a finite list.</li>
-<li><a href="./effects-counting-with-a-cell.html">Counting with a cell</a> — use acquired cell access and compare it with a pure accumulator.</li>
-<li><a href="./effects-keeping-access-in-scope.html">Keeping access in scope</a> — follow dependencies through handles, closures, tuples, and requests.</li>
-<li><a href="./effects-running-cleanup.html">Running cleanup</a> — trace cleanup on normal completion and checked abandonment.</li>
-<li><a href="./effects-transforming-publications.html">Transforming publications</a> — use hook roots and registrations with checked callback lifetimes.</li>
-<li><a href="./effects-acquiring-a-buffer.html">Acquiring a buffer</a> — distinguish acquisition outcomes from checked buffer operations.</li>
-<li><a href="./effects-combining-effects-and-scopes.html">Combining effects and scopes</a> — combine policy, state, early stopping, and cleanup in one calculation.</li>
+<li><a href="./effects-requesting-a-value.html">Requesting a native reply</a> — declare a native symbol and read the row on a function that calls it.</li>
+<li><a href="./effects-following-effect-contracts.html">Following effect contracts</a> — trace requirements through calls and distinguish an immediate request from a returned function that requests later.</li>
+<li><a href="./effects-preserving-callback-effects.html">Preserving callback effects</a> — carry a callback’s row and account for known requirements.</li>
+<li><a href="./effects-choosing-a-handler.html">Selecting an exact native requirement</a> — trace effect identity across imports with the same symbol spelling.</li>
+<li><a href="./effects-resuming-a-calculation.html">Continuing a calculation once</a> — turn remaining work into an explicit linear continuation.</li>
+<li><a href="./effects-stopping-a-calculation.html">Stopping a calculation</a> — compare stopping with calling an optional continuation.</li>
+<li><a href="./effects-counting-with-a-cell.html">Threading a scoped counter</a> — pass a linear owner through calls that use live native state.</li>
+<li><a href="./effects-keeping-access-in-scope.html">Keeping access in scope</a> — distinguish a saved result from a view retained in a tuple or closure.</li>
+<li><a href="./effects-running-cleanup.html">Settling completion explicitly</a> — preserve ordinary outcomes while invoking completion actions in order.</li>
+<li><a href="./effects-transforming-publications.html">Composing transformations</a> — build an explicit chain and decide whether to call it.</li>
+<li><a href="./effects-acquiring-a-buffer.html">Building and reading managed Bytes</a> — distinguish length checks, byte checks, and indexed reads.</li>
+<li><a href="./effects-combining-effects-and-scopes.html">Scoring with scoped state</a> — combine supplied policy, early stopping, visit counts, and explicit close.</li>
 </ol>
-<p>Before the scoped-cell chapter, read the existing <a href="./libraries-choosing-implementation-evidence.html">implementation-evidence lesson</a>. It supplies the interface vocabulary used by resource providers. The effects chapters otherwise follow in order and introduce the concepts each later chapter needs.</p>
 
 
 </section>
@@ -956,8 +963,8 @@ document.addEventListener('DOMContentLoaded', () => {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./effects-requesting-a-value.html" class="pagination-link" aria-label="Requesting a value">
-        <span class="nav-page-text"><span class="chapter-title">Requesting a value</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./effects-requesting-a-value.html" class="pagination-link" aria-label="Requesting a native reply">
+        <span class="nav-page-text"><span class="chapter-title">Requesting a native reply</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

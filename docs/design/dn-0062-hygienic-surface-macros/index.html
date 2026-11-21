@@ -1,0 +1,669 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>DN-0062: Hygienic Surface Macros · Ash</title><meta name="description" content="Can Ash libraries define convenient surface syntax with declarative and procedural transformations while preserving lexical binding and descriptive errors? What can such transformations express using current or…"><meta name="robots" content="index, follow"><meta property="og:title" content="DN-0062: Hygienic Surface Macros · Ash"><meta property="og:description" content="Can Ash libraries define convenient surface syntax with declarative and procedural transformations while preserving lexical binding and descriptive errors? What can such transformations express using current or…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="DN-0062: Hygienic Surface Macros · Ash"><meta name="twitter:description" content="Can Ash libraries define convenient surface syntax with declarative and procedural transformations while preserving lexical binding and descriptive errors? What can such transformations express using current or…"><meta property="og:url" content="https://dikini.github.io/ash/docs/design/dn-0062-hygienic-surface-macros/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/dn-0062-hygienic-surface-macros/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/DN-0062-hygienic-surface-macros.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"DN-0062: Hygienic Surface Macros","headline":"DN-0062: Hygienic Surface Macros","description":"Can Ash libraries define convenient surface syntax with declarative and procedural transformations while preserving lexical binding and descriptive errors? What can such transformations express using current or…","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/dn-0062-hygienic-surface-macros/","@id":"https://dikini.github.io/ash/docs/design/dn-0062-hygienic-surface-macros/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"creativeWorkStatus":"accepted","isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/DN-0062-hygienic-surface-macros.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="dn-0062-hygienic-surface-macros" data-pagefind-meta="title">DN-0062: Hygienic Surface Macros</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/DN-0062-hygienic-surface-macros.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<ul>
+<li>ID: <code>DN-0062</code></li>
+<li>Status: accepted</li>
+<li>Related: <a href="/ash/docs/decisions/ad-0001-implementation-environment/">AD-0001</a>,
+<a href="/ash/docs/decisions/ad-0005-parser-architecture/">AD-0005</a>,
+<a href="/ash/docs/decisions/ad-0006-front-end-semantic-boundaries/">AD-0006</a>,
+<a href="/ash/docs/decisions/ad-0007-typed-core-dialects/">AD-0007</a>,
+<a href="/ash/docs/decisions/ad-0010-human-diagnostic-presentation-and-localization/">AD-0010</a>,
+<a href="/ash/docs/design/dn-0030-typed-compiler-macros-and-hooks/">DN-0030</a>,
+<a href="/ash/docs/design/dn-0061-effects-and-resources-first-slice/">DN-0061</a>,
+<a href="https://github.com/dikini/ash-lang/blob/79c2d0723baa218a127640903f522694580bfc1e/docs/proposals/CP-0034-top-level-declaration-macros.md">CP-0034</a></li>
+</ul>
+<blockquote>
+<p>The accepted expression-macro slice and the declaration and derive
+transition are described in the <a href="/ash/spec/syntax-expansion/">syntax expansion specification</a>.
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/tasks/TASK-0068-top-level-declaration-macros.md">TASK-0068</a> records the
+delivery and remaining gates; <a href="https://github.com/dikini/ash-lang/blob/79c2d0723baa218a127640903f522694580bfc1e/docs/proposals/CP-0034-top-level-declaration-macros.md">CP-0034</a>
+is historical transition evidence. Broader ideas and illustrations in this
+note remain exploratory. This note does not define current Ash. AD-0005
+records the parser amendment.</p>
+</blockquote>
+<h2 id="question">Question</h2>
+<p>Can Ash libraries define convenient surface syntax with declarative and
+procedural transformations while preserving lexical binding and descriptive
+errors? What can such transformations express using current or proposed Ash,
+and where do effects and other features require later typed elaboration or
+additional checked language mechanisms?</p>
+<p>This work has three goals:</p>
+<ol>
+<li>Reduce the surface language needed as Ash's foundation, including syntax
+that needs dedicated compiler treatment. Decide separately which existing
+conveniences remain standard and which are optional library syntax.</li>
+<li>Maintain a focused semantic Core and a small set of general checking and
+inference rules. Ash-authored syntax and typed elaboration would express
+features through those mechanisms where their contracts permit it.</li>
+<li>Make the language adaptable: authors can define and use domain-specific
+languages in Ash, including domain-specific syntax and transformations,
+without changing the compiler for each DSL.</li>
+</ol>
+<p>These goals are distinct. A DSL may add syntax for its users while relying on
+a smaller common foundation; moving syntax to a library does not by itself
+prove that the language a user must learn has become smaller. A program should
+require only the compiler services and rules needed by its syntax, dependencies,
+inferred contracts and generated code, plus a shared foundation. Reducing total
+compiler and library code is an aspiration, not the primary measure of success.</p>
+<p>Some wrappers, declarations, and notational forms may be expressible as syntax
+expansion over a smaller set of operations. The amount of compiler work that
+can move to libraries is not yet established. Compare actual transformations
+and their obligations before identifying a smaller language nucleus. This
+design proceeds independently of effects redesign; effects work may take the
+macro contract into account without this expression-only slice determining
+its elaboration strategy.</p>
+<h2 id="context-and-boundaries">Context and boundaries</h2>
+<p>The <a href="/ash/spec/">specification</a> defines effects, requests, lexical
+handlers, one-shot continuation use, scoped resources, cleanup and expression
+syntax.
+Current effect and resource rules continue to apply to expanded programs unless
+a separate language change replaces them.
+A macro cannot establish a missing runtime operation or prove an ownership,
+completion, or continuation property merely by generating syntax.</p>
+<p>Effects-to-interfaces elaboration is separate work, not a dependency or a
+contract this design reconciles with. Current specified effect and resource
+behavior supplies independent regression pressure. Syntax expansion does not
+supply missing control or resource mechanisms.</p>
+<p><a href="/ash/docs/design/dn-0030-typed-compiler-macros-and-hooks/">DN-0030</a> explores transformations
+at typed compiler boundaries, registration and selection. Those questions are
+related but distinct from a user explicitly invoking a surface syntax form.
+A typed transformation may depend on resolved identities, inferred rows or
+other facts unavailable to an early syntax transformer. It also has its own
+validation and semantic-preservation obligations.</p>
+<p>The current <a href="/ash/spec/syntax/">syntax</a> uses structured expressions,
+patterns, declarations and logical line boundaries, rather than S-expressions.
+Names currently resolve to stable identities before typing, with distinct
+term, type and other scope rules; see <a href="/ash/spec/name-resolution/#local-scope">name resolution</a>
+and <a href="/ash/docs/decisions/ad-0006-front-end-semantic-boundaries/">AD-0006</a>. In
+particular, block bindings are sequential, recursive groups are simultaneous,
+and handler clauses carry a hidden continuation capability.</p>
+<p><a href="/ash/docs/decisions/ad-0005-parser-architecture/">AD-0005</a> selects a closed parser
+assembly and a token-complete concrete representation projected to a validated
+surface AST. A library-defined syntax form can require a change to this boundary,
+including parsing, error recovery and tooling. <a href="/ash/docs/decisions/ad-0010-human-diagnostic-presentation-and-localization/">AD-0010</a>
+requires structured reasons and causal spans; <a href="/ash/docs/decisions/ad-0007-typed-core-dialects/">AD-0007</a>
+requires Core provenance and independent validation. Neither decision selects
+a macro model.</p>
+<h2 id="working-direction">Working direction</h2>
+<p>The <a href="/ash/docs/design/macros/first-slice/">first-slice design</a> records the accepted transition:
+imported keyword-led expression syntax, templates and
+Ash-authored procedural transformers over a shared binding-aware syntax
+representation. It defines import, parsing, expansion, binding, bridge,
+diagnostic and admission boundaries and required acceptance cases. The slice's
+implementation and specification are retained; AD-0005 records the parser
+architecture. Template syntax is checked at definition; its free names resolve
+in the defining environment when expanded. Where
+an earlier exploratory alternative below differs, the companion records the
+accepted first slice. Its M01–M14 acceptance cases cover that slice;
+the broader corpus below includes later output categories and transformations.</p>
+<p>The two authoring forms are:</p>
+<ul>
+<li>Declarative patterns and templates for local, syntax-directed expansion.</li>
+<li>Procedural transformers for computations that inspect and construct syntax.</li>
+</ul>
+<p>Both use the same expansion and hygiene rules. Surface macros and later typed
+compiler transformations need not use the same public representation.</p>
+<h3 id="domain-specific-languages">Domain-specific languages</h3>
+<p>An Ash library should be able to define a DSL suited to its domain, publish
+its syntax and transformations, and let another module use them alongside
+ordinary Ash. For example, a routing library might accept a declaration such
+as <code>route "/users" =&gt; list_users</code> and translate it into ordinary route data
+and handler functions. This is an illustrative DSL, not current Ash syntax or
+an accepted routing API. Another DSL might supply notation and checked
+elaboration for a data pipeline or a scoped effect protocol.</p>
+<p>The authoring model must describe how DSL syntax is declared, imported and
+scoped; how DSL forms embed Ash expressions and compose with other DSLs; and
+how expansions preserve binding, type and effect checks and useful source
+diagnostics. Some forms may expand through ordinary surface syntax; others may
+need a typed elaboration interface. In either case the library must use the
+available Core and general checking rules. A domain requiring new semantic or
+runtime mechanisms needs those mechanisms designed separately.</p>
+<p>An explicit macro invocation is one possible DSL entry point, but it does not
+by itself satisfy the goal of convenient natural syntax. The design must also
+compare keyword-led forms and their nesting, precedence, conflicts and tooling.
+It need not promise arbitrary grammar replacement or decide a specific syntax
+extension mechanism in this note.</p>
+<h3 id="general-rules-and-program-specific-work">General rules and program-specific work</h3>
+<p>Compare candidates by the semantic Core forms and checking rules they require,
+not just by the surface spellings they remove. A rewrite is a simplification
+only when the target forms and general rules establish the original behavior
+and obligations. For example, a general function-and-match account could serve
+both equational and operational presentations. It must still check argument
+grouping, patterns, coverage, scope, types and effects.</p>
+<p>For effects and resources, the intended destination is general rules for the
+facts that computations establish and compose, including control use,
+ownership and completion. Ash code could construct and compose the associated
+terms and contracts through compiler interfaces. The checker must establish
+their premises; a syntactic wrapper or a general-looking function call does
+not supply a missing ownership or one-shot guarantee. Trace each existing
+check to a replacement, a retained boundary or a remaining obligation.
+That rule development is outside the expression-syntax slice; this note does
+not preselect its answer or waive
+<a href="/ash/docs/decisions/ad-0007-typed-core-dialects/">AD-0007</a>'s
+independent validation of transformed Core.</p>
+<p>Distinguish the implementation present in a compiler artifact, the components
+loaded or initialized for one compilation, and the rules and analyses actually
+run. An Ash module holding an elaborator does not by itself reduce all three.
+Record feature dependencies through source syntax, macros, imports, generated
+code, inferred contracts and checking obligations. In particular, an imported
+function can carry an effect requirement without a local <code>perform</code>, and
+ordinary construction has the current default allocation requirement. Avoid
+assuming that a source program with no explicit resource syntax requires no
+storage-related semantics. Dependency discovery and any fixed-point policy
+remain open.</p>
+<h3 id="ash-defined-compiler-interfaces">Ash-defined compiler interfaces</h3>
+<p>The working direction is to define the exposed compiler concepts and
+transformation interfaces in Ash modules, independently of Rust data layouts.
+The current Rust compiler can adapt its internal structures to those contracts;
+a future Ash compiler may use the same types directly or provide its own
+adapters. Only the compiler representations deliberately exposed at a phase
+need such an interface. Backend types and internal caches do not become part
+of it merely because a compiler uses them.</p>
+<p>Compiler-provided operations or authenticated identities may need a small
+<code>@builtin</code> boundary. Under this direction, builtin means a facility supplied
+according to an Ash contract, not a Rust object exposed as language truth.
+The first slice selects canonical compiler-owned declarations with ordinary
+Ash data and opaque handles, backed by a checked transformer host. Later typed
+compiler interfaces remain separate design work. Current Ash has no macro bridge
+or compile-time transformer invocation. <a href="/ash/docs/decisions/ad-0001-implementation-environment/">AD-0001</a>
+selects Rust for the current implementation; it does not establish a
+self-hosted compiler or browser execution.</p>
+<p>The boundary must transfer syntax categories, binding contexts, authenticated
+identities and causal origins in both directions. A compiler-to-Ash-to-compiler
+round trip of unchanged syntax must retain its relevant structure, binding
+relationships and provenance. Constructed results must distinguish preserved
+and introduced context, enforce access and opacity, and undergo the applicable
+checking. Representation choices, lifetime, sharing, separate compilation,
+versioning and failure remain open; the contract need not mirror every
+implementation type or promise an unrestricted inverse conversion.</p>
+<p>Browser execution adds two distinct targets. A native-hosted compiler could
+expand macros before producing a WebAssembly program; alternatively, a
+browser-hosted compiler could execute macros there while compiling. The shared
+Ash interfaces should not depend on which compiler language or host is used.
+Each route still needs its own execution, host-service, effect, resource and
+completion support. This note does not select a WebAssembly backend or claim
+browser support.</p>
+<h3 id="natural-syntax">Natural syntax</h3>
+<p>A syntax extension should be able to express a form such as:</p>
+<pre tabindex="0"><code class="language-text">if ready then start () else wait ()
+</code></pre>
+<p>One illustrative declarative definition is:</p>
+<pre tabindex="0"><code class="language-text">syntax if $condition:expr then $yes:expr else $no:expr =&gt; {
+    match $condition {
+        true =&gt; $yes
+        false =&gt; $no
+    }
+}
+</code></pre>
+<p>Literal words delimit captured expressions. The resulting <code>match</code> evaluates
+its condition once and evaluates only the selected branch. The notation does
+not decide how macro definitions are written, imported or parsed. In
+particular, <code>if</code>, <code>then</code> and <code>else</code> are valid identifier spellings in current
+Ash; a future design must account for existing uses.</p>
+<p>The expander must recognize the form before the whole expression can be parsed
+as current Ash. One candidate registers a distinctive leading keyword and a
+pattern with literal separators. Another requires explicitly delimited uses,
+such as <code>if!(condition, yes, no)</code>. The latter bounds parsing and conflicts but
+cannot provide the same unmarked syntax. A third permits more general grammar
+extensions, with larger ambiguity, tooling and compatibility costs.</p>
+<p>For natural syntax, determine how nested forms associate, how expression
+captures terminate, and how the form interacts with juxtaposed application,
+infix precedence, line boundaries and parentheses. A pattern must not consume
+an inner <code>else</code> as an outer separator. Determine how ambiguities, overlapping
+forms, imports, shadowing and local syntax scopes are reported. Contextual
+keywords, reserved keywords and an explicit namespace are alternatives, not
+accepted choices. A library-defined syntax environment may require revising
+AD-0005's closed assembly; it must not silently bypass that decision.</p>
+<h3 id="declarative-patterns">Declarative patterns</h3>
+<p>A rules system could match literal tokens and delimited groups, capture parsed
+fragments such as expressions and patterns, and substitute them into templates.
+Repetition and separators may be useful for effect operations, handler clauses
+and declarations. The admissible fragments and output categories need explicit
+boundaries: an expression expansion, for example, must result in an expression.
+A matcher must define fragment termination and reject ambiguous repetition.
+Literal keywords and literal identifiers may need different matching rules;
+if identifiers match by binding, aliases and shadowing need examples.</p>
+<p>An illustrative expression macro introduces a temporary:</p>
+<pre tabindex="0"><code class="language-text">macro first_or {
+    ($first:expr, $fallback:expr) =&gt; {
+        let temp = $first
+        match temp {
+            true =&gt; true
+            false =&gt; $fallback
+        }
+    }
+}
+</code></pre>
+<p>For <code>let temp = true</code> followed by <code>first_or!(false, temp)</code>, the fallback
+must refer to the caller's <code>temp</code>, not the generated temporary. The result is
+<code>true</code>. The first argument is evaluated once; the fallback is evaluated only
+when the first is false. Binding hygiene does not itself ensure either
+execution property; they follow from this particular template and the checked
+semantics of its expansion.</p>
+<h3 id="procedural-transformers">Procedural transformers</h3>
+<p>A procedural transformer receives syntax, uses compile-time computation to
+inspect or assemble it, and returns syntax for an allowed output category.
+Quotation, splicing and pattern matching can use the same syntax objects as
+declarative rules. For example, a transformer for <code>all!(a, b, c)</code> can fold a
+list of captured expressions into nested <code>match</code> expressions, evaluating each
+in order and stopping at the first false value. Declarative recursion might
+also express this example; it does not establish a need for procedures.</p>
+<p>More demanding comparisons include checking relationships among repeated
+inputs, producing related declarations and reporting a specific invalid
+combination. The result must pass the ordinary parsing or structure validation,
+resolution, typing and elaboration applicable to its category. Generated Core,
+if a later interface can produce it, still crosses AD-0007's independent
+validation boundary.</p>
+<p>The first slice selects Ash-authored transformer functions with an explicitly
+bounded compile-time execution environment. The first-slice design states its
+allowed effects, dependency and failure contracts. Wider compiler services and
+other execution environments remain future design work.</p>
+<h3 id="comparison-with-scheme-and-rust">Comparison with Scheme and Rust</h3>
+<p>Scheme's <a href="https://www.scheme.com/tspl4/syntax.html">syntax-rules and syntax-case</a>
+show declarative and procedural transformations with binding-aware syntax.
+Their use of S-expressions is not a requirement for lexical context, patterns
+or templates. Ash must nevertheless solve its own expression boundaries and
+precedence.</p>
+<p>Rust's <a href="https://doc.rust-lang.org/reference/macros-by-example.html">macros by example</a>
+show delimited patterns, fragment categories and repetitions in a non-S-expression
+language. They use mixed-site hygiene. Rust's <a href="https://doc.rust-lang.org/reference/procedural-macros.html">procedural macro interface</a>
+consumes and produces token streams, not the compiler's AST, and its reference
+describes procedural macros as unhygienic. Libraries can parse those tokens
+into their own structured representations. A binding-aware Ash interface could
+instead retain lexical context through syntax operations, at the cost of
+specifying and maintaining that interface. A hybrid could preserve delimited
+tokens while exposing parsed syntax fragments; compare its context and
+compatibility guarantees explicitly.</p>
+<h2 id="hygiene-and-binding">Hygiene and binding</h2>
+<p>A hygienic default should preserve caller bindings in supplied syntax, keep
+macro-introduced temporaries distinct from caller bindings, and resolve free
+references introduced by a template in the macro's definition context. A
+fresh spelling or gensym alone does not solve definition-site references,
+imports, nested macros or explicit caller-supplied binders.</p>
+<p>Syntax objects can carry lexical context alongside spelling and provenance.
+The <a href="https://docs.racket-lang.org/reference/syntax-model.html">scope-set model</a>
+is one candidate: lexical binding and expansion introduce scopes; resolution
+uses the identifier's context to identify the appropriate binding. Ash must
+establish its own precise rules and ambiguity behavior rather than assume the
+model transfers unchanged. Lexical context and source provenance are distinct:
+retaining one does not imply retaining the other.</p>
+<p>A binding form must extend the correct syntax regions. A <code>let</code> initializer
+sees the preceding scope, whereas its binder scopes over the later block
+remainder. A recursive group has different scope. Pattern binders enter
+together; local nominal and constructor names, type parameters, region
+identities, imports, aliases and shadowing also need their existing policies
+preserved. Macro-generated declarations raise separate questions about
+visibility, exports, duplicate names and references to private definition-site
+helpers across module boundaries.</p>
+<p>A macro may intentionally take a caller-written binder and bind a caller-written
+body, for example a hypothetical <code>with_value!(name = value, body)</code>. That use
+must bind the supplied name in the supplied body without allowing an unrelated
+macro-generated name to capture caller references. The expander must account
+for the binding form's actual scope, not merely tag every generated identifier
+alike. Explicit context-manipulation operations, analogous to Scheme's
+<code>datum-&gt;syntax</code>, could support intentional introduction of a caller-visible
+name. Their guarantees and risks require separate examples; ordinary templates
+and splices should not silently change context.</p>
+<p><code>resume</code>, <code>discard</code> and <code>retain</code> refer to clause capabilities under current
+rules, rather than ordinary named variables. Hygiene for identifiers alone
+does not define whether a macro-generated use is admitted, which clause owns
+it, or how nested handlers affect it. Those cases must pass the applicable
+control checks and receive their own expansion and diagnostics tests.</p>
+<h2 id="macro-writing-tactics-for-names-and-bindings">Macro-writing tactics for names and bindings</h2>
+<p>These tactics are candidates for an author-facing model, not operations that
+Ash currently supplies. The examples use schematic macro syntax. A complete
+model needs positive and negative cases for every name category below, including
+imports, shadowing and nested expansions.</p>
+<h3 id="keep-a-definition-site-reference">Keep a definition-site reference</h3>
+<p>A macro can need a function defined in its own module or imported there. Under
+the working hygienic model, a literal free reference in its template retains
+the macro definition's context. Calling that function is an ordinary use of
+hygiene; it does not require capture or a hygiene escape.</p>
+<p>For example, a module defining a macro could contain:</p>
+<pre tabindex="0"><code class="language-text">import @builtin.integer as Integer
+import @builtin.string (byte_length as size)
+
+normalize : Int -&gt; Int
+normalize value = value
+
+macro split_normalized {
+    ($value:expr) =&gt; {
+        Integer.split_base256 (normalize $value)
+    }
+}
+
+macro string_size {
+    ($value:expr) =&gt; {
+        size $value
+    }
+}
+</code></pre>
+<p>If another module invokes these macros, <code>normalize</code> denotes the macro module's
+function, <code>Integer.split_base256</code> denotes the function selected by its complete
+import, and <code>size</code> denotes the targeted import's original function. A caller's
+local <code>normalize</code> or <code>size</code>, or its own distinct module alias <code>Integer</code>, must
+not redirect those template references. A caller-supplied <code>$value</code> still resolves
+in the caller's context. The identifier <code>Integer</code> in a qualified reference is
+a module alias in a distinct syntactic role; its member must be resolved through
+the correct module, not looked up independently by spelling.</p>
+<p>These exploratory forms illustrate the accepted behavior; the implementation
+uses the <a href="/ash/spec/syntax-expansion/">first-slice syntax</a>, not the forms
+above. The first slice retains
+compiler-issued definition contexts so ordinary resolution can select the
+defining module's checked environment and enforce its access and import rules.
+The owner may expose its own private helper or opaque operation through syntax
+as through a public helper function. Neither the macro nor its caller gains
+access to another module's withheld members. Ordinary caller source gains no
+private name. Requiring public helpers would add names to the public API solely
+for expansion. Spelling or a diagnostic origin cannot select an environment.</p>
+<p>The same concern applies to types, constructors, interfaces, methods, effects
+and operations. Definition-site identity for a method or function also does
+not by itself select an interface implementation or an effect handler. Current
+imports have a separate implementation-fact channel, and handlers have dynamic
+and lexical rules. Define which evidence is available to generated code rather
+than assuming that preserving a name captures all of its surrounding context.</p>
+<h3 id="keep-caller-syntax-and-caller-selected-names">Keep caller syntax and caller-selected names</h3>
+<p>Splice a caller-supplied expression, type, pattern or identifier without
+reconstructing it from its spelling. Its references retain the caller's lexical
+context. When the caller explicitly supplies a function name or qualified
+reference as an input, generated use of that input should refer to the supplied
+binding, including a targeted import or alias selected by the caller. This
+allows the caller to choose behavior without unhygienic lookup.</p>
+<p>A transformer must distinguish preserving a caller's reference from creating a
+new identifier with the same text. A source fragment may contain nested syntax,
+shadowing and references from several scopes. Replacing the fragment with its
+printed text and reparsing it cannot be assumed to retain any of these facts.</p>
+<h3 id="introduce-private-names-and-explicit-binders">Introduce private names and explicit binders</h3>
+<p>A template may introduce a temporary and its references under a fresh expansion
+context. Each invocation must receive distinct generated bindings, while uses
+of the temporary introduced by that invocation resolve to its binder. A local
+caller variable, imported name or enclosing macro temporary of the same spelling
+must not capture it or be captured by it.</p>
+<p>When the user supplies a binder and a body, use that supplied binder in an
+actual binding form and place the body in its scope. In schematic notation:</p>
+<pre tabindex="0"><code class="language-text">with_value!(item = calculate (), {
+    use_item item
+})
+</code></pre>
+<p>A candidate expansion is <code>let item = calculate ()</code> followed by the supplied
+body. The caller-supplied <code>item</code> in the body should resolve to the supplied
+binder; the initializer should retain the preceding scope. This requires the
+expander to apply the binding form's scope to the right regions, not simply
+preserve all identifiers unchanged. Test nested <code>with_value</code> forms and same-name
+outer bindings, as well as recursive groups and simultaneous pattern binders.</p>
+<h3 id="introduce-names-the-caller-can-use">Introduce names the caller can use</h3>
+<p>For a macro that generates declarations, prefer accepting the desired name
+explicitly, for example <code>make_getter!(get_temperature, temperature)</code>. The
+caller-supplied binder can then become the generated declaration name. This
+still requires an explicit policy for which declaration contexts permit it,
+what surrounding region can refer to it, publication and collision checking.
+It does not imply that module-level shadowing is permitted: current Ash rejects
+conflicting file-wide imports and declarations.</p>
+<p>A transformer that derives <code>get_temperature</code> from <code>temperature</code> needs a
+separate operation to choose a context for the derived identifier. Merely
+constructing the desired spelling is insufficient. Alternatives include
+requiring the output name as an argument, an explicit caller-context identifier,
+or a declaration-generation facility that states its visibility. Compare them
+before selecting one, and report a conflict rather than silently replacing an
+existing declaration.</p>
+<h3 id="deliberately-use-the-callers-context">Deliberately use the caller's context</h3>
+<p>A macro may intentionally refer to or introduce a name in the invocation
+context when passing it explicitly is inadequate. For example, a form might
+make an implicit <code>context</code> binding available inside its caller-supplied body.
+A separate, visibly context-selecting operation could create that identifier
+using the call-site syntax as its context, analogous to
+<a href="https://www.scheme.com/tspl4/syntax.html">Scheme's <code>datum-&gt;syntax</code></a>. This is
+an intentional deviation from the default treatment of generated names.</p>
+<p>The operation must specify which syntax supplies context, which namespace and
+scope it affects, and whether it creates a reference or binder. It should have
+examples for absent bindings, shadowing, duplicate declarations and nested
+expansion. Provenance and diagnostics should identify the explicit context
+operation and affected source. It must not itself bypass access, opacity,
+resource or continuation checks. Compare this facility with explicitly supplied
+binders and ordinary parameters before requiring it.</p>
+<h3 id="compare-identifiers-by-the-intended-meaning">Compare identifiers by the intended meaning</h3>
+<p>A macro may need to check whether two references name the same declaration or
+whether two proposed binders would conflict. A spelling comparison is not
+sufficient: an imported alias can have a different spelling for the same
+identity, and one spelling can denote different bindings. Conversely, literal
+punctuation or a contextual keyword may need a spelling comparison.</p>
+<p>Scheme distinguishes <a href="https://www.scheme.com/tspl4/syntax.html">free-identifier and bound-identifier comparison</a>
+for these purposes. Ash could expose similar operations, but their behavior for
+unresolved names, namespace roles, aliases, expansion phases and ambiguity needs
+specification. Do not equate comparison of free references with duplicate
+binder checking, or use either to silently select an interface implementation.</p>
+<h3 id="coverage-by-category">Coverage by category</h3>
+<p>The tactics should be tested across the following categories, not only ordinary
+local variables. The right-hand column identifies questions for the comparison;
+it does not add current semantics.</p>
+<ul>
+<li><strong>Local terms and patterns:</strong> template temporary versus caller term;
+sequential and recursive scopes; same-spelled pattern binders; supplied
+binder and body.</li>
+<li><strong>Globals and module imports:</strong> same-module helper; targeted import and
+rename; qualified module alias; caller conflict; facade re-export; private
+helper policy.</li>
+<li><strong>Types and constructors:</strong> type parameters, local nominal shadowing, paired
+<code>newtype</code> names, constructor patterns, imported and opaque constructors.</li>
+<li><strong>Interfaces and methods:</strong> identities, aliases, caller shadowing, separate
+implementation-fact imports and evidence availability.</li>
+<li><strong>Effects and operations:</strong> effect identity and parameters, qualified
+operation, row-tail variables, handler selection and caller-supplied effects.</li>
+<li><strong>Resource and region names:</strong> fresh type identity and term handle,
+preceding initializer scope, body scope, escape and completion checks.</li>
+<li><strong>Macro and syntax names:</strong> imported aliases, nested expansion,
+syntax-keyword conflicts, definition and invocation contexts.</li>
+<li><strong>Generated declarations:</strong> caller-supplied and derived names, collisions,
+visibility, re-exports and separate compilation.</li>
+<li><strong>Contextual capabilities:</strong> <code>resume</code>, <code>discard</code> and <code>retain</code> under nested
+handler clauses and their ordinary admission checks.</li>
+</ul>
+<p>For each applicable case, compare a handwritten target program with generated
+syntax, then vary caller and definition names, aliases, import routes and
+nesting. Assert resolved identities and checked behavior, not just printed
+expansion. Include expected rejections and causal diagnostics. Evidence
+selection and capability admission require their own observations even when
+all identifier identities are correct.</p>
+<h2 id="diagnostics-and-provenance">Diagnostics and provenance</h2>
+<p>The goal is a useful error in the original program even when checking detects
+it in an expansion. Consider:</p>
+<pre tabindex="0"><code class="language-text">if 42 then 1 else 2
+</code></pre>
+<p>A diagnostic should identify <code>42</code> as the expression whose type conflicts with
+the required Boolean condition and, when useful, identify the expansion and
+its syntax definition. Provenance can map the generated check to <code>42</code>; it does
+not alone establish the phrase “condition of if”. Such wording requires a
+retained role, a declared constraint, or a macro-authored diagnostic. A
+truthful generic error with correct locations is preferable to an unsupported
+explanation.</p>
+<p>Branch mismatch and generated operations can have multiple causal inputs.
+Origins therefore need to represent more than one span or a single parent
+chain where a transformation combines inputs. Record, as applicable:</p>
+<ul>
+<li>the original source of each spliced fragment;</li>
+<li>the template or transformer location that introduced generated structure;</li>
+<li>the invocation and nesting of expansions; and</li>
+<li>input origins used to derive generated syntax.</li>
+</ul>
+<p>Retain the relevant causal relationships through parsing, resolution, checking,
+elaboration and Core transformations. Preserve the original structured reason,
+facts and causal labels in human and machine-readable diagnostics. Choose a
+primary location using the actual causes; show additional caller and definition
+locations when they explain the error. Do not infer author responsibility from
+provenance alone. A procedural transform should preserve origins on splicing
+and record them when constructing or deriving syntax. A text conversion that
+loses context and origins must make that loss explicit.</p>
+<p>A malformed invocation, an invalid transformer output, a generated program's
+type error, and a transformer execution failure are different cases. Each
+needs a meaningful structured result. Macro authors may need operations for
+reporting an error at a particular captured fragment, with related locations;
+these operations must not replace ordinary compiler checks or claim unverified
+facts.</p>
+<p>An expansion viewer and stepper could show each intermediate form, its origins
+and binding identities. The <a href="https://download.racket-lang.org/releases/9.3/doc/macro-debugger/index.html">Racket macro debugger</a>
+illustrates this kind of tool. Normal errors should remain useful without
+requiring the user to read generated code. A full expansion trace can be
+available on demand, with a concise default when it adds causal information.</p>
+<h2 id="constraints">Constraints</h2>
+<ul>
+<li>Current language rules and accepted decisions remain authoritative until
+changed through the applicable proposal or decision workflow.</li>
+<li>Reduce the foundational surface language and dedicated syntax machinery;
+account separately for standard conveniences and optional DSL syntax.</li>
+<li>Minimize the semantic Core and the general checking and inference rules
+required by a program, while preserving its complete established obligations.
+A smaller total implementation is an aspiration, not a substitute for that
+criterion.</li>
+<li>Support Ash-authored domain-specific syntax and transformations, including
+composition with ordinary Ash and other available DSLs.</li>
+<li>Expansions cannot bypass resolution, typing, effects, resource, continuation
+or completion checks. Hygiene is not semantic equivalence or a safety proof.</li>
+<li>Preserve caller and definition binding contexts through nested expansion;
+expose intentional context changes explicitly.</li>
+<li>Preserve causal diagnostic information through later transformations,
+including multiple relevant input locations and expansion nesting.</li>
+<li>Define parsing, scope, import and module behavior without making syntax
+availability depend on undeclared ambient compiler state.</li>
+<li>Keep syntax expansion distinct from typed optimization and whole-program
+transformation; establish preservation evidence where an existing program
+is transformed rather than defined by its expansion.</li>
+<li>Do not assume a macro can implement runtime behavior or checks that its
+target representation cannot express.</li>
+</ul>
+<h2 id="migration-candidates-and-size">Migration candidates and size</h2>
+<p>Initial candidates are surface presentations that already converge under
+<a href="/ash/spec/elaboration/#surface-erasure">current elaboration</a>: equational
+clause groups lower to structured matches; operational multi-parameter and
+anonymous functions use tuple-domain functions and matches; nontrivial local
+binding patterns use an irrefutable one-arm match. A macro implementation must
+preserve currying versus tuple domains, recursive scope, pattern coverage,
+generalization, effects, evaluation and source diagnostics. Moving the
+presentation does not remove the general function, match or checking rules.
+Operator notation is conditional on suitable ordinary operations and preserved
+semantics; no operator rewrite is established by this note.</p>
+<p>Longer-term candidates include effects and handlers, scoped resources and
+cleanup, hooks and registration, interface evidence, and nominal identities.
+These require typed elaboration or general rules that establish their actual
+contracts. Current resource, cleanup and hook carriers have ownership,
+authentication and completion obligations that a surface rewrite alone does
+not eliminate. The effects and
+resource slice must determine which machinery can be replaced, which is
+shared and which remains necessary.</p>
+<p>On 2026-11-04, the current syntax grammar had 94 named productions across 231
+EBNF lines. The lexer, parser and surface representation had 11,214 Rust
+lines; all Rust files under <code>src/</code> had 319,540 lines. These are raw line
+counts including comments and tests, not counts of independent features or
+removable compiler logic. Grammar productions may move while their syntax and
+supporting rules remain, and macro definitions add their own syntax.</p>
+<p>A rough planning scenario for the first facility assumed 4,000–10,000 new
+compiler lines, removal or consolidation of 1,000–4,000 compiler lines, and
+500–2,000 lines of Ash library code: a net increase of 500–11,000 lines.
+These are uncalibrated judgments, not measured outcomes or confidence bounds.
+They include neither a WebAssembly backend nor a self-hosted compiler. There
+is no supported forecast for the eventual net reduction. More relevant
+measures are the Core forms and checking rules a program requires, the
+compiler components present and loaded, and the work actually performed.</p>
+<h2 id="evidence-and-experiments">Evidence and experiments</h2>
+<p>The first-slice design selects shared declarative and procedural syntax objects
+and keyword-led invocations. Use the following corpus to assess the accepted
+contract and distinguish unavailable features from implementation bugs:</p>
+<ol>
+<li>The <code>if</code> example, including nested forms, precedence, a non-Boolean
+condition and incompatible branch types.</li>
+<li>An effect request wrapper that evaluates an effectful input once and
+preserves handler selection and evaluation order.</li>
+<li>A handler or resource wrapper with a caller-supplied binder, nested
+shadowing and valid and invalid continuation or resource uses.</li>
+<li>Repeated declarations or clauses that test whether procedural computation
+provides a material benefit over declarative rules.</li>
+<li>Wrappers over current effect and resource operations, recording required
+row, identity, continuation, context and checking information; identify
+obligations that the target mechanisms must establish independently.</li>
+<li>Two separately authored DSLs, each with domain syntax and embedded Ash
+expressions, used together in a module. Include a deliberate syntax conflict,
+shadowed names, an invalid DSL form and a type or effect error in embedded
+Ash; check import scope, composition and diagnostic origins.</li>
+</ol>
+<p>For each, compare parsing and ambiguity, binding identities, evaluation and
+effects, generated structure validation, errors and their causal spans,
+separate-module behavior, the required Core and checking rules, and tooling.
+Include aliases, definition-site
+helpers, nested macro calls, repeated generated names, malformed input and
+invalid output. Check both human and structured diagnostics, including
+multiple origins and a failure after later elaboration. Compare equivalent
+handwritten target programs and rejected cases; do not transfer their results
+to untested effect or resource combinations.</p>
+<p>For representative programs, distinguish compiler artifact size, loaded or
+initialized components and actual compilation work. Include a program with no
+explicit effects, one importing an effectful function, and one whose macro
+expansion introduces a relevant construct. Account for default allocation and
+other shared requirements. Count general Core forms and rules independently
+from optional feature-specific paths, and trace retained or replaced checks.
+Do not treat a reduced total line count, fewer source keywords or moving code
+into Ash as proof that a program requires fewer rules.</p>
+<p>Assess the three goals separately: count foundational syntax and standard
+conveniences, identify the Core forms and checking rules each program requires,
+and evaluate the syntax and transformations DSL authors can express without
+compiler changes. A new optional DSL is not evidence that the shared foundation
+grew; moving an obligatory construct into a library is not by itself evidence
+that users learn less syntax.</p>
+<p>A prototype is not a prerequisite to CP-0033's accepted design choices. A
+separately authorized future bounded prototype could test whether the shared
+syntax-object model supports this corpus while fitting the parser and resolver
+boundaries. Its comparison criteria are the cases and obligations above, implementation
+complexity, quality of errors and information needed at each phase. Record
+both successful and contrary observations. Retain a prototype only as named,
+bounded design evidence if it changes the comparison; otherwise discard it.
+Neither outcome establishes product semantics or authorizes production code.
+This note alone does not authorize a prototype or select an implementation.</p>
+<h2 id="open-questions">Open questions</h2>
+<p>The accepted slices fix their boundaries in the specification and linked
+design. These questions concern later extensions or the broader direction;
+they do not replace those contracts.</p>
+<ul>
+<li>Which natural syntax forms and output categories are essential, and which
+should remain delimited or ordinary functions?</li>
+<li>Which syntax belongs in the shared foundation, in standard conveniences or
+in optional libraries, and what would actually reduce the surface a user must
+learn for a particular task?</li>
+<li>How can separately authored DSLs embed Ash, compose or conflict, and provide
+natural notation and actionable diagnostics without compiler changes?</li>
+<li>How are syntax names imported, scoped, re-exported, shadowed and kept
+compatible with existing identifier uses? How are conflicting forms resolved?</li>
+<li>Which fragment, literal, repetition and precedence rules give useful syntax
+without requiring arbitrary grammar extensions?</li>
+<li>Which binding model covers Ash's term, type, constructor, effect and hidden
+capability boundaries, including intentionally introduced names?</li>
+<li>Which syntax objects and operations can remain stable as Ash evolves? What
+happens when syntax is converted to tokens, text or plain data?</li>
+<li>How are macro code, dependencies, compile-time effects and declared inputs
+built, cached and isolated? What limits and failure behavior are appropriate?</li>
+<li>Which role or constraint information can improve messages without baking a
+macro's unverified claims into type checking? How are origins and structured
+diagnostics retained across modules and Core boundaries?</li>
+<li>Which effects work is expressible as source expansion, which needs resolved
+or typed transformations, and which requires additional language or runtime
+mechanisms? What preservation and one-shot evidence is needed in each case?</li>
+<li>Which general Core forms and inference, verification and composition rules
+cover each feature? Which current special cases can then be removed without
+losing established facts, independent validation or required diagnostics?</li>
+<li>How are compiler services selected from source, imports, inferred contracts
+and generated code, and what is the minimal shared foundation?</li>
+<li>Which Ash-defined compiler interfaces and builtin operations support both
+the current Rust compiler and a future Ash compiler, including a
+browser-hosted compilation path?</li>
+</ul></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#question">Question</a><a href="#context-and-boundaries">Context and boundaries</a><a href="#working-direction">Working direction</a><a href="#hygiene-and-binding">Hygiene and binding</a><a href="#macro-writing-tactics-for-names-and-bindings">Macro-writing tactics for names and bindings</a><a href="#diagnostics-and-provenance">Diagnostics and provenance</a><a href="#constraints">Constraints</a><a href="#migration-candidates-and-size">Migration candidates and size</a><a href="#evidence-and-experiments">Evidence and experiments</a><a href="#open-questions">Open questions</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div><nav class="spec-pagination" aria-label="Adjacent design notes"><a rel="prev" href="/ash/docs/design/dn-0061-effects-and-resources-first-slice/">← DN-0061: Effects and Resources as the First Typed Slice</a><a rel="next" href="/ash/docs/design/dn-0063-resources-through-typed-capabilities-and-handlers/">DN-0063: Effects and Resources through Typed Interfaces →</a></nav></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

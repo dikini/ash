@@ -1,0 +1,1113 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>First Slice: Deriving Owned Close Obligations · Ash</title><meta name="description" content="This record refines the close-plan, outside-completion, interpreter and row premises in the close rules. The target is a new composition using facts established for its constituents, not a pass that scans their…"><meta name="robots" content="index, follow"><meta property="og:title" content="First Slice: Deriving Owned Close Obligations · Ash"><meta property="og:description" content="This record refines the close-plan, outside-completion, interpreter and row premises in the close rules. The target is a new composition using facts established for its constituents, not a pass that scans their…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="First Slice: Deriving Owned Close Obligations · Ash"><meta name="twitter:description" content="This record refines the close-plan, outside-completion, interpreter and row premises in the close rules. The target is a new composition using facts established for its constituents, not a pass that scans their…"><meta property="og:url" content="https://dikini.github.io/ash/docs/design/effects-resources/first-slice-close-derivation-rules/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/effects-resources/first-slice-close-derivation-rules/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/first-slice-close-derivation-rules.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"First Slice: Deriving Owned Close Obligations","headline":"First Slice: Deriving Owned Close Obligations","description":"This record refines the close-plan, outside-completion, interpreter and row premises in the close rules. The target is a new composition using facts established for its constituents, not a pass that scans their…","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/effects-resources/first-slice-close-derivation-rules/","@id":"https://dikini.github.io/ash/docs/design/effects-resources/first-slice-close-derivation-rules/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/first-slice-close-derivation-rules.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="first-slice-deriving-owned-close-obligations" data-pagefind-meta="title">First Slice: Deriving Owned Close Obligations</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/first-slice-close-derivation-rules.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<p>This record refines the close-plan, outside-completion, interpreter and row
+premises in the <a href="/ash/docs/design/effects-resources/first-slice-close-rules/">close rules</a>. The target is a
+new composition using facts established for its constituents, not a pass
+that scans their source, Core or control graphs again. The rules are candidate
+judgments, not current Ash syntax, an implemented certificate or a proof of
+soundness. The <a href="/ash/spec/">specification</a> is current authority.
+Store, regions and other excluded owners enter only through their own
+established boundary contracts; this record defines no rules for them.</p>
+<p>The <a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/static-semantics.md#scoped-cleanup-actions">current cleanup</a>
+and <a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/dynamic-semantics.md#effect-handlers-and-completion">discard</a>
+rules require more than a list of owned frames. A close must schedule the
+right owned obligations in structural order, preserve required work outside
+the capture, and account for the action requests and rows at each closing
+position. In particular, an owner outside the capture can still be endangered
+when its scheduled completion lies in abandoned control.</p>
+<h2 id="inputs-and-scope-of-the-candidate-rules">Inputs and scope of the candidate rules</h2>
+<p>All judgments are conditional on <code>GAMMA; Phi</code> and a particular case guard
+<code>phi</code>. A case preserves the correlation among its request, activation,
+selected capability, capture, outside control, owner phases, actual action,
+lexical instantiations and dependencies. A sound cover includes every feasible
+case; an unknown case is not an empty set or an independent value. An exact
+case describes every execution under its guard. A conservative may-case is a
+possible alternative, not proof that it executes: admission must check every
+such alternative unless its infeasibility is established.</p>
+<p>The proposed inputs are established contracts for:</p>
+<ul>
+<li>each new control fragment: its ordered boundary interface, exact activation
+and owner facts, conditions, owned-close contribution, and the completion
+obligations whose continuation it may carry;</li>
+<li>each opaque action: its actual callable and lexical instantiation, latent
+row, applicable request-case cover and residual control, captured values and
+dependencies, and completion obligations under stated entry assumptions;</li>
+<li>a survivor route: the particular outstanding obligation and its required
+completion point, plus a conditional fact that the surviving continuation
+retains a path to that point without skipping it; and</li>
+<li>each excluded boundary: its acceptance or passing cases, ownership and
+close contribution, retained interpretation and row facts, and any other
+crossing or completion obligations needed by the composition.</li>
+</ul>
+<p>These are required semantic interfaces, not assertions about the contents of
+current callable summaries. A route says structural completion remains
+available through the certified surviving control and its checked future
+compositions; it does not say execution terminates, and it cannot be inferred
+just from the owner being outside the capture. The exact representation,
+producer and proof of route facts are open. A route that depends on an unknown
+call, external scope or later discard carries those assumptions; without them
+it does not establish unconditional preservation.</p>
+<p><code>U(k, discard, available, consumed)</code>, the actual incoming structural state
+<code>available</code>, and the active ordinary non-Store clause premise are checked
+independently of these runtime cases, including a proved empty cover. This
+preserves the separate structural judgment described in the
+<a href="/ash/docs/design/effects-resources/first-slice-continuation-use-trace/">continuation trace</a>. Successful
+preparation for the runtime transfer is a different matter and is not proved
+by structural use.</p>
+<h2 id="cleanup-source-to-core-correspondence">Cleanup source-to-Core correspondence</h2>
+<p>A source cleanup evaluates its initializer once in the preceding context.
+The current lowering first binds that result to a fresh callback binder; the
+Core cleanup node names that binder, its checked body and its authenticated
+action. Depending on the action row and elaboration, an allocation-context
+query and binding can intervene before the Core node, and the action can use
+a forwarding adapter. Those are actual conditional steps with their own
+certified interfaces, not a cleanup initializer frame in Core. The query and
+adapter are outside-slice inputs where applicable; their observable behavior,
+dependencies and possible failures must be related to the source scope, not
+assumed absent from an effect row.</p>
+<p>Let <code>Corr_cleanup</code> be the system-level relation for the same source scope and
+the exact constructed Core composition. It relates the entry contexts,
+actual initializer result, callback binding, selected allocation context,
+action invocation, body and completion cases, observations and their guarded
+obligations. Its eventual proof is a property of the lowering and semantics;
+the compiler does not prove system soundness for every program. The source
+initializer, body, callback and any adapter are already certified children or
+external contracts. <code>ScopeCleanup</code> binds the fresh owner and other case-local
+witnesses without exporting them or dropping their guards.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ ⊢ cleanup(init,body) has certified source judgment J_source using the same initializer and body judgments</span><span class="sequent-formula">lower(init) and lower(body) supply their corresponding certified Core children and mapped obligations under the same scoped substitutions</span><span class="sequent-formula">the constructed preceding Core binding binds fresh cb to the actual normal result of that initializer child</span><span class="sequent-formula">the constructed Core Cleanup(cb,action_core,body_core) retains the same checked body and a certified action that invokes this cb &amp; Unit</span><span class="sequent-formula">each present intervening context query and action adapter has its established conditional contract and correspondence for this actual binding and selected context</span><span class="sequent-formula">the new binding, optional query and cleanup composition satisfy their own type, row, scope, control and failure premises using the child contracts</span><span class="sequent-formula">Corr_cleanup relates their complete source and Core cases or retains the corresponding scoped unknowns and obligations</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Cleanup-Source-Core</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">GAMMA_core ⊢ the exact constructed Core cleanup composition has the corresponding judgment and mapped obligations, &amp; cleanup-local witnesses scoped by ScopeCleanup</span></figcaption></figure></div></div>
+<p>The callback binder is fresh for the lowering, not a dynamic cleanup owner.
+An initializer request retains its ordinary binding continuation; a failure,
+non-return or abandonment before binding does not enter the cleanup node. A
+query can request, fail or not return after the callback is bound and before
+acquisition. In all these cases no cleanup invocation owner has yet been
+published. Successful initializer evaluation or a well-typed callable alone
+does not prove that later query, callable lookup, allocation or acquisition
+preparation succeeds. If no query is present, no query execution is invented.</p>
+<p>On a correlated successful Core acquisition, <code>Core-Cleanup-Acquire</code> uses the
+actual binding, checks and prepares the action, creates a fresh dynamic armed
+owner and enters the certified body. Its source counterpart acquires the same
+logical invocation obligation under <code>Corr_cleanup</code>. Each successful execution
+binds its own owner; a failed preparation creates none. The following rule
+relates only that successful case, retaining its actual phase and entry state:</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ Corr_cleanup relates this normal initializer result to cb's actual bound callable and any completed query to the applicable selected context</span><span class="sequent-formula">Γ; Phi, φ ⊢ the Core cleanup's callback lookup and acquisition preparation succeed for this same binding, yielding fresh armed owner o and state_o</span><span class="sequent-formula">Γ; Phi, φ ⊢ the corresponding source acquisition succeeds and Corr_cleanup relates the fresh owner, retained action, actual body entries and outside obligations</span><span class="sequent-formula">Γ; Phi, φ ⊢ the established action contract invokes this same callback and covers its actual later invocation context, or retains its scoped obligations</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Cleanup-Acquire-Source-Core</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ correlated_cleanup_owner(source,Core,o,armed,state_o) under ScopeCleanup(o,φ)</span></figcaption></figure></div></div>
+<p>The owner's start changes its one armed obligation to running on a successful
+normal body return or admitted owned close. The start contract records the
+actual saved body value and dependencies, or the distinct close continuation;
+the action's request, reply, failure and non-return cases keep that correlation.
+On successful <code>Unit</code> return the finish contract discharges this same owner
+and either restores the saved result with a sound post-state dependency cover
+or advances the same owned close. Capture and resume move the same owner and
+phase without another invocation. A no-reply path cannot abandon a running
+owner or unfinished close. These facts use the established
+<a href="/ash/docs/design/effects-resources/first-slice-behavior-coverage-rules/#bottom-up-frame-producers-and-case-coverage">cleanup frame cases</a>,
+<a href="#produce-and-transport-tickets-through-owned-close">phase tickets</a> and their
+certified residuals; they do not recheck the action or body.</p>
+<p><code>J-Cleanup-Acquire-Source-Core</code> does not cover failed acquisition, start,
+action, finish or disposal. <code>J-Cleanup-Source-Core</code> requires their correlated
+case covers or explicit unknown obligations, including the actual point at
+which a popped frame or changed counter can make a failure state differ.
+Source and Core need not use identical intermediate machine steps. The
+<a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/dynamic-semantics.md#scoped-cleanup-actions">source cleanup semantics</a>,
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/resolve.rs#L10269">source lowering</a>,
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L16879">Core elaboration</a> and
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/eval/machine.rs#L3719">acquisition</a> are the evidence to connect;
+the correspondence, phase preservation and full behavior/failure cover are
+not yet established by this candidate rule.</p>
+<h2 id="compose-an-owned-plan">Compose an owned plan</h2>
+<p>A plan judgment <code>Plan(C,P)</code> says that <code>P</code> covers exactly the owned close
+positions of a particular capture component <code>C</code>, in inner-to-outer order.
+It retains the case's activations, action contracts and phases. <code>P1 ++ P2</code>
+composes previously established plans for two <em>newly joined</em> components;
+it does not mean visiting the internal frames of a certified component. A
+live nested clause contributes its capture plan at the clause position; a
+consumed clause contributes no further capture. A non-owning reference is not
+an owned leaf. Every leaf below is the complete atomic component described by
+its premise, not any larger capture that merely contains it.</p>
+<div class="sequent-document"><section class="sequent-family" aria-labelledby="sequent-family-derive-close-plan"><h3 id="sequent-family-derive-close-plan">derive-close-plan</h3><div class="sequent-family-grid"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">C is the certified empty control component</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Plan-Empty</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ Plan(C, [])</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">C is exactly a non⊸wning ordinary control position</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Plan-Plain</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ Plan(C, [])</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">C is exactly the owned armed cleanup position (o, action, contract, position)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Plan-Armed</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ Plan(C, [cleanup(o, action, contract, position)])</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">C is exactly the owned live cell position (a, payload, cell_contract, position)</span><span class="sequent-formula">the established cell contract supplies its close and applicable backing obligations</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Plan-Cell</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ Plan(C, [cell(a, payload, cell_contract, position)])</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">C is exactly the owned consumed clause position k</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Plan-Closed-Clause</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ Plan(C, [])</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">C is exactly the owned live clause position (k, C_inner, position)</span><span class="sequent-formula">Γ; Phi, φ ⊢ Plan(C_inner, P_inner)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Plan-Live-Clause</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ Plan(C, [consume(k, P_inner, position)])</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">C is exactly an owned excluded boundary position (o, contract, position)</span><span class="sequent-formula">Γ; Phi, φ ⊢ contract supplies its ordered owned plan P_o at position</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Plan-External</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ Plan(C, P_o)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">the new composition splits C into C_inner and C_outer, exhaustively and without overlap</span><span class="sequent-formula">this split preserves the certified structural position and nested ownership of every component</span><span class="sequent-formula">Γ; Phi, φ ⊢ Plan(C_inner, P_inner)</span><span class="sequent-formula">Γ; Phi, φ ⊢ Plan(C_outer, P_outer)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Plan-Join</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ Plan(C, P_inner ++ P_outer)</span></figcaption></figure></div></div></section></div>
+<p>The <code>consume(k,P_inner,position)</code> entry records a nested live clause at
+plan-construction time. In the current evaluator, successful outer discard
+transfer takes the nested capture and consumes its clause capability before
+any scheduled close action runs; the entry retains the structural position at
+which <code>P_inner</code> is to be executed. It does not require a second runtime
+consumption when the close cursor later reaches that position. The
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/eval/machine.rs#L5438">discard transfer</a> is implementation
+evidence for this distinction.</p>
+<p>The split must be established from the composition's boundary interfaces;
+its name does not prove exhaustiveness. An already established <code>Plan(C,P)</code> is
+used as-is. An ordinary position with an empty owned plan can still carry the
+only scheduled completion of an outside owner; the ticket check below must
+account for it. A running cleanup, unfinished close or unfinished private work in
+an abandoned owned segment has no armed-leaf rule; it is a blocking case, not
+an empty plan. If the phase or ownership is unknown, retain an obligation
+rather than selecting the armed or non-owning rule. Store-associated completion
+is not converted into an ordinary discard: its separate boundary contract must
+supply any applicable facts.</p>
+<p>For a newly selected <strong>ordinary source handler</strong>, the following rule derives
+the whole selected capture's plan from the crossed prefix's certified plan.
+<code>prefix ++ h</code> is the ordered captured segment supplied by the existing exact
+selection judgment, including the selected handler as its outermost position.
+The ordinary source handler boundary is not itself a cell, cleanup, or live
+clause owner. Its saved ordinary values retain their own dependency facts;
+this empty owned-close contribution does not prove that those values are
+independent. <code>C</code> is this selection's actual capture, not every execution of
+the same source site.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ selects(r, K, selected(h, prefix, outside))</span><span class="sequent-formula">h is the selected ordinary source-handler boundary</span><span class="sequent-formula">Γ; Phi, φ ⊢ selected_capture(r, h) = C and C = prefix ++ h</span><span class="sequent-formula">Γ; Phi, φ ⊢ Plan(prefix, P_prefix)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Plan-Selected-Source</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ Plan(C, P_prefix)</span></figcaption></figure></div></div>
+<p>This is the special case of <code>D-Plan-Join</code> and <code>D-Plan-Plain</code> for a source
+boundary, not a replacement for builtin or excluded-owner contracts. The
+prefix plan must already include its nested live captures. An uncertain
+nearest boundary has one such conditional composition per covered source
+selection; a may-selection member is not itself an exact <code>selects</code> premise.
+This rule does not establish payload crossing or outside completion.</p>
+<p>Elimination uses the certified plan's ordered <em>interface</em> at its next
+position. These are conditional behavior rules, not another plan construction
+or a traversal of the captured constituent. <code>P_rest</code> preserves every later
+entry and outside context <code>O</code>.</p>
+<div class="sequent-document"><section class="sequent-family" aria-labelledby="sequent-family-eliminate-close-plan"><h3 id="sequent-family-eliminate-close-plan">eliminate-close-plan</h3><div class="sequent-family-grid"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ ○(P) = cleanup(o, action, contract, position), P_rest</span><span class="sequent-formula">o is armed in this case and the action's invocation premises hold at position</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Next-Armed</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ step(P, O) = start(o, action, close_next(P_rest, O))</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ ○(P) = consume(k, P_inner, position), P_rest</span><span class="sequent-formula">Γ; Phi, φ ⊢ the successful discard transfer has consumed this nested k and left P_inner pending at position</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Next-Live-Clause</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ step(P, O) = close_nested(P_inner, P_rest, O)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ ○(P) = cell(a, payload, cell_contract, position), P_rest</span><span class="sequent-formula">the same activation a is live and the cell contract's close premises hold</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Next-Cell</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ step(P, O) = schedule_cell_close(a, payload, cell_contract, P_rest, O)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ ○(P) = external(o, contract, position), P_rest</span><span class="sequent-formula">contract supplies the applicable close step and its remaining obligations</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Next-External</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ step(P, O) = external_step(contract, P_rest, O)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ ○(P) = end</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Plan-Done</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ step(P, O) = continue(O)</span></figcaption></figure></div></div></section></div>
+<p>The cell leaf covers both current legacy and generic cell forms; their API
+contracts and any external backing obligations remain distinct. <code>D-Next-Cell</code>
+schedules close of the same activation and preserves the rest of the plan and
+outside context. Release occurs only if execution reaches that position and
+close succeeds; it is not a type-checking-time guarantee of termination.
+<code>close_nested</code> advances to the already scheduled nested plan exactly once
+before <code>P_rest</code>; it does not consume <code>k</code> again or resume the nested clause
+suffix. This advancement is a logical view of the flattened close control,
+not a claim that the evaluator executes a second nested-clause instruction.
+An action moves from
+armed to running when started. Only a <em>normal return</em> of that action can
+finish its running completion and advance to <code>P_rest</code>. Its requests carry
+that unfinished completion; divergence or terminal failure is not a
+successful finish. Action-local scopes and discards use their own certified
+rules. The behavior of other boundary entries is an explicit external input,
+not an assumed empty effect or successful close.</p>
+<h2 id="derive-preservation-of-outside-completion">Derive preservation of outside completion</h2>
+<p>For one covered capture case, let <code>Need</code> be a certified exhaustive collection
+of distinct outstanding completion tickets, each tied to its owner
+activation and required completion point. The collection includes outer clause
+completion, running actions, unfinished close and excluded-owner obligations
+when applicable. It is not necessarily the list of owners in the capture.
+For each ticket the composition must establish one disposition under the same
+guard:</p>
+<ul>
+<li><code>owned(t,p)</code>: the captured closure owns the eligible obligation and plan
+position <code>p</code> schedules that exact ticket once;</li>
+<li><code>survives(t,r)</code>: the owner is outside the abandoned owned closure and an
+established route <code>r</code> retains its required completion point in surviving
+control; or</li>
+<li><code>blocked(t)</code> or <code>unknown(t)</code>: a required completion is lost or its status
+cannot be proved. Neither establishes unconditional safety.</li>
+</ul>
+<p>These dispositions are proof results, not labels chosen by the checker. In
+particular a ticket whose owner is outside can still be blocked if its only
+scheduled resume lies in the capture. A running action cannot use the owned
+armed rule. It can use a survivor route when an inner action-local discard
+leaves its actual continuation and completion intact. Distinct activations of
+one source site have distinct tickets.</p>
+<p>The following introduction rules construct the <strong>local owner inventory</strong> of
+an exact control position. <code>Need_local</code> records tickets owned at that position;
+it is not yet the complete inventory of an enclosing capture and its outside
+control. Every ticket includes the particular runtime activation and its
+required completion point. <code>refs(C)</code> is a separately certified interface for
+completion points carried by the position on behalf of other owners: an
+empty local inventory does not erase those references.</p>
+<div class="sequent-document"><section class="sequent-family" aria-labelledby="sequent-family-derive-local-tickets"><h3 id="sequent-family-derive-local-tickets">derive-local-tickets</h3><div class="sequent-family-grid"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">C is exactly the live ordinary clause position for actual owner k</span><span class="sequent-formula">k owns its particular captured segment and must be consumed once</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Need-Live-Clause</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ Need_local(C) = {ticket(k, consume)}</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">C is exactly the armed cleanup position for actual owner o</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Need-Armed-Cleanup</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ Need_local(C) = {ticket(o, invoke_and_finish)}</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">C is exactly the running cleanup position for actual owner o</span><span class="sequent-formula">its established control contract identifies the same running finish point</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Need-Running-Cleanup</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ Need_local(C) = {ticket(o, finish)}</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">C is exactly the live owned cell position for actual activation a</span><span class="sequent-formula">its established cell contract identifies its R obligation</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Need-Cell</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ Need_local(C) = {ticket(a, R)}</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">C is exactly a non⊸wning control position or an already consumed clause position</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Need-Nonowner</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ Need_local(C) = {}</span></figcaption></figure></div></div></section></div>
+<p>An unfinished close or excluded owner contributes its own certified ticket
+interface; it is not covered by <code>D-Need-Nonowner</code>. Running cleanup has a
+completion ticket but no armed-close plan leaf, so it cannot be made
+discardable by this inventory rule. The rules introduce required work, not a
+claim that the work finishes. A consumed clause contributes no <strong>new</strong>
+capability ticket, but its control may still carry a reference to an outside
+ticket, which must remain in <code>refs(C)</code>.</p>
+<p>A live clause also owns its captured segment. Its <strong>whole</strong> interface must
+include the already certified nested segment's tickets and references, not
+only the clause-local ticket. The following rule composes those interfaces at
+that clause's structural position. A <code>merge_tickets</code> proof must preserve the
+particular owner and nested activation identities.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">C is exactly the live ordinary clause position for actual owner k and capture C_inner</span><span class="sequent-formula">Γ; Phi, φ ⊢ Need_local(C) = {ticket(k, consume)}</span><span class="sequent-formula">Γ; Phi, φ ⊢ refs_local(C) = refs_local</span><span class="sequent-formula">Γ; Phi, φ ⊢ Need_interface(C_inner) = (Need_inner, refs_inner)</span><span class="sequent-formula">Γ; Phi, φ ⊢ merge_tickets({ticket(k, consume)}, Need_inner) = Need</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Need-Live-Capture</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ Need_interface(C) = (Need, refs_local ∪ refs_inner)</span></figcaption></figure></div></div>
+<p>The nested interface is an established input and is not reconstructed by
+inspecting the captured segment. References carried by the clause position
+itself remain in the conclusion under the same guard and activation.</p>
+<p>For a newly formed control composition, the following rule combines complete
+local inventories and reference interfaces. <code>merge_tickets</code> identifies two
+references to the same actual ticket only with established owner-activation
+equality; it preserves distinct obligations and their guards. It cannot merge
+two activations merely because they arose at the same lexical site.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">the new ordered control composition consists exactly of C_inner and C_outer</span><span class="sequent-formula">Γ; Phi, φ ⊢ Need_interface(C_inner) = (Need_inner, refs_inner)</span><span class="sequent-formula">Γ; Phi, φ ⊢ Need_interface(C_outer) = (Need_outer, refs_outer)</span><span class="sequent-formula">Γ; Phi, φ ⊢ merge_tickets(Need_inner, Need_outer) = Need</span><span class="sequent-formula">the join preserves refs_inner and refs_outer &amp; their target activations and guards</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Need-Compose</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ Need_interface(C_inner ++ C_outer) = (Need, refs_inner ∪ refs_outer)</span></figcaption></figure></div></div>
+<p>The inputs must be complete for their stated components. A certified opaque
+component supplies its interface as a whole; the join does not traverse it.
+For a discard, the combined interfaces of the selected capture and relevant
+outside control must cover all required tickets before <code>D-Safe-Completion</code>
+applies. If equality of tickets, owner presence or an outside reference is
+unknown, the join preserves alternatives or leaves an obligation; it cannot
+invent an empty inventory.</p>
+<h3 id="introduce-references-to-pending-completion">Introduce references to pending completion</h3>
+<p>An owner inventory alone cannot say where its completion is scheduled. A
+binding frame can be non-owning while its saved remainder contains the only
+structural use of an outside clause's capability. The checker therefore
+retains a separate, case-indexed <strong>use-site cover</strong> with the already checked
+usage judgment. A site is an abstract identity of a checked completion form;
+it is not the form's implementation or a permission to inspect it again.
+The cover records every structural <code>resume</code> or <code>discard</code> of that particular
+capability in the checked constituent, including sites in branches that may
+not execute. Each site retains its branch guard, owner identity and scope.
+The identity is an abstract, scoped proof index. It need not expose a source
+location or the declaration's implementation to a user of its type, and it
+is hidden once no surrounding obligation can refer to it.
+Ordinary capability-capture barriers are checked independently and do not
+grant a capability to an opaque callable.</p>
+<p>The following rules illustrate how the existing structural usage rules also
+produce that cover in the <em>same</em> check. <code>sites(e,k)</code> is the cover attached to
+the constituent's certified <code>U</code> judgment, and <code>s</code> is a fresh site identity
+within the checked subject. <code>prefix_i</code> preserves the branch and lexical
+context of each arm; it is not an assertion that the arm is reachable.</p>
+<div class="sequent-document"><section class="sequent-family" aria-labelledby="sequent-family-derive-structural-completion-sites"><h3 id="sequent-family-derive-structural-completion-sites">derive-structural-completion-sites</h3><div class="sequent-family-grid"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">U(k, e, state, state) is certified &amp; an established no-use⊸f-k fact</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Sites-Preserve</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi ⊢ sites(e,k) = {}</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">U(k, operand, state, available) and sites(operand,k) = {}</span><span class="sequent-formula">U(k, resume operand, state, consumed) is established</span><span class="sequent-formula">s is the fresh checked site identity for this resume</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Sites-Resume</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi ⊢ sites(resume operand,k) = {site(s,k,resume)}</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">U(k, discard, available, consumed) is established</span><span class="sequent-formula">s is the fresh checked site identity for this discard</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Sites-Discard</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi ⊢ sites(discard,k) = {site(s,k,discard)}</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">U(k, e1, state, middle) and U(k, e2, middle, out) are established</span><span class="sequent-formula">Γ; Phi ⊢ sites(e1,k) = S1 and sites(e2,k) = S2</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Sites-Sequence</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi ⊢ sites(sequence(e1,e2),k) = S1 ∪ S2</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">U(k, match(scrutinee,arms), state, out) is established</span><span class="sequent-formula">Γ; Phi ⊢ sites(scrutinee,k) = S0</span><span class="sequent-formula">for each arm_i, Γ; Phi ⊢ sites(arm_i,k) = S_i</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Sites-Match</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi ⊢ sites(match(scrutinee,arms),k) = S0 ∪ union_i prefix_i(S_i)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">U(k, perform op operand, state, out) is established</span><span class="sequent-formula">Γ; Phi ⊢ sites(operand,k) = S</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Sites-Perform</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi ⊢ sites(perform op operand,k) = S</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">U(k, handle body &amp; clauses, state, out) is established</span><span class="sequent-formula">Γ; Phi ⊢ sites(body,k) = S</span><span class="sequent-formula">each clause's established boundary judgment excludes capture of this outside k</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Sites-Handler</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi ⊢ sites(handle body &amp; clauses,k) = S</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">U(k, cell_scope(initializer,body), state, out) is established</span><span class="sequent-formula">Γ; Phi ⊢ sites(initializer,k) = S_init and sites(body,k) = S_body</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Sites-Cell</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi ⊢ sites(cell_scope(initializer,body),k) = S_init ∪ S_body</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">U(k, cleanup(initializer,body), state, out) is established</span><span class="sequent-formula">Γ; Phi ⊢ sites(initializer,k) = S_init and sites(body,k) = S_body</span><span class="sequent-formula">the action callable's established boundary excludes capture of this outside k</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Sites-Cleanup</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi ⊢ sites(cleanup(initializer,body),k) = S_init ∪ S_body</span></figcaption></figure></div></div></section></div>
+<p>These are introductions for the newly checked forms, not a second traversal
+to find uses. The sequence rule retains structural sites in the remainder even
+if the initializer has no normal-return case: structural usage and behavioral
+reachability are distinct. Guards and scopes remain attached to each site
+through union. A specialization preserves the site's established identity and
+substitutes its capability and guards together; distinct runtime activations
+of the same checked site receive distinct owner identities. If an existing
+opaque certificate cannot supply the applicable use-site cover or a proved
+absence, its interface has an obligation rather than an invented empty set.
+The <code>perform</code> rule concerns the operand; an operation request is not a use of
+the current clause's capability. The handler rule concerns an <strong>outside</strong> <code>k</code>:
+each clause introduces and checks its own capability separately. Cell and
+cleanup preserve their checked initializer/body ordering; the cleanup action's
+ordinary callable boundary must independently exclude capture of the outside
+capability. None of these rules opens a checked clause or callable.</p>
+<p>At execution boundaries the static site cover supplies <em>possible references</em>,
+not a promise that a site executes. The new binding frame stores its certified
+remainder. A pending <code>RESUME</code> frame is the active control for its own checked
+site after the resume operand has started. The following rules attach a
+reference to the actual ticket and physical control component in each case.</p>
+<div class="sequent-document"><section class="sequent-family" aria-labelledby="sequent-family-derive-completion-references"><h3 id="sequent-family-derive-completion-references">derive-completion-references</h3><div class="sequent-family-grid"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">C is the actual pending binding frame for the certified remainder e</span><span class="sequent-formula">Γ; Phi, φ ⊢ sites(e,k) = Sites under the saved instantiation</span><span class="sequent-formula">Γ; Phi, φ ⊢ ticket(k,consume) is live for this actual owner activation</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Ref-Pending-Binding</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ refs_local(C) covers the guarded sites in Sites for ticket(k,consume)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">C is the actual pending RESUME(H,k) frame introduced at checked site s</span><span class="sequent-formula">Γ; Phi, φ ⊢ ticket(k,consume) is live for this actual owner activation</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Ref-Pending-Resume</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ refs_local(C) contains pending(site(s,k,resume), ticket(k,consume))</span></figcaption></figure></div></div></section></div>
+<p><code>D-Ref-Pending-Resume</code> does not itself say that evaluating the operand
+terminates or that resume preparation succeeds. <code>D-Ref-Pending-Binding</code>
+uses the saved remainder's certificate; it does not recheck that remainder
+or turn each possible site into an actual event. If the remainder has other
+outside-owner references, its complete interface must retain them as well.
+The control composition maps each reference to the same ordered frame and
+capture case in which it occurs. A reference to a site inside an opaque
+already certified port must come from that port's interface.</p>
+<p>For example, in an outer clause with a pending <code>let x = inner; resume x</code>, the
+binding frame refers to the outer ticket through the certified remainder's
+resume site. If an inner handler captures that frame and discards the capture,
+the reference is inside the discarded component even though the outer owner
+is outside. The reference's location identifies a lost candidate route; to
+reject, the composition must also establish that no applicable route for the
+same ticket survives outside or is discharged by an admitted close. Conversely,
+an outside reference is not alone proof of a surviving route: its continuation
+and all intervening covered cases still have to satisfy the route rules below.</p>
+<h3 id="derive-survivor-routes">Derive survivor routes</h3>
+<p>For the in-slice owners, the structural point at which a ticket can be
+completed comes from the corresponding operational boundary. It is indexed by
+the actual activation and ready value, not just a source site or owner type.
+The following rules introduce that point in a correlated state. They do not
+assert that fallible preparation succeeds or that the preceding computation
+reaches the point.</p>
+<div class="sequent-document"><section class="sequent-family" aria-labelledby="sequent-family-derive-ready-completion-points"><h3 id="sequent-family-derive-ready-completion-points">derive-ready-completion-points</h3><div class="sequent-family-grid"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">the actual returned value v is at O = RESUME(H,k) followed by clause_control</span><span class="sequent-formula">Γ; Phi, φ ⊢ split_owner(clause_control,H,k) finds the same live captured owner k</span><span class="sequent-formula">Γ; Phi, φ ⊢ v satisfies that owner's established reply contract</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Point-Resume</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ ready_point(O, ticket(k,consume), resume(H,k,v))</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">the actual returned value is Unit at the ⊤ running cleanup completion for owner o in O</span><span class="sequent-formula">Γ; Phi, φ ⊢ the same owner o is running and retains its saved return or close continuation</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Point-Cleanup-Finish</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ ready_point(O, ticket(o,finish), cleanup_finish(o))</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">the actual returned value v is at the ⊤ owned cell boundary for activation a in O</span><span class="sequent-formula">Γ; Phi, φ ⊢ a is live and the actual result crossing of a is admitted</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Point-Cell-Return</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ ready_point(O, ticket(a,R), cell_return(a,v))</span></figcaption></figure></div></div></section></div>
+<p>Each <code>O</code> includes the named point and its applicable surrounding control.
+The resume point uses the <a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/dynamic-semantics.md#effect-handlers-and-completion">restore step</a>;
+the cleanup and cell points use their respective normal completion steps. A
+ready resume consumes the capability only when restoration succeeds. A ready
+cleanup finish or cell return discharges its owner only through the applicable
+successful transition. Preparation, allocation and internal disposal failures
+remain in their own covered cases. An owned-close cell release uses its
+established close-plan point instead of manufacturing a body result.</p>
+<p>The next rules construct a route at a known completion point or across one
+newly composed prefix. <code>continues(F,t,psi) to O</code> is an established conditional
+fact that this prefix preserves the ticket's continuation on every relevant
+normal or suspended path, and that each normal exit supplies the actual value,
+state and dependency facts satisfying <code>psi</code>. <code>O(v,state,deps)</code> is the same
+surviving continuation instantiated at that exit, not an unrelated context.
+Later discards satisfy their own checks. This is not proof of termination. An
+opaque prefix must supply its contract as an input; the composition does not
+reopen it to decide whether the path survives.</p>
+<div class="sequent-document"><section class="sequent-family" aria-labelledby="sequent-family-derive-survivor-route"><h3 id="sequent-family-derive-survivor-route">derive-survivor-route</h3><div class="sequent-family-grid"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ ready_point(O, t, point)</span><span class="sequent-formula">point is an admitted completion point for t under its established owner contract</span><span class="sequent-formula">t is live in this case and the completion point accepts that ticket</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Route-Here</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ route(t, O, required_completion(t))</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">the new surviving composition is F followed by the conditional continuation O</span><span class="sequent-formula">Γ; Phi, φ ⊢ continues(F, t, psi) to O</span><span class="sequent-formula">for fresh v, state, deps, Γ; Phi, φ, psi(v,state,deps) ⊢ route(t, O(v,state,deps), required_completion(t))</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Route-Prefix</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ route(t, F then O, required_completion(t))</span></figcaption></figure></div></div></section></div>
+<p>The following rules discharge two finite <strong>new-composition</strong> cases of
+<code>continues</code> using an established control interface, rather than assuming that
+every opaque frame preserves a ticket. <code>F</code>'s certified case cover is for the
+same incoming activation and has already been established. <code>next_O</code> means the
+normal exit passes its actual value, state and dependency facts into this exact
+<code>O</code>, without consuming, moving or skipping <code>t</code>. <code>suspended_O</code> means a request's
+pending continuation contains that same <code>O</code> and ticket, with their actual
+ordering. A covered abandonment is acceptable
+only when its selected close contract has already established that the
+ticket's required continuation survives. In particular, the presence of
+<code>t</code> outside a capture is not that proof.</p>
+<div class="sequent-document"><section class="sequent-family" aria-labelledby="sequent-family-derive-continuation-coverage"><h3 id="sequent-family-derive-continuation-coverage">derive-continuation-coverage</h3><div class="sequent-family-grid"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ certified_cover(F, Cases)</span><span class="sequent-formula">every case of Cases is a normal exit, non-return, or terminal failure</span><span class="sequent-formula">for each normal exit in Cases, its correlated resulting control is next_O, t remains live, and psi holds of that exit's actual value, state and dependencies</span><span class="sequent-formula">each covered non-return retains O and t, or an established close contract preserves the route through that same O</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Continues-No-Request</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ continues(F, t, psi) to O</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ certified_cover(F, Cases)</span><span class="sequent-formula">for each normal exit in Cases, its correlated resulting control is next_O, t remains live, and psi holds of that exit's actual value, state and dependencies</span><span class="sequent-formula">for each covered request case, its pending control is suspended_O</span><span class="sequent-formula">for each covered reply, the certified residual has an established continues(residual, t, psi) to O under that reply's facts</span><span class="sequent-formula">for each covered no-reply or abandonment case, its certified close and clause or interpreter outcome preserves the same O and ticket</span><span class="sequent-formula">for each normal entry into O from such an outcome, t remains live and psi holds of that entry's actual value, state and dependencies</span><span class="sequent-formula">for each later covered request in such an outcome, its certified residual continues &amp; the same psi to that same O</span><span class="sequent-formula">every remaining case is a covered non-return or terminal failure</span><span class="sequent-formula">each covered non-return retains O and t, or an established close contract preserves the route through that same O</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Continues-Requests</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ continues(F, t, psi) to O</span></figcaption></figure></div></div></section></div>
+<p>The quantified premises are checked under each case's guard and its own
+payload, reply, post-state and activation. They are sufficient rules, not a
+claim that a row alone gives <code>certified_cover</code> or that a listed may-case
+executes. Non-return does not reach <code>O</code> and does not discharge the ticket;
+terminal failure follows its own failure/disposal contract and gives no source
+completion guarantee. Neither is evidence that the owner is safely closed.
+The request rule does not require a reply: it also covers checked no-reply
+paths. A selected no-reply clause or close can reach <code>O</code> with a different
+value or state than a resumed path, so its own normal-entry facts must satisfy
+<code>psi</code>; merely preserving the location of <code>O</code> is insufficient. Its residual
+premise covers later requests and their own no-reply
+branches, not just the first suspended state. Recursive residuals need an
+established guarded invariant that covers every later step. A close that
+preserves a ticket by routing through a different context does not establish
+the claimed route through <code>O</code>; it needs its own case-indexed route. If an
+opaque residual, close or interpreter does not supply the needed
+case, its premise remains an obligation. An infinite or recursive cover needs
+the separate invariant and coverage justification; these finite rules do not
+replace it. Apply <code>D-Route-Prefix</code> with <code>continues(F, t, psi) to O</code> and a
+single conditional route certificate for that <strong>same</strong> <code>O</code> at every admitted
+actual exit. A ready point established for one value or state does not prove
+the corresponding point for another. This instantiates the already checked
+route contract; it does not recheck the continuation for each exit.</p>
+<p>The following introduction and elimination rules make the positive cases and
+the all-ticket check explicit. <code>owner_plan_entry</code> identifies the actual owned
+ticket and its unique entry; <code>route</code> is the established survivor fact described
+above, including assumptions for any opaque continuation. They must be
+supplied by the new boundary relationship or a certified external interface;
+no rule here asserts they can always be inferred.</p>
+<div class="sequent-document"><section class="sequent-family" aria-labelledby="sequent-family-derive-completion-dispositions"><h3 id="sequent-family-derive-completion-dispositions">derive-completion-dispositions</h3><div class="sequent-family-grid"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ selected_close_case(C, P, O)</span><span class="sequent-formula">Γ; Phi, φ ⊢ owner_plan_entry(t, C, P, position)</span><span class="sequent-formula">t is eligible for the close form at position and appears there exactly once</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Owned-Ticket</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ disposition(t, C, P, O, owned(position))</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ selected_close_case(C, P, O)</span><span class="sequent-formula">t's owner is outside the abandoned owned closure C</span><span class="sequent-formula">Γ; Phi, φ ⊢ route(t, close_behavior(P) then O, required_completion(t))</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Surviving-Ticket</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ disposition(t, C, P, O, survives(O))</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ selected_close_case(C, P, O)</span><span class="sequent-formula">t is the live consumption ticket of an ordinary owner outside C</span><span class="sequent-formula">the certified remaining-use and reference interfaces cover every possible completion site for t</span><span class="sequent-formula">every such applicable site is carried by a component of C that discard abandons</span><span class="sequent-formula">the certified close plan P does not consume t or restore an abandoned component</span><span class="sequent-formula">the surviving interfaces of O and P cannot introduce another completion of this actual t</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Blocked-Captured-Use</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ disposition(t, C, P, O, blocked)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">the new composition has the disjoint complete ticket inventories Need_1 and Need_2</span><span class="sequent-formula">for each ticket in either inventory, its established disposition remains valid at the joined plan and survivor positions</span><span class="sequent-formula">the join preserves guards, activations, unique owned positions and survivor-route assumptions</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Join-Tickets</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ Need_1 ∪ Need_2 has those dispositions for the new composition</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ selected_close_case(C, P, O) and Plan(C, P)</span><span class="sequent-formula">Γ; Phi, φ ⊢ Need covers every relevant outstanding ticket for this C, P, O and activation</span><span class="sequent-formula">for each t in Need, Γ; Phi, φ ⊢ disposition(t, C, P, O, owned(position)) or disposition(t, C, P, O, survives(O))</span><span class="sequent-formula">no owned running action, unfinished close or unfinished private work is abandoned</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Safe-Completion</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ preserves(C, P, O)</span></figcaption></figure></div></div></section></div>
+<p>A composition can combine disposition maps from disjoint newly joined
+fragments only when their ticket inventories cover the new outstanding set,
+activations and guards agree, and the join preserves the route and unique plan
+position for each ticket. An opaque fragment may instead supply its already
+established conditional map. It is not valid to union an owned fact from one
+case with an outside route from another. These are obligations on each join,
+not permission to recompute a fragment's behavior.
+Each disposition is indexed by the same capture, plan, outside context,
+activation and guard as its use. A plan entry or survivor route established
+for one case cannot establish preservation for a different plan or capture.</p>
+<p><code>D-Blocked-Captured-Use</code> is a sufficient structural rejection case, not an
+inference from one may-reference. Its complete interfaces must rule out every
+other applicable site and any completion supplied by an admitted external
+boundary for the same activation. A source-site match is insufficient: another
+execution of that site can have a different owner. The rule says that this
+discard loses the checked completion route; it does not claim that execution
+must terminate or that a missing route is a proof of a runtime event. If the
+reference cover or outside interface is incomplete, the result is unknown,
+not this rule's established <code>blocked</code> fact.</p>
+<p>For a surviving ticket, the owned close plan runs <strong>before</strong> <code>O</code>. The route
+premise therefore includes <code>close_behavior(P)</code>, including each action's actual
+requests, nested discard and resulting state. An established route from <code>O</code>
+alone is insufficient: the new close may disturb its entry assumptions or
+abandon its required continuation. Derive the full route by composing the
+certified plan behavior with the conditional <code>O</code> route using <code>D-Route-Prefix</code>.
+If the plan cannot establish the matching entry and preservation conditions,
+the survivor disposition remains an obligation. Failure and non-return stay
+in their covered cases and do not establish that the ticket was discharged.</p>
+<p>Disjointness concerns distinct obligation tickets, not references to them.
+If both fragments mention the same outside owner, its single ticket must be
+identified and assigned once while all references and route premises remain
+accounted for. <code>D-Join-Tickets</code> applies after that agreement; it does not prove
+that arbitrary summaries can establish identity or coalesce shared tickets.</p>
+<p><code>D-Safe-Completion</code> proves structural preservation conditional on the route
+contracts, not eventual completion. A complete cover with a blocked or
+unproved ticket cannot satisfy it. Conversely, no rule rejects an action-local
+discard merely because an outside action is running: the relevant route must
+be proved. The cited implementation has several checks, including
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/control.rs#L7032">owned-close discovery</a> and an
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/control.rs#L5689">outside completion check</a>; neither
+is claimed to publish this ledger today.</p>
+<h3 id="produce-and-transport-tickets-through-owned-close">Produce and transport tickets through owned close</h3>
+<p>The local inventory rules above describe tickets at a position. The following
+rules say when the in-slice transitions create, move and discharge those
+tickets. They are conditional on the same actual activation, state and guard
+as the transition. An entry fact for an earlier state is not automatically a
+fact about a later one. These rules use the
+<a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/dynamic-semantics.md#scoped-cell-execution">cell</a>,
+<a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/dynamic-semantics.md#scoped-cleanup-actions">cleanup</a> and
+<a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/dynamic-semantics.md#effect-handlers-and-completion">discard</a>
+steps; they do not add a source operation or recheck an action or body.</p>
+<p><code>loc(t,s)</code> identifies the unique control component or owned capture holding
+the ticket in state <code>s</code>. The ticket is a judgment about required completion,
+not a runtime object. <code>ticket(o,invoke_and_finish)</code> and <code>ticket(o,finish)</code>
+are successive phases of the <strong>same</strong> cleanup obligation: starting replaces
+the former with the latter; it does not create a second invocation. In each
+rule, other tickets and reference facts are preserved only as established by
+their own interfaces.</p>
+<div class="sequent-document"><section class="sequent-family" aria-labelledby="sequent-family-produce-completion-tickets"><h3 id="sequent-family-produce-completion-tickets">produce-completion-tickets</h3><div class="sequent-family-grid"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ successful source selection moves this capture C into fresh live clause owner k at boundary b in s_next</span><span class="sequent-formula">Γ; Phi, φ ⊢ k is the ordinary capability for this same selection and actual activation</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">T-Clause-Select</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ live(ticket(k,consume), s_next) and loc(ticket(k,consume),s_next) = b</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ live(ticket(k,consume), s) at the actual clause boundary owning C</span><span class="sequent-formula">Γ; Phi, φ ⊢ successful resume consumes this same k and restores C from s to s_next</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">T-Clause-Resume</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ discharged(ticket(k,consume), s_next) and C is restored in order</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ live(ticket(k,consume), s) at the actual ordinary clause boundary owning C</span><span class="sequent-formula">Γ; Phi, φ ⊢ discard preflight succeeds and the subsequent successful transfer consumes this same k and schedules P from s to s_next</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">T-Clause-Discard</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ discharged(ticket(k,consume), s_next) and P is scheduled</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ live(ticket(j,consume), s) at a nested live clause inside the selected outer capture C</span><span class="sequent-formula">Γ; Phi, φ ⊢ successful outer discard transfer from s to s_next consumes this same j and schedules its owned inner plan P_inner at its structural position</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">T-Nested-Clause-Discard</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ discharged(ticket(j,consume), s_next) and P_inner remains pending at that position</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ successful cell acquisition from s creates fresh live activation a at boundary b in s_next</span><span class="sequent-formula">Γ; Phi, φ ⊢ the cell contract establishes a single R obligation for this a</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">T-Cell-Acquire</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ live(ticket(a,R), s_next) and loc(ticket(a,R),s_next) = b</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ successful Core cleanup acquisition from s creates fresh armed owner o at boundary b in s_next</span><span class="sequent-formula">Γ; Phi, φ ⊢ b retains the established action, actual callback binding and selected context</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">T-Cleanup-Acquire</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ live(ticket(o,invoke_and_finish), s_next) and loc(ticket(o,invoke_and_finish),s_next) = b</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ live(ticket(o,invoke_and_finish), s) at the actual armed owner and close or body-return position</span><span class="sequent-formula">Γ; Phi, φ ⊢ successful start moves that owner to running in s_next and installs its actual finish continuation F_o</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">T-Cleanup-Start</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ live(ticket(o,finish), s_next) and loc(ticket(o,finish),s_next) = F_o</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ live(ticket(o,finish), s) at F_o for the same running owner</span><span class="sequent-formula">Γ; Phi, φ ⊢ the action actually returns Unit and the finish transition succeeds from s to s_next</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">T-Cleanup-Finish</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ discharged(ticket(o,finish), s_next) and F_o continues &amp; its saved body result or close rest</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ live(ticket(a,R), s) at the actual owned cell position for a</span><span class="sequent-formula">Γ; Phi, φ ⊢ the applicable normal-return crossing or owned-close premises hold for this case</span><span class="sequent-formula">Γ; Phi, φ ⊢ the R transition succeeds from s to s_next</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">T-Cell-Release</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ discharged(ticket(a,R), s_next)</span></figcaption></figure></div></div></section></div>
+<p>The clause selection creates its particular consumption ticket exactly once.
+Resume and discard discharge that ticket only on their successful transfer;
+successful outer discard also consumes the nested live clause tickets whose
+captures it takes, while retaining their inner plans at their structural
+positions. Discard then has the separately scheduled owner obligations in <code>P</code>. Preflight
+failure proves neither consumption nor close; an implementation's malformed
+post-take failure is a separate case in the
+<a href="/ash/docs/design/effects-resources/first-slice-failure-judgments/#source-handler-request-resume-and-discard-cases">resume failure table</a>.
+The acquisition rules apply only after successful preparation and publication;
+failed preparation introduces no owner. Cleanup's callback was evaluated and
+bound earlier, and the action may include an established allocation adapter;
+see <a href="/ash/docs/design/effects-resources/first-slice-behavior-coverage-rules/#frame-transitions">Core cleanup acquisition</a>.
+<code>T-Cleanup-Start</code> does not assert the action returns. A release in an owned
+close uses the plan's <code>Unit</code> continuation, not a fabricated body result. A
+failure or non-return does not discharge a ticket as a successful source
+completion. Failure cases, including post-release disposal, retain their
+actual failure states under the separate
+<a href="/ash/docs/design/effects-resources/first-slice-failure-judgments/#introduce-and-compose-failure-cases">failure cover</a>.</p>
+<p>The next rules transport a cell, cleanup or nested live ordinary-clause
+ticket through the actual one-shot move. <code>C</code> is the same selected capture in
+both transitions, and <code>t</code> names an owner inside that capture rather than the
+newly introduced clause capability <code>k</code>. For a nested clause, its distinct
+actual owner and recursively owned capture retain their established interface
+at the same nested position. The capture interface already identifies the
+local position <code>p</code> and its ownership; it is not rediscovered by inspecting <code>C</code>.</p>
+<div class="sequent-document"><section class="sequent-family" aria-labelledby="sequent-family-transport-completion-tickets"><h3 id="sequent-family-transport-completion-tickets">transport-completion-tickets</h3><div class="sequent-family-grid"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ live(t,s) and loc(t,s) = p within the selected segment C</span><span class="sequent-formula">t is the cell R, cleanup-phase, or nested ordinary-clause consumption ticket for the same actual owner at p</span><span class="sequent-formula">Γ; Phi, φ ⊢ source selection successfully moves C into fresh live clause owner k, producing s_capture</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">T-Capture</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ live(t,s_capture) and loc(t,s_capture) = owned_position(k,C,p)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ live(t,s) and loc(t,s) = owned_position(k,C,p)</span><span class="sequent-formula">Γ; Phi, φ ⊢ successful resume consumes the same live k and restores C in order from s to s_restore</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">T-Restore</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ live(t,s_restore) and loc(t,s_restore) = restored_position(C,p)</span></figcaption></figure></div></div></section></div>
+<p>Neither move reacquires a cell, invokes a cleanup action, discharges its
+ticket or duplicates its owner. An armed action stays armed; a running action
+retains its finish continuation. A nested live clause retains its own distinct
+capability and recursively owned capture without consuming either. A separate outside ticket stays outside
+unless the same capture interface says otherwise. When a no-reply clause
+discards, the owned-close rules decide whether each captured ticket can be
+closed or whether its running completion blocks abandonment. A no-reply
+clause can instead diverge while the capture remains live; it has not thereby
+discarded it. A stale ticket, unknown phase or
+unestablished location remains an obligation, not an empty inventory.</p>
+<p>Now let <code>C(P,O,t,psi)</code> abbreviate the established judgment
+<code>continues(close_behavior(P), t, psi) to O</code>. It concerns the very same <code>O</code>
+and actual survivor ticket <code>t</code> as <code>D-Surviving-Ticket</code>. <code>psi</code> is the
+conditional entry predicate for that continuation, with actual value, state
+and dependencies. The following rules construct sufficient instances for a
+<strong>new</strong> plan from its certified component interfaces. A previously certified
+plan supplies its established conditional result; a later user does not
+traverse its action list or replay these derivations.</p>
+<div class="sequent-document"><section class="sequent-family" aria-labelledby="sequent-family-close-survivor-producers"><h3 id="sequent-family-close-survivor-producers">close-survivor-producers</h3><div class="sequent-family-grid"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ ○(P) = end and t is live in the same surviving O</span><span class="sequent-formula">Γ; Phi, φ ⊢ a certified close-end cover includes every normal, failure, disposal and non-return alternative</span><span class="sequent-formula">Γ; Phi, φ ⊢ successful close-end completion passes Unit and its actual resulting state and dependencies to O</span><span class="sequent-formula">Γ; Phi, φ ⊢ psi holds of that correlated normal entry</span><span class="sequent-formula">Γ; Phi, φ ⊢ each covered non-return retains t and O, and every failure remains in its certified terminal failure and disposal case</span><span class="sequent-formula">Γ; Phi, φ ⊢ every other covered alternative has an established continues judgment to the same O, or is proved infeasible</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">T-Close-End</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ C(P,O,t,psi)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ ○(P) = cell(a,payload,cell_contract,position), P_rest</span><span class="sequent-formula">Γ; Phi, φ ⊢ t is a distinct live survivor and its required continuation is in the same O</span><span class="sequent-formula">Γ; Phi, φ ⊢ the certified cell-close cover includes every applicable success, request, non-return, failure and disposal alternative</span><span class="sequent-formula">Γ; Phi, φ ⊢ the certified cell-close step discharges ticket(a,R) on successful R and preserves t and O</span><span class="sequent-formula">for each covered successful R state s_next, Γ; Phi, φ, release_case(s_next) ⊢ C(P_rest,O,t,psi) at s_next</span><span class="sequent-formula">Γ; Phi, φ ⊢ the cell step's failure and disposal cases are retained separately</span><span class="sequent-formula">Γ; Phi, φ ⊢ every other cell-close case is a terminal failure, a non-return retaining t and O, or has established continues to the same O &amp; psi</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">T-Close-Cell</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ C(P,O,t,psi)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ ○(P) = consume(k,P_inner,position), P_rest</span><span class="sequent-formula">Γ; Phi, φ ⊢ t is a distinct live survivor and O is its same required continuation</span><span class="sequent-formula">Γ; Phi, φ ⊢ the certified nested-close cover includes every applicable advancement, non-return, failure and disposal alternative</span><span class="sequent-formula">Γ; Phi, φ ⊢ the successful outer discard transfer already consumed this actual k once and left P_inner pending at position</span><span class="sequent-formula">Γ; Phi, φ ⊢ on successful advancement the close cursor enters P_inner before P_rest without consuming k again</span><span class="sequent-formula">for each covered successful advancement state s_next, Γ; Phi, φ, advance_case(s_next) ⊢ C(P_inner ++ P_rest,O,t,psi) at s_next</span><span class="sequent-formula">every covered nonterminal case preserves or safely closes the same unfinished inner tickets</span><span class="sequent-formula">Γ; Phi, φ ⊢ every other nested-close case is a covered terminal failure, a non-return retaining t and O, or has established continues to the same O &amp; psi</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">T-Close-Nested-Clause</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ C(P,O,t,psi)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ ○(P) = external(o,contract,position), P_rest</span><span class="sequent-formula">Γ; Phi, φ ⊢ the excluded boundary's certified contract applies to this actual owner and close position</span><span class="sequent-formula">Γ; Phi, φ ⊢ that contract supplies the complete external-step behavior followed by the certified P_rest and same O</span><span class="sequent-formula">Γ; Phi, φ ⊢ the supplied behavior continues the same t &amp; psi to that O</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">T-Close-External</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ C(P,O,t,psi)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ ○(P) = cleanup(o,action,contract,position), P_rest</span><span class="sequent-formula">Γ; Phi, φ ⊢ t is a distinct live survivor and O is its same required continuation</span><span class="sequent-formula">Γ; Phi, φ ⊢ certified start and finish covers include all applicable success, non-return, failure and disposal outcomes</span><span class="sequent-formula">every covered nonterminal case before successful start retains this armed owner and its ticket or has an independently admitted disposition</span><span class="sequent-formula">every covered nonterminal start or finish alternative preserves t and the same O and retains or validly discharges this cleanup owner's applicable ticket</span><span class="sequent-formula">every normal entry into O from such an alternative satisfies psi for its actual value, state and dependencies</span><span class="sequent-formula">every later request in such an alternative has a certified residual continuing the same t and psi to the same O</span><span class="sequent-formula">Γ; Phi, φ ⊢ successful start installs running ticket(o,finish) and F_finish = finish(o) then close_behavior(P_rest) then O</span><span class="sequent-formula">Γ; Phi, φ ⊢ the certified action behavior continues both t and ticket(o,finish) to this same F_finish under their respective entry predicates</span><span class="sequent-formula">Γ; Phi, φ ⊢ every covered normal action result has the Unit representation by the action's established type and value contract</span><span class="sequent-formula">for each covered normal Unit action result, successful finish discharges ticket(o,finish) and preserves t and O</span><span class="sequent-formula">for each covered successful finish state s_next, Γ; Phi, φ, finish_case(s_next) ⊢ C(P_rest,O,t,psi) at s_next</span><span class="sequent-formula">Γ; Phi, φ ⊢ start, action, finish and disposal failures are retained separately</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">T-Close-Armed</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ C(P,O,t,psi)</span></figcaption></figure></div></div></section></div>
+<p>The cell rule uses the cell contract for the <strong>actual close position</strong>, not
+its lexical source site or an earlier root. The nested-clause rule composes
+the already certified inner plan before the remaining outer plan, with the
+same outside ticket and <code>O</code>; it does not resume the nested clause's abandoned
+suffix or rederive the inner plan. Its advancement state precedes execution of
+those plans, so the continuation does not close the inner plan twice. The armed rule requires the
+action's complete certified behavior at its actual invocation entry and
+interpreter context. In particular, <code>continues</code> for the action includes every
+covered request, actual reply, no-reply outcome and non-return under
+<code>D-Continues-Requests</code>. Both <code>t</code> and the running finish must survive: an
+action-local discard may be admitted if its own already established close
+and clause contracts retain the same <code>F_finish</code>; an outward discard that
+abandons the running owner cannot satisfy this rule. The two continuation
+certificates can share a proved fact but do not merge distinct tickets.
+An external owner contributes only the certified boundary behavior and
+preservation fact required by <code>T-Close-External</code>; its own semantics remain
+outside this slice. If it cannot supply them, that case is an obligation.</p>
+<p>The close-end contract covers both the implementation's immediate <code>Unit</code>
+return when no owned close frames are scheduled and the <code>CloseCompletion</code>
+frame when they are. <code>CLOSE</code> in the operational account denotes required
+completion; it does not require allocating a physical frame in both cases.</p>
+<p>The <code>for each</code> premises instantiate a single conditional suffix certificate
+at the correlated symbolic success state. They do not recheck the suffix or
+execute the action for each possible result. A failure case does not enter the
+tail and does not prove <code>psi</code>. The close-end rule requires a complete case
+cover for the close marker and its transition, including preparation and
+disposal, rather than inferring a route from a successful case alone. A
+remaining unknown cannot supply the required <code>continues</code> judgment merely by
+being named; its own established contract must cover the ticket and exact
+surviving continuation. The structural route remains conditional on
+the separately retained failure and outside assumptions. For the agreed
+closed-program no-error judgment, every applicable failure guard, including
+preparation, action and disposal failures, must also be ruled out; a route or
+a possible <code>Unit</code> return alone does not discharge it. An unknown action or
+missing tail certificate remains a scoped obligation. The empty rule does not
+claim the close was reached or completed.</p>
+<p>For a concrete effectful action case, a builtin cell can answer a request
+without a source-clause capture. The following rule propagates the two
+continuation tickets over that one successful request and its actual reply.
+The action's full cover must still include its other requests, possible source
+handler interception, failure, non-return and no-reply branches.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ the certified action case requests r &amp; pending F_finish and live tickets t and ticket(o,finish)</span><span class="sequent-formula">Γ; Phi, φ ⊢ nearest selection for this same r is the live builtin cell a, &amp; no nearer accepting boundary</span><span class="sequent-formula">Γ; Phi, φ ⊢ the authenticated read or write succeeds &amp; actual reply q, post-state s_q and reply dependencies d_q</span><span class="sequent-formula">Γ; Phi, φ ⊢ the transition preserves both tickets and F_finish in their actual positions</span><span class="sequent-formula">Γ; Phi, φ ⊢ the certified residual R for this same r, q, s_q and d_q continues both tickets to that same F_finish</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">T-Action-Cell-Reply</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ this selected cell-reply case continues both tickets to F_finish</span></figcaption></figure></div></div>
+<p>The cell's root and actual reply follow its established
+<a href="/ash/docs/design/effects-resources/first-slice-behavior-coverage-rules/#constructor-specific-delimited-ports">read/write cases</a>;
+the rule does not assume a read returns the initial root or that a write has
+no dependency obligations. It does not establish that an action returns or
+that a cell request cannot fail. For a selected source handler, use its
+certified clause and port: each actual resume moves the same pending finish
+and tickets back with its capture, and a no-reply case needs its own admitted
+owned-close and surviving-clause route. Those cases must cover the same
+request, owner and outside control. An interpreter outside the slice supplies
+the corresponding conditional contract; it is not assumed to resume.</p>
+<p>These producers still require system-level proofs that the ticket interfaces,
+owner transitions and plan decompositions cover the operational semantics;
+the conditional action interfaces must also be shown available from typed
+Core. Recursive or unbounded action behavior needs an established guarded
+route invariant, not a cyclic assertion. A generic unknown case does not
+prove a route or no-error result, and the existing verification remains in
+force until the resulting rules and their correspondence are established.</p>
+<h2 id="derive-an-actions-interpreter-cases">Derive an action's interpreter cases</h2>
+<p>At an action's structural close position, the new composition supplies its
+ordered applicable context <code>H</code>: action-local boundaries, still-enclosing
+captured boundaries at that position, and surviving context, each with its own
+lexical instantiation. A passed body-local handler is not in <code>H</code>. A removed
+source or generated handler remains a <em>compatibility candidate</em> in its
+original position, but is not restored for execution. A retained cell or an
+outside-slice boundary contributes only the acceptance, passing and authority
+facts established by its own contract.</p>
+<p>For each action request case <code>r</code>, the <a href="/ash/docs/design/effects-resources/first-slice-nearest-boundary-judgments/#candidate-composition-rules">nearest-boundary rules</a>
+compose <code>accepts</code> and <code>passes</code> facts from inner to outer. Equality, inequality,
+lacks and activation facts are conditional on their actual instantiation.
+When equality is undecided, cover every possible match and pass outcome; lack
+of proof of a match is not proof of a pass. An opaque suffix is not an empty
+context unless its interface establishes that fact.</p>
+<p>The following classification consumes one established exact nearest outcome.
+A may-selection cover can supply alternatives to these rules, but every
+possible member needs the applicable check; membership alone is not an exact
+selection fact.</p>
+<div class="sequent-document"><section class="sequent-family" aria-labelledby="sequent-family-derive-close-interpreter"><h3 id="sequent-family-derive-close-interpreter">derive-close-interpreter</h3><div class="sequent-family-grid"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ selects(r, H, selected(b, prefix, outside))</span><span class="sequent-formula">b is action-local, surviving, or a still-live authenticated builtin interpreter</span><span class="sequent-formula">actual request crossings and boundary obligations hold</span><span class="sequent-formula">every covered actual reply, if supplied, satisfies its crossings</span><span class="sequent-formula">no-reply, abandonment and completion alternatives remain covered</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Action-Selected</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ action_outcome(r, usable(b, prefix, outside))</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ selects(r, H, outward(prefix))</span><span class="sequent-formula">request identity, payload, residual, crossings and completion obligations remain in the outward contract</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Action-Forwarded</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ action_outcome(r, forwarded(prefix))</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ selects(r, H, selected(b, prefix, outside))</span><span class="sequent-formula">b is a removed source or generated handler</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Action-Removed</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ action_outcome(r, incompatible(b))</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ selects(r, H, selected(b, prefix, outside))</span><span class="sequent-formula">b is an excluded interpreter &amp; an established applicable boundary contract</span><span class="sequent-formula">the contract proves its authority, request crossings and completion obligations</span><span class="sequent-formula">every covered actual reply, if supplied, satisfies its crossings</span><span class="sequent-formula">no-reply, abandonment and completion alternatives remain covered</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Action-External</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ action_outcome(r, usable_external(b, prefix, outside))</span></figcaption></figure></div></div></section></div>
+<p>The nearest removed candidate blocks the case: a later outer same-instance
+handler cannot substitute. A forwarded known request is not a missing
+interpreter proof; it retains its effect and obligations for the enclosing
+composition. If the external interface has no applicable contract, selection
+or crossing fact, the case remains an obligation. Unknown necessary requests,
+unknown boundary behavior and unproved matching cannot be turned into a
+successful empty outcome.</p>
+<p>To establish <code>interpretable(action,H)</code>, apply these rules under every covered
+request and selection condition, using <code>usable</code>, <code>usable_external</code> or
+<code>forwarded</code> outcomes only, and establish all carried crossing and completion
+premises. An incompatible feasible outcome rejects that abandonment. This
+all-cases elimination checks the new context against established action and
+boundary judgments; it does not reanalyze the action. The representation of
+transitive request cases and their completeness at an opaque call remains
+unresolved.</p>
+<p>The following rules state that elimination. <code>request_cover</code> covers every
+relevant request of this actual action under its stated entry assumptions;
+<code>selection_cover</code> covers that request's nearest candidates and outward case
+in this exact <code>H</code>. A case and its selection carry their own guards and
+witnesses. <code>allowed</code> means precisely one of the usable, usable-external or
+forwarded conclusions above, with its attached crossing and completion
+obligations established or explicitly retained. It does not mean that a
+selected interpreter is guaranteed to reply.</p>
+<div class="sequent-document"><section class="sequent-family" aria-labelledby="sequent-family-derive-interpretation-cover"><h3 id="sequent-family-derive-interpretation-cover">derive-interpretation-cover</h3><div class="sequent-family-grid"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ request_cover(action, H, []) is complete</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Interpretable-Empty</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ interpretable(action, H)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ request_cover(action, H, Requests) is complete</span><span class="sequent-formula">for each request case (guard_r, r) in Requests,
+  Γ; Phi, φ, guard_r ⊢ selection_cover(r, H, Selections) is complete
+  for each selection case (guard_s, selection) in Selections,
+    Γ; Phi, φ, guard_r, guard_s ⊢ action_outcome(r, selection) is allowed</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Interpretable-Cases</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ interpretable(action, H)</span></figcaption></figure></div></div></section></div>
+<p>The empty rule requires an established empty <strong>request</strong> cover, not an empty
+row inferred from an absent summary. The nonempty rule also applies to an
+unknown case only if its interface supplies a sound covering selection and
+proves the required obligations for every represented outcome. A removed
+nearest handler yields <code>incompatible</code> and cannot satisfy <code>allowed</code>. If its
+case is proved infeasible it may be excluded; failure to find a witness is not
+that proof. Conditional obligations may be retained only in a conditional
+conclusion under the applicable boundary policy. The displayed unconditional
+judgment requires them discharged. <code>H</code> is a parameter of the proof: an
+interpretation fact established at one close position is not valid at another
+position merely because the action is the same callable.</p>
+<h2 id="derive-the-close-row">Derive the close row</h2>
+<p>An action contract supplies its whole instantiated latent row <code>epsilon</code>, not
+only requests observed on one path. Its action-local handlers already affect
+that row. At position <code>i</code>, an established context contract supplies the
+complete set of applicable retained builtin-cell instances and any excluded
+interpreter instances, including Store facts where relevant. Unknown external
+contributions remain obligations. Surviving source handlers discharge their
+requirements at their own ordinary handler composition, not by silently
+subtracting them here.</p>
+<p>For a well-formed effect row, the following are conservative candidate
+<strong>close-row</strong> removal rules informed by the current
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate/cleanup_rows.rs#L567">source solver</a> and
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture.rs#L3871">Core row check</a>. The candidate
+<code>close_remove</code> uses ordinary exact removal for a present member and preserves
+the row for a proved-absent member. It is not the ordinary handler's exact
+removal operation, which reports a missing target. <code>present_exact</code> requires
+the exact instantiated member; <code>known_absent</code> requires established
+inequality from every known member and either a closed tail or an applicable
+lacks fact. An undecided equality or open tail that might contain the member
+is neither case. The operation must also satisfy ordinary row well-formedness,
+uniqueness and lacks constraints.</p>
+<p>The candidate known-absent premise is stricter than the current structural
+exact-removal implementation: for a closed row, the latter can report a
+structurally missing member without proving inequality of unresolved generic
+arguments. Whether and how such a result remains valid after specialization
+is a correspondence question; different type variables do not prove unequal
+instances. The candidate rule does not claim exact equivalence to current
+admission.</p>
+<p>A conditional result can preserve both possible instantiations without
+declaring the type variables unequal. For the particular closed singleton row
+<code>{E&lt;T&gt;}</code> and target <code>E&lt;U&gt;</code>, suppose <code>E</code> is an authenticated single-parameter
+effect and <code>T</code> and <code>U</code> both have its declared parameter kind. Under <code>T = U</code>,
+<code>close_remove</code> uses exact removal and produces <code>{}</code>; under <code>T != U</code>, its
+known-absence case preserves <code>{E&lt;T&gt;}</code>. The proposed result can retain those two
+guarded rows until a later instantiation establishes which case applies:</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ, T = U ⊢ close_remove({E&lt;T&gt;}, E&lt;U&gt;) = {}</span><span class="sequent-formula">Γ; Phi, φ, T != U ⊢ close_remove({E&lt;T&gt;}, E&lt;U&gt;) = {E&lt;T&gt;}</span><span class="sequent-formula">the equal and unequal conditions cover the applicable actual instantiations</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Remove-Singleton-Conditional</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ guarded_remove({E&lt;T&gt;}, E&lt;U&gt;, [(T = U, {}), (T != U, {E&lt;T&gt;})])</span></figcaption></figure></div></div>
+<p>The two premises reuse the exact-present and known-absent rules under their
+respective assumptions. Neither case claims to occur. If the type system
+cannot express or discharge these guards at a use, it must retain a sound
+conditional obligation or use an independently justified conservative row;
+it cannot silently choose the unequal case. A conservative upper bound alone
+does not establish the required least synthesized close row: any checking or
+weakening use must satisfy its own rule, and an unproved least-row obligation
+remains. This example does not establish a
+general algorithm for open rows, several potentially coincident members or
+fixed-point row constraints. The finite closed-row construction below develops
+the several-member case; open rows and fixed points still need their own
+premises and the existing well-formedness and normalization rules.</p>
+<p>For one bounded static composition, the two guarded results also determine a
+least <strong>unconditional</strong> row. Assume there is exactly one close action, its
+whole instantiated row is <code>{E&lt;T&gt;}</code>, its retained list is exactly <code>[E&lt;U&gt;]</code>,
+and there are no other action or boundary row contributions. Restrict the
+available closed row expressions for this example to <code>{}</code> and <code>{E&lt;T&gt;}</code>.
+The following rule uses a separately established witness that an unequal
+instantiation is feasible. It does not infer feasibility from failure to
+prove equality.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ guarded_remove({E&lt;T&gt;}, E&lt;U&gt;, [(T = U, {}), (T != U, {E&lt;T&gt;})])</span><span class="sequent-formula">the guarded cases cover every admitted instantiation of this close action</span><span class="sequent-formula">an admitted instantiation satisfying Phi, φ and T != U is established</span><span class="sequent-formula">the only admissible closed row expressions in this bounded comparison are {} and {E&lt;T&gt;}</span><span class="sequent-formula">there are no other action or boundary row contributions</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Singleton-Static-Row</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ least_static_close_row = {E&lt;T&gt;}</span></figcaption></figure></div></div>
+<p>Under either guard <code>{E&lt;T&gt;}</code> covers the required residual; at the established
+unequal instantiation <code>{}</code> does not. Thus the conclusion is least in the
+stated comparison, not merely a row weakened for checking. If inequality is
+proved infeasible instead, the equal branch yields <code>{}</code>. If neither
+feasibility nor infeasibility is established, this rule does not choose
+either least result. Other row expressions, type equalities, escaping local
+identities, open tails and multiple actions require their own proof; the
+restricted comparison is not a general row-solver result.
+The feasibility premise concerns an admitted abstract instantiation of the
+guarded requirement; it does not prove that the cleanup action executes.</p>
+<h3 id="finite-conditional-removal-from-a-closed-row">Finite conditional removal from a closed row</h3>
+<p>This construction handles one action's fixed, finite <strong>closed</strong> row and one
+fixed, finite list of retained interpreter instances at that action's actual
+closing position. It consumes the action's certified whole latent row and the
+context's certified retained list. The instances have already been mapped from
+their own saved lexical contexts into the same case and are well kinded there;
+neither mapping is reconstructed from the action body. The retained list is
+known for this case, not assumed complete when an excluded boundary or an
+unknown activation has not supplied its facts. The construction derives row
+facts only: it does not prove that any candidate interpreter is usable or that
+the close is safe.</p>
+<p>Write <code>M = [M_1, ..., M_n]</code> for the known row members and
+<code>R = [R_1, ..., R_m]</code> for the retained instances. Lists are only a finite
+presentation: row order has no semantic effect, and the actual row is an
+idempotent set. Compare <strong>complete</strong> effect identities and every ordered,
+instantiated argument. Distinct authenticated effect identities are already
+different. Equal or unequal facts previously established under this case's
+assumptions are reused. For all other potentially equal pairs, form a finite
+comparison vocabulary consisting of:</p>
+<ul>
+<li>each <code>(M_i, R_j)</code>, to decide which members are removed; and</li>
+<li>each <code>(M_i, M_k)</code> with <code>i &lt; k</code>, to decide which surviving members
+coalesce after substitution.</li>
+</ul>
+<p>An already settled pair is not split. Comparisons between retained instances
+are unnecessary for this set-difference construction: repeating a retained
+instance cannot remove an additional member. This does not assert that the
+retained instances are different. A comparison means exact equality of the
+complete instances in the <strong>same</strong> admissible instantiated world, including
+their respective saved lexical substitutions and actual activation facts.
+It is not equality of spellings, a guess that type variables differ, or a
+new source-level inequality constraint. A settled fact must remain valid for
+every admissible later substitution under its guard; a merely structural
+mismatch between unresolved generic arguments does not settle the comparison.</p>
+<p>For every assignment <code>b</code> of equality or inequality to the remaining pairs,
+let <code>guard_b</code> be the original case condition conjoined with those decisions.
+Use the established facts and positive decisions to form equality classes of
+the <code>M_i</code>. Mark a class removed if one of its members is equal to a retained
+instance under that branch. Let <code>delta_b</code> be the closed row with one
+representative of each unmarked member class. Representatives are chosen by a
+fixed presentation order only; every admissible realization of the guard has
+the same normalized row regardless of that choice. This is a finite
+construction with at most <code>2^(n*m + n*(n-1)/2)</code> assignments before settled
+comparisons and pruning.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ the certified action row is the well-formed closed row {M_1, ..., M_n}</span><span class="sequent-formula">Γ; Phi, φ ⊢ R =</span><span class="sequent-formula">R_1, ..., R_m</span><span class="sequent-formula">is the complete retained list for this position</span><span class="sequent-formula">each member and retained instance has its established kind, identity and lexical instantiation</span><span class="sequent-formula">guards guard_b cover every admissible instantiation by deciding each unsettled relevant comparison</span><span class="sequent-formula">for each guard_b, delta_b contains exactly 1 representative of each unremoved member equality class</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Closed-Conditional-Removal</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ guarded_close_remove(M, R) = {(guard_b, delta_b) for each b}</span></figcaption></figure></div></div>
+<p>For any admissible substitution <code>sigma</code> satisfying one branch guard, normalize
+<code>sigma(M)</code> by coalescing equal complete instances, then remove every instance
+equal to a member of <code>sigma(R)</code>. The result is exactly the normalization of
+<code>sigma(delta_b)</code>. This follows member by member: every actual equality with a
+retained instance is represented by its decided comparison, and every pair of
+equal surviving members is represented by its decided member comparison.
+Conversely, an unmarked class has no retained match under that guard. This is
+the mathematical correspondence that the eventual type-system rules must
+justify against the <a href="/ash/spec/static-semantics/#computation-types-and-effect-rows">specified row operations</a>;
+it is not a per-program execution or permission to verify the constituent
+again. It is also not a claim that current Ash can express these guards.</p>
+<p>All assignments are retained unless their infeasibility follows from the
+established assumptions and equality constraints. In particular, failure to
+find a witness or to prove equality does not prove inequality. A contradictory
+assignment, such as two members both equal and unequal, can be omitted only
+after the contradiction is established. An unresolved guard remains a
+conditional case or an explicit obligation. Case-local owner witnesses and
+identities cannot escape their scope in a published row. Substitution must
+preserve kinds, scope, each comparison's two lexical environments and the
+original lacks constraints; a later substitution may make two previously
+distinct symbolic members coincide. It specializes the existing guarded
+result, it does not recheck the action.</p>
+<p>For example, let the closed row be <code>{E&lt;T&gt;, E&lt;V&gt;}</code> and the retained list be
+<code>[E&lt;U&gt;]</code>, with the three arguments admitted at the declared parameter kind.
+The following compressed guards cover the possibilities after exact
+instantiation. A branch may be infeasible under additional assumptions; its
+presence does not assert that it occurs.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Guard</th>
+<th>Normalized residual row</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T = U</code> and <code>V = U</code></td>
+<td><code>{}</code></td>
+</tr>
+<tr>
+<td><code>T = U</code> and <code>V != U</code></td>
+<td><code>{E&lt;V&gt;}</code></td>
+</tr>
+<tr>
+<td><code>T != U</code> and <code>V = U</code></td>
+<td><code>{E&lt;T&gt;}</code></td>
+</tr>
+<tr>
+<td><code>T != U</code>, <code>V != U</code> and <code>T = V</code></td>
+<td><code>{E&lt;T&gt;}</code></td>
+</tr>
+<tr>
+<td><code>T != U</code>, <code>V != U</code> and <code>T != V</code></td>
+<td><code>{E&lt;T&gt;, E&lt;V&gt;}</code></td>
+</tr>
+</tbody>
+</table>
+<p>The finite guarded result gives the exact candidate residual <strong>per
+instantiation</strong>. It does not by itself give a representable unconditional
+least row for all instantiations. Combining action rows and capture cases still
+uses the partial unions and shared discard-row obligations below. If the
+current type language cannot express a needed conditional result or a
+well-scoped least common row, retain the obligation rather than publishing a
+guessed row or treating weakening as synthesis. The construction does not
+establish equivalence to current source or Core admission: their structural
+removal and specialization behavior still needs the correspondence audit.</p>
+<p>For an open row <code>{M_1, ..., M_n | rho}</code>, the closed-member result alone does
+not decide removal from <code>rho</code>. The following sections give conditional tail
+rules and a finite-equation construction. Neither adds a lacks fact or assumes
+that current Core can represent an unresolved tail relation.</p>
+<div class="sequent-document"><section class="sequent-family" aria-labelledby="sequent-family-derive-close-row"><h3 id="sequent-family-derive-close-row">derive-close-row</h3><div class="sequent-family-grid"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ present_exact(ε, I)</span><span class="sequent-formula">removing exactly I from ε yields the well-formed row epsilon_rest</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Remove-Present</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ close_remove(ε, I) = epsilon_rest</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ known_absent(ε, I)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Remove-Absent</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ close_remove(ε, I) = ε</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ close_remove(ε, I) = epsilon_1</span><span class="sequent-formula">Γ; Phi, φ ⊢ remove_list(epsilon_1, rest) = δ</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Remove-Next</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ remove_list(ε, I :: rest) = δ</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Remove-End</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ remove_list(ε, []) = ε</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">for each action a_i in the certified plan P,
+  Γ; Phi, φ ⊢ action_row(a_i) = epsilon_i and retained_at(P, i) = instances_i
+  Γ; Phi, φ ⊢ remove_list(epsilon_i, instances_i) = delta_i</span><span class="sequent-formula">the applicable external boundary contributions for P are established</span><span class="sequent-formula">their partial ∪ &amp; all delta_i is defined and equals delta_P</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Plan-Row</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ plan_row(P) = delta_P</span></figcaption></figure></div></div></section></div>
+<p>The actual plan and retained contexts for each action must remain correlated.
+A different plan or activation can have a different row. When separate
+feasible cases reach the same static discard in the same checking context, the
+row is one least partial union over <em>all</em> covered plan contributions, not an
+assertion that each plan has that whole row. Other context-specific constraints
+and source-handler discharges still apply at their own boundaries. This
+aggregation is a new composition of established row facts, not a replay of the
+constituents. Case-local guards and witnesses do not escape into the result:
+the resulting row and its constraints must be well scoped at the discard. If
+the available row language cannot express a conditional contribution, a
+well-scoped conservative union is needed; otherwise the row remains unproved.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi ⊢ Cases covers every applicable capture at this discard and context</span><span class="sequent-formula">for each case (phi_j, P_j) in Cases, Γ; Phi, phi_j ⊢ plan_row(P_j) = delta_j</span><span class="sequent-formula">epsilon_close is the least well-formed partial ∪ of the covered delta_j and required boundary contributions</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Discard-Row</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi ⊢ discard_row(Cases) = epsilon_close</span></figcaption></figure></div></div>
+<p>If exact subtraction or row union is ambiguous, the candidate carries the
+actual equality, lacks or row equation as an obligation. It cannot invent a
+lacks fact or publish an unconditional row. If row variables are recursive,
+the least solution must be established, along with any equalities and escape
+checks; no fixed point follows merely from naming one. The current solver
+iterates finite monotone union and exact-removal equations and separately
+checks equality; exhaustion does not publish a result. This record does not
+prove that its proposed symbolic inputs have a finite vocabulary, admit a
+least solution, or can be represented by the present solver.</p>
+<h3 id="reuse-a-guarded-least-row-fact">Reuse a guarded least-row fact</h3>
+<p>There are two different least-row questions. A single static row must cover
+all cases and substitutions admitted at its boundary. A later composition may
+establish a parameter equality that restricts those cases, so the least row
+under that stronger condition can be smaller. The first fact is still a
+valid upper bound at the use, but it is not automatically the least row under
+the stronger condition. Neither result permits inspecting the certified action
+again.</p>
+<p>For example, the earlier action row <code>{E&lt;T&gt;}</code> and retained instance <code>E&lt;U&gt;</code>
+have the conditional results <code>{}</code> under <code>T = U</code> and <code>{E&lt;T&gt;}</code> under <code>T != U</code>.
+If both instantiations are admitted, <code>{E&lt;T&gt;}</code> can be the least single static
+row for the bounded example. At a use which establishes <code>T = U</code>, the retained
+equal-branch fact gives <code>{}</code>. The use checks the new equality and instantiates
+the existing fact; it does not derive the action's row again.</p>
+<p>To make that reuse explicit, let <code>GuardedLeast(Phi, Cases, Rows)</code> be a
+certified proposition for one discard and its complete case cover. Its
+<code>Rows</code> entries are <code>(g_i, delta_i)</code>, where the well-scoped guards cover the
+admitted type and row instantiations under <code>Phi</code>. For every admitted concrete
+instantiation satisfying <code>g_i</code>, <code>delta_i</code> instantiates to a well-formed row
+that covers <strong>all</strong> applicable capture and boundary contributions in that
+same instantiation and is least among the rows admitted there. If guards
+overlap, their instantiated results agree up to the established row equality.
+An individual runtime capture case is not a substitute for that all-cases
+requirement. Local owner witnesses may not escape through a published guard or
+row.</p>
+<div class="sequent-document"><section class="sequent-family" aria-labelledby="sequent-family-guarded-least-close-row"><h3 id="sequent-family-guarded-least-close-row">guarded-least-close-row</h3><div class="sequent-family-grid"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi ⊢ Cases is the certified complete capture and boundary cover</span><span class="sequent-formula">the well-scoped guards g_i cover every admissible instantiation under Phi</span><span class="sequent-formula">for each i and admissible instantiation σ satisfying Phi and g_i, delta_i[σ] is well formed and the least row covering all applicable Cases[σ]</span><span class="sequent-formula">overlapping guards establish equal instantiated rows under their shared conditions</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Guarded-Least-Introduce</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi ⊢ GuardedLeast(Phi, Cases, [(g_i,delta_i) for each i])</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi ⊢ GuardedLeast(Phi, Cases, Rows)</span><span class="sequent-formula">σ is an admitted capture-avoiding instantiation respecting the certificate's scope and constraints</span><span class="sequent-formula">(g_i,delta_i) is an entry in Rows</span><span class="sequent-formula">Γ; Phi_new ⊢ Phi[σ] and delta_i[σ] row ok in the new scope</span><span class="sequent-formula">Γ; Phi_new ⊢ g_i[σ] and the applicable assumptions and obligations of that branch</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Guarded-Least-Use</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi_new ⊢ for every admitted closing τ, least_discard_row(Cases[σ τ]) = delta_i[σ τ]</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi_new ⊢ for every admitted closing τ, least_discard_row(Cases[σ τ]) = delta_i[σ τ]</span><span class="sequent-formula">Γ; Phi_new ⊢ delta_i[σ] is an admitted symbolic row covering the symbolic Cases[σ]</span><span class="sequent-formula">for every admitted symbolic row ε covering Cases[σ], Γ; Phi_new ⊢ delta_i[σ] is below ε under the specified symbolic row relation</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Guarded-Symbolic-Least</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi_new ⊢ least_discard_row(Cases[σ]) = delta_i[σ]</span></figcaption></figure></div></div></section></div>
+<p><code>D-Guarded-Least-Introduce</code> states what the producer must establish; it does
+not turn an arbitrary list of rows into a proof. The finite closed-row
+comparison above supplies the guarded removal facts, and an established
+least-union proof must combine every applicable action and boundary row for
+each guard. The <a href="#retain-the-open-row-relationship">open-tail relation</a> and
+the finite recursive construction below can supply other necessary premises.
+If <code>sigma</code> leaves parameters abstract, the new context and branch guard must
+hold for every further admitted closing <code>tau</code>, and the resulting row must
+remain well scoped and well formed. <code>D-Guarded-Least-Use</code> then reuses the
+pointwise proof for each such <code>tau</code>. This does not by itself establish a
+single <strong>symbolic</strong> least row under Ash's partial row operations.
+<code>D-Guarded-Symbolic-Least</code> additionally requires a symbolic coverage and
+leastness proof under the applicable row relation. Its universal premise is
+a proof obligation, not an instruction to enumerate rows or an assertion that
+semantic set inclusion is already an Ash row-subtyping rule. If <code>sigma</code> is
+closed, the pointwise conclusion applies directly. An unproved future
+constraint or symbolic leastness premise remains an obligation, not an
+assumption made by this rule.
+If no branch guard or least-union proof can be established, retain the
+conditional relation or obligation. A conservative row can still serve an
+independently permitted checking or weakening use, but it is not thereby a
+proved least synthesis result. These are candidate type-level propositions;
+current Ash does not yet retain the general guarded row contract.</p>
+<h3 id="conditional-removal-from-an-open-tail">Conditional removal from an open tail</h3>
+<p>Let <code>{M | rho}</code> be a certified well-formed open row at this particular
+position, and <code>I</code> a retained instance with its own certified lexical
+instantiation. <code>M</code> denotes a finite known-member set, not an assertion about
+the contents of <code>rho</code>. The following two rules give the tail cases for a
+single removal. In both, the finite known-member construction above supplies
+<code>M_rest</code> under the <strong>same</strong> guard; ordinary substitution and row formation
+must preserve every existing lacks fact. The result row is published only if
+it is well formed in the enclosing scope.</p>
+<div class="sequent-document"><section class="sequent-family" aria-labelledby="sequent-family-conditional-open-close-removal"><h3 id="sequent-family-conditional-open-close-removal">conditional-open-close-removal</h3><div class="sequent-family-grid"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ {M | ρ} row ok</span><span class="sequent-formula">Γ; Phi, φ ⊢ ρ lacks I</span><span class="sequent-formula">Γ; Phi, φ ⊢ guarded_close_remove(M, [I]) has result M_rest</span><span class="sequent-formula">Γ; Phi, φ ⊢ {M_rest | ρ} row ok</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Open-Tail-Absent</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ close_remove({M | ρ}, I) = {M_rest | ρ}</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ {M | ρ} row ok</span><span class="sequent-formula">Γ; Phi, φ ⊢ ρ = {I} ∪ rho_rest and rho_rest lacks I</span><span class="sequent-formula">Γ; Phi, φ ⊢ guarded_close_remove(M, [I]) has result M_rest</span><span class="sequent-formula">Γ; Phi, φ ⊢ M_rest ∪ rho_rest = epsilon_rest and epsilon_rest row ok</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Open-Tail-Present</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ close_remove({M | ρ}, I) = epsilon_rest</span></figcaption></figure></div></div></section></div>
+<p>The first rule preserves a tail already known to lack the target. The second
+requires an <strong>established exact decomposition</strong>, not an invented membership
+fact or a fresh unrelated tail. In a well-formed input, <code>rho</code> also lacks each
+known member of <code>M</code>; a purported branch where a matching known member and
+<code>I</code> both occur in the tail is therefore inconsistent and can be removed only
+with that proof. When a later admissible instantiation supplies a concrete
+tail, exactly one of membership and absence applies to that instantiated
+instance. A type-level conditional account may carry both guards and bind
+<code>rho_rest</code> locally for the present case. It must retain the relation
+<code>rho = {I} union rho_rest</code>, all original lacks and the witness's scope.
+<code>rho_rest</code> is a row expression that may itself be closed; the equation is
+metanotation, not a proposal to write an arbitrary row after a source tail.
+The relation may not let <code>rho_rest</code> escape as an unrelated outward row variable.</p>
+<p>For a retained list, compose these rules in order with <code>D-Remove-Next</code>,
+propagating the <strong>resulting</strong> tail, its constraints and the case guard to the
+next instance. Exact coincidence of two retained instances is handled under
+their equality guard; removing an already removed instance uses the proved
+absence branch. Different source names or a failed unification attempt do not
+prove that guard. A branch whose tail membership or decomposition is unknown
+remains a conditional row constraint or obligation. Neither <code>D-Open-Tail</code>
+rule proves the requested fact merely by mentioning it.</p>
+<p>For example, consider the open row <code>{ | rho}</code> and retained instance <code>E</code>.
+Its pointwise result is <code>rho</code> when <code>rho</code> lacks <code>E</code>, and the remainder <code>rho_rest</code>
+when <code>rho = {E} union rho_rest</code>. The original <code>rho</code> cannot serve as the exact
+result in both cases: the instantiation <code>rho = {E}</code> must yield <code>{}</code>. Nor can
+the fixed result <code>{}</code> serve all cases: <code>rho = {F}</code> for a distinct <code>F</code> must
+yield <code>{F}</code>. A fresh, unconstrained outward tail does not state the necessary
+relation either. Thus the current <a href="/ash/spec/static-semantics/#computation-types-and-effect-rows">row and scheme rules</a>,
+which do not retain qualified membership or row-union constraints in schemes,
+do not by themselves express this exact open-tail function for all
+instantiations. This is a representability gap, not proof that no stronger
+type-level relation could express it. Where the existing rules supply a
+sufficient lacks fact or solved decomposition, use it; otherwise the relation
+must remain an obligation or be addressed by an authorized semantic proposal.</p>
+<h3 id="retain-the-open-row-relationship">Retain the open-row relationship</h3>
+<p>For this slice, represent the unresolved relationship as a type-level
+proposition <code>CloseRemove(R, I, S)</code>. Its intended meaning is that <code>R</code> and <code>S</code>
+are well-formed rows and, for every complete effect instance <code>J</code>, membership
+in <code>S</code> holds exactly when <code>J</code> belongs to <code>R</code> and <code>J</code> is not the exact
+instance <code>I</code>. Equality compares the full instantiated identity and arguments.
+The proposition is indexed by the same lexical substitutions and case
+assumptions as the operation. It is a relation between rows, not a new
+ordinary handler-removal rule or evidence that a handler exists.</p>
+<p>The Core judgment carries this proposition and any evidence or outstanding
+obligation at the boundary where the rows and witnesses are in scope. An
+unknown <code>S</code> may be introduced as a scoped witness only together with the
+relation; it is not an arbitrary independent output row. Publishing a result
+outside that scope requires a well-scoped relation over the exported inputs
+and result, or an explicitly quantified witness whose relationship remains
+available to its consumer. Instantiation substitutes all three indices and
+their guards together. The relation does not relax existing kinds, lacks,
+partial-union or escaping-identity requirements.</p>
+<p>The absent and present rules above establish particular instances of this
+proposition. It also has the following use rule. <code>R'</code>, <code>I'</code> and <code>S'</code> are the
+same rows and effect instance up to established equality under the current
+case; mere similar spelling is insufficient.</p>
+<div class="sequent-document"><section class="sequent-family" aria-labelledby="sequent-family-close-remove-proposition"><h3 id="sequent-family-close-remove-proposition">close-remove-proposition</h3><div class="sequent-family-grid"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ R and S are well-formed rows</span><span class="sequent-formula">Γ; Phi, φ ⊢ for every instance J, J in S iff J in R and J != I</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Close-Remove-Introduce</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ CloseRemove(R, I, S)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ CloseRemove(R, I, S)</span><span class="sequent-formula">Γ; Phi, φ ⊢ R = R' and I = I' and S = S'</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Close-Remove-Use</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ CloseRemove(R', I', S')</span></figcaption></figure></div></div></section></div>
+<p>The first rule defines what evidence must prove; a checker need not enumerate
+all instances if it has another sound derivation, such as the finite or
+open-tail rules. The second transports an established proof, rather than
+recomputing removal from a certified action. A consumer that needs the row
+uses <code>S</code> under the proposition and its remaining assumptions. If the relation
+cannot be proved at this boundary, it remains an obligation; a closed use that
+requires the completed row cannot treat that obligation as proved. This is a
+proposed extension of what types and propositions can express, not a claim
+that current Ash schemes already carry it. A language change proposal must
+specify its syntax, checking and evidence before implementation.</p>
+<h3 id="a-finite-system-of-recursive-close-equations">A finite system of recursive close equations</h3>
+<p>A recursive set of <strong>new composition</strong> obligations can be represented by
+row unknowns <code>X_1, ..., X_n</code> and equations whose expressions use certified
+row inputs, union, and close-removal by established retained instances. Each
+input carries its producer and subject, action or plan position, entry and
+activation, guard, row and lacks constraints, and its own lexical substitution.
+Each generated equation records the new composition and the input occurrences
+it connects. This provenance keeps two equal-looking effects from different
+cases from being combined as if their owner, handler or reply facts were the
+same. It also allows a consumer to use a certified input row directly without
+opening its producer or verifying it again.</p>
+<p>For a fixed admissible instantiation, temporarily interpret each row as a set
+of complete exact instances and each removal as set difference. Union and
+removal by a fixed retained set are monotone in their row operand. Thus a
+positive system built only from these operations has a pointwise least
+solution. This set interpretation is a semantic account of the required row,
+not permission to bypass the language's partial row-union or well-formedness
+rules. Explicit equalities, lacks, local-identity escape and boundary
+constraints must still hold for a publishable solution.</p>
+<p>When the system has a <strong>finite stationary vocabulary</strong>, it has the following
+finite symbolic construction. This condition means a finite set of equation
+nodes, certified source-row occurrences, retained-instance expressions and
+guard predicates, with substitutions and guard meanings preserved across
+recursive references. For each fixed admissible instantiation, guard truth
+and retained sets must be independent of the unknown rows being solved; a
+membership test on an unknown <code>X_i</code> cannot choose an edge and still be assumed
+monotone. A recursive occurrence whose relevant activation, instance
+expression or guard changes without such a certified finite abstraction does
+not satisfy the condition merely because its source text is finite. Strict
+handler removal has its own exact-membership premise and failure behavior; it
+is not silently changed into absent-tolerant close removal by this system.</p>
+<p>First expand each nested union/removal expression into dependency edges.
+An edge from <code>X_j</code> to <code>X_i</code> carries the finite retained set removed along
+that step and the conjunction of its case conditions. A certified input row
+occurrence supplies a seed at the corresponding node, with its own guard and
+any removals between the input and that node. Then propagate a seed along an
+edge by unioning the edge's retained set into the seed's accumulated removal
+set and conjoining its guard. Coalesce only states with the <strong>same</strong> node,
+source occurrence, accumulated retained set and guard conjunction under the
+established equalities. Do not identify two owner activations, producer
+subjects or substitutions merely because their rendered rows match. A path
+contributes its source row after all removals accumulated on that path; the
+node result is the guarded union of all its path contributions.</p>
+<div class="sequent-document"><section class="sequent-family" aria-labelledby="sequent-family-close-equation-paths"><h3 id="sequent-family-close-equation-paths">close-equation-paths</h3><div class="sequent-family-grid"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ the certified source occurrence s contributes row S at node i</span><span class="sequent-formula">Γ; Phi, φ ⊢ its local accumulated retained set is K</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Row-Seed</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ row_path(i, s, S, K, φ)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ row_path(j, s, S, K, guard)</span><span class="sequent-formula">Γ; Phi, φ ⊢ the new equation has edge j to i &amp; retained set K_edge and guard edge_guard</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Row-Edge</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ row_path(i, s, S, K ∪ K_edge, guard and edge_guard)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">the finite stationary equation system and every seed and edge are established</span><span class="sequent-formula">Paths is the saturation of D-Row-Seed and D-Row-Edge for that system</span><span class="sequent-formula">for each node i, X_i is the guarded ∪ of S close-remove-list K for its paths</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Row-Paths-Solution</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ Paths denotes the pointwise least solution of the equations</span></figcaption></figure></div></div></section></div>
+<p>Each path's source, retained set and guard remain correlated. For every
+admissible instantiation, a path contributes exactly the elements introduced
+by its source that survive each removal on that path. Distributing removal
+over union shows that all contributions introduced by any finite unfolding
+are included, and none are added by the path construction. Every equation
+solution contains those finite-unfolding contributions, so their union is the
+least solution. This is a system-level justification obligation for the
+candidate rules, not an instruction to replay a certified source's proof.</p>
+<p>Saturation terminates for the stated vocabulary: each state is identified by
+one node, one source occurrence, a subset of the finite retained-instance
+vocabulary, and a conjunction drawn from the finite guard vocabulary, with
+repeated conjuncts coalesced. A repeat adds no new state. Guards that cannot be proved infeasible remain;
+they are not deleted just because a solver cannot decide them. If equality
+of parameterized retained instances is unsettled, use the finite conditional
+comparison construction above and retain each same-world branch. The bound
+can be exponential; this is a finiteness argument, not a performance claim.
+The proof does not apply to unbounded new instance expressions or guards, or
+to a recursive owner relation lacking a sound stationary abstraction.</p>
+<p>For example, with certified row inputs <code>S</code> and <code>T</code> and fixed retained sets
+<code>K</code> and <code>J</code>, consider <code>X = S union (Y close-remove-list K)</code> and
+<code>Y = T union (X close-remove-list J)</code>. The path construction yields
+<code>X = S union (T close-remove-list K)</code> and
+<code>Y = T union (S close-remove-list J)</code>: additional cycles only add removals
+to an already included source contribution. This is a pointwise least set
+solution even if <code>S</code> or <code>T</code> is supplied by an open tail. It is a valid Ash
+row judgment only when the necessary tail relations, partial unions, kinds,
+scope and lacks facts are also established. In particular, two distinct
+unresolved open tails cannot be turned into one by this argument.</p>
+<p>Finally, for every feasible capture case, compute its action-row equations
+under that case's guard; combine their plan contributions and applicable
+boundary contributions with <code>D-Discard-Row</code>. Solved equalities and
+specialization must preserve case guards and owner provenance. A Core fragment
+can carry a completed row judgment or a stated boundary assumption, but an
+unproved guard, open-tail relation, row equality or nonrepresentable least
+row is not a completed type. The path construction is not a general decision
+procedure for arbitrary row constraints, arbitrary recursive guards or the
+current implementation. The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate/cleanup_rows.rs#L437">current cleanup solver</a>
+solves its own finite equations and checks additional equalities; identifying
+an exact correspondence and proposing any new Core/type representation remain
+separate work.</p>
+<h3 id="bound-a-nonstationary-recursive-case">Bound a nonstationary recursive case</h3>
+<p>The stationary construction does not cover a recursive reference merely
+because its source expression is the same: the next reference can have a
+different instance, guard or owner. One useful narrower case is a certified
+finite family of <em>new</em> composition cases with a decreasing natural-number
+rank. This can cover changing indices without identifying them.</p>
+<p>Let <code>Case(c, a)</code> identify an equation case <code>c</code> with all of its actual static
+indices and scoped witnesses <code>a</code>, including substitution, guard and owner
+provenance. For a particular admitted closing substitution, the producer
+supplies a finite, complete set <code>Reach</code> of feasible cases reachable from the
+requested root. Its equations have the positive row operations and certified
+source occurrences described above. Each dependency edge records both actual
+endpoint cases and their correlation. The producer also supplies a rank for
+each case, with every edge to a recursive dependency strictly decreasing that
+rank. As in the stationary construction, guard truth and retained sets are
+fixed for that closing substitution and do not depend on the rows being
+solved. A recursive reference outside <code>Reach</code>, an unrepresented feasible branch,
+or an edge without the rank fact leaves the family incomplete.</p>
+<div class="sequent-document"><section class="sequent-family" aria-labelledby="sequent-family-ranked-close-equations"><h3 id="sequent-family-ranked-close-equations">ranked-close-equations</h3><div class="sequent-family-grid"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; Phi, φ ⊢ Reach is a finite complete family of reachable equation cases for the requested root</span><span class="sequent-formula">Γ; Phi, φ ⊢ every case has its certified source contributions and all its correlated dependency edges in Reach</span><span class="sequent-formula">Γ; Phi, φ ⊢ rank : Reach → Nat and every dependency edge from c to d satisfies rank(d) &lt; rank(c)</span><span class="sequent-formula">Γ; Phi, φ ⊢ each case row is its guarded ∪ of source rows and the rows of its dependency cases after their recorded close removals</span><span class="sequent-formula">Γ; Phi, φ ⊢ X is obtained by evaluating these equations in increasing rank</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">D-Ranked-Close-Solution</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; Phi, φ ⊢ X is the pointwise least set solution for Reach</span></figcaption></figure></div></div></section></div>
+<p>The justification is induction on rank. Every dependency of a case has
+already received its least row; union and removal by fixed retained instances
+are monotone in those rows. The equation therefore determines that case's
+least row, and the root follows without folding different indices into one
+stationary case. The proof is about the equation family, not execution
+termination: an action may diverge or make other requests in its established
+behavior.</p>
+<p>Finiteness, coverage and decreasing rank are requirements on the producer,
+not facts inferred from a finite syntax tree. A bound for each closed
+instantiation need not give a single finite symbolic representation for all
+instantiations. Publishing a symbolic Core row additionally requires a
+well-scoped representation and the existing row, equality, lacks and escape
+premises; otherwise carry the guarded pointwise fact or an obligation. This
+rule reuses the certified contributions for each recorded occurrence. It does
+not open their implementations or recheck them while expanding the new
+composition equations. Unbounded, cyclic or unknown families that cannot
+meet these premises still need the stationary construction or another
+justified interface.</p>
+<h2 id="discard-admission-and-examples">Discard admission and examples</h2>
+<p>The <a href="/ash/docs/design/effects-resources/first-slice-close-rules/#dependencies-and-the-discard-composition">owned-discard rule</a>
+consumes the structural capability once and applies the following checks to
+every correlated covered case: its exact <code>Plan</code>, <code>preserves</code>, action
+interpretation and value-dependency/crossing obligations. <code>D-Discard-Row</code>
+supplies the single row after all cases have been covered. A missing plan,
+route, interpreter outcome, external fact, value-dependency proof or row
+solution prevents an unconditional conclusion. A proven empty runtime cover
+makes those case checks vacuous, but does not discharge the independent
+ordinary scope and structural availability premises.</p>
+<p>A successful <a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/dynamic-semantics.md#effect-handlers-and-completion">E-Discard</a>
+consumes the live owner and schedules the ordered close before the surviving
+clause continues. It does not itself establish that actions have finished.
+Only successful execution of closing discharges their obligations; initial
+preparation failure precedes transfer, and a later internal failure need not
+run remaining actions or undo earlier effects. These rules neither prove that
+such failures are external nor establish termination.</p>
+<p>Consider an outer <code>A</code> clause whose only <code>resume</code> is in the pending remainder
+of a <code>B</code>-handled computation. A <code>B</code> discard whose capture includes that
+remainder has an outside <code>A</code> owner but loses its scheduled completion. Its
+<code>A</code> ticket cannot use <code>D-Surviving-Ticket</code>; admission fails. Moving the <code>A</code>
+resume after the entire inner <code>B</code> handler leaves that continuation in the
+surviving context, allowing the route to be established when the other
+premises hold. The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/effect_diagnostics.rs#L210">negative diagnostic case</a>
+and <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/effect_diagnostics.rs#L163">owned-clause cases</a> illustrate
+the distinction; the matching <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/effect_typing.rs#L235">accepted boundary case</a>
+checks the resume-after-handler arrangement.</p>
+<p>For interpreter position, suppose a cleanup action requests <code>Log</code> and the
+nearest <code>Log</code> handler at its close position is captured and removed. The
+removed case fails even if another <code>Log</code> handler is outside. If that inner
+handler has already been passed before the cleanup's closing position, it is
+not a candidate; a surviving outer handler or a forwarded outward <code>Log</code>
+request can be used according to its own contract. The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/cleanup_abandonment.rs#L302">paired execution
+cases</a> distinguish those
+positions, and the <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/cleanup_abandonment.rs#L126">imported function</a>
+shows a known outward close effect handled by a caller. They were inspected,
+not run for this record.</p>
+<p>If two feasible plans for the same discard require <code>{A}</code> and <code>{B}</code>, their
+individual plan rows remain <code>{A}</code> and <code>{B}</code> and the static discard row must
+cover their least partial union <code>{A, B}</code>, subject to the ordinary row rules.
+This example is a consequence required of the candidate composition, not a
+claim that a new test or a general row solver has been implemented.</p>
+<h2 id="what-the-derivation-still-needs">What the derivation still needs</h2>
+<p>The rules give introductions, conditional composition and elimination from
+specified inputs; they do not establish that those inputs exist. In particular,
+current imported callable summaries are not shown to expose exhaustive
+correlated ticket inventories, survivor routes, ordered close-plan interfaces,
+complete transitive request cases, or the context-dependent retained-instance
+facts used above. Source inference for those facts, mutually recursive cases,
+unknown callbacks, conditional type equality and external-owner contracts
+remain open. The existing graph and linked validator still perform required
+checks and serve other consumers; no check is shown removable here.</p>
+<p>The soundness of ticket coverage, uniqueness and survival routes; plan and
+activation preservation; interpreter selection; row fixed points; actual value
+crossings; and correspondence with execution needs separate system-level
+justification. The examples do not prove that justification or the intended
+narrow correctness guarantee.</p></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#inputs-and-scope-of-the-candidate-rules">Inputs and scope of the candidate rules</a><a href="#cleanup-source-to-core-correspondence">Cleanup source-to-Core correspondence</a><a href="#compose-an-owned-plan">Compose an owned plan</a><a href="#derive-preservation-of-outside-completion">Derive preservation of outside completion</a><a href="#derive-an-actions-interpreter-cases">Derive an action's interpreter cases</a><a href="#derive-the-close-row">Derive the close row</a><a href="#discard-admission-and-examples">Discard admission and examples</a><a href="#what-the-derivation-still-needs">What the derivation still needs</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

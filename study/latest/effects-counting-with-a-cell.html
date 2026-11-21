@@ -93,10 +93,10 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles/ash-tokens.css">
 <link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/study-chrome.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script>
-<title>Counting with a cell · Ash</title><meta name="description" content="The preceding list calculation carried its total through ordinary arguments. Sometimes a calculation needs several helpers to read and update one shared count. A scoped cell provides that access while one surrounding…"><meta name="robots" content="index, follow"><meta property="og:title" content="Counting with a cell · Ash"><meta property="og:description" content="The preceding list calculation carried its total through ordinary arguments. Sometimes a calculation needs several helpers to read and update one shared count. A scoped cell provides that access while one surrounding…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Counting with a cell · Ash"><meta name="twitter:description" content="The preceding list calculation carried its total through ordinary arguments. Sometimes a calculation needs several helpers to read and update one shared count. A scoped cell provides that access while one surrounding…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/effects-counting-with-a-cell.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/effects-counting-with-a-cell.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Counting with a cell","headline":"Counting with a cell","description":"The preceding list calculation carried its total through ordinary arguments. Sometimes a calculation needs several helpers to read and update one shared count. A scoped cell provides that access while one surrounding…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/effects-counting-with-a-cell.html","@id":"https://dikini.github.io/ash/study/latest/effects-counting-with-a-cell.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/content/effects/counting-with-a-cell/README.md","version":"c7884d38a8f839fe155eb2a89da5121543808117"}</script></head>
+<title>Threading a scoped counter · Ash</title><meta name="description" content="A calculation can carry its count as an integer and pass the next count to each step. Sometimes the count lives in a native resource that several helpers need to access. The program then needs to pass along the right…"><meta name="robots" content="index, follow"><meta property="og:title" content="Threading a scoped counter · Ash"><meta property="og:description" content="A calculation can carry its count as an integer and pass the next count to each step. Sometimes the count lives in a native resource that several helpers need to access. The program then needs to pass along the right…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Threading a scoped counter · Ash"><meta name="twitter:description" content="A calculation can carry its count as an integer and pass the next count to each step. Sometimes the count lives in a native resource that several helpers need to access. The program then needs to pass along the right…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/effects-counting-with-a-cell.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/effects-counting-with-a-cell.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Threading a scoped counter","headline":"Threading a scoped counter","description":"A calculation can carry its count as an integer and pass the next count to each step. Sometimes the count lives in a native resource that several helpers need to access. The program then needs to pass along the right…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/effects-counting-with-a-cell.html","@id":"https://dikini.github.io/ash/study/latest/effects-counting-with-a-cell.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/effects/counting-with-a-cell/README.md","version":"54455c88bc20e647604b4408a359a64e2105da11"}</script></head>
 
 <body class="nav-sidebar floating quarto-light">
-<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · ffi-base · Ash <a href="https://github.com/dikini/ash-lang/tree/354c76b391fe4af665cf6a03479a9874a57cb3e3">354c76b</a> · Docs <a href="https://github.com/dikini/ash-doc/tree/c7884d38a8f839fe155eb2a89da5121543808117">c7884d3</a>. Not a published book edition.</aside>
+<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · Ash <a href="https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814">ash-eff-base</a> · ash-doc <a href="https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11">54455c8</a></aside>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -105,7 +105,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./effects-introduction.html">Working with effects and scoped resources</a></li><li class="breadcrumb-item"><a href="./effects-counting-with-a-cell.html"><span class="chapter-title">Counting with a cell</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./effects-introduction.html">Working with effects and scoped resources</a></li><li class="breadcrumb-item"><a href="./effects-counting-with-a-cell.html"><span class="chapter-title">Threading a scoped counter</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -313,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a value</span></a>
+  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a native reply</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -328,12 +328,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing a handler</span></a>
+  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selecting an exact native requirement</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Resuming a calculation</span></a>
+  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuing a calculation once</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -343,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link active" aria-current="page"><span class="chapter-title">Counting with a cell</span></a>
+  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link active" aria-current="page"><span class="chapter-title">Threading a scoped counter</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -353,22 +353,22 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running cleanup</span></a>
+  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Settling completion explicitly</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transforming publications</span></a>
+  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Composing transformations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Acquiring a buffer</span></a>
+  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Building and reading managed Bytes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combining effects and scopes</span></a>
+  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Scoring with scoped state</span></a>
   </div>
 </li>
       </ul>
@@ -479,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a hook pipeline</span></a>
+  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a request pipeline</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -504,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redact before publication</span></a>
+  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redacting before publication</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -519,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-trip a tagged frame</span></a>
+  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-tripping a tagged frame</span></a>
   </div>
 </li>
       </ul>
@@ -530,11 +530,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#read-a-value-then-change-the-cell" id="toc-read-a-value-then-change-the-cell" class="nav-link active" data-scroll-target="#read-a-value-then-change-the-cell">Read a value, then change the cell</a></li>
-  <li><a href="#keep-the-pure-count-for-comparison" id="toc-keep-the-pure-count-for-comparison" class="nav-link" data-scroll-target="#keep-the-pure-count-for-comparison">Keep the pure count for comparison</a></li>
-  <li><a href="#pass-access-to-a-helper" id="toc-pass-access-to-a-helper" class="nav-link" data-scroll-target="#pass-access-to-a-helper">Pass access to a helper</a></li>
-  <li><a href="#state-the-helpers-evidence-requirement" id="toc-state-the-helpers-evidence-requirement" class="nav-link" data-scroll-target="#state-the-helpers-evidence-requirement">State the helper’s evidence requirement</a></li>
-  <li><a href="#practice-track-the-count-and-its-access" id="toc-practice-track-the-count-and-its-access" class="nav-link" data-scroll-target="#practice-track-the-count-and-its-access">Practice: track the count and its access</a></li>
+  <li><a href="#carry-an-ordinary-count" id="toc-carry-an-ordinary-count" class="nav-link active" data-scroll-target="#carry-an-ordinary-count">Carry an ordinary count</a></li>
+  <li><a href="#carry-the-resource-owner" id="toc-carry-the-resource-owner" class="nav-link" data-scroll-target="#carry-the-resource-owner">Carry the resource owner</a></li>
+  <li><a href="#match-the-owners-scope-to-the-view" id="toc-match-the-owners-scope-to-the-view" class="nav-link" data-scroll-target="#match-the-owners-scope-to-the-view">Match the owner’s scope to the view</a></li>
+  <li><a href="#trace-an-extra-increment" id="toc-trace-an-extra-increment" class="nav-link" data-scroll-target="#trace-an-extra-increment">Trace an extra increment</a></li>
   </ul>
 </nav>
 </nav>
@@ -545,9 +544,9 @@ ul.task-list li input[type="checkbox"] {
 <!-- main -->
 <main tabindex="-1" data-pagefind-body="" class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./effects-introduction.html">Working with effects and scoped resources</a></li><li class="breadcrumb-item"><a href="./effects-counting-with-a-cell.html"><span class="chapter-title">Counting with a cell</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./effects-introduction.html">Working with effects and scoped resources</a></li><li class="breadcrumb-item"><a href="./effects-counting-with-a-cell.html"><span class="chapter-title">Threading a scoped counter</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">Counting with a cell</span></h1>
+<h1 class="title"><span class="chapter-title">Threading a scoped counter</span></h1>
 </div>
 
 
@@ -564,118 +563,117 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>The preceding list calculation carried its total through ordinary arguments. Sometimes a calculation needs several helpers to read and update one shared count. A scoped cell provides that access while one surrounding scope owns the cell’s release.</p>
-<p>Before this chapter, work through <a href="./libraries-choosing-implementation-evidence.html">choosing implementation evidence</a>. It distinguishes a method’s interface requirement from the evidence needed to call it. Cell acquisition supplies a particular sealed form of that evidence.</p>
-<section id="read-a-value-then-change-the-cell" class="level2">
-<h2 class="anchored" data-anchor-id="read-a-value-then-change-the-cell">Read a value, then change the cell</h2>
-<p><code>01-read-and-write.ash</code> starts with one cell containing zero:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.cell as Cell
-
-main : Unit -&gt; (Int, Int)
-main () = resource cell&lt;R&gt; counter = 0 {
-    let before = Cell.read counter
-    let alias = counter
-    let ignored = Cell.write (alias, before + 1)
-    (before, Cell.read counter)
+<p>A calculation can carry its count as an integer and pass the next count to each step. Sometimes the count lives in a native resource that several helpers need to access. The program then needs to pass along the right to use that resource as well as the observed count.</p>
+<section id="carry-an-ordinary-count" class="level2">
+<h2 class="anchored" data-anchor-id="carry-an-ordinary-count">Carry an ordinary count</h2>
+<p>Read the two additions in this program. Run <code>ash 01-values.ash</code> to see which value remains available after both increments.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>main : Unit -&gt; (Bool, Bool)
+main () = {
+    let initial = 0
+    let updated = initial + 1 + 1
+    (initial == 2, updated == 2)
 }</code></pre>
-<p><code>@builtin.cell</code> is a compiler-owned module. The import gives its public names the alias <code>Cell</code>; the alias itself is an ordinary name chosen by this program.</p>
-<p><code>resource cell&lt;R&gt; counter = 0 { ... }</code> acquires the cell and runs its body. Within the body, <code>counter</code> is a handle of type <code>Cell.Handle&lt;R&gt;</code>. The scope introduces <code>R</code> to distinguish this acquisition. Reading returns a copied integer; writing changes the cell and returns <code>Unit</code>.</p>
-<p><code>alias</code> provides access to the same cell as <code>counter</code>. Predict both fields of the returned pair: does changing the cell also change the integer already bound to <code>before</code>? Run the file from this lesson’s <code>src</code> directory:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 01-read-and-write.ash
-(0, 1) : (Int, Int)</code></pre>
-<p><code>before</code> keeps the copied <code>0</code>; writing <code>1</code> through <code>alias</code> changes the cell, so the later read returns <code>1</code>. The aliases do not own separate releases. The resource scope owns one release when its body finishes. The returned pair contains ordinary integers and needs no cell access after that scope has closed.</p>
+<p>The result <code>(false, true) : (Bool, Bool)</code> compares the starting value and the updated value with two. The binding <code>initial</code> still denotes zero. Updating the counter means calculating another number.</p>
 </section>
-<section id="keep-the-pure-count-for-comparison" class="level2">
-<h2 class="anchored" data-anchor-id="keep-the-pure-count-for-comparison">Keep the pure count for comparison</h2>
-<p><code>02-pure-count.ash</code> counts a finite list without mutable state:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>type Scores = End
-    | Item(Int, Scores)
+<section id="carry-the-resource-owner" class="level2">
+<h2 class="anchored" data-anchor-id="carry-the-resource-owner">Carry the resource owner</h2>
+<p>The native fixture opens a byte counter at zero. Its read operation answers one question: whether the count is two. A null reply means false and a marker means true. The fixture is intended for short sequences of increments. Its <a href="https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/effects/fixtures/observations.c">C implementation</a> aborts on allocation failure or overflow.</p>
+<p>The declarations give different roles to the values returned by <code>open</code>. An <code>Owner&lt;S&gt;</code> must be transferred once. A <code>View&lt;S&gt;</code> names the counter for reading. <code>S</code> identifies the scope that they belong to, and <code>@ {S}</code> records that each value relies on that scope remaining live.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.foreign as F
 
-count : (Scores, Int) -&gt; Int
-count (End, total) = total
-count (Item(value, rest), total) = count (rest, total + 1)
+pub foreign linear type Owner&lt;S: Scope&gt; : F.Address @ {S}
+pub foreign type View&lt;S: Scope&gt; : F.Address @ {S}
 
-main : Unit -&gt; Int
-main () = count (Item(20, Item(0, Item(99, End))), 0)</code></pre>
-<p>Every <code>Item</code> contributes one, including an item whose score is zero. The accumulator is the number of items already visited. At <code>End</code>, it is the final count. Trace the list and predict that count, including the item with score zero:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 02-pure-count.ash
-3 : Int</code></pre>
-<p>There are three <code>Item</code> constructors, so the count is <code>3</code>. Zero counts as an item here; this traversal has no stopping rule. This is still a suitable way to count a list. The cell version will let us compare the same result with a different way of carrying the count.</p>
-</section>
-<section id="pass-access-to-a-helper" class="level2">
-<h2 class="anchored" data-anchor-id="pass-access-to-a-helper">Pass access to a helper</h2>
-<p><code>03-cell-count.ash</code> gives a traversal helper the cell handle:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.cell as Cell
+pub foreign library CounterFixture {
+    profile "x86_64-unknown-linux-gnu"
+    symbol Open&lt;S: Scope&gt; : Unit -&gt; (
+        Owner&lt;S&gt;, View&lt;S&gt;
+    ) state {S: Unissued -&gt; Live} {
+        name "ash_doc_scope_open"
+        callable open
+    }
+    symbol Increment&lt;S: Scope&gt; : Owner&lt;S&gt; -&gt; Owner&lt;S&gt; state {S: Live -&gt; Live} {
+        name "ash_doc_scope_increment"
+        callable increment
+    }
+    symbol ReadTwo&lt;S: Scope&gt; : (Owner&lt;S&gt;, View&lt;S&gt;) -&gt; (
+        Owner&lt;S&gt;, F.Address
+    ) state {S: Live -&gt; Live} {
+        name "ash_doc_scope_read_two"
+        callable read_two
+    }
+    symbol Close&lt;S: Scope&gt; : Owner&lt;S&gt; -&gt; Unit state {S: Live -&gt; Closed} {
+        name "ash_doc_scope_close"
+        callable close
+    }
+}</code></pre>
+<p>A <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#qualified-values-and-lexical-authority">state contract</a> connects the phase before a call to the phase after its normal return. <code>scope&lt;S&gt;</code> starts with <code>S</code> in <code>Unissued</code>. In the native contract, <code>open</code> makes it <code>Live</code> and creates the values that carry its authority. Each read and increment consumes the current owner and returns the next one, leaving the phase live. The final call consumes the owner and changes <code>S</code> to <code>Closed</code>.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.foreign as F
+import counter as Counter
 
-type Scores = End
-    | Item(Int, Scores)
-
-visit : (Scores, Cell.Handle&lt;R&gt;) -&gt; Unit ! {Cell.Ops&lt;R&gt;} where Cell.Provider&lt;R&gt;
-visit (End, counter) = ()
-visit (Item(value, rest), counter) = {
-    let before = Cell.read counter
-    let ignored = Cell.write (counter, before + 1)
-    visit (rest, counter)
+is_two&lt;S: Scope&gt; : (Counter.Owner&lt;S&gt;, Counter.View&lt;S&gt;) -&gt; (
+    Counter.Owner&lt;S&gt;, Bool
+) ! {Counter.ReadTwo&lt;S&gt;} state {S: Live -&gt; Live}
+is_two (owner, view) = {
+    let (owner, flag) = Counter.read_two((owner, view))
+    let at_two = match F.is_null(flag) {
+        true =&gt; false
+        false =&gt; true
+    }
+    (owner, at_two)
 }
 
-main : Unit -&gt; Int
-main () = resource cell&lt;R&gt; counter = 0 {
-    let values = Item(20, Item(0, Item(99, End)))
-    let ignored = visit (values, counter)
-    Cell.read counter
+main : Unit -&gt; (Bool, Bool)
+main () = scope&lt;S&gt; {
+    let (owner, view) : (Counter.Owner&lt;S&gt;, Counter.View&lt;S&gt;) = Counter.open(())
+    let (owner, before) = is_two((owner, view))
+    let owner = Counter.increment(owner)
+    let owner = Counter.increment(owner)
+    let (owner, after) = is_two((owner, view))
+    let closed = Counter.close(owner)
+    (before, after)
 }</code></pre>
-<p><code>visit</code> returns <code>Unit</code>; its useful work is updating the cell. Before each recursive call, it reads the current count and writes one more. At <code>End</code>, it finishes without changing the count. Use the same invariant as the pure version: after each update, the count equals the number of items visited. Predict the outer body’s final read:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 03-cell-count.ash
-3 : Int</code></pre>
-<p>Each of the three items causes one update, including zero, so the final read is <code>3</code>. The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#scoped-cell-execution">cell evaluation rules</a> give reads and writes access to the one payload owned by this acquisition.</p>
-<p>Read the helper’s contract in two parts. <code>! {Cell.Ops&lt;R&gt;}</code> records the effects of its reads and writes. <code>where Cell.Provider&lt;R&gt;</code> requires evidence permitting those methods for this handle identity. The parameter <code>R</code> connects the handle, its operations, and its provider requirement.</p>
-<p>Acquisition supplies both that exact provider evidence and an interpreter for <code>Cell.Ops&lt;R&gt;</code> inside the body. This is why the call to <code>visit</code> can satisfy its requirement there, and why the enclosing <code>main</code> still has an empty row. Other effects introduced by a body would remain outward until separately handled.</p>
-<p>The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#scoped-cells-and-resource-dependencies">cell rules</a> make this provider sealed. Importing names, selecting ordinary public implementations, or writing a source <code>impl</code> cannot manufacture cell authority. An ordinary helper can require and forward the authority supplied by an enclosing acquisition.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>ash build --cargo-target-dir "$ASH_NATIVE_CACHE" \
+    --native-static "$ASH_EFFECTS_ARCHIVE" --output ./count 02-resource.ash
+./count</code></pre>
+<p>The executable prints <code>(false, true)</code>. The helper <code>is_two</code> returns an updated owner together with its Boolean result. The next call uses that owner. Both reads address the same resource through <code>view</code>; they observe it before and after the two increments.</p>
 </section>
-<section id="state-the-helpers-evidence-requirement" class="level2">
-<h2 class="anchored" data-anchor-id="state-the-helpers-evidence-requirement">State the helper’s evidence requirement</h2>
-<p>A caller’s resource scope does not erase the contract required by a helper’s own definition. <code>04-missing-provider.ash</code> records the read effect but omits its provider requirement:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.cell as Cell
+<section id="match-the-owners-scope-to-the-view" class="level2">
+<h2 class="anchored" data-anchor-id="match-the-owners-scope-to-the-view">Match the owner’s scope to the view</h2>
+<p>Two counters need two owners. The following code opens each one in its own lexical scope, then passes an inner view with the outer owner to a function that requires both inputs to have the same Scope.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import counter as Counter
 
-read_count : Cell.Handle&lt;R&gt; -&gt; Int ! {Cell.Ops&lt;R&gt;}
-read_count counter = Cell.read counter
-
-main : Unit -&gt; Int
-main () = resource cell&lt;R&gt; counter = 0 {
-    read_count counter
+main : Unit -&gt; Unit
+main () = scope&lt;Outer&gt; {
+    let (outer, outer_view) : (
+        Counter.Owner&lt;Outer&gt;, Counter.View&lt;Outer&gt;
+    ) = Counter.open(())
+    scope&lt;Inner&gt; {
+        let (inner, inner_view) : (
+            Counter.Owner&lt;Inner&gt;, Counter.View&lt;Inner&gt;
+        ) = Counter.open(())
+        let (outer, flag) = Counter.read_two((outer, inner_view))
+        let closed_inner = Counter.close(inner)
+        Counter.close(outer)
+    }
 }</code></pre>
-<p>The call sits inside an acquisition, but the helper’s definition must state what it needs for every use. Compare its signature with <code>visit</code>’s: what requirement can the caller supply only if the helper declares it?</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 04-missing-provider.ash
-No available evidence satisfies this interface requirement.
-  --&gt; /path/to/ash-doc/content/effects/counting-with-a-cell/src/04-missing-provider.ash:4:22
-4 | read_count counter = Cell.read counter
-  |                      ^ No available evidence satisfies this interface requirement.
-  --&gt; @builtin.cell:7:1
-7 | read : Handle&lt;R&gt; -&gt; Int ! {Ops&lt;R&gt;}
-  | ^ This declaration introduced the interface requirement.
-  --&gt; /path/to/ash-doc/content/effects/counting-with-a-cell/src/04-missing-provider.ash:1:1
-1 | import @builtin.cell as Cell
-  | ^ This import made the declaration available.
-  --&gt; @builtin.cell:6:1
-6 | pub interface Provider&lt;R&gt; {
-  | ^ This interface participates in the failing evidence selection.
-7 | read : Handle&lt;R&gt; -&gt; Int ! {Ops&lt;R&gt;}
-  | ^ This interface participates in the failing evidence selection.
-8 | write : (Handle&lt;R&gt;, Int) -&gt; Unit ! {Ops&lt;R&gt;}
-  | ^ This interface participates in the failing evidence selection.
-9 | }
-  | ^ This interface participates in the failing evidence selection.
-reason: constraint.unsatisfied</code></pre>
-<p>The first label identifies the method call without evidence. The label on <code>read</code>’s builtin declaration identifies the method that introduced the requirement. The import label explains how that declaration became available by name; the final group shows the <code>Provider&lt;R&gt;</code> interface participating in the failed selection. <code>@builtin.cell</code> names compiler-owned source rather than a missing file in your checkout.</p>
-<p>Add <code>where Cell.Provider&lt;R&gt;</code> to <code>read_count</code>’s signature, following <code>visit</code> in <code>03-cell-count.ash</code>. The helper then declares the requirement that the resource body can supply at its call. An effect row and an interface requirement answer different questions: what operation may be requested, and what evidence the method needs.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 03-different-counters.ash
+This function argument must have type `(Owner&lt;_&gt;, View&lt;_&gt;)`, but has type `(Owner&lt;Outer&gt;, View&lt;Inner&gt;)`.
+  --&gt; /path/to/ash-doc/content/effects/counting-with-a-cell/src/03-different-counters.ash:12:45
+12 |         let (outer, flag) = Counter.read_two((outer, inner_view))
+   |                                             ^ This has type `(Owner&lt;Outer&gt;, View&lt;Inner&gt;)`.
+  --&gt; /path/to/ash-doc/content/effects/counting-with-a-cell/src/counter.ash:22:18
+22 |         callable read_two
+   |                  ^ This function requires an argument of type `(Owner&lt;_&gt;, View&lt;_&gt;)`.
+  --&gt; /path/to/ash-doc/content/effects/counting-with-a-cell/src/03-different-counters.ash:12:29
+12 |         let (outer, flag) = Counter.read_two((outer, inner_view))
+   |                             ^ This is the containing function application.
+reason: type.argument</code></pre>
+<p>The argument cannot have the required type with a single choice of the Scope parameter. Pass <code>outer_view</code> with <code>outer</code> to keep both arguments about the outer counter. Each <code>close</code> must still receive the owner returned by the last operation on that counter.</p>
 </section>
-<section id="practice-track-the-count-and-its-access" class="level2">
-<h2 class="anchored" data-anchor-id="practice-track-the-count-and-its-access">Practice: track the count and its access</h2>
-<p>Start each task with fresh copies of its named programs in a scratch directory outside this lesson’s <code>src</code> tree, and run the copies from that directory.</p>
-<p>Add another item to the lists in <code>02-pure-count.ash</code> and <code>03-cell-count.ash</code>. Predict their results. How does each version represent the intermediate state?</p>
-<p>Write a different integer through <code>alias</code> in <code>01-read-and-write.ash</code>. Why can <code>before</code> and the later read differ?</p>
-<p>Change <code>visit</code> in <code>03-cell-count.ash</code> to count only nonzero scores, keeping the updates inside the branch that counts an item. Make the same counting choice in <code>02-pure-count.ash</code> and compare the two versions.</p>
-<p>A cell handle provides reusable access during one owned scope. The scope supplies the provider and operation interpreter and owns release; copies of a read integer are ordinary values. Next we will examine which values can leave that scope and which ones still retain access to the cell.</p>
+<section id="trace-an-extra-increment" class="level2">
+<h2 class="anchored" data-anchor-id="trace-an-extra-increment">Trace an extra increment</h2>
+<p>Read the counter after one more increment. Which value changes in the observed result? Mark every point where the old owner is transferred and where the next owner comes from.</p>
 
 
 </section>

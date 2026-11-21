@@ -93,10 +93,10 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles/ash-tokens.css">
 <link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/study-chrome.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script>
-<title>Querying an immutable world · Ash</title><meta name="description" content="An entity can have a position without a velocity. Another entity can have a velocity without a position. A movement step needs both components for the same entity: it adds that entity's velocity to its position and…"><meta name="robots" content="index, follow"><meta property="og:title" content="Querying an immutable world · Ash"><meta property="og:description" content="An entity can have a position without a velocity. Another entity can have a velocity without a position. A movement step needs both components for the same entity: it adds that entity's velocity to its position and…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Querying an immutable world · Ash"><meta name="twitter:description" content="An entity can have a position without a velocity. Another entity can have a velocity without a position. A movement step needs both components for the same entity: it adds that entity's velocity to its position and…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/cases-querying-an-immutable-world.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/cases-querying-an-immutable-world.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Querying an immutable world","headline":"Querying an immutable world","description":"An entity can have a position without a velocity. Another entity can have a velocity without a position. A movement step needs both components for the same entity: it adds that entity's velocity to its position and…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/cases-querying-an-immutable-world.html","@id":"https://dikini.github.io/ash/study/latest/cases-querying-an-immutable-world.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/content/cases/querying-an-immutable-world/README.md","version":"c7884d38a8f839fe155eb2a89da5121543808117"}</script></head>
+<title>Querying an immutable world · Ash</title><meta name="description" content="An entity can have a position without a velocity. Another entity can have a velocity without a position. A movement step needs both components for the same entity: it adds that entity's velocity to its position and…"><meta name="robots" content="index, follow"><meta property="og:title" content="Querying an immutable world · Ash"><meta property="og:description" content="An entity can have a position without a velocity. Another entity can have a velocity without a position. A movement step needs both components for the same entity: it adds that entity's velocity to its position and…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Querying an immutable world · Ash"><meta name="twitter:description" content="An entity can have a position without a velocity. Another entity can have a velocity without a position. A movement step needs both components for the same entity: it adds that entity's velocity to its position and…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/cases-querying-an-immutable-world.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/cases-querying-an-immutable-world.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Querying an immutable world","headline":"Querying an immutable world","description":"An entity can have a position without a velocity. Another entity can have a velocity without a position. A movement step needs both components for the same entity: it adds that entity's velocity to its position and…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/cases-querying-an-immutable-world.html","@id":"https://dikini.github.io/ash/study/latest/cases-querying-an-immutable-world.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/cases/querying-an-immutable-world/README.md","version":"54455c88bc20e647604b4408a359a64e2105da11"}</script></head>
 
 <body class="nav-sidebar floating quarto-light">
-<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · ffi-base · Ash <a href="https://github.com/dikini/ash-lang/tree/354c76b391fe4af665cf6a03479a9874a57cb3e3">354c76b</a> · Docs <a href="https://github.com/dikini/ash-doc/tree/c7884d38a8f839fe155eb2a89da5121543808117">c7884d3</a>. Not a published book edition.</aside>
+<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · Ash <a href="https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814">ash-eff-base</a> · ash-doc <a href="https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11">54455c8</a></aside>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -313,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a value</span></a>
+  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a native reply</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -328,12 +328,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing a handler</span></a>
+  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selecting an exact native requirement</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Resuming a calculation</span></a>
+  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuing a calculation once</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -343,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Counting with a cell</span></a>
+  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Threading a scoped counter</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -353,22 +353,22 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running cleanup</span></a>
+  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Settling completion explicitly</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transforming publications</span></a>
+  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Composing transformations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Acquiring a buffer</span></a>
+  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Building and reading managed Bytes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combining effects and scopes</span></a>
+  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Scoring with scoped state</span></a>
   </div>
 </li>
       </ul>
@@ -479,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a hook pipeline</span></a>
+  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a request pipeline</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -504,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redact before publication</span></a>
+  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redacting before publication</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -519,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-trip a tagged frame</span></a>
+  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-tripping a tagged frame</span></a>
   </div>
 </li>
       </ul>
@@ -607,7 +607,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">(2, -1)</td>
+<td style="text-align: left;">(2, 1)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">4</td>
@@ -615,11 +615,11 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>Before writing the movement step, identify its joined rows. Entity <code>1</code> pairs <code>Position(10, 5)</code> with <code>Velocity(2, -1)</code>; entity <code>3</code> pairs <code>Position(30, 9)</code> with <code>Velocity(1, 2)</code>. Entity <code>2</code> stays still because it lacks a velocity. Entity <code>4</code> contributes no position. The order of this join follows the positions: <code>1</code>, then <code>3</code>.</p>
+<p>Before writing the movement step, identify its joined rows. Entity <code>1</code> pairs <code>Position(10, 5)</code> with <code>Velocity(2, 1)</code>; entity <code>3</code> pairs <code>Position(30, 9)</code> with <code>Velocity(1, 2)</code>. Entity <code>2</code> stays still because it lacks a velocity. Entity <code>4</code> contributes no position. The order of this join follows the positions: <code>1</code>, then <code>3</code>.</p>
 <section id="keep-one-binding-per-entity" class="level2">
 <h2 class="anchored" data-anchor-id="keep-one-binding-per-entity">Keep one binding per entity</h2>
-<p><code>EntityId</code> wraps an integer so an identifier has its own nominal type. <code>Position</code> and <code>Velocity</code> each contain two integers, but their distinct nominal types give coordinates and displacements different roles. These are ordinary <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#tuples-and-constructors">data declarations and constructor applications</a>; the types alone do not assert that two identifiers are equal or that a store is unique.</p>
-<p>A <code>Rows&lt;C&gt;</code> value enumerates zero or more entity-component pairs. A <code>Store&lt;C&gt;</code> wraps those rows and hides its constructor. Clients can read an enumeration through <code>entries</code>, but they cannot construct a <code>Store</code> from arbitrary rows. Under the <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/name-resolution.md#imports-and-namespaces">opaque export rules</a>, only the module below can use its <code>Store</code> constructor or pattern.</p>
+<p><code>EntityId</code> wraps an integer so an identifier has its own nominal type. <code>Position</code> and <code>Velocity</code> each contain two integers, but their distinct nominal types give coordinates and displacements different roles. These are ordinary <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#tuples-and-constructors">data declarations and constructor applications</a>; the types alone do not assert that two identifiers are equal or that a store is unique.</p>
+<p>A <code>Rows&lt;C&gt;</code> value enumerates zero or more entity-component pairs. A <code>Store&lt;C&gt;</code> wraps those rows and hides its constructor. Clients can read an enumeration through <code>entries</code>, but they cannot construct a <code>Store</code> from arbitrary rows. Under the <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/name-resolution.md#imports-and-namespaces">opaque export rules</a>, only the module below can use its <code>Store</code> constructor or pattern.</p>
 <p>Derive its operations from the desired result. <code>lookup</code> needs an identifier and a store, and returns <code>Option&lt;C&gt;</code> because absence is possible. <code>put</code> needs an identifier, a component, and a store, and returns a new store of the same component type. <code>entries</code> needs only the store. Each operation receives one value; the multiple inputs of <code>lookup</code> and <code>put</code> form a tuple.</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>pub type EntityId = EntityId(Int)
 
@@ -663,7 +663,7 @@ put_rows (entity, component, Row(current, saved, rest)) = match same_entity(enti
 
 pub put : (EntityId, C, Store&lt;C&gt;) -&gt; Store&lt;C&gt;
 put (entity, component, Store(rows)) = Store(put_rows(entity, component, rows))</code></pre>
-<p>At <code>NoRows</code>, lookup returns <code>None</code>. At a row, it compares identifiers: a match returns the component; a mismatch searches the smaller tail. <code>Some</code> and <code>None</code> keep absence separate from any possible component value. The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#patterns-matches-and-coverage">pattern and coverage rules</a> check that these cases cover the data.</p>
+<p>At <code>NoRows</code>, lookup returns <code>None</code>. At a row, it compares identifiers: a match returns the component; a mismatch searches the smaller tail. <code>Some</code> and <code>None</code> keep absence separate from any possible component value. The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#patterns-matches-and-coverage">pattern and coverage rules</a> check that these cases cover the data.</p>
 <p>For <code>put_rows</code>, the empty case creates one binding. A matching identifier replaces that row’s component and keeps its tail. A mismatch retains the current row and recurses into the smaller tail. Thus replacement preserves the identifier’s position, while insertion reaches the end and appends a row.</p>
 <p>The uniqueness argument needs a premise: the input rows contain at most one binding per identifier. In the matching case, the tail contains no second copy, so replacement retains uniqueness. In the mismatch case, the unchanged head’s identifier differs from the inserted identifier and was absent from the old tail; the recursive result therefore remains distinct from that head. The empty case starts the argument. <code>empty</code> creates unique rows. The only exported store producers in <code>stores.ash</code> are <code>empty</code> and <code>put</code>. The private constructor prevents a client from injecting a duplicate enumeration. This is an argument about this API and its equations, beyond the finite observations below.</p>
 </section>
@@ -685,13 +685,13 @@ main () = {
 <p>Run commands from <code>content/cases/</code> throughout this chapter:</p>
 <pre tabindex="0" aria-label="Code or transcript" class="sh"><code>ash querying-an-immutable-world/src/01-direct-movement.ash</code></pre>
 <p>The result is one tuple: the joined rows, the moved world, and the retained original world. Its type is <code>(Rows&lt;(Position, Velocity)&gt;, World, World)</code>. The first field of that captured result is:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>Row(EntityId(1), (Position(10, 5), Velocity(2, -1)), Row(EntityId(3), (Position(30, 9), Velocity(1, 2)), NoRows))</code></pre>
-<p>This is one complete field, with the surrounding tuple and worlds omitted. The moved world’s positions are <code>1=(12,4)</code>, <code>2=(20,7)</code>, and <code>3=(31,11)</code>. For example, entity <code>1</code> computes <code>(10+2, 5+(-1)) = (12,4)</code>. The velocity store still enumerates <code>3</code>, <code>1</code>, <code>4</code> with their original values. The third field still has positions <code>1=(10,5)</code>, <code>2=(20,7)</code>, <code>3=(30,9)</code>. The checks compare the complete stores, including their order and every component, rather than an aggregate coordinate sum.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>Row(EntityId(1), (Position(10, 5), Velocity(2, 1)), Row(EntityId(3), (Position(30, 9), Velocity(1, 2)), NoRows))</code></pre>
+<p>This is one complete field, with the surrounding tuple and worlds omitted. The moved world’s positions are <code>1=(12,6)</code>, <code>2=(20,7)</code>, and <code>3=(31,11)</code>. For example, entity <code>1</code> computes <code>(10+2, 5+1) = (12,6)</code>. The velocity store still enumerates <code>3</code>, <code>1</code>, <code>4</code> with their original values. The third field still has positions <code>1=(10,5)</code>, <code>2=(20,7)</code>, <code>3=(30,9)</code>. The checks compare the complete stores, including their order and every component, rather than an aggregate coordinate sum.</p>
 </section>
 <section id="state-which-store-the-system-needs" class="level2">
 <h2 class="anchored" data-anchor-id="state-which-store-the-system-needs">State which store the system needs</h2>
 <p>The concrete operation fixes the world’s representation. A generic movement system can instead require two operations: read a component store and replace that store while keeping the rest of the world. Continue the <a href="./libraries-choosing-implementation-evidence.html">implementation-evidence lesson</a> by giving that requirement two parameters, <code>StoreAccess&lt;W, C&gt;</code>.</p>
-<p>Its <code>component_store</code> method has type <code>W -&gt; Store&lt;C&gt;</code>. Its <code>replace_store</code> method has type <code>(W, Store&lt;C&gt;) -&gt; W</code>. Both parameters occur in each method’s value type, as the <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#interfaces-and-constrained-schemes">interface rules</a> require for an interface without a determination edge. The complete application is the evidence key. For this world we need both <code>StoreAccess&lt;World, Position&gt;</code> and <code>StoreAccess&lt;World, Velocity&gt;</code>.</p>
+<p>Its <code>component_store</code> method has type <code>W -&gt; Store&lt;C&gt;</code>. Its <code>replace_store</code> method has type <code>(W, Store&lt;C&gt;) -&gt; W</code>. Both parameters occur in each method’s value type, as the <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#interfaces-and-constrained-schemes">interface rules</a> require for an interface without a determination edge. The complete application is the evidence key. For this world we need both <code>StoreAccess&lt;World, Position&gt;</code> and <code>StoreAccess&lt;World, Velocity&gt;</code>.</p>
 <p>A determination edge from <code>W</code> to <code>C</code> would say that a world type determines one component type. Our world has two stores, so that would describe the wrong relationship. Keep both arguments in the key and use ordinary type context to fix the requested component. In <code>joined</code> and <code>move_world</code>, the local result annotations distinguish the two reads of <code>component_store</code>. The final <code>replace_store</code> receives a <code>Store&lt;Position&gt;</code>; its argument fixes the same component choice.</p>
 <p>Here is the system module. It imports storage types and operations and has no import of the concrete world:</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import stores (EntityId, Position, Velocity, Store, Rows, NoRows, Row, None, Some, entries, lookup, put)
@@ -735,19 +735,12 @@ move_world world = {
     let moved = move_positions(join_stores(positions, velocities), positions)
     replace_store(world, moved)
 }</code></pre>
-<p>The two <code>where</code> requirements let each generic body use the corresponding methods as abstract evidence. When a caller fixes <code>W</code> to <code>World</code>, it must supply the two complete applications. <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#constraint-satisfaction-and-checked-evidence">Constraint satisfaction</a> selects that evidence; importing a method or constrained function name alone does not select an implementation.</p>
+<p>The two <code>where</code> requirements let each generic body use the corresponding methods as abstract evidence. When a caller fixes <code>W</code> to <code>World</code>, it must supply the two complete applications. <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#constraint-satisfaction-and-checked-evidence">Constraint satisfaction</a> selects that evidence; importing a method or constrained function name alone does not select an implementation.</p>
 <p><code>move_world</code> finishes all position updates before one call to <code>replace_store</code>. That is one replacement of the world’s position field. Each <code>put</code> inside <code>move_positions</code> still searches and reconstructs part of the association list; we have not made all that work disappear.</p>
 <p>The world module re-exports the interface name and publishes two implementation facts. Each implementation reads one field and replaces only that field. The direct operation uses the same join and position-update calculation, with its field access written explicitly.</p>
-<p>The fixed velocity for entity <code>1</code> needs the integer <code>-1</code>. Ordinary expression <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/syntax.md#grammar">syntax</a> has no negative literal or subtraction operator at this checkpoint. The private constant-only declaration binds <code>DecreaseOne</code> to that ordinary <code>Int</code> through the existing <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#source-foreign-declarations">passive scalar constant form</a>. It declares no symbol and executes no native call. The world uses that value only to construct <code>Velocity(2, DecreaseOne)</code>:</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import stores (EntityId, Position, Velocity, Store, empty, put)
 pub import systems (StoreAccess)
 import systems (component_store, replace_store, join_stores, move_positions)
-
-foreign library FixtureNumbers {
-    profile "x86_64-unknown-linux-gnu"
-    repr Signed = signed(64)
-    const DecreaseOne : Signed = -1
-}
 
 pub type World = World(Store&lt;Position&gt;, Store&lt;Velocity&gt;)
 
@@ -757,7 +750,7 @@ initial () = {
     let positions = put(EntityId(2), Position(20, 7), positions)
     let positions = put(EntityId(3), Position(30, 9), positions)
     let velocities = put(EntityId(3), Velocity(1, 2), empty())
-    let velocities = put(EntityId(1), Velocity(2, DecreaseOne), velocities)
+    let velocities = put(EntityId(1), Velocity(2, 1), velocities)
     let velocities = put(EntityId(4), Velocity(9, 9), velocities)
     World(positions, velocities)
 }
@@ -777,7 +770,7 @@ pub impl StoreAccess&lt;World, Velocity&gt; {
     component_store World(positions, velocities) = velocities
     replace_store (World(positions, velocities), replacement) = World(positions, replacement)
 }</code></pre>
-<p>The module graph remains acyclic: systems depends on stores; world depends on systems and stores. The generic algorithm does not need to import a world that imports it back. The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#globals-and-modules">module rules</a> check these dependencies and the public facts crossing each boundary.</p>
+<p>The module graph remains acyclic: systems depends on stores; world depends on systems and stores. The generic algorithm does not need to import a world that imports it back. The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#globals-and-modules">module rules</a> check these dependencies and the public facts crossing each boundary.</p>
 <p>Select the world’s facts explicitly at the generic entry:</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import stores (Rows, Position, Velocity)
 import systems (joined, move_world)
@@ -790,7 +783,7 @@ main () = {
 }</code></pre>
 <pre tabindex="0" aria-label="Code or transcript" class="sh"><code>ash querying-an-immutable-world/src/02-generic-movement.ash</code></pre>
 <p>This produces the same complete joined rows, moved world, and original world as the direct entry, with the same tuple type. Each is checked against the independently specified component values above; equality between two faulty implementations would not establish the intended movement.</p>
-<p>Selected evidence lowers to <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#generated-interface-evidence">ordinary functions and applications</a>. There is no runtime search through the world’s fields. The two methods provide access; their types do not promise that an implementation preserves unrelated fields or that a join matches identifiers. Those properties come from the implementations and calculations we have just followed.</p>
+<p>Selected evidence lowers to <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/dynamic-semantics.md#generated-interface-evidence">ordinary functions and applications</a>. There is no runtime search through the world’s fields. The two methods provide access; their types do not promise that an implementation preserves unrelated fields or that a join matches identifiers. Those properties come from the implementations and calculations we have just followed.</p>
 </section>
 <section id="retain-snapshots-across-two-steps" class="level2">
 <h2 class="anchored" data-anchor-id="retain-snapshots-across-two-steps">Retain snapshots across two steps</h2>
@@ -820,8 +813,8 @@ main () = {
 <tr class="odd">
 <td style="text-align: left;">1</td>
 <td style="text-align: left;">(10, 5)</td>
-<td style="text-align: left;">(12, 4)</td>
-<td style="text-align: left;">(14, 3)</td>
+<td style="text-align: left;">(12, 6)</td>
+<td style="text-align: left;">(14, 7)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2</td>
@@ -837,8 +830,8 @@ main () = {
 </tr>
 </tbody>
 </table>
-<p>All three worlds still carry velocities <code>3=(1,2)</code>, <code>1=(2,-1)</code>, <code>4=(9,9)</code>, in that order. There is no position for entity <code>4</code>. Each position enumeration contains identifiers <code>1</code>, <code>2</code>, <code>3</code> exactly once.</p>
-<p>These pure functions construct returned values from their inputs. <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#tuples-constructors-and-matches">Binding and constructor evaluation</a> do not overwrite the original world when a new store or world is constructed. Retaining <code>original</code> therefore retains its components. This says nothing about every field being physically copied: unchanged tails and values can be reused, and the language’s observation is the retained value, not a heap-layout report.</p>
+<p>All three worlds still carry velocities <code>3=(1,2)</code>, <code>1=(2,1)</code>, <code>4=(9,9)</code>, in that order. There is no position for entity <code>4</code>. Each position enumeration contains identifiers <code>1</code>, <code>2</code>, <code>3</code> exactly once.</p>
+<p>These pure functions construct returned values from their inputs. <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/dynamic-semantics.md#tuples-constructors-and-matches">Binding and constructor evaluation</a> do not overwrite the original world when a new store or world is constructed. Retaining <code>original</code> therefore retains its components. This says nothing about every field being physically copied: unchanged tails and values can be reused, and the language’s observation is the retained value, not a heap-layout report.</p>
 </section>
 <section id="test-the-absent-cases" class="level2">
 <h2 class="anchored" data-anchor-id="test-the-absent-cases">Test the absent cases</h2>
@@ -959,7 +952,7 @@ main () = {
 <tr class="even">
 <td style="text-align: left;">2</td>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">(22, 6)</td>
+<td style="text-align: left;">(22, 8)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">3</td>
@@ -1017,13 +1010,13 @@ The function body must return `Store&lt;Position&gt;`, but returns `Store&lt;Vel
   |                ^ This signature requires result type `Store&lt;Position&gt;`.
 reason: type.definition-result</code></pre>
 <p>This also exits with status <code>1</code> and empty standard output, but its cause is an incompatible function result. The primary label identifies the body that produces <code>Store&lt;Velocity&gt;</code>; the related label identifies the signature requiring <code>Store&lt;Position&gt;</code>. Its reason is <code>type.definition-result</code>. The distinct nominal types remain distinct even though both constructors hold two integers. Use <code>Position(2, 1)</code> in this entry for a position insertion, as <code>initial</code> uses <code>Position</code> values, or request a velocity store when inserting a velocity. Adding store-access evidence cannot change this mismatch; this entry needs no interface evidence at all.</p>
-<p>The captured wording records this edition’s tool presentation. The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/docs/tools/ash.md#failures">tool’s failure contract</a> separates status, reason, and causal locations from exact prose and layout. Only the checkout prefix is normalized here, to <code>/path/to/ash-doc/</code>.</p>
+<p>The captured wording records this edition’s tool presentation. The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/tools/ash.md#failures">tool’s failure contract</a> separates status, reason, and causal locations from exact prose and layout. Only the checkout prefix is normalized here, to <code>/path/to/ash-doc/</code>.</p>
 </section>
 <section id="count-the-work-this-representation-performs" class="level2">
 <h2 class="anchored" data-anchor-id="count-the-work-this-representation-performs">Count the work this representation performs</h2>
 <p>Let <code>p</code> be the number of positions, <code>v</code> the number of velocities, and <code>j</code> the number of joined entities. A lookup compares at most <code>v</code> velocity identifiers. The join traverses <code>p</code> position rows and performs one lookup per row, so its worst-case work is <code>O(1 + p + p*v)</code>. It constructs <code>j</code> joined rows, in position order. This is a bound derived from the equations, not a timing measurement.</p>
 <p>Each movement <code>put</code> searches a position store of length <code>p</code>. Its identifier is already present, so it replaces a row without changing the store length. Repeated puts cost at most <code>O(j*p)</code> row visits, in addition to the join and traversal of its result. Since <code>j &lt;= p</code>, the whole step has the bound <code>O(1 + p + p*v + j*p)</code> under constant-cost identifier comparison and coordinate arithmetic. These assumptions isolate list work; they are not a claim that arbitrary-size integer operations take constant time.</p>
-<p>The source also constructs values: the join builds rows, <code>advance</code> builds positions, and each <code>put</code> rebuilds its searched prefix and wraps the returned rows. A matched tail can be reused. Replacing the world’s position field once at the end still leaves all those earlier constructions. The pinned <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#tuples-constructors-and-matches">constructor evaluation rules</a> explain their logical allocation; we have measured neither bytes nor elapsed time and claim no runtime optimization. Retaining several worlds also retains the values reachable from them.</p>
+<p>The source also constructs values: the join builds rows, <code>advance</code> builds positions, and each <code>put</code> rebuilds its searched prefix and wraps the returned rows. A matched tail can be reused. Replacing the world’s position field once at the end still leaves all those earlier constructions. The pinned <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/dynamic-semantics.md#tuples-constructors-and-matches">constructor evaluation rules</a> explain their logical allocation; we have measured neither bytes nor elapsed time and claim no runtime optimization. Retaining several worlds also retains the values reachable from them.</p>
 <p>The fixed world is enough for this comparison. A different storage structure could change lookup and update costs, but it would need its own representation and preservation argument. This program introduces no mutation, packed storage, dynamic component registry, automatic type-index search, or concurrency.</p>
 <p>The completed system separates three obligations. Store producers preserve unique identifiers; the join matches identifiers and chooses its order; the selected access methods connect those stores to a concrete world. Pure returned values let the caller retain earlier snapshots. The finite checks distinguish these obligations on the fixed data, while the arguments explain why the operations preserve them under their stated premises.</p>
 <p>For practice, add a velocity for entity <code>2</code> using the existing <code>put</code> operation. Predict the joined identifier order and all three positions after two steps, then edit an entry and compare your prediction with <code>ash</code>. Next, change the velocity insertion order while keeping its identifier-value pairs. Explain which observations should stay the same and which enumeration should change. Keep the original world in the result so you can inspect that claim as well.</p>

@@ -93,10 +93,10 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles/ash-tokens.css">
 <link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/study-chrome.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script>
-<title>Generalizing local functions · Ash</title><meta name="description" content="The previous chapter gave a global identity function the signature A -> A, and each use chose its own type for A. A block can hold that kind of reusable function too — when the binding is written one way. Written…"><meta name="robots" content="index, follow"><meta property="og:title" content="Generalizing local functions · Ash"><meta property="og:description" content="The previous chapter gave a global identity function the signature A -> A, and each use chose its own type for A. A block can hold that kind of reusable function too — when the binding is written one way. Written…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Generalizing local functions · Ash"><meta name="twitter:description" content="The previous chapter gave a global identity function the signature A -> A, and each use chose its own type for A. A block can hold that kind of reusable function too — when the binding is written one way. Written…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/learn-generalizing-local-functions.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/learn-generalizing-local-functions.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Generalizing local functions","headline":"Generalizing local functions","description":"The previous chapter gave a global identity function the signature A -> A, and each use chose its own type for A. A block can hold that kind of reusable function too — when the binding is written one way. Written…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/learn-generalizing-local-functions.html","@id":"https://dikini.github.io/ash/study/latest/learn-generalizing-local-functions.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/content/learn/generalizing-local-functions/README.md","version":"c7884d38a8f839fe155eb2a89da5121543808117"}</script></head>
+<title>Generalizing local functions · Ash</title><meta name="description" content="The previous chapter gave a global identity function the signature A -> A, and each use chose its own type for A. A block can hold that kind of reusable function too — when the binding is written one way. Written…"><meta name="robots" content="index, follow"><meta property="og:title" content="Generalizing local functions · Ash"><meta property="og:description" content="The previous chapter gave a global identity function the signature A -> A, and each use chose its own type for A. A block can hold that kind of reusable function too — when the binding is written one way. Written…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Generalizing local functions · Ash"><meta name="twitter:description" content="The previous chapter gave a global identity function the signature A -> A, and each use chose its own type for A. A block can hold that kind of reusable function too — when the binding is written one way. Written…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/learn-generalizing-local-functions.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/learn-generalizing-local-functions.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Generalizing local functions","headline":"Generalizing local functions","description":"The previous chapter gave a global identity function the signature A -> A, and each use chose its own type for A. A block can hold that kind of reusable function too — when the binding is written one way. Written…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/learn-generalizing-local-functions.html","@id":"https://dikini.github.io/ash/study/latest/learn-generalizing-local-functions.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/learn/generalizing-local-functions/README.md","version":"54455c88bc20e647604b4408a359a64e2105da11"}</script></head>
 
 <body class="nav-sidebar floating quarto-light">
-<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · ffi-base · Ash <a href="https://github.com/dikini/ash-lang/tree/354c76b391fe4af665cf6a03479a9874a57cb3e3">354c76b</a> · Docs <a href="https://github.com/dikini/ash-doc/tree/c7884d38a8f839fe155eb2a89da5121543808117">c7884d3</a>. Not a published book edition.</aside>
+<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · Ash <a href="https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814">ash-eff-base</a> · ash-doc <a href="https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11">54455c8</a></aside>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -313,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a value</span></a>
+  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a native reply</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -328,12 +328,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing a handler</span></a>
+  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selecting an exact native requirement</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Resuming a calculation</span></a>
+  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuing a calculation once</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -343,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Counting with a cell</span></a>
+  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Threading a scoped counter</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -353,22 +353,22 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running cleanup</span></a>
+  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Settling completion explicitly</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transforming publications</span></a>
+  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Composing transformations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Acquiring a buffer</span></a>
+  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Building and reading managed Bytes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combining effects and scopes</span></a>
+  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Scoring with scoped state</span></a>
   </div>
 </li>
       </ul>
@@ -479,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a hook pipeline</span></a>
+  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a request pipeline</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -504,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redact before publication</span></a>
+  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redacting before publication</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -519,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-trip a tagged frame</span></a>
+  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-tripping a tagged frame</span></a>
   </div>
 </li>
       </ul>
@@ -684,7 +684,7 @@ main () = {
 <section id="keep-captured-types-fixed" class="level2">
 <h2 class="anchored" data-anchor-id="keep-captured-types-fixed">Keep captured types fixed</h2>
 <p>A local function can capture an enclosing value while leaving its own input open. The program below saves one value and pairs it with every input:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>pair_with : A -&gt; ((A, Int), (A, Bool))
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>pair_with : Bool -&gt; ((Bool, Int), (Bool, Bool))
 pair_with saved = {
     let pair = fn(value) {
         (saved, value)
@@ -694,7 +694,7 @@ pair_with saved = {
 
 main : Unit -&gt; ((Bool, Int), (Bool, Bool))
 main () = pair_with false</code></pre>
-<p>Within <code>pair_with</code>, the type of <code>saved</code> is the enclosing parameter <code>A</code>. The local definition cannot choose a different type for that captured value. It can generalize its new input type, which is independent of <code>saved</code>. Predict the type of both fields in each pair before running:</p>
+<p>Within <code>pair_with</code>, the enclosing signature fixes the type of <code>saved</code> to <code>Bool</code>. The local function closes over that value. Its own input type remains independent of <code>saved</code> and can be generalized. Predict the type of both fields in each pair before running:</p>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 05-captured-input.ash
 ((false, 42), (false, true)) : ((Bool, Int), (Bool, Bool))</code></pre>
 <p>Both pairs retain the same Boolean in their first field. Their second fields have different types. Generalization preserves connections to enclosing values rather than inventing a new type for each capture.</p>
@@ -716,36 +716,46 @@ main () = {
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 06-function-arguments.ash
 (42, true) : (Int, Bool)</code></pre>
 <p>This is the rank-1 boundary: general type choices belong to global signatures and eligible local definitions. Ordinary function parameters and results do not contain another layer of polymorphic contract. A tuple or an application initializer likewise does not acquire generalization merely by storing a function.</p>
-<p>The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#blocks">block rules</a> specify eligible bindings, and the <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#inference-and-rank-1-restrictions">inference rules</a> specify which variables remain fixed. Every inference choice must eventually be solved or generalized; an unused name does not excuse an unresolved type.</p>
+<p>The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#blocks">block rules</a> specify eligible bindings, and the <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#inference-and-rank-1-restrictions">inference rules</a> specify which variables remain fixed. Every inference choice must eventually be solved or generalized; an unused name does not excuse an unresolved type.</p>
 </section>
 <section id="optional-connection-preserving-callback-effects" class="level2">
 <h2 class="anchored" data-anchor-id="optional-connection-preserving-callback-effects">Optional connection: preserving callback effects</h2>
-<p>You can continue directly to the next Learn chapter. Return to this example after <a href="./effects-preserving-callback-effects.html">the effects lesson on callback rows</a>, where requests, handlers, and effect rows have been introduced.</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Bonus {
-    amount : Unit -&gt; Int
+<p>You can continue directly to the next Learn chapter. Return to this example after <a href="./effects-preserving-callback-effects.html">the effects lesson on callback rows</a>. Here the same local function applies a pure callback and a callback that requests a native reply. Each call to <code>apply</code> gets its own <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#computation-types-and-effect-rows">effect row</a> from the callback supplied at that call site.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.foreign as Foreign
+
+foreign library Bonus {
+    profile "x86_64-unknown-linux-gnu"
+    symbol Available : Unit -&gt; Foreign.Address {
+        name "ash_doc_bonus_available"
+        callable available
+    }
 }
 
-request_bonus : Unit -&gt; Int ! {Bonus}
-request_bonus ignored = perform Bonus.amount ()
+request_bonus : Unit -&gt; Int ! {Available}
+request_bonus () = match Foreign.is_null(available(())) {
+    true =&gt; 0
+    false =&gt; 2
+}
 
-main : Unit -&gt; (Int, Int)
+main : Unit -&gt; (Int, Int) ! {Available}
 main () = {
     let apply = fn((function, value)) {
         function value
     }
-    let constant = fn(ignored) {
+    let constant = fn(()) {
         40
     }
-    let first = apply (constant, ())
-    let second = handle (apply (request_bonus, ())) with Bonus {
-        amount ignored =&gt; resume 2
-    }
-    (first, second)
+    (apply (constant, ()), apply (request_bonus, ()))
 }</code></pre>
-<p>The direct anonymous initializer lets <code>apply</code> generalize its callback’s input, result, and effect row. Identify the callback requirement at each call, then predict both integers. The second call places a handler around the callback’s request:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 07-local-effect-row.ash
-(40, 2) : (Int, Int)</code></pre>
-<p>The pure callback returns <code>40</code>; the effectful callback receives <code>2</code> from its handler. The row choice follows each callback, just as the input type follows each argument. Generalization preserves the row’s constraints and retains its effects. It introduces no interface requirements; those come from the contracts and evidence taught in the library path.</p>
+<p>The direct anonymous initializer lets <code>apply</code> generalize its callback’s input, result, and effect row. The first callback produces <code>40</code> in Ash. The second calls <code>available</code> and checks its reply. The C fixture returns the address of a static marker, so <code>Foreign.is_null</code> yields <code>false</code>. Predict the pair and identify the native requirement carried by the second call to <code>apply</code>.</p>
+<p>Copy <code>07-local-effect-row.ash</code> and <code>bonus.c</code> from this lesson’s <code>src</code> directory into your scratch directory. From there, compile the C fixture into a static archive and build the Ash program with that archive. The generated host displays the pair on one line.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ cc -c bonus.c -o bonus.o
+$ ar rcs libbonus.a bonus.o
+$ ash build --cargo-target-dir "$ASH_NATIVE_CACHE" --native-static libbonus.a \
+    --output ./local-effect-row 07-local-effect-row.ash &gt;/dev/null
+$ ./local-effect-row
+(40, 2)</code></pre>
+<p>The callback’s requirement is the exact symbol <code>Available</code>. The entry declares that requirement because its second use of <code>apply</code> retains the row of <code>request_bonus</code>. Its first use has an empty row. Generalization gives each occurrence its own choice of row, just as each gets its own choice of input and result types.</p>
 </section>
 <section id="exercise-locate-the-type-choice" class="level2">
 <h2 class="anchored" data-anchor-id="exercise-locate-the-type-choice">Exercise: locate the type choice</h2>
@@ -753,7 +763,7 @@ main () = {
 <ol type="1">
 <li>Change <code>01-local-identity.ash</code> to return three uses, with integer, Boolean, and unit inputs. Update the entry result type before running it.</li>
 <li>In <code>04-separate-creations.ash</code>, give both functions integer inputs. Explain why two separately chosen types may still turn out to be equal.</li>
-<li>Change <code>pair_with false</code> to <code>pair_with 7</code> in <code>05-captured-input.ash</code> and update <code>main</code>’s result type. Predict which fields change type.</li>
+<li>Change <code>pair_with false</code> to <code>pair_with 7</code> in <code>05-captured-input.ash</code>. Update the signature of <code>pair_with</code> and the result type of <code>main</code>. Predict which fields change type.</li>
 <li>In <code>06-function-arguments.ash</code>, replace one identity argument with a function that adds one. Trace the two calls inside <code>apply_twice</code>.</li>
 </ol>
 <p>A local function’s reuse comes from its binding and its connections to the enclosing environment. We can now distinguish a generalized definition from one stored function value. The next chapter asks how local definitions can refer to themselves and to one another while being initialized safely.</p>

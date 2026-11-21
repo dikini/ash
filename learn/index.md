@@ -4,14 +4,14 @@
 
 Page: https://dikini.github.io/ash/learn/  
 Authority: website-guidance  
-Source revision: 5e5cb9b6c145a1b8ee66299e63e150628e7832fb  
-Updated: 2026-10-18
+Source revision: eb268c057262ababb7ef3df54cedee461a2e687d  
+Updated: 2026-11-21
 
 Different readers arrive with different questions. Start with the route that matches yours, then follow the examples into deeper material.
 
 ## Already write programs?
 
-[Take the short language tour](/ash/learn/tour/). It assumes familiarity with functions and types, then shows how Ash expresses data and effectful calculations. Each example is a complete program you can run.
+[Take the short language tour](/ash/learn/tour/). It assumes familiarity with functions and types, then shows how Ash expresses data and continuations. Each example is a complete program you can run.
 
 Continue with [installation and first execution](/ash/docs/install/) and the [documentation](/ash/docs/) when you want precise instructions.
 
@@ -19,7 +19,7 @@ Continue with [installation and first execution](/ash/docs/install/) and the [do
 
 Start with [Study Ash](/ash/study/), which points to the guided learning material in ash-doc. The opening lessons introduce expressions, values, functions, and running a first program. Later lessons build toward data, recursion, and abstraction.
 
-The current setup requires a text editor, a terminal, Git, and a Rust toolchain. The study edition's setup instructions cover installation; its compiler checkpoint differs from the website tour.
+The current setup requires a text editor, a terminal, Git, and a Rust toolchain. Follow the study edition’s setup instructions for the compiler it uses.
 
 When working through an example, predict its result before running it. Compare the actual result with your prediction, change one thing, and explain what changed.
 

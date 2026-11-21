@@ -1,0 +1,256 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>Structural witnesses for multi-shot continuations · Ash</title><meta name="description" content="This exploratory note develops the continuation instance of the proposed witnesses core.contraction<T> and witnesses core.weakening<T> idea. It continues DN-0064 and the guarded-use derivation. It proposes no syntax,…"><meta name="robots" content="index, follow"><meta property="og:title" content="Structural witnesses for multi-shot continuations · Ash"><meta property="og:description" content="This exploratory note develops the continuation instance of the proposed witnesses core.contraction<T> and witnesses core.weakening<T> idea. It continues DN-0064 and the guarded-use derivation. It proposes no syntax,…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Structural witnesses for multi-shot continuations · Ash"><meta name="twitter:description" content="This exploratory note develops the continuation instance of the proposed witnesses core.contraction<T> and witnesses core.weakening<T> idea. It continues DN-0064 and the guarded-use derivation. It proposes no syntax,…"><meta property="og:url" content="https://dikini.github.io/ash/docs/design/effects-logic/multishot-structural-witnesses/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/effects-logic/multishot-structural-witnesses/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/multishot-structural-witnesses.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Structural witnesses for multi-shot continuations","headline":"Structural witnesses for multi-shot continuations","description":"This exploratory note develops the continuation instance of the proposed witnesses core.contraction\u003cT> and witnesses core.weakening\u003cT> idea. It continues DN-0064 and the guarded-use derivation. It proposes no syntax,…","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/effects-logic/multishot-structural-witnesses/","@id":"https://dikini.github.io/ash/docs/design/effects-logic/multishot-structural-witnesses/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/multishot-structural-witnesses.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="structural-witnesses-for-multi-shot-continuations" data-pagefind-meta="title">Structural witnesses for multi-shot continuations</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/multishot-structural-witnesses.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<p>This exploratory note develops the continuation instance of the proposed
+<code>witnesses core.contraction&lt;T&gt;</code> and <code>witnesses core.weakening&lt;T&gt;</code> idea. It
+continues <a href="/ash/docs/design/dn-0064-logical-account-of-ash-effects/">DN-0064</a> and the
+<a href="/ash/docs/design/effects-logic/guarded-use-derivation/">guarded-use derivation</a>. It proposes no syntax,
+compiler implementation or change to current Ash. The
+<a href="/ash/spec/">specification</a> remains authoritative for current
+behavior.</p>
+<h2 id="question-and-result">Question and result</h2>
+<p>Can one general contraction rule, guarded by a witness, account for the two
+resumptions needed by backtracking? Can the corresponding weakening witness
+account for discarding captured control? The subject of each witness must be
+made precise enough to preserve the relevant captured-context obligations.</p>
+<p>For a resource-free sequential model, a contraction witness for the
+<strong>captured continuation</strong> can justify two capability uses; the existing
+context input, handler answer and outward effect bound remain the same for
+both uses. A separate operational interpretation must make those uses enter
+the saved remainder twice. This gives a derivation of the two-branch <code>Choose</code>
+example without adding an effect-specific typing rule.</p>
+<p>The same unqualified continuation type need not characterize its stored
+values, owned completion or enclosing interpreter dependencies. A witness
+keyed only by that type is sufficient only when its meaning guarantees the
+required property for every admitted capture of that type, or when a separate
+premise checks the actual context. Otherwise the evidence subject or its
+premises must retain more support information. Which representation is
+smallest is not established here.</p>
+<p>Weakening and operational discard also need care: closing a capture can run
+cleanup and perform effects. An unconditional pure weakening rule cannot be
+identified with every current <code>discard</code> merely by attaching a witness. The
+witness and the generic judgment must account for the relevant closing and
+interpreter obligations.</p>
+<h2 id="1-a-common-continuation-judgment">1. A common continuation judgment</h2>
+<p>Write <code>K : Cont(Q, A, eta; chi)</code> at the metalevel for a captured segment that
+accepts a reply of type <code>Q</code>, returns a handler answer of type <code>A</code>, and has
+outward effect bound <code>eta</code>. <code>chi</code> denotes whatever static or contextual facts
+are needed about its stored values, saved delimiters, lexical instantiations,
+owner obligations and required interpreters. It is intentionally abstract:
+it is not a proposed source type, row member, new kind, runtime descriptor or
+first-class continuation. It may be a judgmental premise rather than an
+explicit type argument.</p>
+<p>The existing context proof supplies the <code>Q</code>, <code>A</code> and <code>eta</code> relationship for
+its bounded case. An extended <code>chi</code> has to be derived from the actual capture;
+its existence is not established merely by writing this notation. The shared
+control operations are:</p>
+<ul>
+<li><code>invoke(K, q)</code> enters the saved remainder with <code>q : Q</code> and, on normal
+return, supplies an <code>A</code> answer to the clause. A deep interpretation restores
+the selected handler and crossed frames for that entry.</li>
+<li><code>close(K)</code> abandons the saved remainder and completes its owned control as
+specified by the chosen semantics. It may have its own effects and
+interpreter requirements.</li>
+</ul>
+<p>The interface <code>Q =&gt; A ! eta</code> is the same at each permitted entry. A type and
+effect bound for an entry does not by itself grant permission to invoke it
+again. The next rules describe how evidence might guard that permission.</p>
+<h2 id="2-candidate-contraction-rule">2. Candidate contraction rule</h2>
+<p>Let <code>C</code> abbreviate <code>Cont(Q, A, eta; chi)</code>. Let
+<code>w : Witness(core.contraction, C)</code> stand for evidence of the user's proposed
+kind: the declaration, implementation or derived evidence is associated with
+the rule whose use it permits. The actual syntax and how it is authenticated
+are open. <code>usable(w, K)</code> below states the necessary semantic connection between
+that evidence and this capture; it is not an ordinary method call or an
+assumption that merely naming a type proves a law.</p>
+<p>The following is a schematic <em>metatheoretic</em> rule. <code>DELTA</code> is the remaining
+usage context; <code>k_1</code> and <code>k_2</code> are distinct logical uses of the same captured
+control. The conclusion substitutes the original capability for both. This
+rule only duplicates <code>k</code>, not every assumption in <code>DELTA</code>.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">J; Γ ⊢ K : C</span><span class="sequent-formula">J; Γ ⊢ w : Witness(core.contraction, C)</span><span class="sequent-formula">J; Γ ⊢ usable(w, K)</span><span class="sequent-formula">J; Γ; Δ, k_1 : C, k_2 : C ⊢ e : B ! ε</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">Witnessed-Continuation-Contraction</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">J; Γ; Δ, k : C ⊢ e[k/k_1, k/k_2] : B ! ε</span></figcaption></figure></div></div>
+<p>This is a candidate logical rule, not an Ash compiler rule. Its conclusion
+is sound only if <code>usable</code> means enough for <strong>both</strong> uses and their combination,
+including the selected replay semantics and all shared obligations. A merely
+syntactic implementation of <code>w</code> or an ordinary value-copy operation does not
+establish that condition. The operational realization might share an immutable
+snapshot, copy some representation, reconstruct the context, or use another
+sound strategy; this judgment does not choose one.</p>
+<p>For more than two uses, repeated application of contraction is possible only
+if the evidence continues to apply to the resulting capabilities. A witness
+that permits exactly two uses is not automatically a witness for arbitrary
+finite use. More generally, the <a href="/ash/docs/design/effects-logic/guarded-use-derivation/#refinement-direction">guarded-use analysis</a>
+keeps usage bounds separate from support evidence. No claim is made here that
+a single unrestricted contraction witness can express every bounded policy.</p>
+<h2 id="3-derivation-for-two-branch-choice">3. Derivation for two-branch choice</h2>
+<p>In the resource-free <code>Choose</code> example, the selected request has reply <code>Bool</code>.
+Its saved remainder returns <code>1</code> for <code>true</code> and <code>2</code> for <code>false</code>; the handler
+answer is <code>Int</code>. Let its captured capability be <code>k : C</code>, where
+<code>C = Cont(Bool, Int, eta; chi_pure)</code> and <code>eta</code> includes the actual clause and
+arithmetic requirements, including <code>delta</code> where required.</p>
+<p>Assume the following evidence and premises:</p>
+<ol>
+<li><code>K : C</code> is the actual selected capture, with its handler and intervening
+context retained.</li>
+<li><code>w</code> witnesses contraction for <code>C</code>, and <code>usable(w, K)</code> establishes that the
+chosen model can make two sequential entries without violating its
+resource-free obligations.</li>
+<li>Both returned answers can be used by the clause, and the partial unions of
+their requirements with the addition requirement are defined and admitted
+by <code>eta</code>.</li>
+</ol>
+<p>Before contraction, the logical clause has one use of each capability:</p>
+<pre tabindex="0"><code class="language-text">left  = invoke(k_1, true)   : Int ! eta
+right = invoke(k_2, false)  : Int ! eta
+left + right                : Int ! eta
+</code></pre>
+<p><code>Witnessed-Continuation-Contraction</code> supplies both uses from <code>k</code>. Under the
+resource-free reusable operational interpretation, the entries give <code>1</code> and
+<code>2</code>, so the clause returns <code>3</code>. Idempotence of the effect row can account for
+repeated requirements, but does not itself prove repeatability or rollback.
+The <code>eta</code> bound and <code>w</code> discharge different premises.</p>
+<p>This derivation shows how the <strong>intended</strong> witness could make the contraction
+rule applicable. It does not show that current Ash has a continuation type,
+implements the witness declaration or accepts this clause. The existing
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/multishot_experiment.py">executable operation-tree comparison</a> exercises the
+resource-free control behavior and observes <code>3</code>; it does not execute this
+logical witness rule.</p>
+<h2 id="4-why-the-evidence-subject-matters">4. Why the evidence subject matters</h2>
+<p>Suppose two captured contexts have the same visible reply type, answer type
+and effect bound, but one contains no owned completion and the other retains a
+one-use owner. A rule that consults only a globally uniform
+<code>Witness(core.contraction, Cont(Q, A, eta))</code> must either:</p>
+<ol>
+<li>prove that <em>every</em> admitted capture represented by that subject supports
+both entries;</li>
+<li>check additional actual-context premises such as <code>usable(w, K)</code>; or</li>
+<li>distinguish the relevant support in the witness subject or evidence.</li>
+</ol>
+<p>Without one of those conditions, a valid witness for the first context would
+also fire for the second, despite the second's potentially incompatible
+ownership. This is a conditional observation about a rule whose only key is
+the visible interface; it does not claim that all resources forbid replay.</p>
+<p>The distinction is already relevant without adding general linear value
+types. The current <a href="/ash/docs/design/effects-logic/correspondence/#6-cleanup-and-resource-dependencies">closure and cleanup examples</a>
+show that ordinary arrows and effect rows alone do not expose all stored
+resource dependencies or identify a surviving cleanup interpreter. A
+<code>Duplicable&lt;T&gt;</code> witness for one captured <code>T</code> may contribute to a proof, but it
+cannot independently describe other owners, handler boundaries or effects in
+the saved segment. The semantics may instead share an access, allocate a
+branch-local resource or use another interpretation; the evidence must match
+that actual interpretation.</p>
+<p>The <a href="https://arxiv.org/abs/2307.09383">Soundly Handling Linearity</a> calculus
+studies the same broad interaction of resumption multiplicity and captured
+resources. It supplies comparison evidence, not a proof of the proposed Ash
+witness rule.</p>
+<h2 id="5-weakening-and-discard">5. Weakening and discard</h2>
+<p>A structural weakening witness says that a subject may be unused under the
+rule's stated meaning. In a resource-free model, weakening a captured
+capability can correspond to forgetting it without observable work. Current
+Ash's <code>discard</code>, however, is an explicit close operation that can invoke
+cleanup. Its result is <code>Unit</code>; its close row and the actual surviving
+interpreter context matter. See <a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/static-semantics.md#effects">current discard typing</a>
+and the <a href="/ash/docs/design/effects-logic/correspondence/#6-cleanup-and-resource-dependencies">cleanup examples</a>.</p>
+<p>The following candidate is a <em>guarded close</em> form of weakening. <code>zeta</code> is the
+close requirement and <code>epsilon_out</code> must admit both the close and the clause
+remainder. <code>close</code> and <code>safe_close</code> are metalevel notation, not proposed
+source syntax. The rule chooses a particular sequencing point; no equivalence
+to silently erasing <code>k</code> is asserted.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">J; Γ ⊢ K : C</span><span class="sequent-formula">J; Γ ⊢ w : Witness(core.weakening, C)</span><span class="sequent-formula">J; Γ ⊢ safe_close(w, K, zeta, closing_context)</span><span class="sequent-formula">J; Γ; Δ ⊢ e : B ! ε</span><span class="sequent-formula">zeta ∪ ε subset⊸f epsilon_out</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">Witnessed-Continuation-Close</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">J; Γ; Δ, k : C ⊢ close(k); e : B ! epsilon_out</span></figcaption></figure></div></div>
+<p>This one rule shape can consume different witnesses and context evidence, but
+a specific semantics must still say what close does, where the owning control
+is, and which interpreter handles each action. An evidence declaration cannot
+silently remove an effect requirement or make a removed interpreter survive.
+In the special case where close is proved unobservable and effect-free, a
+usual pure weakening interpretation may be justified. The general effectful
+case needs the explicit close behavior and row condition.</p>
+<p>This rule also does not settle cleanup after multiple entries. A reusable
+capture may have a retained original, per-entry copies or shared owners. The
+number and position of resulting close actions depend on the chosen semantics
+and evidence. For backtracking, restoring state between alternatives is
+likewise an additional interpretation, not a consequence of contraction;
+see <a href="https://arxiv.org/abs/2312.02054">From High to Low</a>.</p>
+<h2 id="6-parametric-and-module-boundary">6. Parametric and module boundary</h2>
+<p>Consider a generic function whose saved remainder uses a value <code>x : T</code>.
+Evidence such as <code>Duplicable&lt;T&gt;</code> could be an abstract requirement of the
+function or the surrounding handler. A <em>separate</em> context-support derivation
+would combine that requirement with evidence for the other retained frames,
+owners and interpreter context. Instantiating <code>T</code> must specialize both the
+witness subject and the saved operation identities. It cannot replace an
+unknown equality with inequality, or invent open-row lacks facts.</p>
+<p>The actual capture can include the caller's continuation, not just the
+callee's own code. Three possible evidence boundaries are therefore worth
+comparing, without selecting one here:</p>
+<ul>
+<li>carry an abstract support requirement and discharge it for the caller's
+context;</li>
+<li>retain a compositional summary that the caller and validator can specialize;</li>
+<li>reconstruct the needed property from linked control, as current checking
+already does for some obligations.</li>
+</ul>
+<p>The first two would need a producer and a sound account of recursive and
+higher-order calls. The third is a baseline, not proof that the first two are
+impossible. The <a href="/ash/docs/design/effects-logic/correspondence/#5-checked-calls-module-boundaries-and-validation">two-file example</a>
+shows why identical ordinary arrows and rows do not determine the actual
+captured remainder. Current <a href="/ash/spec/elaboration/#validation-boundary">Core validation</a>
+also independently checks control obligations; evidence transport must retain
+an equally explicit validation boundary.</p>
+<h2 id="7-what-remains-to-establish">7. What remains to establish</h2>
+<p>The witness-guarded contraction and close rules are conditional designs. To
+use them as a sound logical correspondence, define the reusable continuation
+semantics, a subject for <code>chi</code>, and a compositional derivation of <code>usable</code> and
+<code>safe_close</code>. Prove the structural rules preserve typing, ownership and
+observable behavior under those meanings. Establish the relation of each
+witness declaration or implementation to its rule, including polymorphic
+substitution and independent validation. Then compare the repeated-use case,
+zero-use close, nested handlers, actual cleanup and the module examples under
+the same rules.</p>
+<p>This does not require deciding source syntax or implementing an extension now.
+It does prevent treating a typed annotation or the existing effect row as a
+proof of an otherwise unestablished replay or close property.</p>
+<h2 id="bounded-replay-evidence-experiment">Bounded replay evidence experiment</h2>
+<p>Question: can a resource-free captured remainder with a reusable continuation
+be entered for any finite list of Boolean replies, and can an identically
+shaped continuation with a one-use owner fail under two entries? The
+comparison is the <code>Q = Bool</code>, <code>A = Int</code> instance above. A successful Lean file
+must prove the reusable result for every finite reply list, exhibit the
+one-use failure at two entries, and prove that the first has a replay witness
+while the second does not for the stated model. No proof holes or custom
+axioms are allowed.</p>
+<p>Retain the file only if these claims check. Its world and owner are a small
+mathematical example: it must not be presented as the Ash heap, actual effect
+rows, a compiler-derived witness, or a general result about all resources.</p>
+<p><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/MultiShotWitness.lean">MultiShotWitness.lean</a> is the retained experiment. Its
+<code>Capture</code> interface takes a <code>Bool</code> reply and a Boolean world and may return an
+<code>Int</code> and an updated world. <code>replayable_all</code> proves the pure capture produces
+the corresponding answers for every finite reply list while preserving the
+world; <code>replayable_witness</code> supplies the model's replay predicate. In
+particular, <code>two_branch_result</code> yields <code>[1, 2]</code>.</p>
+<p>A second capture has the <strong>same model interface</strong>, but its first entry
+consumes an abstract one-use owner. <code>one_use_succeeds</code> and
+<code>two_uses_consume_owner</code> establish the distinct outcomes; Lean proves
+<code>single_owner_has_no_replay_witness</code> and
+<code>same_interface_different_support</code>. These are proofs about the defined small
+model, not a claim that a particular Ash resource must behave that way or
+that its values have the same complete Ash type and effect row. The result
+shows why a rule cannot infer arbitrary replay evidence from the common model
+interface alone.</p>
+<p>All named results compile with no proof holes or custom axioms; the axiom
+report uses only <code>propext</code> where required. The current one-shot and resource-
+free repeated-resumption executable comparisons remain separate evidence.
+Reproduce the proof with:</p>
+<pre tabindex="0"><code class="language-sh">cd docs/design/retained-control
+lean -DwarningAsError=true ../effects-logic/MultiShotWitness.lean
+</code></pre></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#question-and-result">Question and result</a><a href="#1-a-common-continuation-judgment">1. A common continuation judgment</a><a href="#2-candidate-contraction-rule">2. Candidate contraction rule</a><a href="#3-derivation-for-two-branch-choice">3. Derivation for two-branch choice</a><a href="#4-why-the-evidence-subject-matters">4. Why the evidence subject matters</a><a href="#5-weakening-and-discard">5. Weakening and discard</a><a href="#6-parametric-and-module-boundary">6. Parametric and module boundary</a><a href="#7-what-remains-to-establish">7. What remains to establish</a><a href="#bounded-replay-evidence-experiment">Bounded replay evidence experiment</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

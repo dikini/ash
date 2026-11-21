@@ -1,0 +1,595 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>Hygienic surface macros: first-slice design · Ash</title><meta name="description" content="This companion to DN-0062 records the design behind the accepted first slice. Its implementation and specification are reviewed and QA-confirmed. The retired CP-0033 transition is retained in Git at f621d075. The…"><meta name="robots" content="index, follow"><meta property="og:title" content="Hygienic surface macros: first-slice design · Ash"><meta property="og:description" content="This companion to DN-0062 records the design behind the accepted first slice. Its implementation and specification are reviewed and QA-confirmed. The retired CP-0033 transition is retained in Git at f621d075. The…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Hygienic surface macros: first-slice design · Ash"><meta name="twitter:description" content="This companion to DN-0062 records the design behind the accepted first slice. Its implementation and specification are reviewed and QA-confirmed. The retired CP-0033 transition is retained in Git at f621d075. The…"><meta property="og:url" content="https://dikini.github.io/ash/docs/design/macros/first-slice/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/macros/first-slice/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/macros/first-slice.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Hygienic surface macros: first-slice design","headline":"Hygienic surface macros: first-slice design","description":"This companion to DN-0062 records the design behind the accepted first slice. Its implementation and specification are reviewed and QA-confirmed. The retired CP-0033 transition is retained in Git at f621d075. The…","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/macros/first-slice/","@id":"https://dikini.github.io/ash/docs/design/macros/first-slice/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/macros/first-slice.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="hygienic-surface-macros-first-slice-design" data-pagefind-meta="title">Hygienic surface macros: first-slice design</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/macros/first-slice.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<p>This companion to <a href="/ash/docs/design/dn-0062-hygienic-surface-macros/">DN-0062</a> records the
+design behind the accepted first slice. Its implementation and
+<a href="/ash/spec/syntax-expansion/">specification</a> are reviewed and
+QA-confirmed. The retired CP-0033 transition is retained in Git at <code>f621d075</code>.
+The parser amendment is recorded in
+<a href="/ash/docs/decisions/ad-0005-parser-architecture/">AD-0005</a>. The accepted task
+and plan are retained in Git at <code>d0b1bf68</code>. This companion remains design
+rationale. Examples illustrate the accepted slice.</p>
+<h2 id="scope-and-choice">Scope and choice</h2>
+<p>The slice adds explicitly imported, keyword-led expression syntax. A module
+publishes a matcher and either a template or an ordinary checked Ash
+transformer. Callers write natural forms such as <code>if ready then start () else wait ()</code>. Both authoring forms use one syntax representation, one expansion
+order, and one account of binding and provenance.</p>
+<p>The slice includes nested expansion, caller-supplied identifier binders,
+definition-site references across module boundaries, private helpers, and an
+explicit caller-context operation. Transformers consume and produce syntax;
+they do not receive inferred types, select implementations, or return Core.
+Ordinary resolution, checking, elaboration, and independent Core validation
+remain responsible for the resulting program.</p>
+<p>The selected alternatives are:</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Choice</th>
+<th>Reason and cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keyword-led syntax with explicit imports</td>
+<td>Provides unmarked DSL notation. A reserved leading spelling and restricted matchers bound ambiguity; some ordinary names need import renaming.</td>
+</tr>
+<tr>
+<td>Context-bearing tokens, groups, and protected expression fragments</td>
+<td>Preserves binding, origins, and grouping without publishing the compiler AST. Requires an Ash-defined interchange and host adapter.</td>
+</tr>
+<tr>
+<td>Templates and Ash procedures together</td>
+<td>Supports substitutions and computed transformations under one contract. Requires a checked-Ash execution bridge in the first slice.</td>
+</tr>
+<tr>
+<td>Scope sets with checked definition-context lookup</td>
+<td>Handles caller binders and definition-site helpers across namespaces. Requires expansion-aware lexical resolution.</td>
+</tr>
+</tbody>
+</table>
+<p>A mandatory punctuation-marked invocation would simplify parsing but would not
+meet the natural-syntax goal. Arbitrary grammar callbacks would admit more DSLs
+but would expand ambiguity, recovery, and execution obligations. Rules alone
+would avoid the host bridge initially but leave computed Ash transformations
+unproved. A compiler-AST interface would save some conversion but bind library
+authors to compiler representation changes. These are design tradeoffs, not
+measured performance claims.</p>
+<p>The slice excludes declaration, type, and pattern output; pattern captures;
+matcher repetition, alternatives, and optional parts; local or private syntax;
+syntax re-exports; and arbitrary parser callbacks. A module may define several
+syntax forms but may use only forms imported from dependencies, not its own
+forms. This keeps module and compile-time construction acyclic.</p>
+<p>An expression may contain ordinary bindings, annotations, <code>newtype</code>, handlers,
+or resources. Hygiene therefore covers their term, type, constructor, alias,
+interface, and effect names even though output is one expression. Hidden
+continuation capabilities follow their existing structural scope rules,
+separately from identifiers.</p>
+<p>The slice adds a facility; it does not yet remove an existing surface form,
+Core form, or checking rule. Declaration migrations need a later output
+category. Every later migration must identify the machinery removed and
+preserve its obligations or propose a semantic change. This design neither
+reconciles with nor depends on an effects redesign. Current specified effects
+and resources supply independent regression cases. Future elaborators can
+consume this boundary or propose a later extension.</p>
+<h2 id="source-forms-and-visibility">Source forms and visibility</h2>
+<p>The two definition forms differ only in their implementation:</p>
+<pre tabindex="0"><code class="language-text">pub syntax unless $condition:expr then $body:expr =&gt; {
+    match $condition {
+        true =&gt; ()
+        false =&gt; $body
+    }
+}
+
+pub syntax guard $condition:expr then $body:expr =&gt; using expand_guard
+</code></pre>
+<p>The braced template is the resulting block expression; its braces are not
+quotation delimiters to discard. <code>$condition</code> and <code>$body</code> splice syntax, not
+values. The procedural name must denote an ordinary global in the defining
+module with the transformer type below. It may be private. Every syntax
+declaration in this slice is public.</p>
+<p>The first-slice grammar adds the following forms. <code>matcher_item</code> and its validity
+conditions are described in the next section. <code>template_block</code> uses the current
+block grammar with named expression and identifier placeholders admitted in
+their corresponding positions; it is not an ordinary source block before
+substitution. Existing identifier and ordinary import productions remain.</p>
+<div class="spec-grammar"><figure class="rrd-diagram" tabindex="0" role="region" aria-label="Railroad diagram for syntax_declaration"><figcaption>syntax_declaration</figcaption><svg width="768" aria-label="Railroad diagram for syntax_declaration" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 768 67" height="67"><g class="librrd-hconcat"><g transform="translate(0,0)"><g class="librrd-station librrd-terminal"><rect height="23.200000000000003" width="33.2" ry="8" rx="8" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">pub</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="41.2" y1="11.600000000000001" x1="37.2" /></g></g><g transform="translate(41.2,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="2.3999999999999986" y1="0" x1="0" /></g></g><g transform="translate(43.6,0)"><g class="librrd-station librrd-terminal"><rect height="23.200000000000003" width="58.400000000000006" ry="8" rx="8" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">syntax</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="66.4" y1="11.600000000000001" x1="62.400000000000006" /></g></g><g transform="translate(110,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="2.3999999999999986" y1="0" x1="0" /></g></g><g transform="translate(112.4,0)"><g class="librrd-station librrd-nonterminal"><rect height="23.200000000000003" width="92" ry="0" rx="0" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">identifier</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="100" y1="11.600000000000001" x1="96" /></g></g><g transform="translate(212.4,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="2.3999999999999986" y1="0" x1="0" /></g></g><g transform="translate(214.8,0)"><g class="librrd-station librrd-nonterminal"><rect height="23.200000000000003" width="108.8" ry="0" rx="0" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">matcher_item</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="116.8" y1="11.600000000000001" x1="112.8" /></g></g><g transform="translate(331.6,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="2.3999999999999986" y1="0" x1="0" /></g></g><g transform="translate(334,0)"><g class="librrd-vconcat librrd-vconcat-negative librrd-vconcat-negative-below"><g transform="translate(12,0)"><g class="librrd-hconcat librrd-hconcat-blocked"><g transform="translate(0,0)"><g class="librrd-hconcat"><g transform="translate(0,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g><g transform="translate(8,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="7.42457722660653" y1="0" x1="0" /></g></g><g transform="translate(15.42457722660653,0)"><g class="librrd-station librrd-nonterminal"><rect height="23.200000000000003" width="108.8" ry="0" rx="0" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">matcher_item</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="116.8" y1="11.600000000000001" x1="112.8" /></g></g><g transform="translate(132.22457722660653,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="7.42457722660653" y1="0" x1="0" /></g></g><g transform="translate(139.64915445321304,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g></g></g></g></g><g transform="translate(12,35.2)"><g class="librrd-hconcat librrd-hconcat-blocked"><g transform="translate(0,0)"><g class="librrd-hconcat"><g transform="translate(139.64915445321307,0)"><g transform="translate(8,0) scale(-1,1)" /><g class="librrd-space"><path d="" /></g></g><g transform="translate(8,0)"><g transform="translate(131.64915445321307,0) scale(-1,1)" /><g class="librrd-rail"><line y2="0" x2="131.64915445321307" y1="0" x1="0" /></g></g><g transform="translate(0,0)"><g transform="translate(8,0) scale(-1,1)" /><g class="librrd-space"><path d="" /></g></g></g></g></g></g><path class="librrd-rail" d="M 0,11.600000000000001  l 20,0" /><path d="M 12,29.200000000000003  L 12,19.6 a 8,8 0 0 1 8,-8" /><path d="M 12,29.200000000000003  L 12,27.200000000000003 a 8,8 0 0 0 8,8" /><path class="librrd-rail" d="M 171.64915445321304,11.600000000000001  l -20,0" /><path d="M 159.64915445321304,29.200000000000003  L 159.64915445321304,19.6 a 8,8 0 0 0 -8,-8" /><path d="M 159.64915445321304,29.200000000000003  L 159.64915445321304,27.200000000000003 a 8,8 0 0 1 -8,8" /></g></g><g transform="translate(505.64915445321304,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="2.3999999999999986" y1="0" x1="0" /></g></g><g transform="translate(508.049154453213,0)"><g class="librrd-station librrd-terminal"><rect height="23.200000000000003" width="24.799999999999997" ry="8" rx="8" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">=&gt;</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="32.8" y1="11.600000000000001" x1="28.799999999999997" /></g></g><g transform="translate(540.849154453213,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="2.3999999999999986" y1="0" x1="0" /></g></g><g transform="translate(543.249154453213,0)"><g class="librrd-vconcat librrd-vconcat-positive"><g transform="translate(12,0)"><g class="librrd-hconcat librrd-hconcat-blocked"><g transform="translate(0,0)"><g class="librrd-hconcat"><g transform="translate(0,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g><g transform="translate(8,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="21.575422773393456" y1="0" x1="0" /></g></g><g transform="translate(29.575422773393456,0)"><g class="librrd-station librrd-nonterminal"><rect height="23.200000000000003" width="125.6" ry="0" rx="0" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">template_block</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="133.6" y1="11.600000000000001" x1="129.6" /></g></g><g transform="translate(163.17542277339345,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="21.575422773393456" y1="0" x1="0" /></g></g><g transform="translate(184.7508455467869,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g></g></g></g></g><g transform="translate(12,35.2)"><g class="librrd-hconcat librrd-hconcat-blocked"><g transform="translate(0,0)"><g class="librrd-hconcat"><g transform="translate(0,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g><g transform="translate(8,0)"><g class="librrd-station librrd-terminal"><rect height="23.200000000000003" width="50" ry="8" rx="8" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">using</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="58" y1="11.600000000000001" x1="54" /></g></g><g transform="translate(66,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="18.750845546786906" y1="0" x1="0" /></g></g><g transform="translate(84.7508455467869,0)"><g class="librrd-station librrd-nonterminal"><rect height="23.200000000000003" width="92" ry="0" rx="0" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">identifier</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="100" y1="11.600000000000001" x1="96" /></g></g><g transform="translate(184.7508455467869,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g></g></g></g></g><path d="M 0,11.600000000000001  l 20,0" /><path d="M 0,11.600000000000001  l 4,0 a 8,8 0 0 1 8,8 L 12,38.800000000000004 a 8,8 0 0 0 8,8" /><path d="M 216.7508455467869,11.600000000000001  l -20,0" /><path d="M 216.7508455467869,11.600000000000001  l -4,0 a 8,8 0 0 0 -8,8 L 204.7508455467869,38.800000000000004 a 8,8 0 0 1 -8,8" /></g></g></g></svg></figure><figure class="rrd-diagram" tabindex="0" role="region" aria-label="Railroad diagram for syntax_import_item"><figcaption>syntax_import_item</figcaption><svg width="768" aria-label="Railroad diagram for syntax_import_item" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 768 44" height="44"><g class="librrd-hconcat"><g transform="translate(0,0)"><g class="librrd-station librrd-terminal"><rect height="23.200000000000003" width="58.400000000000006" ry="8" rx="8" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">syntax</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="66.4" y1="11.600000000000001" x1="62.400000000000006" /></g></g><g transform="translate(66.4,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="63.12" y1="0" x1="0" /></g></g><g transform="translate(129.52,0)"><g class="librrd-station librrd-nonterminal"><rect height="23.200000000000003" width="92" ry="0" rx="0" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">identifier</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="100" y1="11.600000000000001" x1="96" /></g></g><g transform="translate(229.52,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="63.12" y1="0" x1="0" /></g></g><g transform="translate(292.64,0)"><g class="librrd-vconcat librrd-vconcat-positive"><g transform="translate(12,0)"><g class="librrd-hconcat librrd-hconcat-blocked"><g transform="translate(0,0)"><g class="librrd-hconcat"><g transform="translate(0,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g><g transform="translate(8,0)"><g class="librrd-station librrd-terminal"><rect height="23.200000000000003" width="24.799999999999997" ry="8" rx="8" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">as</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="32.8" y1="11.600000000000001" x1="28.799999999999997" /></g></g><g transform="translate(40.8,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="294.56" y1="0" x1="0" /></g></g><g transform="translate(335.36,0)"><g class="librrd-station librrd-nonterminal"><rect height="23.200000000000003" width="92" ry="0" rx="0" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">identifier</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="100" y1="11.600000000000001" x1="96" /></g></g><g transform="translate(435.36,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g></g></g></g></g><g transform="translate(12,35.2)"><g class="librrd-hconcat librrd-hconcat-blocked"><g transform="translate(0,0)"><g class="librrd-hconcat"><g transform="translate(0,0)"><g class="librrd-space"><path d="" /></g></g><g transform="translate(8,0)"><g class="librrd-rail"><line y2="0" x2="427.36" y1="0" x1="0" /></g></g><g transform="translate(435.36,0)"><g class="librrd-space"><path d="" /></g></g></g></g></g></g><path d="M 0,11.600000000000001  l 20,0" /><path d="M 0,11.600000000000001  l 4,0 a 8,8 0 0 1 8,8 L 12,27.200000000000003 a 8,8 0 0 0 8,8" /><path d="M 467.36,11.600000000000001  l -20,0" /><path d="M 467.36,11.600000000000001  l -4,0 a 8,8 0 0 0 -8,8 L 455.36,27.200000000000003 a 8,8 0 0 1 -8,8" /></g></g></g></svg></figure><figure class="rrd-diagram" tabindex="0" role="region" aria-label="Railroad diagram for matcher_item"><figcaption>matcher_item</figcaption><svg width="768" aria-label="Railroad diagram for matcher_item" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 768 102" height="102"><g class="librrd-vconcat librrd-vconcat-positive"><g transform="translate(12,0)"><g class="librrd-hconcat librrd-hconcat-blocked"><g transform="translate(0,0)"><g class="librrd-hconcat"><g transform="translate(0,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g><g transform="translate(8,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="297.4" y1="0" x1="0" /></g></g><g transform="translate(305.4,0)"><g class="librrd-station librrd-nonterminal"><rect height="23.200000000000003" width="117.2" ry="0" rx="0" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">literal_token</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="125.2" y1="11.600000000000001" x1="121.2" /></g></g><g transform="translate(430.59999999999997,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="297.4" y1="0" x1="0" /></g></g><g transform="translate(728,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g></g></g></g></g><g transform="translate(12,35.2)"><g class="librrd-hconcat librrd-hconcat-blocked"><g transform="translate(0,0)"><g class="librrd-hconcat"><g transform="translate(0,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g><g transform="translate(8,0)"><g class="librrd-station librrd-terminal"><rect height="23.200000000000003" width="16.4" ry="8" rx="8" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">$</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="24.4" y1="11.600000000000001" x1="20.4" /></g></g><g transform="translate(32.4,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="49.31999999999999" y1="0" x1="0" /></g></g><g transform="translate(81.72,0)"><g class="librrd-station librrd-nonterminal"><rect height="23.200000000000003" width="92" ry="0" rx="0" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">identifier</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="100" y1="11.600000000000001" x1="96" /></g></g><g transform="translate(181.72,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="49.31999999999999" y1="0" x1="0" /></g></g><g transform="translate(231.04,0)"><g class="librrd-station librrd-terminal"><rect height="23.200000000000003" width="16.4" ry="8" rx="8" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">:</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="24.4" y1="11.600000000000001" x1="20.4" /></g></g><g transform="translate(255.44,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="49.31999999999999" y1="0" x1="0" /></g></g><g transform="translate(304.76,0)"><g class="librrd-vconcat librrd-vconcat-positive"><g transform="translate(12,0)"><g class="librrd-hconcat librrd-hconcat-blocked"><g transform="translate(0,0)"><g class="librrd-hconcat"><g transform="translate(0,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g><g transform="translate(8,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="176.82" y1="0" x1="0" /></g></g><g transform="translate(184.82,0)"><g class="librrd-station librrd-terminal"><rect height="23.200000000000003" width="41.6" ry="8" rx="8" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">expr</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="49.6" y1="11.600000000000001" x1="45.6" /></g></g><g transform="translate(234.42,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="176.82" y1="0" x1="0" /></g></g><g transform="translate(411.24,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g></g></g></g></g><g transform="translate(12,35.2)"><g class="librrd-hconcat librrd-hconcat-blocked"><g transform="translate(0,0)"><g class="librrd-hconcat"><g transform="translate(0,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g><g transform="translate(8,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="172.62" y1="0" x1="0" /></g></g><g transform="translate(180.62,0)"><g class="librrd-station librrd-terminal"><rect height="23.200000000000003" width="50" ry="8" rx="8" y="0" x="4" /><text style="font-family: monospace; font-size: 14px; font-weight: normal; font-style: normal;" y="17.200000000000003" x="8">ident</text><line class="librrd-rail" y2="11.600000000000001" x2="4" y1="11.600000000000001" x1="0" /><line class="librrd-rail" y2="11.600000000000001" x2="58" y1="11.600000000000001" x1="54" /></g></g><g transform="translate(238.62,11.600000000000001)"><g class="librrd-rail"><line y2="0" x2="172.62" y1="0" x1="0" /></g></g><g transform="translate(411.24,11.600000000000001)"><g class="librrd-space"><path d="" /></g></g></g></g></g></g><path d="M 0,11.600000000000001  l 20,0" /><path d="M 0,11.600000000000001  l 4,0 a 8,8 0 0 1 8,8 L 12,38.800000000000004 a 8,8 0 0 0 8,8" /></g></g></g></g></g></g><path d="M 0,11.600000000000001  l 20,0" /><path d="M 0,11.600000000000001  l 4,0 a 8,8 0 0 1 8,8 L 12,38.800000000000004 a 8,8 0 0 0 8,8" /><path d="M 760,11.600000000000001  l -20,0" /><path d="M 760,11.600000000000001  l -4,0 a 8,8 0 0 0 -8,8 L 748,38.800000000000004 a 8,8 0 0 1 -8,8" /><path d="M 760,11.600000000000001  l -4,0 a 8,8 0 0 0 -8,8 L 748,74 a 8,8 0 0 1 -8,8" /></g></svg></figure><details><summary>Grammar source (EBNF)</summary><pre tabindex="0"><code>syntax_declaration ::=
+  "pub" "syntax" identifier matcher_item { matcher_item }
+  "=&gt;" ( template_block | "using" identifier ) ;
+syntax_import_item ::= "syntax" identifier [ "as" identifier ] ;
+matcher_item ::= literal_token | "$" identifier ":" ( "expr" | "ident" ) ;
+</code></pre></details></div>
+<p><code>syntax</code> is contextual at a syntax declaration or targeted import item.
+Existing declarations such as <code>pub syntax : Unit -&gt; Int</code> still parse as
+ordinary globals. The lexer recognizes <code>$</code> as a token; the parser admits it
+only in matchers and template splices and reports a syntax error elsewhere.
+Outside those forms, this intentionally replaces the current lexical
+unknown-character rejection. <code>expr</code> and <code>ident</code> are category labels there,
+not new global keywords.
+The leading syntax name uses a lowercase initial letter, is not an existing
+reserved word, and is part of each invocation.</p>
+<p>An explicit targeted import activates the syntax name:</p>
+<pre tabindex="0"><code class="language-text">import control.syntax (syntax unless, syntax guard as ensure)
+</code></pre>
+<p>The importer can use <code>unless test then action</code> and <code>ensure test then action</code>.
+Renaming changes only the leading keyword. It does not rename the template's
+references or separators. An ordinary complete import does not activate
+syntax. A syntax selector must select a public syntax export of that module;
+it does not search transitive dependencies. <code>pub import</code> of a syntax item is
+rejected in this slice. Ordinary import items keep their current meaning.</p>
+<p>Two local syntax declarations cannot export the same name. Two syntax imports
+with the same local name are an error, including repeated imports of the same
+identity. In a module importing a syntax name, its spelling
+is reserved for unqualified source-authored term binders and references
+throughout that module. A conflict identifies the source occurrence and syntax
+import; renaming the syntax import resolves it. Members after a qualified dot
+and literal separator words are unaffected. This prevents an ordinary
+application from silently changing meaning. Generated names use their retained
+contexts, not a reservation from an unrelated importing module.</p>
+<p>The loader first reads each source's fixed import header, canonicalizes its
+declared graph, and rejects cycles under the current module rules. Dependencies
+are checked before their importers. A module's syntax imports are loaded before
+its declaration bodies are parsed. Header discovery does not run transformers,
+and expansion cannot add an import or module edge. Existing valid module bodies
+without syntax imports or the new declarations keep their current parse and
+resolution behavior. Previously invalid <code>pub syntax</code> declarations become
+available even without syntax imports; that is an intentional addition.</p>
+<h2 id="matchers-and-expression-boundaries">Matchers and expression boundaries</h2>
+<p>A matcher is one logical line of literal tokens and uniquely named captures.
+At least one capture is required, the final item is an <code>expr</code> capture, and
+consecutive captures require a literal separator. Captures are <code>expr</code> or <code>ident</code>; an
+identifier capture accepts one ordinary lowercase or uppercase identifier.
+Balanced group delimiters, logical newlines, <code>$</code>, and the declaration delimiter
+<code>=&gt;</code> cannot be matcher literals in this slice. Other admitted lexical tokens
+can be literals. Literals match token kind and spelling, not a value binding.
+Each imported leading name selects exactly one matcher: there is no overload
+search or fallback to function application.</p>
+<p>For a non-final expression capture, its next literal is the stop token at the
+current expression level. The parser completely parses a nested group, block,
+match, function, or syntax invocation before considering that surrounding stop
+token. A terminator intended as an ordinary unqualified identifier at that
+level needs parentheses. An identifier capture consumes exactly one token and
+then requires its next literal. The final capture consumes an expression to
+the enclosing boundary: a logical line end, enclosing delimiter, or enclosing
+syntax capture's stop token.</p>
+<p>Syntax invocations occur in expression-prefix positions with the same loose
+outer boundary as <code>match</code>; they are not juxtaposition primaries or infix
+operators. Passing one as a function argument or using it as an infix operand
+requires parentheses. The final capture otherwise includes its ordinary
+applications and operators. These examples fix grouping for an imported <code>if</code>:</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Source</th>
+<th>Grouping or outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>if a then b else if c then d else e</code></td>
+<td>The second <code>if</code> is the outer form's final expression.</td>
+</tr>
+<tr>
+<td><code>if a then if b then c else d else e</code></td>
+<td>The inner invocation consumes its own <code>else</code>; the remaining <code>else</code> terminates the outer second capture.</td>
+</tr>
+<tr>
+<td><code>if a then b else c + d</code></td>
+<td>The final capture is <code>c + d</code>.</td>
+</tr>
+<tr>
+<td><code>(if a then b else c) + d</code></td>
+<td>Addition is outside the invocation.</td>
+</tr>
+<tr>
+<td><code>f (if a then b else c)</code></td>
+<td>One parenthesized invocation is the argument.</td>
+</tr>
+<tr>
+<td><code>f if a then b else c</code></td>
+<td>Rejected: the syntax name is not an application primary.</td>
+</tr>
+<tr>
+<td><code>if a then b</code></td>
+<td>Missing <code>else</code>, reported as an invocation error.</td>
+</tr>
+</tbody>
+</table>
+<p>At a syntax prefix, the parser commits to its context's selected syntax
+identity. Caller syntax retains the caller's imports. Literal invocations in a
+template retain the defining module's imports; the eventual caller need not
+import those forms. A generated identifier cannot acquire a syntax binding
+from an unrelated caller merely because it has the same spelling. Syntax
+aliases retain declaration identity and route, independently of term lookup.</p>
+<p>Every <code>expr</code> capture is a protected, unexpanded expression fragment. When
+spliced into output it acts as one expression atom for grouping: <code>f $x</code> with
+<code>$x</code> captured from <code>a + b</code> becomes <code>f (a + b)</code>. The fragment is not flattened
+into <code>f a + b</code>. Protection is a grammatical boundary, not a lexical scope;
+surrounding generated binders can still scope over its contents. A display may
+insert parentheses, but the compiler never obtains expansions by printing and
+reparsing text.</p>
+<p>The token-complete source invocation, capture ranges, and recovery information
+remain available. Missing tokens and recovery nodes cannot become transformer
+input, a fragment, or resolver input. A malformed invocation fails even if an
+outer transformer would have discarded that capture. Nested invocations are
+parsed here but expanded only if retained in the output.</p>
+<h2 id="ash-syntax-interface">Ash syntax interface</h2>
+<p>The new canonical <code>@builtin.compiler.syntax</code> module defines the public contract
+in Ash terms. Ordinary nominal data describes syntax structure and operation
+results; opaque compiler-issued handles retain lexical and provenance facts.
+The compiler authenticates these declarations by canonical origin. Copying
+their source or matching their spelling supplies no compiler authority.</p>
+<p>These data declarations show the structural boundary. <code>Token</code>,
+<code>Identifier</code>, <code>ExpressionFragment</code>, <code>Input</code>, <code>Origin</code>, and <code>ParseFailure</code> are
+opaque; their constructors are not exported.</p>
+<pre tabindex="0"><code class="language-text">pub type Syntax = Syntax(Nodes)
+pub type Nodes = NoNodes | MoreNodes(Node, Nodes)
+pub type Node = TokenNode(Token, Origin)
+    | IdentifierNode(Identifier, Origin)
+    | GroupNode(Delimiter, Syntax, Origin)
+    | ExpressionNode(ExpressionFragment, Origin)
+pub type Delimiter = Parentheses | Braces
+pub type Origins = NoOrigins | MoreOrigins(Origin, Origins)
+pub type Capture = ExpressionCapture(ExpressionFragment)
+    | IdentifierCapture(Identifier, Origin)
+pub type CaptureResult = Captured(Capture) | MissingCapture
+pub type OriginsResult = Combined(Origin) | MissingOrigins
+pub type IdentifierResult = MadeIdentifier(Identifier) | InvalidIdentifier
+pub type TokenResult = MadeToken(Token) | InvalidToken
+pub type ParseResult = Parsed(ExpressionFragment) | ParseRejected(ParseFailure)
+pub type MacroDiagnostic = MacroDiagnostic(String, Origin, Origins)
+    | SyntaxDiagnostic(ParseFailure)
+pub type MacroResult = Expanded(Syntax) | Rejected(MacroDiagnostic)
+</code></pre>
+<p><code>TokenKind</code> is an ordinary closed nominal family covering non-identifier lexical
+kinds admitted in expression output, including logical newlines and reserved
+words. Parentheses and braces are represented by groups, not standalone
+delimiter tokens. A token's kind and original spelling are inspectable.</p>
+<p>The public constructor names and their mapping to source spellings are defined
+in the shared <a href="/ash/spec/lexical-structure/#public-token-kinds">lexical vocabulary</a>.
+The syntax interface uses that vocabulary and its spelling validation; it does
+not expose Rust lexer discriminants or define a separate token list.</p>
+<p><code>expression_syntax</code> returns the fragment's contents as an ordered
+syntax sequence and leaves the original fragment intact. Reusing that sequence
+instead of <code>ExpressionNode</code> explicitly removes its outer grammatical boundary;
+nested fragments, contexts, and origins remain. No splice implicitly performs
+that conversion.</p>
+<p>The module exposes these operations. Types use unqualified names as seen
+inside that module. A tuple is one ordinary Ash argument. <code>Ops</code> is a canonical
+compiler-service effect; each signature has the latent row <code>{Ops}</code> plus the
+current implicit default-allocation requirement. The compiler supplies
+these signatures in the <a href="/ash/spec/syntax-expansion/#canonical-syntax-interface">canonical syntax interface</a>.</p>
+<pre tabindex="0"><code class="language-text">capture : (Input, Int) -&gt; CaptureResult ! {Ops}
+invocation_origin : Input -&gt; Origin ! {Ops}
+definition_origin : Input -&gt; Origin ! {Ops}
+token_kind : Token -&gt; TokenKind ! {Ops}
+token_spelling : Token -&gt; String ! {Ops}
+identifier_spelling : Identifier -&gt; String ! {Ops}
+expression_syntax : ExpressionFragment -&gt; Syntax ! {Ops}
+make_token : (TokenKind, String) -&gt; TokenResult ! {Ops}
+parse_expression : (Input, Syntax) -&gt; ParseResult ! {Ops}
+fresh_identifier : (Input, String, Origin) -&gt; IdentifierResult ! {Ops}
+definition_identifier : (Input, String, Origin) -&gt; IdentifierResult ! {Ops}
+caller_identifier : (Input, String, Origin) -&gt; IdentifierResult ! {Ops}
+combine_origins : (Input, Origins) -&gt; OriginsResult ! {Ops}
+</code></pre>
+<p><code>Ops</code> declares one operation per function above, with the same name, domain,
+and result and the current required pure outer operation arrow. The functions
+are ordinary request wrappers with the shown latent row. The compile-time host
+interprets those requests; it does not expose host-language objects.</p>
+<p>Sequences, groups, and result variants use ordinary data constructors.
+<code>make_token</code> rejects a spelling inconsistent with its kind and cannot construct
+identifiers or unbalanced groups. <code>parse_expression</code> parses exactly one
+expression with retained contexts and protected fragments. It does not resolve
+names, expand nested invocations, or run another transformer. A <code>ParseFailure</code>
+retains structured parser causes and origins; returning <code>SyntaxDiagnostic</code>
+preserves them in the final diagnostic. <code>capture</code> uses matcher capture order
+and is total, including negative and out-of-range integer indices. It returns
+only this invocation's captures.</p>
+<p><code>fresh_identifier</code> creates a distinct private introduction context each time;
+reuse the returned identifier for its binder and references. It has no syntax
+binding, even if its spelling names imported syntax. <code>definition_identifier</code>
+uses the syntax declaration's checked definition context and this expansion's
+introduction scope. <code>caller_identifier</code> uses the invocation's lexical and
+syntax contexts without the introduction scope. Both resolve according to the
+generated occurrence's namespace and position. Only the last operation is the
+explicit hygiene escape. Spelling is checked against current identifier rules;
+string conversion for display never restores context.</p>
+<p>The compiler issues <code>Input</code> for one invocation. The transformer cannot choose
+another defining module, supply a raw context, or construct an <code>Input</code> from
+ordinary data. Origins supplied to identifier construction are diagnostic
+locations, not authority. Introduced tokens and identifiers also retain their
+construction operation's origin. <code>combine_origins</code> creates a causal origin
+from a nonempty ordered origin list and retains the current expansion frame.
+Every output node receives that frame even when it preserves an input's
+primary source origin.</p>
+<p>Handles are valid within their issuing invocation and compilation. Raw numbers,
+pointers, serializations, and source spans cannot recreate them. Output
+admission rejects stale or foreign-compilation handles. The first slice exposes no raw scope IDs,
+identity ordering, or binding-equivalence query. These omissions keep
+procedures independent of allocation order and avoid pretending an unresolved
+fragment already has final binder identity.</p>
+<p>The usual transformer signature is <code>Input -&gt; MacroResult ! {Ops}</code>, including
+implicit default allocation. Admission requires an unconstrained, monomorphic
+<code>Input -&gt; MacroResult</code> function whose actual latent row is closed and contains
+only default allocation and optionally the canonical <code>Ops</code> instance. This
+inspects its exact function type; it does not coerce an arrow through effect
+subtyping. Ordinary helper calls and source handlers still obey current Ash;
+the execution host supplies no native
+callbacks, network endpoints, filesystem, clock, target query, or ambient
+compiler state. The new effect is admitted only by the compile-time entry.
+Runtime entry admission does not gain an interpretation for it.</p>
+<p>These Ash contracts, opaque-handle behavior, and operation failures are the
+compatibility boundary. Rust and future Ash compilers can use different
+internal trees, arenas, handles, and caches. Neither compiler language nor a
+native host API appears in the public types. A browser-hosted compiler would
+need to implement the same contract and execution host; this slice supplies
+neither a Wasm backend nor browser execution evidence.</p>
+<h2 id="expansion-and-lexical-binding">Expansion and lexical binding</h2>
+<p>The selected algorithm interleaves lexical scope establishment with expansion,
+then performs final name resolution before typing. It does not resolve a
+captured expression before a generated binder can bind it.</p>
+<p>Each identifier has spelling, lexical context, syntax context, and origin.
+A lexical context is a set of compiler-issued scopes. A binding has its
+spelling, namespace, scope set, and stable identity. A reference selects the
+binding whose scope set is the unique most-specific subset of its own context
+in the required namespace. No candidate means an unresolved-name error;
+incomparable maximal candidates are ambiguous and rejected. Equal contextual
+binders in the same
+binding group are duplicates. For handwritten source this reproduces the
+current scope and duplicate rules; different macro contexts can distinguish
+same-spelled introduced names.</p>
+<p>The expansion walk follows this order:</p>
+<ol>
+<li>Establish simultaneous module declaration and import scopes. Visit each
+ordinary binding form according to its current lexical policy. Add a fresh
+lexical scope to its binder and exactly the regions it binds before
+expanding invocations in those regions. For sequential <code>let</code>, visit the
+initializer first; the new scope covers only the following remainder.</li>
+<li>At an invocation, retain the already established enclosing contexts of its
+captures and caller. Allocate one fresh introduction scope. Instantiate
+literal template identifiers in the definition context plus that scope, or
+run the procedural transformer with the corresponding <code>Input</code>. Splices
+preserve their contexts; they do not receive a generic replacement tag.</li>
+<li>Parse output as one expression. Walk its new binding forms and nested
+invocations. Do not reapply already established enclosing scopes to newly
+introduced definition-site identifiers. For each retained fragment occurrence,
+establish its internal lexical scopes when visiting that occurrence.</li>
+<li>Complete each subtree before the next sibling in source order. After all
+expansion, resolve every occurrence to its stable identity and apply normal
+namespace, authorization, and contextual-capability checks. Then typecheck
+and elaborate the resolved result.</li>
+</ol>
+<p>This is outermost-first expansion, not early expansion of captured arguments.
+A capture is parsed once as an unexpanded structure. Its enclosing scopes are
+available to the transformer, but its internal binders have not been resolved.
+A retained nested invocation expands at each occurrence in output; a discarded
+one does not execute its transformer. Repeated splices share input structure
+only immutably. Each output occurrence receives its own internal lexical scopes,
+local binder and nominal/region-owner declaration identities, and nested
+expansion identities. Visiting one copy cannot change another or retarget a
+free caller reference.</p>
+<p>In particular, duplicating a captured block containing a <code>let</code>, local
+<code>newtype</code>, region declaration, and nested syntax creates distinct declarations
+in the two output occurrences even though their source origins are shared.
+Within each copy the uses still connect to that copy's declarations. Repeated
+runtime execution of one resulting declaration retains the current stable
+lexical identity policy; it does not create a new nominal identity per call.
+Parse-once capture is therefore distinct from per-occurrence expansion and
+resolution, and from reusing a completed imported module.</p>
+<p>A template-introduced <code>temp</code> binder and its references have the definition
+context and introduction scope. A spliced caller <code>temp</code> lacks that scope and
+cannot be captured. If the template uses a captured <code>$name:ident</code> as a <code>let</code>
+binder, its fresh lexical scope is added to the captured body but not the
+initializer. Same-context caller occurrences in the body bind to it. A
+caller-selected binder needs no hygiene escape.</p>
+<p>Recursive groups add their simultaneous scope to every initializer and the
+following remainder. Function and match-pattern scopes cover only their
+bodies. Local <code>newtype</code>, its constructor, parameters, representation, and
+following remainder use their current distinct regions. Resource and region
+type and value binders retain their different initializer/body policies.
+Implementation must cover these policies through the resolver's scope
+operations rather than apply one scope to an entire generated block.</p>
+<p>Syntax lookup is separate. Parsed invocations retain the selected syntax
+identity. For newly constructed tokens, the identifier's syntax context
+selects only an export available in that context. Normal term lookup cannot
+activate syntax; a failed syntax lookup does not consult caller imports.
+Templates can use a dependency's syntax without exposing it to callers.
+Evaluation order and duplication follow the checked expansion; hygiene alone
+promises neither single evaluation nor effect preservation.</p>
+<p>The invocation's caller context is the context of its leading keyword
+identifier, including the lexical scopes established at that position. A
+constructed nested invocation may therefore have a definition-derived caller
+context while its arguments retain different source contexts. The API does
+not choose an arbitrary capture's context or replace mixed contexts with one.</p>
+<h2 id="definition-references-authority-and-linking">Definition references, authority, and linking</h2>
+<p>Templates are parsed for syntactic validity at definition time using
+category-correct placeholders, without resolving free names. When expanded,
+literal free references resolve in the defining module's checked environment
+after generated binding structure is known; a missing or inaccessible name
+then fails ordinary resolution even if a caller has a matching name. Unused
+templates do not fail for unresolved names. Captured identifiers and
+expressions retain their contexts, and introduced local binders retain ordinary
+hygiene. Procedurally constructed definition-context names use the same
+expansion-time lookup; diagnostics retain invocation and construction causes.</p>
+<p>Publishing <code>pub syntax</code> permits its definition-context references to use the
+defining module's lexical access. Compiler-issued contexts select that checked
+environment; ordinary resolution checks each actual declaration, namespace,
+access, and import route, then records its identity. Spelling and origin handles
+cannot create definition context. Nested syntax preserves each identifier's
+context. The defining environment does not become an ordinary caller import.</p>
+<p>The owner may deliberately publish syntax using a same-module private helper,
+private type, or its own opaque constructor, just as it may publish a helper
+function using those declarations. A dependency's unexported members and
+withheld opaque constructors remain inaccessible to that owner and its macros.
+Ordinary caller source still cannot name the macro module's private helper or
+constructor. A captured caller identifier cannot gain definition authority by
+being spliced into output. A caller-context identifier keeps caller access.</p>
+<p>Qualified references first resolve the alias in its retained context, then
+select a member through that module's actual exports. The member is not an
+independent unqualified lookup. Targeted renames, complete aliases, and facade
+routes preserve original identity and causal import provenance. A caller's
+same-spelled alias cannot redirect a definition-site reference.</p>
+<p>Syntax exports retain the checked declaration closure needed to typecheck
+authorized references and the completed executable fragments and dependencies
+needed when those references survive into runtime code. Linking follows the
+checked dependencies and fragments without placing private names in caller scope.
+It does not recheck dependency bodies, rebuild their evidence, or treat a checked module as
+independently validated Core. The new linked representation still receives
+independent validation under
+<a href="/ash/docs/decisions/ad-0007-typed-core-dialects/">AD-0007</a>.</p>
+<p>Name authority does not capture interface implementation availability. A
+generated method occurrence has its original <code>MethodId</code>; ordinary caller and
+lexical evidence rules satisfy its obligations. If a macro needs a definition's
+chosen evidence, use a checked helper there. Nor does identity install a
+handler or grant a continuation capability. <code>resume</code>, <code>discard</code>, and <code>retain</code>
+resolve against the actual expanded handler structure, including the existing
+prohibition on capturing a clause capability in a nested function. Spelling
+or provenance cannot supply a hidden <code>ResumeId</code>.</p>
+<p>Other current admission rules still apply to the caller's resulting module.
+For example, emitting legacy <code>resource cell</code> does not create its required
+direct builtin import. A macro cannot emit that import in this expression-only
+slice. This differs from retaining an authorized imported name such as a named
+generic-cell API reference.</p>
+<h2 id="compiler-to-ash-execution-and-staging">Compiler-to-Ash execution and staging</h2>
+<p>A syntax-defining module completes ordinary parsing, expansion of its imported
+forms, resolution, typechecking, lowering, selected evidence, and metadata
+before publication. The compiler then publishes its syntax matcher, template
+or transformer identity, definition environment, source origins, and
+declared dependency closure. An imported module is checked once at that
+boundary, as required by
+<a href="/ash/docs/decisions/ad-0006-front-end-semantic-boundaries/">AD-0006</a>.</p>
+<p>For a procedural invocation, a compiler-created compile-time entry selects the
+checked transformer and closes its declared helper dependencies. It links
+retained fragments into a new compile-time Core program, supplies default
+allocation and the syntax service interpretation, and independently validates
+that program before execution. The macro module needs no source <code>main</code>.
+Reusing an unchanged validated compile-time program does not revalidate it at
+each invocation; each fresh <code>Input</code> is checked at the host-call boundary. A
+changed linked program returns to independent validation.</p>
+<p>The host converts captures into ordinary Ash interchange data containing
+opaque handles, calls the checked Ash function, and receives <code>MacroResult</code>.
+It does not substitute a Rust implementation for the transformer body. Syntax
+operations interpret only the invocation's authenticated input and definition
+environment. Output decoding checks nominal constructor identities, complete
+data shape, token validity, handle provenance, and allowed expression category.
+Ordinary resolution and checking then check the generated program in its caller.</p>
+<p>The host owns one fresh evaluation allocation root and service state. After
+success it transfers the complete output and handle/origin closure to
+compiler-owned storage before closing that root. It retains no Ash value or
+backing allocation after its owner closes. A rejected result, evaluator
+failure, invalid output, or transfer failure closes the activation and
+publishes no partial expansion. Cleanup preserves the primary failure and any
+teardown failure under the existing runtime guarantees.
+Rejected diagnostics and available failure data also transfer to compiler
+storage before root teardown; a failed transfer uses the bounded host failure
+report rather than retaining an allocation from the closed root.</p>
+<p>The host provides no ambient compiler mutation. Expansion cannot publish a
+module, read a file, inspect a clock or target, invoke native callbacks, or
+change another module's syntax environment. It charges transformer steps,
+syntax service work, output size, and recursive expansion against bounded
+compiler work/storage/depth budgets. Each request either completes, returns a
+structured failure, or ends with a resource diagnostic. No failure falls back
+to ordinary application or leaves an executable unexpanded invocation.
+Numeric budgets and host configuration are compiler policy, not source language
+constants or a termination guarantee.</p>
+<p>With equal source syntax and contexts, checked dependency closure, syntax
+interface version, and semantic options, expansion is deterministic modulo
+renaming fresh compiler identities and possible resource exhaustion. Fresh
+identity numbers and host allocation order are not observable through the API.
+Source order fixes expansion and diagnostic order. Alpha-renaming must preserve
+every binder/use and checked access relationship; it cannot change visible
+spelling, chosen declaration, or source location. Repeat-compilation tests
+compare this equivalence rather than raw handle numbers.</p>
+<p>These inputs also define invalidation: changing the matcher, transformer,
+helper body or checked contract, definition/caller binding or syntax context,
+retained origins, source input, interface version, or semantic options
+invalidates an affected retained expansion. This does not require a persistent
+cache in the first slice. A later cache must re-establish current-compilation
+identities and origins rather than deserialize old handles as authority.</p>
+<h2 id="output-admission-and-diagnostics">Output admission and diagnostics</h2>
+<p>Every successful output parses as exactly one expression with no trailing
+tokens, invalid group, missing node, or recovery node. It retains the original
+source invocation and a generated syntax representation, not a replacement
+source file. Nested invocations cross the same expansion boundary. Generated
+syntax cannot forge a resolved type, selected implementation, builtin identity,
+or validated Core fact.</p>
+<p>The diagnostic classes remain distinct:</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Failure</th>
+<th>Required cause and location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Invalid definition, matcher, or import</td>
+<td>Definition/header error with its conflicting item or dependency route. No transformer runs.</td>
+</tr>
+<tr>
+<td>Malformed invocation</td>
+<td>First invalid capture or missing separator, invocation, and selected syntax definition.</td>
+</tr>
+<tr>
+<td>Macro-authored rejection</td>
+<td>Its message and selected input origins, plus the producing invocation/definition frame.</td>
+</tr>
+<tr>
+<td>Evaluator, service, budget, or output failure</td>
+<td>Underlying structured cause, invocation, definition, and construction/transformer origin where available.</td>
+</tr>
+<tr>
+<td>Ordinary generated-program rejection</td>
+<td>Original resolution/type/effect/etc. reason and facts, all causal input origins, and relevant expansion frames.</td>
+</tr>
+</tbody>
+</table>
+<p>Spliced argument failures prefer the original source location as primary.
+Generated failures retain the introducing template or operation origin and the
+invocation. Multi-input failures retain all relevant fragments: a branch
+mismatch needs both branch origins, not one parent span. Nested expansion
+frames remain ordered. Human output and locale-independent JSON preserve those
+relationships under
+<a href="/ash/docs/decisions/ad-0010-human-diagnostic-presentation-and-localization/">AD-0010</a>.
+Macro-authored messages are source-authored text; compiler-owned reasons and
+messages retain the normal localization contract.</p>
+<p>For <code>if 42 then 1 else 2</code>, the ordinary error must point to <code>42</code> and retain the
+Boolean expectation from the generated match. The compiler need not invent the
+phrase “condition of if.” Such wording would need a separate declared role or
+a justified macro-authored diagnostic. Provenance supplies causes, not new
+typing facts or an inference of author responsibility.</p>
+<p>The retained representation is inspectable in tests and tooling with contexts
+distinguishing same-spelled names. A CLI expansion viewer or stepper is not a
+completion prerequisite. Normal errors must be useful without one.</p>
+<h2 id="required-acceptance-evidence">Required acceptance evidence</h2>
+<p>The accepted transition's M01–M14 delivery matrix, positive and negative cases,
+real file-graph acceptance, checkpoint obligations and retained verification are
+in the historical TASK-0067 record at <code>d0b1bf68</code> in Git.</p>
+<h2 id="delivery-ownership">Delivery ownership</h2>
+<p>The completed D0–D4 execution plan is retained in Git at <code>d0b1bf68</code>. It records
+the producer/consumer agreements, checked host, real interpreter/build
+consumers and checkpoints. It has no independent semantic authority.</p>
+<p>The accepted parser amendment in
+<a href="/ash/docs/decisions/ad-0005-parser-architecture/">AD-0005</a> admits one built-in
+prefix mechanism parameterized by imported matcher data. Lexer separation,
+shared precedence, token-complete recovery, and rejection at projection remain.
+It admits no executable parser registry. The implementation supplies this
+mechanism and QA confirmed the accepted slice.</p>
+<p>No experiment is a prerequisite to the accepted design choices. A contradiction
+or missing semantic rule returns to the specification and design process.
+Persistent caches, an expansion UI,
+declaration macros, typed compiler transformations, self-hosting, browser hosting,
+and migrations that shrink the foundation remain separate work.</p></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#scope-and-choice">Scope and choice</a><a href="#source-forms-and-visibility">Source forms and visibility</a><a href="#matchers-and-expression-boundaries">Matchers and expression boundaries</a><a href="#ash-syntax-interface">Ash syntax interface</a><a href="#expansion-and-lexical-binding">Expansion and lexical binding</a><a href="#definition-references-authority-and-linking">Definition references, authority, and linking</a><a href="#compiler-to-ash-execution-and-staging">Compiler-to-Ash execution and staging</a><a href="#output-admission-and-diagnostics">Output admission and diagnostics</a><a href="#required-acceptance-evidence">Required acceptance evidence</a><a href="#delivery-ownership">Delivery ownership</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

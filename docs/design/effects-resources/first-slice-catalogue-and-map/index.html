@@ -1,0 +1,551 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>Effects and Resources: Current Rule Catalogue and Implementation Map · Ash</title><meta name="description" content="This working record belongs to DN-0061. It catalogues the current rule families and the implementation paths that touch the selected slice. The specification states intended current Ash. Code and tests locate…"><meta name="robots" content="index, follow"><meta property="og:title" content="Effects and Resources: Current Rule Catalogue and Implementation Map · Ash"><meta property="og:description" content="This working record belongs to DN-0061. It catalogues the current rule families and the implementation paths that touch the selected slice. The specification states intended current Ash. Code and tests locate…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Effects and Resources: Current Rule Catalogue and Implementation Map · Ash"><meta name="twitter:description" content="This working record belongs to DN-0061. It catalogues the current rule families and the implementation paths that touch the selected slice. The specification states intended current Ash. Code and tests locate…"><meta property="og:url" content="https://dikini.github.io/ash/docs/design/effects-resources/first-slice-catalogue-and-map/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/effects-resources/first-slice-catalogue-and-map/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/first-slice-catalogue-and-map.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Effects and Resources: Current Rule Catalogue and Implementation Map","headline":"Effects and Resources: Current Rule Catalogue and Implementation Map","description":"This working record belongs to DN-0061. It catalogues the current rule families and the implementation paths that touch the selected slice. The specification states intended current Ash. Code and tests locate…","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/effects-resources/first-slice-catalogue-and-map/","@id":"https://dikini.github.io/ash/docs/design/effects-resources/first-slice-catalogue-and-map/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/first-slice-catalogue-and-map.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="effects-and-resources-current-rule-catalogue-and-implementation-map" data-pagefind-meta="title">Effects and Resources: Current Rule Catalogue and Implementation Map</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/first-slice-catalogue-and-map.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<p>This working record belongs to <a href="/ash/docs/design/dn-0061-effects-and-resources-first-slice/">DN-0061</a>.
+It catalogues the current rule families and the implementation paths that
+touch the selected slice. The <a href="/ash/spec/">specification</a> states
+intended current Ash. Code and tests locate implementations and provide
+bounded evidence; they do not establish a semantic rule or a general
+correspondence proof.</p>
+<p>The catalogue follows the rules, not one example. Function and data typing,
+Store, registrations, native and network resources remain outside the
+slice, but their facts and obligations can cross its boundaries. Effect and
+resource rules must account for those inputs without assuming an opaque value
+is independent or an opaque computation is pure. The catalogue does not yet
+propose replacement judgments or decide the disposition of individual checks.
+The companion <a href="/ash/docs/design/effects-resources/first-slice-facts-and-obligations/">facts and obligations catalogue</a>
+indexes the facts each rule establishes, consumes, preserves or discharges and
+distinguishes source expression, inference and Core representation.</p>
+<p>The present design question is which facts can be established by the selected
+language rules, which premises each rule requires and what its conclusion
+expresses. Declarations, including functions, modules, interfaces, effects and
+resources, expose in the type language the facts and requirements needed by
+their users. Users check compositions against the applicable judgments while
+treating hidden implementation details as opaque. Checking an implementation
+against its declaration is a separate obligation; the declaration alone does
+not prove it. The map of later compiler stages below records current behavior
+and reuse pressure. It does not make linking or whole-program optimization part
+of the current semantic design.</p>
+<p>This catalogue records the original before state. The 2026-11-14 wholesale
+removal instruction supersedes CP-0031's proposed integer-to-generic-cell
+migration. The accepted transition removed both builtin cell families and the
+legacy control/resource machinery without replacement. The
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/tasks/TASK-0065-effects-through-ordinary-interface-composition.md#bounded-scope-acceptance-2026-11-21">acceptance record</a>
+records the retained ordinary foundation. Historical links below preserve
+design evidence. The specification defines current rules.</p>
+<h2 id="rule-catalogue">Rule catalogue</h2>
+<p>Each entry names its principal inputs and output or obligation. A listed
+operational rule specifies intended behavior, not evidence that the Rust
+implementation implements it for every input. <code>E</code>, <code>R</code> and <code>T</code> below are
+effect, owner and value-type parameters; they are not proposed new Ash syntax.</p>
+<h3 id="effect-handler-and-control-rules">Effect, handler and control rules</h3>
+<table tabindex="0">
+<thead>
+<tr>
+<th>ID</th>
+<th>Current rule and inputs</th>
+<th>Output, obligation and operational counterpart</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/spec/static-semantics.md#effects">Effect declaration</a>: defining identity, ordered parameters and operations, each operation's pure outer <code>P -&gt; Q</code> signature.</td>
+<td>Stable effect and operation identities and checked parameter kinds/signatures; equal spelling does not identify different declarations.</td>
+</tr>
+<tr>
+<td>E2</td>
+<td><a href="/ash/spec/static-semantics/#computation-types-and-effect-rows">Instance and row formation</a>: effect identity and complete arguments, kind environment, closed members or an open tail and its lacks facts.</td>
+<td>A well-formed exact instance, row and computation type. Written duplicate members reject; an instance is identified by the effect and all instantiated arguments.</td>
+</tr>
+<tr>
+<td>E3</td>
+<td><a href="/ash/spec/static-semantics/#computation-types-and-effect-rows">Row equality, substitution and operations</a>: known instances, row tails, substitutions and lacks facts.</td>
+<td>Kind-preserving substitution and unification, partial union, weakening and exact removal. Union cannot invent a lacks fact; an unconstrained tail cannot be searched as if it named a specific instance. Preserve constraints through specialization.</td>
+</tr>
+<tr>
+<td>E4</td>
+<td><code>T-Perform</code> in <a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/spec/static-semantics.md#effects">effects</a>: exact effect operation, substituted input/output types and checked operand with its effects.</td>
+<td>The request has operation result type <code>Q</code> and the operand row union the exact requested instance. <code>E-Perform-Operand</code> evaluates the operand first; runtime selection follows. Typing the request does not select a handler.</td>
+</tr>
+<tr>
+<td>E5</td>
+<td><code>T-Handle</code>: handled body judgment with the target explicitly present in its row, exact target, complete irrefutable operation clauses, each clause's result and effects.</td>
+<td>Removes the target from the body row and checks a common answer type and least output row. Other effects and effects introduced by clauses remain. An absent target or an ambiguous open tail cannot establish the removal. <code>E-Handle-Enter</code> installs the boundary; normal return removes it and passes the body value outward.</td>
+</tr>
+<tr>
+<td>E6</td>
+<td>Handler selection: the evaluated operand and its saved lexical instantiation, active ordered control and exact instantiated effect.</td>
+<td>Runtime searches for the nearest accepting source, cell or native boundary. The displayed <code>E-Request-Select</code> rule is the source-handler branch: it moves the selected handler and intervening frames into the clause's live owned capture; the clause runs outside that handler. Cell and native interpretation use their own steps.</td>
+</tr>
+<tr>
+<td>E7</td>
+<td><code>T-Resume</code>: active ordinary clause capability with operation result <code>Q</code>, handler answer <code>A</code> and output row, plus an operand checked as <code>Q</code>.</td>
+<td>Produces <code>A</code> with the handler output row and consumes the capability. <code>E-Resume-Operand</code> evaluates the operand first; <code>E-Resume-Restore</code> consumes the owner and reinstalls captured control in order, then the clause suffix continues.</td>
+</tr>
+<tr>
+<td>E8</td>
+<td><code>T-Discard</code>: an available ordinary owner; recursively owned capture closure; outside and running completion obligations; actual closing actions and compatible interpreter context.</td>
+<td>Consumes the owner, yields <code>Unit</code> and the least residual close row. <code>E-Discard</code> closes owned abandoned control and retains the clause continuation; it does not execute abandoned suffixes. Unproved safety is <code>effect.discard-unsafe</code>; discard is not necessarily pure.</td>
+</tr>
+<tr>
+<td>E9</td>
+<td>Structural continuation use: incoming <code>available</code>/<code>consumed</code> state, expression sequencing and branch structure.</td>
+<td>Each normally completing clause path consumes once; matches join equal outgoing states. Function bodies, recursive members, supplied methods and nested clauses are barriers to an enclosing capability. Zero use, duplicate use and escape reject; divergence does not imply completion.</td>
+</tr>
+<tr>
+<td>E10</td>
+<td>Capture and handler composition: exact request identities, caller and callee control, live clause owners, possible paths and applicable substitutions.</td>
+<td>The selected capture owns recursively contained live captures; outside owners must remain completable. A resumed segment restores crossed boundaries without replaying its prefix. Generic parameters may later coincide, so selection cannot assume distinct instances merely from different parameters. Unknown relevant callees or open rows can make discard unprovable; uncertainty alone does not reject resource-free resume-only code.</td>
+</tr>
+</tbody>
+</table>
+<p>The operational counterparts for E5–E10 are specified together under
+<a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/spec/dynamic-semantics.md#effect-handlers-and-completion">effect handlers and completion</a>.
+Private Store clauses and <code>retain</code> are outside the slice. Their facts, when
+encountered, are boundary obligations rather than ordinary-discard permissions.
+Discard preparation failure precedes owner consumption. Once closing actions
+start, a later internal failure does not roll back earlier effects or guarantee
+remaining actions. Closing does not restore captured source handlers or invoke
+abandoned publication callbacks.</p>
+<h3 id="resource-and-cleanup-rules">Resource and cleanup rules</h3>
+<table tabindex="0">
+<thead>
+<tr>
+<th>ID</th>
+<th>Current rule and inputs</th>
+<th>Output, obligation and operational counterpart</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/spec/static-semantics.md#scoped-cells-and-resource-dependencies">Legacy cell scope</a>: preceding-scope <code>Int</code> initializer, fresh rigid <code>R</code>, handle, sealed <code>Provider&lt;R&gt;</code> and body.</td>
+<td>Body checks with exact <code>Ops&lt;R&gt;</code>; result has the body type and the outward row unions initializer effects with body effects after exact <code>Ops&lt;R&gt;</code> removal. Result, outward row and evidence must not expose the closing identity.</td>
+</tr>
+<tr>
+<td>R2</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/spec/static-semantics.md#generic-cell-foundation">Generic cell scope</a>: preceding-scope initializer of a fixed monomorphic payload <code>T</code>, fresh <code>R</code> and exact <code>Cell&lt;R,T&gt;</code>, <code>Provider&lt;R,T&gt;</code> and <code>Ops&lt;R,T&gt;</code>.</td>
+<td>The scope retains the body result and discharges only its exact cell effect. Builtin read/write are ordinary applications under the sealed provider; reading does not generalize a result. Payload <code>T</code> may itself be an abstract type from the surrounding context.</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>Resource acquisition and access: initializer result, authenticated cell operation, lexical instantiation and handle.</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/spec/dynamic-semantics.md#scoped-cell-execution">Cell execution</a> initializes before acquisition, creates a fresh runtime activation, and reads or replaces the selected root. Handles provide duplicable non-owning access; copying one does not duplicate its owner. A nearer exact source handler intercepts the operation; an intercepted write is not itself a builtin replacement.</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>Resource dependency and escape: actual value dependencies, owner being closed or crossed, operation payload or scope result, and any enclosing owners.</td>
+<td>Reject a result or outward payload dependent on the owner it crosses; an independent value may cross. Dependencies can be hidden in closures, selected evidence or operation metadata and must survive aliases, imports and instantiation. A request may cross an unrelated inner owner while remaining inside its own.</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>Generic-cell contents: target activation, initializer or each actual replacement, payload dependencies and owner-enclosure relation.</td>
+<td>Retained resource owners must strictly enclose the target; self-retention, cycles and younger or incomparable retention reject at that operation. Current contents, access handles and previous read snapshots are distinct; later replacement does not change an earlier snapshot. A later clearing write cannot repair a previously invalid retention.</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>Resource capture and completion: cell activation and current contents, captured segment, normal return or checked owned discard.</td>
+<td>Capture and resume move the same owner and preserve its activation and contents. Normal completion releases the scope; admitted discard closes owned cells in structural order without skipping outside completion. Runtime capacity remains charged while the captured cell is live.</td>
+</tr>
+<tr>
+<td>R7</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/spec/static-semantics.md#scoped-cleanup-actions">Cleanup scope</a>: action evaluated in preceding scope with <code>Unit -&gt; Unit</code> and its latent row; body result and effects.</td>
+<td>The scope retains the body type and includes initializer, body and action effects. One invocation obligation is acquired independently of callable copies. A body-local handler does not automatically handle the later action.</td>
+</tr>
+<tr>
+<td>R8</td>
+<td>Cleanup completion: armed action, saved body result or owned close and the surrounding interpretation context.</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/spec/dynamic-semantics.md#scoped-cleanup-actions">Cleanup execution</a> initializes, acquires, starts at most once and finishes the action, preserving the saved normal result. Capture/resume preserve its phase. A running action or unfinished close must not be abandoned; nested owners close inner before outer.</td>
+</tr>
+<tr>
+<td>R9</td>
+<td>Cleanup interpretation: each actual transitive action request, its structural close position, lexical instantiation and candidate interpreters.</td>
+<td>The nearest relevant interpreter must remain compatible. If a removed source or generated handler is the required candidate, reject with <code>effect.cleanup-context</code>; an outer same-instance handler cannot substitute for it. Action-local handlers, surviving outer handlers and live unshadowed builtin cells have their specified roles.</td>
+</tr>
+<tr>
+<td>R10</td>
+<td>Closing effects and dependencies: owned actions, their actual call requirements, retained builtin interpreters, remaining source context and saved values.</td>
+<td>Infer the least residual effects of close and preserve dependencies of the saved body result, action captures and operation payloads. <code>effect.discard-unsafe</code> or <code>type.resource-escape</code> applies where the relevant proof fails.</td>
+</tr>
+</tbody>
+</table>
+<p>Cell ownership and ordinary backing storage are distinct. Ordinary managed
+construction introduces no Source allocation owner or implicit requirement.
+Actual fields/captures and explicit foreign Scope support remain outside facts
+where they cross the slice. The former integer/Region residency case belongs
+to the retired <a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/spec/static-semantics.md#lexical-regions-and-construction-dependencies">construction model</a>. Current static rules also make
+resource admission conservative when relevant unknown behavior prevents a
+dependency or abandonment proof; that is not proof that the behavior is unsafe.</p>
+<p>For R4–R6, the cell's own trusted interpreter is an admitted recipient. Every
+possible generic-cell target and payload must satisfy retention; recursive
+executions can create different activations at one lexical site. Enclosure is
+determined by actual acquisition, not changed by wrapping a restored frame in a
+younger scope. An intercepted read carries its actual reply's dependencies;
+writes in clauses and resumed computation update the cell in control order.
+A read snapshot can itself carry dependencies and only an independent snapshot
+can escape its owner. Ordinary type, row and structural checks precede resource
+admission; an unproved escape reports <code>type.resource-escape</code> and does not
+publish a module, helper summary or linked-Core permission.</p>
+<p>For R3, exact instantiated <code>R,T</code>, the actual handle and operation must match.
+Fallible reply, copying and trace preparation precede a builtin replacement;
+failed preflight leaves the old root intact while earlier operand effects
+remain. A failure disposing a replaced value can be terminal after mutation.
+For R8–R10, an action-local discard is permitted when the action, close and
+outside owners still complete. Cleanup summaries retain action effects and
+interpreter requirements even when a captured handler discharged an effect
+from the body's outward row. An unknown necessary interpreter rejects the
+relevant abandonment, not every use of the callback.</p>
+<h2 id="operational-observations-and-failure">Operational observations and failure</h2>
+<p>Successful <a href="/ash/spec/dynamic-semantics/#observation">observation</a>
+retains no live resource scope, cleanup obligation or captured continuation.
+The current specification reports malformed control, invalid locations and
+runtime capacity exhaustion as internal failures. Cell and cleanup preparation
+can fail before publication; terminal internal failure does not guarantee source
+cleanup and does not undo effects already performed. Managed construction
+prepares actual persistent backing before publication; its resource refusal is terminal and cannot dispatch to an
+Ash allocator or handler. Existing paid temporary integer arithmetic does not
+promise recovery from every host-library allocation failure. See
+<a href="/ash/spec/dynamic-semantics/">execution and failure</a> and
+<a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/spec/dynamic-semantics.md#scoped-cleanup-actions">cleanup execution</a>.</p>
+<p>The intended no-error guarantee in DN-0060 is a target, not an established
+property of the current implementation. For each failure, determine whether a
+well-typed program must rule it out, which external event or resource premise
+it reflects, and what Ash must do in response. The existing specification does
+not by itself classify every such case for that guarantee. Termination is a
+separate property.</p>
+<h2 id="source-to-execution-implementation-map">Source-to-execution implementation map</h2>
+<p>The links below identify entry points for following the actual code. Line
+anchors are navigation aids in this working tree. A stage may perform checks
+for more than one catalogue entry, and an entry may have more than one
+producer or consumer.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>ID</th>
+<th>Stage and current implementation</th>
+<th>Inputs and outputs; downstream consumer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/parser/expression.rs">Parser</a>, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/resolve.rs#L12573">resolution</a>, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/resolve.rs#L10896">resource resolution</a></td>
+<td>Source syntax and dependency exports become resolved effect/operation, resource, handler and owner identities. Resolution attaches each ordinary clause's resume identity and enforces the appropriate lexical scope. Source elaboration consumes the resolved tree.</td>
+</tr>
+<tr>
+<td>M2</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/types.rs">Row representation</a>, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L13845">row union and qualification</a>, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L10083">row unification</a></td>
+<td>Kinds, exact identities, arguments, rows and lacks facts become checked or inferred rows and substitutions, or a diagnostic. E1–E3 feed request, handler, resource and cleanup typing; linked Core independently checks the represented relationships.</td>
+</tr>
+<tr>
+<td>M3</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L13966">Request and resume elaboration</a>, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L14550">handler and clauses</a>, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L30759">structural usage</a></td>
+<td>Resolved operations, operand/body/clause judgments, patterns and active owners produce typed Request, Handler, Resume and Discard nodes and rows. Structural usage checks E9; E8 and E10 also require capture analysis, not merely this usage check.</td>
+</tr>
+<tr>
+<td>M4</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L14218">Resource elaboration</a>, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L16632">resource scheduling</a>, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L16963">cleanup scheduling</a>, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L13706">deferred escape</a></td>
+<td>Resolved acquisition, initializer/body types, provider/operation facts, actions and row contexts produce typed resource/cleanup nodes and deferred escape checks. Later solved type and row facts are revisited before publication. R4–R10 also use the shared analysis below.</td>
+</tr>
+<tr>
+<td>M5</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L5791">Module completion</a>, <a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/src/elaborate/cleanup_rows.rs#L392">cleanup-row solver</a>, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture.rs#L3174">capture entry points</a></td>
+<td>Completed Core builder roots, imported global and method summaries, applicable method routes/adapters and a work budget feed <code>infer_cleanup_rows</code> and <code>check_builder</code>. The physical module path supplies empty routes/adapters after selections are materialized; the nonphysical path collects them explicitly. The former query supplies close requirements to the row fixed point; the latter checks capture/resource obligations and returns callable summaries. The same graph machinery is used, but the queries and premises differ.</td>
+</tr>
+<tr>
+<td>M6</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L24631">Checked module publication</a>, <a href="/ash/spec/elaboration/#module-linking-and-entry-generation">linking</a>, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L25243">link implementation</a></td>
+<td>A successfully checked module retains its lowered fragment, schemes, selected evidence, metadata and callable capture summaries. Imports use checked summaries and identities; linking relocates and assembles fragments without repeating defining source-body checks or selecting the same evidence again. A checked fragment is not yet independently validated linked Core.</td>
+</tr>
+<tr>
+<td>M7</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/effect.rs#L553">Effect Core representation</a>, <a href="/ash/spec/elaboration/#effect-core-lowering">specified lowering</a></td>
+<td>Typed nodes retain exact rows, origins, effect/operation identities, handler and resume owners, resource acquisition and cleanup relationships. These are inputs to linked validation and execution; they are not by themselves a general reusable proof certificate.</td>
+</tr>
+<tr>
+<td>M8</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/validate.rs#L13780">Linked Core validator</a>, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/validate.rs#L16777">handler validation</a>, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/validate.rs#L14413">resource validation</a>, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/validate.rs#L13251">cleanup validation</a></td>
+<td>Combined registries, source provenance and actual linked nodes are checked for kinds, types, rows, identities, scopes, clause coverage, owner use, resource and cleanup structure. After ordinary checks, when generic computations, discard or a resource/control owner requires it, <code>check_nodes</code> reconstructs capture, dependency and completion relationships from linked nodes with empty imported-summary inputs. It skips this reconstruction when none is present. <code>check_nodes_with_release</code> adds Store release checking when required.</td>
+</tr>
+<tr>
+<td>M9</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/eval/machine.rs#L5711">Evaluator dispatch</a>, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/eval/machine.rs#L4440">request selection/capture</a>, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/eval/machine.rs#L5019">resume</a>, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/eval/machine.rs#L5254">discard</a>, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/eval/machine.rs#L4210">cell</a>, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/eval/machine.rs#L3719">cleanup</a></td>
+<td>The evaluator receives validated Effect Core and runtime environments, owners and continuation frames. It performs actual selection, ownership transfer, restoration, closing and resource operations; it does not receive the compiler's capture summaries. Runtime checks and preparation failures still have their specified roles.</td>
+</tr>
+</tbody>
+</table>
+<p>Source-to-Core preservation and execution correspondence across M1–M9 are
+requirements to establish, not results proved by this map. In particular,
+link relocation, specialization or a changed target can introduce new subjects
+or composition obligations. They must not automatically be classified as the
+same unchanged fact.</p>
+<p>For example, a checked helper's summary can record that it may request an
+effect. A caller invokes the helper inside a resource scope and handles that
+request outside the scope. Checking this composition needs a new conclusion:
+what the selected handler captures, and whether its continuation can be resumed
+or discarded while respecting the resource owner. The desired composition uses
+the established helper fact and the caller's context; it does not rediscover
+the helper's unchanged behavior. Today, module checking uses retained summaries,
+while linked Core validation can reconstruct relationships from the assembled
+nodes. The map identifies those passes, but does not yet determine which
+individual facts the second pass repeats and which are new composition or
+changed-subject obligations.</p>
+<h3 id="rule-to-implementation-cross-reference">Rule-to-implementation cross-reference</h3>
+<p>This index identifies where to start following each catalogue family. The
+paths are connected by M1–M9; an implementation entry is not a replacement
+for the rule or a claim of complete correspondence.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Rules</th>
+<th>Source-side producer or check</th>
+<th>Core or analysis consumer</th>
+<th>Runtime or other boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1–E3</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/resolve.rs">Resolution</a>, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L10083">row unification</a> and <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L13845">row union</a></td>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/validate.rs#L8054">Effect registry</a> and <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/validate.rs#L14042">instance/row validation</a></td>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/eval/instantiation.rs">Lexical instantiation</a> supplies exact runtime identity arguments.</td>
+</tr>
+<tr>
+<td>E4</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L13966"><code>schedule_perform</code> and <code>finish_perform</code></a></td>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/validate.rs#L15211">Effect-node validation</a>; request paths in A2 and A4</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/eval/machine.rs#L4440">Request dispatch</a> and cell/native interpretation.</td>
+</tr>
+<tr>
+<td>E5</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L14550"><code>finish_handler</code> and clause checking</a></td>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/validate.rs#L16777">Handler validation</a>, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/validate.rs#L16414">least handler output</a>, A4</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/spec/dynamic-semantics.md#effect-handlers-and-completion">Handler entry and exit</a>.</td>
+</tr>
+<tr>
+<td>E6</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/resolve.rs#L12573">Clause resolution</a> and A4</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/control.rs#L5966">Request boundary analysis</a> and <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/control.rs#L6212">interpreter analysis</a></td>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/eval/machine.rs#L4440">Runtime request and capture</a>.</td>
+</tr>
+<tr>
+<td>E7–E9</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L14147"><code>synthesize_resume</code></a>, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L14049"><code>synthesize_discard</code></a>, A1</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/validate.rs#L12552">Core scope analysis</a>, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/validate.rs#L17059">resume contract</a>, A4–A6</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/eval/machine.rs#L5019">Resume</a> and <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/eval/machine.rs#L5254">discard</a>.</td>
+</tr>
+<tr>
+<td>E10</td>
+<td>A2 and A4, including imported callable summaries</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/control.rs#L6156">Request continuations</a>, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/control.rs#L6752">clause capture</a>, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/control.rs#L7458">resumed capture</a></td>
+<td><a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/spec/dynamic-semantics.md#effect-handlers-and-completion">Owned close</a>; outside frames retain their own obligations.</td>
+</tr>
+<tr>
+<td>R1–R3</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/resolve.rs#L10896">Resource resolution</a>, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L14218">resource body and result</a></td>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/validate.rs#L14413">Resource node validation</a>, A3</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/eval/machine.rs#L4210">Acquisition</a>, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/eval/machine.rs#L4836">legacy cell</a>, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/eval/machine.rs#L4902">generic cell</a>.</td>
+</tr>
+<tr>
+<td>R4–R6</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L13706">Deferred resource escape</a>, A2–A4</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/src/core/capture/value.rs#L6184">Value resource checks</a>, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/control.rs#L6644">cell retention</a>, A6</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/spec/dynamic-semantics.md#scoped-cell-execution">Cell capture and release</a>; allocation dependencies cross an outside boundary.</td>
+</tr>
+<tr>
+<td>R7–R8</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L16963">Cleanup scheduling and action</a>, A4–A5</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/validate.rs#L13251">Cleanup owner validation</a>, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/control.rs#L7032">close-segment analysis</a></td>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/eval/machine.rs#L3719">Cleanup acquisition</a> and <a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/spec/dynamic-semantics.md#scoped-cleanup-actions">cleanup phases</a>.</td>
+</tr>
+<tr>
+<td>R9–R10</td>
+<td>A3–A5, including actual selected callback and close requirements</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/control.rs#L6237">Removed-interpreter check</a>, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture.rs#L3871">cleanup-row validation</a>, A6</td>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/eval/machine.rs#L5254">Discard and owned closing</a>; excluded interpreters enter through boundary contracts.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="shared-analysis-register-historical-before-state">Shared analysis register: historical before state</h2>
+<p>This is one register for analyses shared across the slice, not a copy for each
+construct. Inputs and outputs below describe the currently identified paths;
+individual fact identity, provenance and every consumer still need tracing at
+the granularity necessary to choose a replacement.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>ID</th>
+<th>Analysis and producer</th>
+<th>Inputs and result</th>
+<th>Current consumers and reuse question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>Structural continuation usage, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L30759">source</a> and <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/validate.rs#L11901">Core scope traversal</a></td>
+<td>Clause body, owner identity and available/consumed state; accepted use state or missing, duplicate or captured-owner diagnostic.</td>
+<td>E7–E9 source admission and linked validation. Core separately checks retained consumed markers. Determine which established usage fact is preserved and which new Core structure requires a separate check.</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>Callable/value and control graph, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture.rs#L3174">builder and shared engine</a></td>
+<td>Typed nodes and roots, imported summaries, operation accessor, applicable method routes/adapters and budget; finite value/control graphs and per-global <code>CaptureValueSummary</code>, or failure. A missing/default summary is unknown, not proof of independence.</td>
+<td>Module publication and later imports; inputs for resource, discard and cleanup queries. With no globals, discard, retained control or resource queries, the graph builder can skip its work. Determine what the graph establishes versus what remains an assumption or a context-specific query.</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>Resource dependencies, <a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/src/core/capture/value.rs#L5929">value queries</a> and <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/control.rs#L6427">control/retention queries</a></td>
+<td>Actual value/callable paths, owner activation and containment, cell contents and snapshots, request payloads and possible targets; dependency, retention or escape result.</td>
+<td>R3–R6 and R10, including resource checks when no discard occurs. Shared with region, registration, Store and other consumers; do not retire the engine merely because one cell path changes.</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>Request, handler and completion analysis, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/control.rs#L3297">control discovery</a> and <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/control.rs#L5768">request boundaries</a></td>
+<td>Possible requests, exact instances and instantiations, active contexts, captures and live completion owners; admission or causal unsafe-discard result.</td>
+<td>E6–E10, resource and cleanup completion, including imported calls. A row alone does not currently carry all these relationships.</td>
+</tr>
+<tr>
+<td>A5</td>
+<td>Cleanup requirements and row equations, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture.rs#L3243">inference</a>, <a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/src/elaborate/cleanup_rows.rs#L392">solver</a> and <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture.rs#L3871">strict row checking</a></td>
+<td>Actual owned actions, close positions, interpreters, rows and pending equations; per-discard/action requirements and least finite row solution, followed by strict safety and row agreement.</td>
+<td>E8 and R7–R10 in source elaboration and linked validation. Inference and strict checking both use the graph, but same input alone does not prove identical work; compare per subject and context.</td>
+</tr>
+<tr>
+<td>A6</td>
+<td>Linked-Core reconstruction, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/validate.rs#L13850">validator call</a></td>
+<td>When its generic-computation, discard or resource/control-owner gate requires it, assembled linked nodes and authenticated registries after ordinary validation, without imported capture summaries; accepted control/resource/cleanup relations or validation failure.</td>
+<td>Executable admission and transformed Core validation when that gate applies. It shares the engine with A2–A5 but has a new assembled subject and can rederive overlapping facts. Account for each unchanged fact separately from new composition, changed targets and structural authentication.</td>
+</tr>
+<tr>
+<td>A7</td>
+<td>Module summary retention, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L5791">publication</a> and <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture.rs#L75">summary representation</a></td>
+<td>Successfully checked local roots, imported summaries and selected method information; immutable callable graph and selected abstract value for checked globals/methods.</td>
+<td>Dependency modules and call composition; <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/resolved.rs#L11602">metadata closure authentication</a>, imported declaration selection and <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L24679">dialect selection</a> also use summary information. This is existing reuse, not a general proof certificate for all later linked-Core properties.</td>
+</tr>
+<tr>
+<td>A8</td>
+<td>Shared capture helpers, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture.rs#L1183">region closure preparation</a> and <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture.rs#L746">method selection</a></td>
+<td>Closure expressions, selected evidence and lexical captures; physical capture layouts or method-selection targets.</td>
+<td>Region elaboration, selected-evidence routing and <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/validate.rs#L15450">Core closure validation</a>. These outside-slice consumers also prevent wholesale retirement of shared capture machinery.</td>
+</tr>
+</tbody>
+</table>
+<p>When a source cleanup row needs inference, <code>solve_cleanup_rows</code> can first ask
+the capture engine for requirements, solve monotone union and exact-removal
+equations, then invoke the strict capture check on the builder. When strict
+checking encounters potentially nonempty cleanup rows it can collect row
+observations during control discovery and check agreement. This is a concrete
+place to examine repeated work; it does not by itself prove that the two
+queries establish the same fact under the same premises.</p>
+<p><a href="/ash/docs/decisions/ad-0007-typed-core-dialects/">AD-0007</a> requires an
+independent validator for each retained Core dialect and validation of new
+linked or transformed Core. It also says imported checked modules do not repeat
+their source-body proofs, and unchanged validated Core preserves its proof.
+The replacement design must reconcile that assurance with DN-0060's no-repeat
+requirement; this record does not authorize dropping either requirement.</p>
+<h2 id="boundary-facts-to-trace">Boundary facts to trace</h2>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Boundary</th>
+<th>Facts needed by the slice</th>
+<th>Current source or status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opaque value or type</td>
+<td>Type and kind; actual stored-resource and backing dependencies; premises and owner scope. A type variable alone does not imply independence.</td>
+<td>Ordinary data checking and the shared dependency analysis; the exact reusable judgment is not yet defined.</td>
+</tr>
+<tr>
+<td>Opaque function or call frame</td>
+<td>Function/argument/result types and row; possible requests, dependencies, context and completion relationships needed by the in-scope rule.</td>
+<td>Checked scheme and retained callable summary where available. Unknown behavior remains unknown, and relevant unproved discard or escape is conservatively rejected.</td>
+</tr>
+<tr>
+<td>Effect and provider</td>
+<td>Defining identity, parameter kinds, operation signatures, exact instantiation, sealed cell provider and method selection.</td>
+<td>Checked declarations and dependency summaries; <code>read</code> and <code>write</code> use ordinary application and evidence. Do not invent direct primitive source calls.</td>
+</tr>
+<tr>
+<td>Enclosing control</td>
+<td>Existing handlers, clause and resource owners, selected interpretation, current and outside completion obligations.</td>
+<td>Current capture analysis and dynamic control. A prospective type-system judgment and its preservation across calls are open design work.</td>
+</tr>
+<tr>
+<td>Allocation, native and excluded scopes</td>
+<td>Selected allocation context, resource backing/ownership facts, external contracts and any completion obligation crossing the slice.</td>
+<td>Established evidence or an explicit outstanding obligation/assumption. Root allocation remains present even if explicit regions are excluded.</td>
+</tr>
+<tr>
+<td>Module, linking and transformation</td>
+<td>Subject identity, checked summary, lexical type/row instantiation, provenance and assumptions; changed subjects or dependencies.</td>
+<td>Module summaries, relocated Core and independent validation. The precise interface for reusing individual behavioral facts remains to be designed.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="evidence-discrepancies-and-next-work">Evidence, discrepancies and next work</h2>
+<p>The following are representative evidence, not an exhaustive test inventory
+or a proof of correspondence:</p>
+<ul>
+<li><a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/tests/effect_typing.rs">Effect typing</a> covers exact handlers,
+completion usage, known and unknown callees, and nested capture cases;
+<a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/tests/effect_modules.rs">effect modules</a> covers imported summaries
+and identities; <a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/tests/effect_core.rs">effect Core</a> challenges
+owner, type and row validation.</li>
+<li><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/resource_scope_typing.rs">Resource typing</a> and
+<a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/tests/resource_scope_runtime.rs">resource execution</a> cover cell
+escape, captured scopes, snapshots and ownership interactions.</li>
+<li><a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/tests/cleanup_typing.rs">Cleanup typing</a> and
+<a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/tests/cleanup_interactions.rs">cleanup interactions</a> cover close
+effects, running completion and interpretation boundaries. Core validator
+tests include <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/validate.rs#L20205">same-typed callback substitution</a>
+and forged or transformed relationships.</li>
+<li>The <a href="/ash/docs/design/direct-effects/one-shot/">one-shot formalization</a> establishes
+results for its stated annotated model and premises. It is not a complete
+theorem for all admitted Ash or a compiler-to-runtime correspondence proof.</li>
+</ul>
+<p>One specification wording conflict is already visible: the
+<a href="/ash/spec/elaboration/#validation-boundary">Core-validation list</a> says
+that each resource initializer has <code>Int</code> type, while the same specification's
+<a href="/ash/spec/elaboration/#surface-erasure">generic-cell lowering</a> and
+<a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/spec/static-semantics.md#generic-cell-foundation">static rules</a>
+specify a fixed payload <code>T</code>. The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/validate.rs#L14413">validator</a>
+selects the generic payload type and uses <code>Int</code> for the legacy case. This is a
+documentation consistency issue to resolve through the appropriate
+specification workflow, not evidence that generic-cell validation is wrong.</p>
+<p>The resource-scope wording says to remove the exact cell effect but does not
+explicitly state the known-absent and ambiguous-open-tail cases. Current
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L14309">source</a> and
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/validate.rs#L14133">Core</a> preserve a row when the target is
+known absent and reject an ambiguous open tail; they remove the target when it
+is present. Clarify the intended resource rule in the specification before
+using it as a complete replacement rule. Ordinary handlers separately require
+their target to be present.</p>
+<p>The <a href="/ash/docs/design/effects-resources/first-slice-verification-audit/">verification audit</a> follows individual
+checks, their results and the candidate judgments needed to replace them. It
+also distinguishes checks that answer different questions using shared
+machinery.</p>
+<p>The catalogue identifies rule families, main implementation entry points,
+shared analyses and known consumers. It does not yet establish a complete
+per-fact producer/consumer ledger, prove specification/implementation
+correspondence, decide new type-system rules or show which individual repeated
+queries can be removed. The next design step is to refine A1–A7 per subject and
+premises, including opaque boundary obligations, and record the before/after
+disposition for each affected consumer before retiring any check.</p></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#rule-catalogue">Rule catalogue</a><a href="#operational-observations-and-failure">Operational observations and failure</a><a href="#source-to-execution-implementation-map">Source-to-execution implementation map</a><a href="#shared-analysis-register-historical-before-state">Shared analysis register: historical before state</a><a href="#boundary-facts-to-trace">Boundary facts to trace</a><a href="#evidence-discrepancies-and-next-work">Evidence, discrepancies and next work</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

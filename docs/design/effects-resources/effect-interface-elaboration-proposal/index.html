@@ -1,0 +1,407 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>Effects and Resources: Syntax Sugar and DX Follow-up · Ash</title><meta name="description" content="The ordinary-arrow CPS examples below retain an earlier bounded composition alternative. The later subject-indexed witness exploration separates proposition facts from callable methods and uses an explicit…"><meta name="robots" content="index, follow"><meta property="og:title" content="Effects and Resources: Syntax Sugar and DX Follow-up · Ash"><meta property="og:description" content="The ordinary-arrow CPS examples below retain an earlier bounded composition alternative. The later subject-indexed witness exploration separates proposition facts from callable methods and uses an explicit…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Effects and Resources: Syntax Sugar and DX Follow-up · Ash"><meta name="twitter:description" content="The ordinary-arrow CPS examples below retain an earlier bounded composition alternative. The later subject-indexed witness exploration separates proposition facts from callable methods and uses an explicit…"><meta property="og:url" content="https://dikini.github.io/ash/docs/design/effects-resources/effect-interface-elaboration-proposal/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/effects-resources/effect-interface-elaboration-proposal/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/effect-interface-elaboration-proposal.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Effects and Resources: Syntax Sugar and DX Follow-up","headline":"Effects and Resources: Syntax Sugar and DX Follow-up","description":"The ordinary-arrow CPS examples below retain an earlier bounded composition alternative. The later subject-indexed witness exploration separates proposition facts from callable methods and uses an explicit…","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/effects-resources/effect-interface-elaboration-proposal/","@id":"https://dikini.github.io/ash/docs/design/effects-resources/effect-interface-elaboration-proposal/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"creativeWorkStatus":"exploring; separate from base implementation","isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/effect-interface-elaboration-proposal.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="effects-and-resources-syntax-sugar-and-dx-follow-up" data-pagefind-meta="title">Effects and Resources: Syntax Sugar and DX Follow-up</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/effect-interface-elaboration-proposal.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<ul>
+<li>Status: exploring; separate from base implementation</li>
+<li>Related: <a href="/ash/docs/design/dn-0063-resources-through-typed-capabilities-and-handlers/">DN-0063</a>,
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/proposals/CP-0032-row-indexed-handler-contexts.md">CP-0032</a>,
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/tasks/TASK-0066-effects-resources-syntax-and-dx.md">TASK-0066</a>,
+<a href="/ash/docs/design/dn-0062-hygienic-surface-macros/">DN-0062</a>.</li>
+</ul>
+<blockquote>
+<p>On 2026-11-05 the user separated syntax sugar and DX from the common
+effects/resource foundation. This former companion retains candidate
+source/target examples and expansion requirements. It is not a second base
+design, accepted source transition or implementation authorization.</p>
+</blockquote>
+<p>The ordinary-arrow CPS examples below retain an earlier bounded composition
+alternative. The later <a href="/ash/docs/design/effects-logic/interface-witness-examples/">subject-indexed witness exploration</a>
+separates proposition facts from callable methods and uses an explicit
+compiler-controlled continuation capability. Ordinary interface method types
+alone establish neither effect identity, handler selection nor captured-control
+authority. The examples here do not supply that later mapping or prove its
+contracts. CP-0032 remains proposed; neither exploration changes current Ash.</p>
+<h2 id="purpose-and-scope">Purpose and scope</h2>
+<p>The base <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/proposals/CP-0032-row-indexed-handler-contexts.md">CP-0032</a> follows
+the shared DN-0063 design and must work through explicit Ash interfaces,
+functions and continuations. This follow-up can provide convenient surface
+forms over its demonstrated contracts. It cannot add missing ownership,
+continuation, resource or completion guarantees by expanding syntax.</p>
+<p>Keep effect declarations, <code>perform</code>, <code>handle</code>, <code>resume</code> and <code>discard</code> as
+candidate sugar. Resource notation such as <code>let mut</code> must use the same base
+operations and lexical service contracts. Authors may instead write the
+ordinary form directly. No worker/<code>Comp</code> API or context-dependent second form
+of an ordinary function is introduced.</p>
+<p>The base's ordinary diagnostics and provenance remain required independently.
+This follow-up owns explanations in terms of the sugar: expansion roles,
+source-oriented contract messages, causal spans and equivalent manual forms.
+Base implementation and acceptance do not depend on completing that DX.</p>
+<h2 id="current-behavior-and-intended-change">Current behavior and intended change</h2>
+<p>Current <a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/static-semantics.md#effects">effect rules</a> and
+<a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/dynamic-semantics.md#effect-handlers-and-completion">execution</a>
+remain normative. The library foundation's explicit lexical service selection
+does not itself change source nearest-handler selection or structural control
+rules. A later source proposal must specify the mapping and deliberate losses.
+The earlier installation-time handler-clause context is still a candidate for
+that source transition, not a semantic change delivered by the base.</p>
+<p>The earlier effects delivery acknowledged a one-shot checking gap. Neither
+this follow-up nor ordinary function types resolve that gap, establish
+nonescape, or cause disposal when a continuation is ignored. The base owns
+the general scope, dependency and completion contracts and identifies any
+retained restriction before they can be used by sugar.</p>
+<h3 id="effect-declaration-change">Effect declaration change</h3>
+<p>The previous companion proposed requiring nonempty, used effect parameters.
+That source restriction and its migration remain candidates for the separate
+source proposal. They are not needed merely to author a CPS interface, are not
+base acceptance criteria, and must be justified against the chosen expansion.
+Parameterless effects below illustrate current Ash, not an accepted future
+formation rule. General interface requirements written in explicit Ash remain
+the base mechanism; their future effect-declaration spelling belongs here.</p>
+<h2 id="a-worked-example">A worked example</h2>
+<p>This current Ash program evaluates to <code>111 : Int</code>:</p>
+<pre tabindex="0"><code class="language-ash">effect Ask {
+    ask : Int -&gt; Int
+}
+
+main : Unit -&gt; Int
+main () = handle ({
+    let value = perform Ask.ask 5
+    value + 1
+}) with Ask {
+    ask input =&gt; {
+        let result = resume (input * 2)
+        result + 100
+    }
+}
+</code></pre>
+<p>The request supplies <code>5</code>. The clause resumes with <code>10</code>; the remaining body
+adds <code>1</code> and returns <code>11</code> to the clause. The clause then adds <code>100</code>.</p>
+<p>The following separate Ash program manually writes the corresponding interface
+call and continuation. It also evaluates to <code>111 : Int</code>:</p>
+<pre tabindex="0"><code class="language-ash">interface Ask&lt;A, B&gt; {
+    ask : (A, A -&gt; B) -&gt; B
+}
+
+resume_control&lt;A, B, E : EffectRow&gt; : (A -&gt; B ! {| E}, A) -&gt; B ! {| E}
+resume_control (k, value) = k(value)
+
+perform_control&lt;P, Q, R, E : EffectRow&gt; : ((P, Q -&gt; R ! {| E}) -&gt; R ! {| E}, P, Q -&gt; R ! {| E}) -&gt; R ! {| E}
+perform_control (operation, argument, k) = operation(argument, k)
+
+discard_control&lt;A, B, E : EffectRow, F : EffectRow&gt; : (A -&gt; B ! {| E}, Unit -&gt; Unit ! {| F}) -&gt; Unit ! {| F}
+discard_control (k, complete) = complete(())
+
+impl Ask&lt;Int, Int&gt; {
+    ask (input, k) = {
+        let result = resume_control(k, input * 2)
+        result + 100
+    }
+}
+
+main : Unit -&gt; Int
+main () = {
+    let k : Int -&gt; Int = fn(value) {
+        value + 1
+    }
+    perform_control(ask, 5, k)
+}
+</code></pre>
+<p>Here <code>k</code> is the rest of the handled body. <code>perform_control</code> applies the
+selected interface method, and <code>resume_control</code> calls <code>k</code>. The implementation
+can use the returned <code>Int</code> before returning its own result. The example
+manually constructs <code>k</code> and uses a global implementation; it does not itself
+elaborate an arbitrary request or install a local handler.
+Its two-input <code>perform_control</code> and method show only resume composition. The
+base design must establish the complete scope and completion contract; this
+example does not select compiler-only request-owner evidence.</p>
+<p><code>discard_control</code> is included to show the proposed generic call shape. Its
+<code>complete</code> argument is explicitly supplied; the program does not exercise
+it. Current Ash does not establish that an arbitrary function passed as
+<code>complete</code> corresponds to <code>k</code>, nor does that library definition by itself
+invoke the existing structural discard operation.</p>
+<h3 id="a-request-inside-a-separately-checked-function">A request inside a separately checked function</h3>
+<p>The source function <code>get</code> performs <code>Ask</code>, adds one to the response, and
+returns to its caller. Its caller doubles the result inside the handler:</p>
+<pre tabindex="0"><code class="language-ash">effect Ask {
+    ask : Int -&gt; Int
+}
+
+get : Int -&gt; Int ! {Ask}
+get input = {
+    let value = perform Ask.ask input
+    value + 1
+}
+
+main : Unit -&gt; Int
+main () = handle ({
+    let result = get 5
+    result * 2
+}) with Ask {
+    ask input =&gt; resume (input * 2)
+}
+</code></pre>
+<p>The following interface program illustrates explicit continuation composition
+using current Ash:</p>
+<pre tabindex="0"><code class="language-ash">interface Ask&lt;A, B&gt; {
+    ask : (A, A -&gt; B) -&gt; B
+}
+
+perform_control&lt;P, Q, R, E : EffectRow&gt; : ((P, Q -&gt; R ! {| E}) -&gt; R ! {| E}, P, Q -&gt; R ! {| E}) -&gt; R ! {| E}
+perform_control (operation, argument, k) = operation(argument, k)
+
+impl Ask&lt;Int, Int&gt; {
+    ask (input, k) = k(input * 2)
+}
+
+get&lt;R&gt; : (Int, Int -&gt; R) -&gt; R where Ask&lt;Int, R&gt;
+get (input, after) = {
+    let k : Int -&gt; R = fn(value) {
+        after(value + 1)
+    }
+    perform_control(ask, input, k)
+}
+
+main : Unit -&gt; Int
+main () = {
+    let after : Int -&gt; Int = fn(result) {
+        result * 2
+    }
+    get(5, after)
+}
+</code></pre>
+<p>Both programs evaluate to <code>22 : Int</code>. The manually written <code>get</code> receives
+<code>after</code>, its caller's remaining computation, and requires <code>Ask&lt;Int, R&gt;</code>
+evidence. Its <code>k</code> first adds one, then calls <code>after</code>. It passes that
+composed function to the operation. The implementation supplies <code>10</code> to
+<code>k</code>, which computes <code>(10 + 1) * 2</code>.</p>
+<p>The caller supplies its established continuation and interface evidence; it
+does not reopen or recheck <code>get</code>. The answer type <code>R</code> and the evidence
+requirement cross this manually written boundary. The example uses an empty
+outward row and one handler. This ordinary composition is the baseline for the
+revision; it does not require a computation wrapper or a separate <code>bind</code>.
+The general source-to-Core boundary still needs to state which ordinary
+contracts each use must establish.</p>
+<h3 id="one-implementation-and-two-handler-values">One implementation and two handler values</h3>
+<p>An effectful function can be called with different installed handlers for the
+same effect. This current Ash program evaluates to <code>13 : Int</code>:</p>
+<pre tabindex="0"><code class="language-ash">effect Ask {
+    ask : Int -&gt; Int
+}
+
+get : Int -&gt; Int ! {Ask}
+get value = {
+    let answer = perform Ask.ask value
+    answer + 1
+}
+
+main : Unit -&gt; Int
+main () = handle ({
+    let outer = get 0
+    let inner = handle (get 0) with Ask {
+        ask value =&gt; resume (value + 10)
+    }
+    outer + inner
+}) with Ask {
+    ask value =&gt; resume (value + 1)
+}
+</code></pre>
+<p>The following manually elaborated interface program also evaluates to
+<code>13 : Int</code>. Both handler values use the same implementation:</p>
+<pre tabindex="0"><code class="language-ash">newtype AskHandler = AskHandler(Int)
+
+interface Ask&lt;H, R&gt; {
+    ask : (H, Int, Int -&gt; R) -&gt; R
+}
+
+impl&lt;R&gt; Ask&lt;AskHandler, R&gt; {
+    ask (AskHandler(amount), value, k) = k(value + amount)
+}
+
+get&lt;H, R&gt; : (H, Int, Int -&gt; R) -&gt; R where Ask&lt;H, R&gt;
+get (handler, value, after) = {
+    let k : Int -&gt; R = fn(answer) {
+        after(answer + 1)
+    }
+    ask(handler, value, k)
+}
+
+main : Unit -&gt; Int
+main () = {
+    let outer_handler = AskHandler(1)
+    let inner_handler = AskHandler(10)
+
+    let after_outer : Int -&gt; Int = fn(outer) {
+        let after_inner : Int -&gt; Int = fn(value) {
+            value
+        }
+        let inner = get(inner_handler, 0, after_inner)
+        outer + inner
+    }
+
+    get(outer_handler, 0, after_outer)
+}
+</code></pre>
+<p>The outer call supplies <code>AskHandler(1)</code> and the inner call supplies
+<code>AskHandler(10)</code>. The same <code>Ask&lt;AskHandler, R&gt;</code> implementation uses the value
+passed to that call. The manually written <code>get</code> adds one to the answer and
+then calls the continuation supplied by its caller. This example demonstrates
+handler-value passing and continuation composition. It is bounded evidence,
+not a general account of effect rows and handler boundaries.</p>
+<h3 id="discard">Discard</h3>
+<p>For comparison, this current Ash handler discards its captured computation:</p>
+<pre tabindex="0"><code class="language-ash">effect Ask {
+    ask : Int -&gt; Int
+}
+
+main : Unit -&gt; Int
+main () = handle ({
+    let value = perform Ask.ask 5
+    value + 1
+}) with Ask {
+    ask input =&gt; {
+        let _ = discard
+        input + 100
+    }
+}
+</code></pre>
+<p>It evaluates to <code>105 : Int</code>: <code>value + 1</code> is not run, and the clause continues
+after discard. A later expansion must preserve its admitted behavior through
+the base's accepted completion contract. This current observation does not
+select the old owned-close bridge as the required implementation.</p>
+<h2 id="operation-and-handler-contracts">Operation and handler contracts</h2>
+<p>Use the base proposal's
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/proposals/CP-0032-row-indexed-handler-contexts.md#ordinary-operation-and-callable-contracts">ordinary operation contracts</a>
+and <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/proposals/CP-0032-row-indexed-handler-contexts.md#completion-and-usage">completion rules</a>
+as the only foundation. The examples above establish bounded composition;
+they omit the general lifetime/completion premises still to be settled there.
+Do not treat their reduced signatures as proof of the complete resource model.</p>
+<p>The former compiler-only owner/close and private Store bridges are no longer
+mandatory steps of this sugar package. The base transition must account for
+their real consumers and decide any compatibility bridge separately. Surface
+expansion may use only the resulting agreed operations and contracts; it may
+not grant otherwise unavailable authority.</p>
+<h2 id="elaboration">Elaboration</h2>
+<p>After the base contracts are accepted, specify actual source-to-ordinary
+expansions for declarations, calls, handlers and resource conveniences.
+Show the complete target signature and body, explicit service selection,
+continuation boundaries, construction and completion calls. Include opaque
+callbacks, returned/stored functions and nesting; classify incompatible
+contracts through ordinary checking rather than inventing preservation layers.</p>
+<h3 id="syntax-directed-expansion">Syntax-directed expansion</h3>
+<p>Use a conservative boundary suitable for future hygienic, syntax-case-style
+macros. Expansion eligibility and rewriting depend on the specified input
+syntax and lexical syntax bindings. They do not depend on inferred types,
+typechecking failures, callee implementations or future callers. Ordinary
+checking establishes the expanded code's type, row and interface contracts;
+it does not select a different expansion to make a failing call fit.</p>
+<p>Each expansion rule must state its input and output categories, the declaration
+or expression region it receives, and its treatment of calls and nested
+functions within that region. Recursive rewriting of that input is permitted.
+Calling another function does not itself authorize rewriting that function or
+the caller; any such request must follow a specified syntax or syntax-binding
+rule. An opaque function parameter supplies no such syntactic classification
+from its eventual argument.</p>
+<p>Each function has one resulting form and one published callable contract,
+whether preserved or transformed. Different call sites do not select direct
+and CPS versions of the same function. Calls that do not satisfy that one
+contract reject through ordinary checking.</p>
+<p>The concrete expansion boundary syntax, including whether a marker requests
+or excludes conversion, remains open. Idempotency does not prohibit such
+syntax: the chosen rules must leave their ordinary output outside further
+conversion. No <code>core</code> spelling or new function annotation is selected here.
+The future macro facility itself remains exploratory in
+<a href="/ash/docs/design/dn-0062-hygienic-surface-macros/">DN-0062</a>; this boundary does not require
+implementing macros first or settle the remaining control and completion rules.</p>
+<h3 id="idempotent-expansion">Idempotent expansion</h3>
+<p>Let <code>expand</code> be the mechanical effect-sugar transformation. It accepts ordinary
+target code as well as code containing the admitted surface forms. Its output
+must be a fixed point:</p>
+<pre tabindex="0"><code class="language-text">expand(expand(program)) = expand(program)
+expand(ordinary_target_code) = ordinary_target_code
+</code></pre>
+<p>The second application leaves the expanded program's declarations, function
+parameters, calls, type schemes, evidence and causal origins unchanged. It must
+not add another continuation parameter, repeat signature expansion or row
+defaults, generate another interface or wrapper, or freshen existing binders.
+Preserving only the evaluation result is insufficient; the program structure
+and its retained identities and diagnostic provenance must remain unchanged.</p>
+<p>Expansion acts on the specified sugar forms. An ordinary function arrow,
+interface method or call is not itself a trigger for another continuation
+conversion. Ordinary target terms have the same fixed-point behavior whether
+written by the user or produced by the compiler. Generated names and source
+locations are not tests for whether a term needs expansion; source provenance
+is retained for diagnostics without making target code eligible for expansion
+again.</p>
+<p>An author can perform the first expansion manually. A CPS function written
+directly with ordinary parameters, interface calls and continuations is already
+target code, even if it has never passed through the compiler's expansion.
+It must remain unchanged on its first compiler expansion under the chosen
+syntax rules. For example, an ordinary helper whose body passes its explicit
+<code>after</code> parameter to an operation method keeps that same parameter and call;
+expansion must not add an <code>after2</code> or wrap its result.
+This follows from the forms used, not from recognizing a CPS programming style
+or proving equivalence to a particular generated program. Author-written and
+compiler-generated continuations use the same ordinary checking rules.</p>
+<p>An API that rejects its own expanded output does not meet this requirement.
+In an admitted mixture of ordinary code and new sugar, apply the specified
+expansion to the sugar and preserve unrelated ordinary subterms. The result
+must again be a fixed point. This specifies the transformation's behavior,
+not a new required AST or phase-marker representation.</p>
+<p>Required checks compare one expansion with two, preserve already expanded and
+author-written ordinary helpers, and exercise nested declarations, functions,
+methods and imported expanded code with source origins intact. Ordinary Core
+validation remains required at its existing boundaries; expansion idempotency
+does not waive those checks.</p>
+<p>Include paired cases written with effect sugar and manually expanded CPS.
+The manual case must be preserved on its first expansion using the same syntax
+rules, without relying on compiler-generation metadata; the sugar case must
+reach a fixed point with the same ordinary contracts. Preserve each case's own
+binder identities and origins; the two separately authored programs need not
+share those identities.</p>
+<h3 id="source-diagnostics">Source diagnostics</h3>
+<p>Preserve causal origins for generated signatures, calls, continuations,
+service values and interface requirements through imports and transforms.
+Explain errors using the originating sugar and its declared contract. Do not
+reopen an opaque body or add a second effects/resource checker for DX.</p>
+<p>For a <code>Unit</code>-reply operation, <code>resume 7</code> should identify <code>7</code> and that reply
+contract. A <code>Bool</code> clause result under an <code>Int</code> boundary should identify the
+clause result and boundary contract. A missing service should identify the
+call where the requirement must be discharged; forwarding it in a declared
+contract is not an error. Equivalent manual target code receives ordinary
+diagnostics, without invented effect-source origins.</p>
+<p>Malformed sugar, target contract errors and internal invalid generated Core
+are different failures. Preserve their structured reasons; an internal
+compiler inconsistency is not an ordinary source type error.</p>
+<h2 id="remaining-work">Remaining work</h2>
+<ul>
+<li>Complete and accept the shared explicit foundation in CP-0032; demonstrate
+real resources and control using its ordinary contracts before designing
+syntax around them.</li>
+<li>Select syntax-directed input regions and call/nesting rules. Neither a
+function-level opt-in nor <code>core</code> opt-out spelling is selected yet.</li>
+<li>State the source semantic delta, including handler selection/context,
+declaration formation, compatibility and all intended rejections, in a
+separate change proposal before implementation of that transition.</li>
+<li>Establish structural idempotency, unchanged manual CPS, ordinary checking
+and source-friendly diagnostics using the same positive/negative corpus.</li>
+<li>Compare compiler-owned expansion with future hygienic macros without
+making macro implementation a base dependency.</li>
+</ul>
+<p><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/proposals/CP-0033-hygienic-expression-syntax.md">CP-0033</a> accepts an
+unimplemented expression-only macro slice. It does not promise declaration
+or whole-function CPS macros. Any required extension needs its own contract.
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/tasks/TASK-0066-effects-resources-syntax-and-dx.md">TASK-0066</a> records the
+deferred planning, independent of TASK-0065's base acceptance.</p></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#purpose-and-scope">Purpose and scope</a><a href="#current-behavior-and-intended-change">Current behavior and intended change</a><a href="#a-worked-example">A worked example</a><a href="#operation-and-handler-contracts">Operation and handler contracts</a><a href="#elaboration">Elaboration</a><a href="#remaining-work">Remaining work</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

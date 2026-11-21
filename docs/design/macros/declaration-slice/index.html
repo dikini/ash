@@ -1,0 +1,1234 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>Top-level declaration and derive macros: working design · Ash</title><meta name="description" content="This companion develops CP-0034. It preserves the design and prospective delivery map that accompanied the proposal. It is informative rather than a task or language specification. The working issue-planning rules…"><meta name="robots" content="index, follow"><meta property="og:title" content="Top-level declaration and derive macros: working design · Ash"><meta property="og:description" content="This companion develops CP-0034. It preserves the design and prospective delivery map that accompanied the proposal. It is informative rather than a task or language specification. The working issue-planning rules…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Top-level declaration and derive macros: working design · Ash"><meta name="twitter:description" content="This companion develops CP-0034. It preserves the design and prospective delivery map that accompanied the proposal. It is informative rather than a task or language specification. The working issue-planning rules…"><meta property="og:url" content="https://dikini.github.io/ash/docs/design/macros/declaration-slice/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/macros/declaration-slice/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/macros/declaration-slice.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Top-level declaration and derive macros: working design","headline":"Top-level declaration and derive macros: working design","description":"This companion develops CP-0034. It preserves the design and prospective delivery map that accompanied the proposal. It is informative rather than a task or language specification. The working issue-planning rules…","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/macros/declaration-slice/","@id":"https://dikini.github.io/ash/docs/design/macros/declaration-slice/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/macros/declaration-slice.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="top-level-declaration-and-derive-macros-working-design" data-pagefind-meta="title">Top-level declaration and derive macros: working design</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/macros/declaration-slice.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<blockquote>
+<p>This design records the transition as it was developed. References below to
+proposed work, current behavior, implementation and evidence describe that
+historical stage. The <a href="/ash/spec/syntax-expansion/">specification</a>
+describes the language; <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/tasks/TASK-0068-top-level-declaration-macros.md">TASK-0068</a>
+records delivery and remaining verification.</p>
+</blockquote>
+<p>This companion develops <a href="https://github.com/dikini/ash-lang/blob/79c2d0723baa218a127640903f522694580bfc1e/docs/proposals/CP-0034-top-level-declaration-macros.md">CP-0034</a>.
+It preserves the design and prospective delivery map that accompanied the
+proposal. It is informative rather than a task or language specification.
+The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/project/issue-planning.md">working issue-planning rules</a> govern
+current delivery planning.</p>
+<h2 id="objective-and-difficulty">Objective and difficulty</h2>
+<p>Allow Ash-authored macros to emit ordinary top-level declarations and derives
+to inspect a supplied declaration and emit additional declarations. Use syntax
+rewriting; the existing resolver and checker establish meaning. Exclude local
+declaration invocations, generated imports and syntax definitions, typed
+reflection and whole-function CPS conversion.</p>
+<p>The fixed first prediction is <strong>65 difficulty points</strong>. These are relative
+engineering judgments, not time, probabilities, or a claim that points are
+already earned. The reference is the slice 1 delivery's 100-point estimated
+ledger, which was incomplete at observation; it is not measured model effort.
+The functionality and task allocations below both total 65. Record predicted
+and observed difficulty separately; a changed forecast does not rewrite the
+prediction. Record a genuine scope change explicitly.</p>
+<p>The generator-assisted templates and the change to type and newtype deriving
+clauses add scope after the 65-point prediction. Their separate estimate is
+30 points, making the revised scope <strong>95 points</strong>. The original prediction is
+retained rather than rescaled. The incremental tasks and acceptance assertions
+appear below; predicted and actual difficulty remain separate. The independent
+review identified grant-specific work not required by the retained expression
+slice and implementation choices that remain open. The 95 points are the
+recorded pre-review prediction, not a fresh estimate for the revised contract.
+The <a href="https://github.com/dikini/ash-lang/blob/79c2d0723baa218a127640903f522694580bfc1e/docs/design/macros/slice2-delivery-plan.md">local delivery plan</a>
+records the later 126-point
+prediction, the later 130-point forecast and the current 150-point scope
+prediction, including 142 points of remaining delivery work.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Functionality</th>
+<th align="right">Points</th>
+<th>Counted once</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Declaration invocations and ordinary output</td>
+<td align="right">14</td>
+<td>Matching, category-preserving construction and every current top-level output form.</td>
+</tr>
+<tr>
+<td>Derive invocations and structural work</td>
+<td align="right">12</td>
+<td>Retained subject, shape access and variable-length derives.</td>
+</tr>
+<tr>
+<td>Procedural declaration bridge</td>
+<td align="right">7</td>
+<td>Checked Ash input, output and host boundaries for both categories.</td>
+</tr>
+<tr>
+<td>Module scope, hygiene and publication</td>
+<td align="right">20</td>
+<td>Staging, generated identities, contextual access and exported declarations.</td>
+</tr>
+<tr>
+<td>Diagnostics, end-to-end evidence and delivery</td>
+<td align="right">12</td>
+<td>Cross-cutting diagnostics, product-path tests, docs, QA, review and gates.</td>
+</tr>
+<tr>
+<td><strong>Original subtotal</strong></td>
+<td align="right"><strong>65</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Generator-assisted templates</td>
+<td align="right">23</td>
+<td>Grammar, state, checked calls, diagnostics and generator-specific evidence.</td>
+</tr>
+<tr>
+<td>Deriving-clause additions</td>
+<td align="right">7</td>
+<td>Clause disambiguation, multi-derive expansion and subject-name binding.</td>
+</tr>
+<tr>
+<td><strong>Revised total</strong></td>
+<td align="right"><strong>95</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>The declaration design includes a procedural bridge because slice 1 already
+owns a checked transformer host and the declaration path needs shared output
+admission regardless. Define its concrete API against the corpus. A small
+closely related follow-up should be included rather than made into another
+delivery by default.</p>
+<h2 id="declaration-catalogue">Declaration catalogue</h2>
+<p>These examples are <strong>ordinary output targets</strong>, not claims that the proposed
+macro syntax is implemented. Each is one complete declaration except the
+equational global, whose signature and equations form one declaration. The
+<a href="/ash/spec/syntax/#grammar">grammar</a> remains authoritative for current
+Ash. The rightmost column fixes initial coverage; it does not permit the macro
+engine to introduce separate language rules for these forms.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Form and target example</th>
+<th>Required cases and corners</th>
+<th>Corpus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code>: <code>pub type Color = Red</code></td>
+<td>Single and multiple constructors on separate logical lines; generic parameters and payloads; public, private and <code>pub opaque</code>; supplied type and constructor binders; duplicate constructor/type; malformed separator.</td>
+<td>I01, I08, I10</td>
+</tr>
+<tr>
+<td><code>newtype</code>: <code>pub newtype Box&lt;A&gt; = Box(A)</code></td>
+<td>Generic and nongeneric, public/private/opaque; type and constructor have the same required spelling but distinct identities; mismatched constructor, invalid representation and access to an opaque constructor.</td>
+<td>I02, I08, I10</td>
+</tr>
+<tr>
+<td><code>interface</code>: <code>pub interface Marker&lt;A&gt; { mark : A -&gt; Bool }</code></td>
+<td>Multiple methods; interface and method parameters and kinds; optional determination; duplicate method and malformed method type.</td>
+<td>I03, I08</td>
+</tr>
+<tr>
+<td><code>impl</code>: <code>impl Marker&lt;Color&gt; { mark _ = true }</code></td>
+<td>Empty and multiple equations where ordinary rules admit them; generic parameters, constraints, multiple method clauses; duplicate/conflicting or incomplete impl and missing evidence.</td>
+<td>I04, I09, I11</td>
+</tr>
+<tr>
+<td><code>effect</code>: <code>pub effect Ask { ask : Unit -&gt; Int }</code></td>
+<td>Generic/nongeneric; multiple operations; operation names scoped by effect; duplicate operation and invalid type. These are current-effect regression cases, not an effects redesign.</td>
+<td>I05, I08</td>
+</tr>
+<tr>
+<td><code>foreign library</code>: <code>pub foreign library Fixture { profile "x86_64-unknown-linux-gnu" ... }</code></td>
+<td>Profile and symbol strings, qualified types, multiple symbols; missing/duplicate profile and malformed symbol. Check public availability and ordinary foreign admission; never execute a foreign call merely to test syntax.</td>
+<td>I06, I08</td>
+</tr>
+<tr>
+<td>Equational global: <code>pub id : Int -&gt; Int</code> followed by <code>id value = value</code></td>
+<td>Signature and multiple equations remain one declaration; generic parameters, constraints and patterns; missing or mismatched equation and bad body.</td>
+<td>I07, I08</td>
+</tr>
+<tr>
+<td>Inline global: <code>pub fn id(value: Int) -&gt; Int { ... }</code></td>
+<td>Parameters/patterns, return type, optional constraints and multiline block; invalid binder, type or body.</td>
+<td>I07, I08</td>
+</tr>
+</tbody>
+</table>
+<p>Output modifiers and constructor/method/operation sequences are parsed by the
+ordinary category grammar. Matchers expose identifier, type, expression,
+pattern and declaration captures. A separate token-tree capture is not part of
+these declaration decisions; output coverage alone does not imply it.</p>
+<h2 id="candidate-syntax-and-contract">Candidate syntax and contract</h2>
+<p>CP-0034 illustrates declaration syntax imported with the existing <code>syntax</code>
+selector. The prior <code>derive syntax name ... { declaration }</code> wrapper is
+superseded: a deriving clause belongs on a <code>type</code> or <code>newtype</code>, follows the
+declaration on a new logical line, and lists derive names in parentheses. The
+<a href="/ash/docs/design/macros/derive-syntax/">derive authoring design</a> records the approved working
+grammar, disambiguation and definition syntax. A
+declaration template's outer braces delimit the template rather than emitting
+a block expression. The working definition header uses
+<code>syntax declaration: (name)</code> and leaves <code>declaration</code> available as an ordinary
+identifier elsewhere. The parenthesized name distinguishes the new form from
+an expression macro named <code>declaration</code>, because CP-0033 permits a <code>:</code> literal
+but not matcher groups. Identifier, type, expression, pattern and
+declaration captures are specified in the companion grammar. The compatibility
+fixture covers ordinary globals and CP-0033 expression imports.</p>
+<p>The proposed <a href="/ash/docs/design/macros/declaration-grammar/">declaration grammar</a> gives the complete
+definition, matcher, repetition, template and generator forms, including the
+termination and disambiguation rules. It remains to be checked against the
+retained slice 1 implementation and the complete integration programs.</p>
+<p>An imported declaration syntax name selects its matcher at module-declaration
+position. A declaration template's enclosing braces do not form output. The
+companion grammars specify invocation and deriving clauses on generated types.</p>
+<p>For the first concrete comparison, use these prospective rules: a declaration
+matcher contains named captures separated by literal tokens. A non-final
+capture ends at its next literal at the current syntactic level; a final
+capture ends at the module-level logical line boundary. Balanced inner groups
+belong to the capture. A declaration capture is delimited by braces and may
+span logical lines within them. The category parser must accept the complete captured fragment with
+no recovery node. Adjacent captures and ambiguous stopping literals are
+definition or invocation errors. The final EBNF must refine these rules
+without silently claiming compatibility with every CP-0033 matcher.</p>
+<p>Repetitions use <code>$( ... )*</code> for zero or more and <code>$( ... )+</code> for one or more,
+with a separator such as <code>,</code> between the closing group and operator when
+needed. Repetitions may nest, and the captured sequence retains its nesting
+and source order. Each matcher capture name is unique within the macro;
+generator names cannot collide with matcher capture names. An iteration must
+consume input, and a matcher whose stopping point is ambiguous is rejected at
+definition time. There is no fallback to an ordinary declaration after the
+imported syntax name selects a matcher.</p>
+<p>A template repetition is driven by captures at its corresponding repetition
+depth. Captures used together there must have matching lengths, and each
+iteration selects the corresponding captured elements in source order. Nested
+lengths are checked within their containing iteration. A template cannot use a
+repeated capture outside its matching repetition or repeat without a driver.
+A zero-length <code>*</code> emits no repeated output; an empty match for <code>+</code> fails.
+Captured fragments retain their syntactic boundaries and contexts when spliced.</p>
+<p>The CP-0033 service is the baseline to retain; it exposes Ash data and
+authenticated handles rather than a compiler AST. The declaration extensions
+and compatibility rule are specified below; the indexed fixture provides a
+complete transformer body. The shared lexical vocabulary remains subject to
+the independent-implementation contract recorded by CP-0033.</p>
+<p>The slice 1 <code>Capture</code>, <code>CaptureResult</code>, <code>Node</code> and <code>Syntax</code> families are ordinary
+public nominal data that procedural transformers may exhaustively match. The
+working choice is to extend existing closed sums where declaration syntax needs
+new cases, and update their compiler-provided and Ash consumers. Identify the
+affected types and constructors rather than assuming every family needs an
+extension. Existing matches without a suitable fallback may need new cases even
+when expression behavior is unchanged. Use explicit cases where their meaning
+matters; a wildcard is appropriate only when ignoring future cases is correct.
+Slice 1 exposes no selectable or recorded syntax-interface version. No
+versioned-artifact mechanism is assumed by this proposal. Consumers must be
+checked against the constructor set they use; cross-version artifact policy is
+a separate language-interface concern. No automatic compatibility of
+exhaustive source matches is assumed.</p>
+<h3 id="slice-1-contract-boundary">Slice 1 contract boundary</h3>
+<p>The retained expression slice checks template syntax at definition, then
+resolves surviving free names at expansion in their definition context. Issued
+contexts and ordinary resolution enforce access without separate per-reference
+grant objects. CP-0034 follows that baseline; its accepted declaration-specific
+additions still need implementation and connected evidence.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Slice 1 boundary</th>
+<th>Reuse and slice 2 addition</th>
+<th>Initial evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Explicit syntax imports and module staging</td>
+<td>Reuse selection and rename rules; add declaration and derive categories without allowing self-use or generated imports.</td>
+<td>I20–I21; <a href="/ash/docs/design/macros/fixtures/header_compat/">header compatibility</a></td>
+</tr>
+<tr>
+<td>Contexts and ordinary resolution</td>
+<td>Preserve caller and definition contexts, private access and ordinary evidence rules; add generated module binders and public names. Use the retained slice's deferred free-name timing and no separate grants.</td>
+<td>I12–I15; <a href="/ash/docs/design/macros/fixtures/hygiene/">hygiene</a>, <a href="/ash/docs/design/macros/fixtures/diagnostics/">diagnostics</a></td>
+</tr>
+<tr>
+<td>Parser and projection</td>
+<td>Reuse structured syntax, protected boundaries and the ordinary parser/projection path; add type, pattern and declaration fragments and module output. Do not add per-form semantic verification.</td>
+<td>I01–I08, I14, I19; <a href="/ash/docs/design/macros/fixtures/declarations/">declarations</a>, <a href="/ash/docs/design/macros/fixtures/captures/">captures</a></td>
+</tr>
+<tr>
+<td>Checked host and service</td>
+<td>Reuse ordinary checked transformers, permitted effect rows, handle validation, bounds, transfer and teardown; extend the closed syntax sums and calls for declaration data. Generator steps thread ordinary Ash state and share the host boundary.</td>
+<td>I10–I11, I16–I18; <a href="/ash/docs/design/macros/fixtures/indexed/">indexed derive</a>, <a href="/ash/docs/design/macros/fixtures/generators/">generators</a>, <a href="/ash/docs/design/macros/fixtures/migration/">migration</a></td>
+</tr>
+<tr>
+<td>Origins and diagnostics</td>
+<td>Reuse input, construction and expansion origins; add declaration and derive frames while leaving program errors with ordinary checks.</td>
+<td>I14–I15; <a href="/ash/docs/design/macros/fixtures/diagnostics/">diagnostics</a></td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="/ash/spec/syntax-expansion/">current syntax expansion specification</a>
+and the QA-confirmed slice 1 delivery establish the expression baseline in
+this table. <code>Node</code> has token, identifier, group and expression cases; <code>Capture</code>
+has expression and identifier cases. The declaration-specific cases are
+accepted but unimplemented; generators return syntax directly without a
+conversion interface. The public token constructors and spellings are specified in
+<a href="/ash/spec/lexical-structure/#public-token-kinds">lexical structure</a>.
+The expression host checks <code>Input -&gt; MacroResult</code>, not an arbitrary generator
+step. Declaration staging, an adapter for steps and top-level identity behavior
+still require evidence. Slice 1 does not prove those additions work unchanged.
+The <a href="https://github.com/dikini/ash-lang/blob/79c2d0723baa218a127640903f522694580bfc1e/docs/design/macros/slice2-delivery-plan.md#readiness-questions-before-implementation">local plan</a>
+records the outstanding checks and the syntax-only implementation boundary.</p>
+<h3 id="declaration-syntax-service">Declaration syntax service</h3>
+<p>The following proposed additions extend the slice 1 public types in
+<code>@builtin.compiler.syntax</code>. <code>TypeFragment</code>, <code>PatternFragment</code> and
+<code>DeclarationFragment</code> are opaque, compiler-issued handles like slice 1's
+<code>ExpressionFragment</code>. The alternatives shown are added to the existing sums;
+the existing alternatives and their meaning remain unchanged.</p>
+<p>Add <code>SyntaxKeyword</code> and <code>Dollar</code> to <code>TokenKind</code>, with fixed spellings <code>syntax</code>
+and <code>$</code>. The existing token operations and exhaustive-match migration rules
+apply; this extends the closed sum rather than adding a separate syntax API.</p>
+<pre tabindex="0"><code class="language-text">pub type Captures = NoCaptures
+    | MoreCaptures(Capture, Captures)
+</code></pre>
+<p>Add <code>TypeCapture(TypeFragment)</code>, <code>PatternCapture(PatternFragment)</code>,
+<code>DeclarationCapture(DeclarationFragment)</code> and <code>RepeatedCapture(Captures)</code> to
+<code>Capture</code>. Add <code>TypeNode(TypeFragment, Origin)</code>, <code>PatternNode(PatternFragment, Origin)</code> and <code>DeclarationNode(DeclarationFragment, Origin)</code> to <code>Node</code>. Add
+<code>ParsedType(TypeFragment)</code>, <code>ParsedPattern(PatternFragment)</code> and
+<code>ParsedDeclaration(DeclarationFragment)</code> to <code>ParseResult</code>.</p>
+<p>The existing <code>capture(Input, Int)</code> enumerates distinct matcher capture names in
+their first source order. For a repeated capture it returns <code>RepeatedCapture</code>
+at each repetition depth, including an empty list for zero iterations. Its
+leaves contain the ordinary capture category; nested captures keep their group
+boundaries. Index failure still returns <code>MissingCapture</code>.</p>
+<pre tabindex="0"><code class="language-text">type_syntax : TypeFragment -&gt; Syntax ! {Ops}
+pattern_syntax : PatternFragment -&gt; Syntax ! {Ops}
+declaration_syntax : DeclarationFragment -&gt; Syntax ! {Ops}
+parse_type : (Input, Syntax) -&gt; ParseResult ! {Ops}
+parse_pattern : (Input, Syntax) -&gt; ParseResult ! {Ops}
+parse_declaration : (Input, Syntax) -&gt; ParseResult ! {Ops}
+</code></pre>
+<p>The syntax accessors preserve ordering, origins and contexts, and do not
+consume the handle. Like <code>expression_syntax</code>, they remove that fragment's
+outer boundary only when explicitly called. Each parse operation accepts
+exactly one complete fragment of its category, returns its corresponding
+<code>Parsed...</code> alternative or the existing <code>ParseRejected</code>, and neither expands
+macros nor resolves names. A declaration fragment includes a complete
+signature and equations where applicable. For a source-written derive subject,
+<code>declaration_syntax</code> exposes its ordered tokens, identifier nodes and balanced
+groups, including the deriving clause and its preceding logical line end;
+the module-level terminator after the declaration is not part of the fragment.
+Protected fragments introduced by splicing remain protected nodes rather than
+being flattened. A declaration transformer returns
+the existing <code>Expanded(Syntax)</code>; admission checks the resulting ordered
+sequence of complete declarations and any nested invocations.</p>
+<h3 id="generator-assisted-templates">Generator-assisted templates</h3>
+<p>The working source choice uses a trailing <code>with</code> clause to bind one or more
+generators to the immediately preceding template or template repetition. Each
+binding uses <code>from</code> for its initial state and <code>step</code> for an ordinary Ash
+function. The clause is a template directive, not emitted Ash, and is distinct
+from slice 1's <code>=&gt; using transformer</code> form. The proposed grammar is specified
+in <a href="/ash/docs/design/macros/declaration-grammar/">declaration grammar</a>; it is not yet current Ash.</p>
+<pre tabindex="0"><code class="language-text">pub syntax declaration: (make_constants) $( $name:ident ),+ =&gt; {
+    $(
+        pub $name : Unit -&gt; Int
+        $name () = match $first {
+            true =&gt; $number + 100
+            false =&gt; $number
+        }
+    )+
+} with {
+    $number from 0 step next_number
+    $first from 0 step is_first
+}
+</code></pre>
+<p>The step functions are ordinary checked Ash functions run in the macro
+definition's compile-time environment. A generator with state type <code>A</code> and
+value type <code>B</code> has a step of type <code>A -&gt; (A, B)</code>: each call receives the
+current state and returns the next state followed by its generated value.
+The <code>from</code> expression supplies the first state. The next call receives the
+previously returned state; the template splices the returned value. Ordinary
+Ash type checking verifies these connections. The generator result is syntax;
+for expression splices it is <code>Syntax.ExpressionFragment</code>. No separate generator type checker or
+macro <code>Input</code> argument is needed. The macro machinery's generator-specific
+responsibility is to thread each returned state into the next call at the
+agreed repetition scope and substitute the corresponding value. For the
+example, the first generator produces expression syntax for
+successive integers; the second produces expression syntax for true on the
+first step and false on later steps. Separate generators have separate states.
+The repetition advances each generator once per matched name in source order;
+reusing a generated fragment within one iteration does not advance it again.
+A clause on the whole template initializes its generators once per macro
+invocation. A clause on a repetition initializes its generators for each
+iteration of that repetition. For two groups of two names, attaching the
+clause to the outer group repetition produces <code>0, 1, 0, 1</code>; attaching it to
+the whole template produces <code>0, 1, 2, 3</code>:</p>
+<pre tabindex="0"><code class="language-text">=&gt; {
+    $(
+        $(
+            pub $name : Unit -&gt; Int
+            $name () = $number
+        )+
+    )+ with {
+        $number from 0 step next_number
+    }
+}
+</code></pre>
+<p>Each generator instance evaluates its seed once when its owning template or
+repetition iteration is entered. Seeds in one <code>with</code> clause are evaluated in
+source order. A repetition with zero iterations creates no per-iteration
+generator instance. The template is traversed in source order. On the first
+use of a generator in a template or repetition iteration, call its step with
+the current state, retain the first returned element as the next state, and
+cache the second element as the fragment for that iteration. Further
+uses in that same iteration reuse it. A nested iteration gets its own cached
+value and advances the same instance; returning to an outer iteration retains
+its cached value. Thus use at different depths is deterministic without
+shadowing or a second generator. An unused generator is not stepped.</p>
+<p>The host applies its ordinary execution and expansion bounds. A seed or step
+failure fails the invocation and publishes none of its output. The diagnostic
+retains the cause, invocation and definition, with input and construction origins
+where relevant. No extra generator exhaustion protocol is implied by the
+<code>State -&gt; (State, Fragment)</code> return type.</p>
+<p>Generator names are unique within a macro definition. Each binding declares a
+distinct generator, and duplicate names in nested <code>with</code> clauses are errors
+rather than shadowing. This avoids adding another shadowing rule; the same name
+may be used independently in different macro definitions.</p>
+<p>The initial state may be supplied explicitly by the macro invocation. A seed
+written in the definition's <code>with</code> clause, as in the example, is instead
+fixed there and is not an invocation argument. A matcher may capture the
+invocation's seed as an expression and refer to it in <code>from</code>, as in this
+candidate notation:</p>
+<pre tabindex="0"><code class="language-text">pub syntax declaration: (make_numbered) starting_at $start:expr names $( $name:ident ),+ =&gt; {
+    $(
+        pub $name : Unit -&gt; Int
+        $name () = $number
+    )+
+} with {
+    $number from $start step next_number
+}
+</code></pre>
+<p>Evaluate that expression as ordinary Ash in its caller context.
+The defining module's ordinary compilation checks the step function before an
+importer can invoke its macro. An invocation-supplied seed and a generated use
+are checked as ordinary Ash in their respective contexts; compiling the defining
+module alone cannot establish that every future caller's seed is compatible.
+There is no separate macro type system or type-checking pass. The
+declaration-expansion availability rule is described below.</p>
+<p>The author constructs the syntax returned by the step. For the example,
+<code>next_number : Int -&gt; (Int, Syntax.ExpressionFragment)</code> and <code>is_first</code> also
+returns expression syntax. The first component remains the threaded state;
+<code>from</code> provides the initial state, not a compiler input handle. The proposed
+<code>SyntaxFragment&lt;F&gt;</code> conversion interface and its implementations are removed.
+Conversion libraries are outside this slice.</p>
+<p>Two authoring paths are intended:</p>
+<ol>
+<li>Parse a syntax subtemplate, fill its variables, and return an expression
+fragment. This keeps a fixed shape close to ordinary Ash source. Check its
+syntax while compiling the source definition containing it, including an
+ordinary generator or helper, even when the function is never invoked.</li>
+<li>Construct expression syntax procedurally with the syntax service. This
+permits a variable shape to be built from the generator state.</li>
+</ol>
+<p>Both paths must return <code>Syntax.ExpressionFragment</code> and work with a step that
+receives only its state. A final helper could have the ordinary type
+<code>Int -&gt; Syntax.ExpressionFragment</code>; intermediate helpers may use any ordinary
+Ash types. Pure functions are expected. Where a function uses an effect row,
+ordinary Ash checking and the existing compile-time host rules apply; macros
+add no generator-specific effect rule.</p>
+<p>Any ordinary Ash function with the required type can be used as the step.
+The macro machinery threads its state and substitutes the fragment; it does not
+inspect the function body or add a type checker. Reuse existing syntax admission
+and diagnostics, and leave semantic checking to the ordinary compiler. I17
+provides a subtemplate graph and a procedural graph that selects quote-created
+fragments using the syntax service. It does not demonstrate fresh fragment
+construction from raw syntax.</p>
+<p>Check and execute the seed and step through the retained slice 1 host. Preserve
+its checked entry, bounded execution, syntax services, authenticated handles,
+result transfer and diagnostics. An internal Ash adapter with a monomorphic
+<code>Input -&gt; MacroResult</code> entry is one implementation candidate, not a required
+representation. Caller-supplied seeds retain caller context; the step retains
+its defining-module context. These rules add no macro-specific type checker.</p>
+<p>An invocation-supplied seed may use an inline Ash expression, its own lexical
+bindings and names from already checked imports. It cannot depend on the caller
+module's own globals, whether written or generated: those declarations are not
+available when declaration expansion runs. Report a staging diagnostic for
+such a reference instead of silently substituting another binding. A seed
+written in the macro definition may use that definition's already checked
+helpers and dependencies, under slice 1's definition-site authority rules.
+The compile-time entry and its dependency closure obey the existing checked-host
+effect and execution bounds. Availability of caller-module globals may be
+widened in a later proposal.</p>
+<p>The step function is checked during its defining module's ordinary compilation.
+The expander preserves source and context, threads state and substitutes values;
+it does not inspect or independently check the function's type or body. The
+existing checker handles generated uses and declarations, reporting incompatible
+caller seeds or uses as ordinary Ash errors.
+Syntactic admission remains responsible for complete fragments and their
+placement.</p>
+<p>At definition time, parse the template and check the macro notation's capture,
+generator and repetition bindings. Do not resolve free template names then.
+At invocation, resolve surviving names in their preserved definition context;
+ordinary checking handles generated declarations and propagates their errors.
+An unused template with an unresolved free name is valid, while an unused
+syntactically malformed template is rejected by the parser. This follows the
+retained expression slice; the accepted declaration-specific policy is not yet
+implemented.</p>
+<p>Declaration and derive macros have distinct entry forms. Expand them in source
+order before ordinary module resolution. Each derive receives the original
+subject and adds its output after that subject; it needs no semantic analysis
+of the subject. For a deriving list, invoke all listed derives left to right,
+then process their generated output in order, including nested expansion,
+before proceeding to the next source declaration. Report the first expansion
+failure in that order. The choice does not impose a separate module-wide derive
+pass or constrain ordinary parser and downstream diagnostic scheduling. Expand
+nested declaration invocations using their source syntax context and the
+existing expansion limit. Collect complete output before resolving bodies, so
+ordinary forward and mutually recursive references work. A failing invocation
+publishes none of its output.
+If a concrete use later requires derive output after identities or checked
+summaries exist, define incremental admission and invalidation and show that
+already checked opaque bodies are not reopened. Do not create that later
+mechanism merely to share an API.</p>
+<p>CP-0034 is accepted. An owning task and authorized delivery base are still
+needed before product implementation. The programs below are acceptance inputs;
+their connected execution remains outstanding.</p>
+<h2 id="integration-corpus">Integration corpus</h2>
+<p>The <a href="/ash/docs/design/macros/fixtures/">I01–I21 integration manifest</a> fixes the initial source
+graphs, observable results and mutation assertions before product
+implementation. I17 covers the additional generator scope; I18 covers the
+syntax API contract already included in the original allocation.
+Expected results and individual negative variants cannot be
+relaxed as work proceeds; new cases may be added. All generated outputs cross
+the real public compiler driver and ordinary checking. Runtime results use the
+interpreter unless a case explicitly names another consumer. Human and JSON
+diagnostics are asserted by structured cause and source role, not frozen
+message wording. <code>forms.ash</code> denotes a separately imported macro module, because
+CP-0033 forbids using a module's own syntax definitions.</p>
+<p>The examples below use the candidate declaration invocation spelling and
+ordinary Ash entry syntax. The linked fixture graph supplies the macro
+definitions and complete entry files; their macro paths require implementation.</p>
+<h3 id="i01i07-every-declaration-form">I01–I07: every declaration form</h3>
+<table tabindex="0">
+<thead>
+<tr>
+<th>ID</th>
+<th>Entry module after <code>import forms (syntax NAME)</code></th>
+<th>Ordinary expansion and observable result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I01</td>
+<td><code>make_type Color constructor Red</code>; <code>main () = match Red(42) { Red(value) =&gt; value }</code></td>
+<td><code>pub type Color = Red(Int)</code>; result 42. A generic, multi-constructor variant and duplicate-name refusal are required.</td>
+</tr>
+<tr>
+<td>I02</td>
+<td><code>make_newtype Box constructor Box</code>; <code>main () = match Box(42) { Box(value) =&gt; value }</code></td>
+<td><code>pub newtype Box = Box(Int)</code>; result 42. A generic and an opaque cross-module variant are required.</td>
+</tr>
+<tr>
+<td>I03</td>
+<td><code>make_interface Marker method mark</code>; a handwritten <code>impl Marker&lt;Int&gt;</code> returns true; main branches on <code>mark(0)</code>.</td>
+<td>Generate <code>pub interface Marker&lt;A&gt; { mark : A -&gt; Bool }</code>; result 42. Verify export, multiple methods and duplicate-method rejection.</td>
+</tr>
+<tr>
+<td>I04</td>
+<td>Handwritten <code>interface Marker&lt;A&gt; { mark : A -&gt; Bool }</code> and <code>type Color = Red</code>; <code>make_impl Marker for Color method mark</code>; main branches on <code>mark(Red)</code>.</td>
+<td>Generate <code>impl Marker&lt;Color&gt; { mark _ = true }</code>; result 42. Check missing/conflicting impl and method-head errors.</td>
+</tr>
+<tr>
+<td>I05</td>
+<td><code>make_effect Ask operation ask</code>; <code>main</code> handles <code>Ask.ask</code>.</td>
+<td>Generate <code>pub effect Ask { ask : Unit -&gt; Int }</code>; check exported operation and malformed or duplicate operations without adding effect semantics.</td>
+</tr>
+<tr>
+<td>I06</td>
+<td><code>make_foreign Fixture symbol Make</code>; <code>main () = 42</code>.</td>
+<td>Generate a library with profile <code>x86_64-unknown-linux-gnu</code> and <code>Make : Unit -&gt; F.Address</code>, with <code>F</code> from the macro owner's builtin import; check declaration/publication and ordinary profile errors without calling native code.</td>
+</tr>
+<tr>
+<td>I07</td>
+<td><code>make_identity id for Int</code>; <code>make_inline same for Int</code>; <code>main () = id(same(42))</code>.</td>
+<td>Generate one signature-plus-equation global and one inline global; result 42. Missing/mismatched equations and invalid parameter syntax reject.</td>
+</tr>
+</tbody>
+</table>
+<p>The following complete candidate file graphs fix the positive I01–I07 inputs.
+Their spelling uses unimplemented candidate syntax; they have not been parsed
+or executed. For each case place this <code>forms.ash</code> beside its <code>main.ash</code>:</p>
+<pre tabindex="0"><code class="language-text">import @builtin.foreign as F
+
+pub syntax declaration: (make_type) $T:ident constructor $C:ident =&gt; {
+    pub type $T = $C(Int)
+}
+
+pub syntax declaration: (make_newtype) $T:ident constructor $C:ident =&gt; {
+    pub newtype $T = $C(Int)
+}
+
+pub syntax declaration: (make_interface) $T:ident method $m:ident =&gt; {
+    pub interface $T&lt;A&gt; {
+        $m : A -&gt; Bool
+    }
+}
+
+pub syntax declaration: (make_impl) $I:ident for $T:ident method $m:ident =&gt; {
+    impl $I&lt;$T&gt; {
+        $m _ = true
+    }
+}
+
+pub syntax declaration: (make_effect) $E:ident operation $op:ident =&gt; {
+    pub effect $E {
+        $op : Unit -&gt; Int
+    }
+}
+
+pub syntax declaration: (make_foreign) $L:ident symbol $S:ident =&gt; {
+    pub foreign library $L {
+        profile "x86_64-unknown-linux-gnu"
+        symbol $S : Unit -&gt; F.Address { name "fixture_make" }
+    }
+}
+
+pub syntax declaration: (make_identity) $name:ident for $T:type =&gt; {
+    pub $name : $T -&gt; $T
+    $name value = value
+}
+
+pub syntax declaration: (make_inline) $name:ident for $T:type =&gt; {
+    pub fn $name(value: $T) -&gt; $T {
+        value
+    }
+}
+</code></pre>
+<p>I01 <code>main.ash</code>, expected result 42:</p>
+<pre tabindex="0"><code class="language-text">import forms (syntax make_type)
+
+make_type Color constructor Red
+
+main : Unit -&gt; Int
+main () = match Red(42) {
+    Red(value) =&gt; value
+}
+</code></pre>
+<p>I02 <code>main.ash</code>, expected result 42:</p>
+<pre tabindex="0"><code class="language-text">import forms (syntax make_newtype)
+
+make_newtype Box constructor Box
+
+main : Unit -&gt; Int
+main () = match Box(42) {
+    Box(value) =&gt; value
+}
+</code></pre>
+<p>I03 <code>main.ash</code>, expected result 42:</p>
+<pre tabindex="0"><code class="language-text">import forms (syntax make_interface)
+
+make_interface Marker method mark
+
+impl Marker&lt;Int&gt; {
+    mark _ = true
+}
+
+main : Unit -&gt; Int
+main () = match mark(0) {
+    true =&gt; 42
+    false =&gt; 0
+}
+</code></pre>
+<p>I04 <code>main.ash</code>, expected result 42:</p>
+<pre tabindex="0"><code class="language-text">import forms (syntax make_impl)
+
+interface Marker&lt;A&gt; {
+    mark : A -&gt; Bool
+}
+
+type Color = Red
+
+make_impl Marker for Color method mark
+
+main : Unit -&gt; Int
+main () = match mark(Red) {
+    true =&gt; 42
+    false =&gt; 0
+}
+</code></pre>
+<p>I05 <code>main.ash</code>, expected result 42:</p>
+<pre tabindex="0"><code class="language-text">import forms (syntax make_effect)
+
+make_effect Ask operation ask
+
+main : Unit -&gt; Int
+main () = handle (perform Ask.ask ()) with Ask {
+    ask _ =&gt; resume 42
+}
+</code></pre>
+<p>I06 <code>main.ash</code>, expected result 42; the foreign symbol is not invoked:</p>
+<pre tabindex="0"><code class="language-text">import forms (syntax make_foreign)
+
+make_foreign Fixture symbol Make
+
+main : Unit -&gt; Int
+main () = 42
+</code></pre>
+<p>I07 <code>main.ash</code>, expected result 42:</p>
+<pre tabindex="0"><code class="language-text">import forms (syntax make_identity, syntax make_inline)
+
+make_identity id for Int
+make_inline same for Int
+
+main : Unit -&gt; Int
+main () = id(same(42))
+</code></pre>
+<p>The <a href="/ash/docs/design/macros/fixtures/declarations/">I01–I07 fixture graph</a> retains these
+source files, basic negative variants and handwritten controls. The seven
+controls returned 42 with the in-progress expression-slice compiler. The macro
+graphs are not yet executable. The fixture README also identifies generic,
+opacity and malformed-member graphs and their handwritten controls.</p>
+<h3 id="i08i21-connected-behavior-and-negative-cases">I08–I21: connected behavior and negative cases</h3>
+<table tabindex="0">
+<thead>
+<tr>
+<th>ID</th>
+<th>Fixed input and assertion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I08: form matrix</td>
+<td>Invoke each form in I01–I07 and compare generated declarations and expected rejection categories with handwritten controls. Include visibility, generic parameters, repeated members, punctuation and malformed output.</td>
+</tr>
+<tr>
+<td>I09: fixed derive</td>
+<td>A <code>Color</code> type with <code>Red</code> and <code>Blue</code> constructors and a deriving clause is retained once; an interface-specific derive emits a <code>Marker&lt;Color&gt;</code> implementation. Main observes both constructors and returns 42. Include a <code>newtype</code> and a clause naming multiple derives; reject a deriving clause on an unsupported declaration form.</td>
+</tr>
+<tr>
+<td>I10: structural derive</td>
+<td>A derive on <code>Color</code> traverses its <code>Red</code> and <code>Blue</code> constructors and emits an implementation with distinct constructor match arms; both execute their expected paths. A payload-bearing or unsupported constructor shape returns the specified authored diagnostic.</td>
+</tr>
+<tr>
+<td>I11: variable size and procedural parity</td>
+<td>Run the same derive on one, two and at least three constructors; compare handwritten target behavior with a real checked Ash transformer. If declarative repetition is selected, run the equivalent declarative derive and compare binding and outputs.</td>
+</tr>
+<tr>
+<td>I12: caller/module hygiene</td>
+<td>Generate public globals and nominals/constructors with caller-selected and macro-written names; later caller declarations and an importing module use them by spelling. Generated private or public name conflicts reject in ordinary downstream checking, with both sources and macro origins identified. Caller-selected distinct helper and type names succeed; import collisions reject.</td>
+</tr>
+<tr>
+<td>I13: owner authority</td>
+<td>An imported macro references its private helper and a renamed/qualified public dependency despite caller shadowing. The caller cannot directly access the helper or a dependency's opaque constructor. Include a facade import.</td>
+</tr>
+<tr>
+<td>I14: output and staging failures</td>
+<td>Reject imports, syntax definitions, malformed declarations, recovery nodes, partial declarations and out-of-category protected fragments. Preserve the original module graph and publish no part of a failed expansion. Reject malformed unused templates at definition time; check generated-program errors through ordinary Ash checking.</td>
+</tr>
+<tr>
+<td>I15: diagnostics and limits</td>
+<td>Reject a generated type error, missing name, author rejection, invalid output and bounded recursion. Human and JSON output retain distinct causes, invocation, definition and relevant original input; repeated compilation preserves observable output modulo fresh identities.</td>
+</tr>
+<tr>
+<td>I16: real graph and consumers</td>
+<td>A macro library, its helper dependency, a caller with a derive and declaration macro, and an importer of generated public names compile and execute through the public driver. Exercise interpreted and supported build/image execution, host root teardown, authenticated input handles and independent Core validation. Test source access and opacity with ordinary resolver and linker rules.</td>
+</tr>
+<tr>
+<td>I17: generator-assisted template</td>
+<td>With the two-generator <code>make_constants</code> example above, construct syntax fragments explicitly and observe results 100, 1 and 2 in source order. Compare a template-level generator's <code>0, 1, 2, 3</code> with a generator attached to the outer repetition's <code>0, 1, 0, 1</code>. Use a step returning <code>Syntax.ExpressionFragment</code> and checked execution on the public path; repeated use within an iteration; independent seeds; rejection of duplicate generator names; inline and imported invocation-supplied seeds; rejection of a caller-module global seed; a seed fixed in <code>with</code>; a generator with an invalid return type; generated code with a type error; an invalid fragment category; checked execution and bound failures; and no partially published declarations.</td>
+</tr>
+<tr>
+<td>I18: closed-sum migration</td>
+<td>For a public syntax sum actually extended by the proposal, check that an old exhaustive match without a fallback is rejected for its missing new cases. Update the consumer to handle the new cases and show that its existing expression transformation still works. Check an existing fallback only where its behavior is correct, and preserve syntax origins and contexts across the migrated transformer.</td>
+</tr>
+<tr>
+<td>I19: repetition and captures</td>
+<td>Match zero, one and multiple items with <code>*</code>, and one and multiple with <code>+</code>; reject zero with <code>+</code>. Exercise separators, paired equal-length captures in source order, a length mismatch, and each supported identifier, type, expression, pattern and braced multi-line declaration capture.</td>
+</tr>
+<tr>
+<td>I20: nested declarations</td>
+<td>Generate an invocation of another declaration macro and verify source-order output and definition-versus-caller syntax context. Exercise forward and mutually recursive references, a bounded recursive expansion failure and atomic rejection without partial publication. With two authored expansion failures, verify that a derive preceding a declaration invocation fails first, and vice versa.</td>
+</tr>
+<tr>
+<td>I21: contextual declaration</td>
+<td>Define <code>syntax declaration: (name)</code> in a macro module; separately use <code>declaration</code> as an ordinary identifier and as a CP-0033 expression-syntax name with <code>:</code> and identifier matcher literals. Verify unchanged parsing and behavior. Check imported syntax-name collision and rename rules and reject a module's use of its own syntax definition.</td>
+</tr>
+<tr>
+<td>I22: executable escapes</td>
+<td>Exercise all five capture kinds as syntax values, nested quotes and escapes, repetition drivers and cached generators, ordinary helper calls, syntax contexts and origins, zero iterations, atomic failure, ordinary type errors and the reserved <code>syntax</code> word. The <a href="/ash/docs/design/macros/fixtures/escapes/">escape graphs</a> specify the source inputs and assertions.</td>
+</tr>
+</tbody>
+</table>
+<p>The fixed-derive case I09 has these candidate inputs. The derive receives the
+type declaration itself; there is no separate caller-supplied target name.
+Its declarative definition follows the approved working derive authoring
+design accepted in CP-0034.</p>
+<p><code>api.ash</code>:</p>
+<pre tabindex="0"><code class="language-text">pub interface Marker&lt;A&gt; {
+    mark : A -&gt; Bool
+}
+</code></pre>
+<p><code>derives.ash</code>:</p>
+<pre tabindex="0"><code class="language-text">import api (Marker, mark)
+
+pub syntax derive: (marker) $target:ident =&gt; {
+    impl Marker&lt;$target&gt; {
+        mark _ = true
+    }
+}
+</code></pre>
+<p><code>main.ash</code>, expected result 42:</p>
+<pre tabindex="0"><code class="language-text">import api (Marker, mark)
+import derives (syntax marker)
+
+type Color = Red
+    | Blue
+    deriving (marker)
+
+main : Unit -&gt; Int
+main () = match (mark(Red), mark(Blue)) {
+    (true, true) =&gt; 42
+    _ =&gt; 0
+}
+</code></pre>
+<p>The negative variants must be defined once the derive API and clause grammar
+are selected. The example is a proposal, not a complete executable contract.</p>
+<p>I10 fixes the following ordinary target. A structural derive accepts the
+complete <code>Color</code> declaration and emits the two method equations in source
+constructor order. Its two paths are observed by <code>main</code>:</p>
+<pre tabindex="0"><code class="language-text">interface Indexed&lt;A&gt; {
+    index : A -&gt; Int
+}
+
+type Color = Red
+    | Blue
+
+impl Indexed&lt;Color&gt; {
+    index Red = 1
+    index Blue = 1
+}
+
+main : Unit -&gt; Int
+main () = index(Red) + index(Blue) + 40
+</code></pre>
+<p>The candidate input replaces the type and impl above with the following
+derive; the interface is imported from a separate <code>api.ash</code>, and the derive
+is imported from a separate checked syntax module:</p>
+<pre tabindex="0"><code class="language-text">type Color = Red
+    | Blue
+    deriving (indexed)
+</code></pre>
+<p>The handwritten target and generated program must both return 42. The
+one-constructor I11 variant emits one equation; the three-constructor variant
+emits three and observes each at least once. The payload-bearing variant
+with <code>Red(Int)</code> and <code>Blue</code> on separate constructor lines is rejected by this
+particular derive with an authored unsupported-shape diagnostic at <code>Red(Int)</code>.
+This rejection is a
+property of the sample derive, not a restriction on declaration macros.
+The complete proposed <a href="/ash/docs/design/macros/fixtures/indexed/">I10/I11 fixture graph</a>
+contains the interface, checked Ash transformer, callers and payload rejection.
+Its ordinary Ash bodies have been checked against a temporary stand-in for the
+new syntax-service declarations; the macro-specific path is not implemented or
+claimed to pass.</p>
+<p>The proposed <a href="/ash/docs/design/macros/fixtures/hygiene/">I12/I13/I16 module graph</a> fixes a
+declaration/derive integration case, caller shadowing, definition-private
+helpers, a renamed facade route and negative variants. The proposed
+<a href="/ash/docs/design/macros/fixtures/generators/">I17 generator graph</a> fixes concrete inline,
+imported and unavailable caller-global seeds, as well as nested generator
+initialization. These graphs are proposed inputs, not passing tests.</p>
+<p>The <a href="/ash/docs/design/macros/fixtures/header_compat/">I21 header compatibility graph</a> fixes
+the formerly ambiguous expression header and the parenthesized declaration
+header. Its expression-only control returns 42 in the in-progress slice 1
+compiler; the combined graph awaits slice 2.</p>
+<p>The <a href="/ash/docs/design/macros/fixtures/diagnostics/">I14/I15 diagnostic graphs</a> fix source and
+expected causes for a generated type error, missing capture, unused malformed
+template, forbidden import and bounded recursive expansion. Their transformer
+body has been checked separately; the proposed declaration path has not run.</p>
+<p>The <a href="/ash/docs/design/macros/fixtures/captures/">I19 capture and repetition graphs</a> fix source
+for expression, pattern and complete declaration captures, empty <code>*</code>, nonempty
+<code>+</code>, and unequal repetition drivers. Their handwritten control returned 128;
+the macro graphs have not run.</p>
+<p>The <a href="/ash/docs/design/macros/fixtures/migration/">I18 closed-sum migration graphs</a> preserve
+the original exhaustive consumer and its explicit six-case migration. The old
+expression macro returned 42 under the in-progress slice 1 compiler; the new
+sum and migration graph require slice 2.</p>
+<p>The <a href="/ash/docs/design/macros/fixtures/derives/">I09 deriving-clause graphs</a> fix multiple
+derives, a newtype, renamed imports, generated subjects and the principal
+clause failures. Their handwritten control returned 42; the derive graphs
+require slice 2.</p>
+<p>The <a href="/ash/docs/design/macros/fixtures/nested/">I20 nested declaration graph</a> fixes lookup of a
+macro emitted from definition context in the presence of a conflicting caller
+syntax import. Its ordinary control returned 42; nested expansion awaits
+slice 2.</p>
+<p>The manifest and fixture READMEs fix the starting files, import graphs, negative
+variants and expected outcomes. Review must check their coverage against the
+catalogue. Implementation must supply the mutation harness and run the graphs
+through the proposed production path; the handwritten and stand-in controls do
+not establish that the macro implementation works.</p>
+<h2 id="prospective-tasks-and-gates">Prospective tasks and gates</h2>
+<p>Each row is one proposed work unit, not an active task. Points allocate the
+fixed functionality total once. Evidence rows identify mandatory integration
+cases; each unit also requires focused positive/negative checks and review of
+its actual changed boundary. No unit earns full acceptance from a helper-only
+test when its gate requires the production driver. The eventual owning task
+must pin exact files, receipts, owners and final full-gate checkpoints.</p>
+<p>Each unit is at most four points. The original units below subdivide the
+65-point prediction; incremental units separately account for the added
+30-point scope. Gates identify the assertions owned by each unit;
+where a full integration case needs later producers, its early parsing or
+admission checks can run first, but the unit's integration assertion remains
+pending until the connected driver path is available.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>ID</th>
+<th>Work</th>
+<th align="right">Points</th>
+<th>Prerequisites</th>
+<th>Acceptance gate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D01a</td>
+<td>Parse declaration-syntax headers, retain templates and select imports</td>
+<td align="right">2</td>
+<td>Retained CP-0033 and accepted CP-0034</td>
+<td>I01/I07 header and import selection; I14 malformed headers; ordinary syntax compatibility. Complete template admission belongs to D02a/D03.</td>
+</tr>
+<tr>
+<td>D01b</td>
+<td>Parse declaration invocations and their matcher captures</td>
+<td align="right">3</td>
+<td>D01a</td>
+<td>I01/I07 invocation and fragment boundaries through the driver; I14 missing or malformed capture.</td>
+</tr>
+<tr>
+<td>D02a</td>
+<td>Parse ordered declaration output and retain fragment metadata</td>
+<td align="right">3</td>
+<td>D01b</td>
+<td>I01/I02/I07 output order and category projection, followed by their connected driver assertions.</td>
+</tr>
+<tr>
+<td>D02b</td>
+<td>Admit complete output atomically and reject invalid categories</td>
+<td align="right">2</td>
+<td>D02a; H01a staging</td>
+<td>I14 partial, recovery-bearing and forbidden output rejection with no partial publication.</td>
+</tr>
+<tr>
+<td>D03</td>
+<td>Connect ordinary declaration parsing and projection for output forms</td>
+<td align="right">4</td>
+<td>D02a/D02b</td>
+<td>I03–I08 through the ordinary parser, including foreign declarations and negative controls; no per-form macro semantic checker.</td>
+</tr>
+<tr>
+<td>R01a</td>
+<td>Parse one deriving clause and capture its type or newtype subject</td>
+<td align="right">2</td>
+<td>D01a/D02a</td>
+<td>I09 one subject and derive selection; malformed clauses and unsupported-subject refusals.</td>
+</tr>
+<tr>
+<td>R01b</td>
+<td>Retain the derive subject exactly once and append one derive's output</td>
+<td align="right">3</td>
+<td>R01a; H01b derive entry</td>
+<td>I09 one subject/output order; I14 failed-derive atomicity.</td>
+</tr>
+<tr>
+<td>R02a</td>
+<td>Author the example derive's syntax traversal</td>
+<td align="right">3</td>
+<td>R01b/P01/R05</td>
+<td>I10/I11 one and multiple constructors preserve names, order and origins; the authored derive rejects unsupported shapes. No compiler semantic inspection.</td>
+</tr>
+<tr>
+<td>R02b</td>
+<td>Author and connect variable-length derive output</td>
+<td align="right">4</td>
+<td>R02a/P02</td>
+<td>I10/I11 one-, two- and three-constructor implementations execute and agree with handwritten controls and required output order.</td>
+</tr>
+<tr>
+<td>P01</td>
+<td>Checked Ash declaration/derive input, handles and structural API</td>
+<td align="right">3</td>
+<td>D02a; syntax API agreement</td>
+<td>I11 input, I14 handle/category refusals and I18 closed-sum migration.</td>
+</tr>
+<tr>
+<td>P02</td>
+<td>Checked Ash declaration output, transfer and host lifecycle</td>
+<td align="right">4</td>
+<td>P01/D02a</td>
+<td>I11/I16 real transformer, teardown, invalid output and no partial result.</td>
+</tr>
+<tr>
+<td>H01a</td>
+<td>Stage declaration expansion and allocate resulting module identities</td>
+<td align="right">3</td>
+<td>D02a</td>
+<td>I01/I12/I16 declaration entry, output order and forward references through the driver.</td>
+</tr>
+<tr>
+<td>H01b</td>
+<td>Expand derive entry forms and merge output in source order</td>
+<td align="right">3</td>
+<td>H01a/R01a</td>
+<td>I09/I12/I14/I20 derive timing, retained subject, forward references and source-ordered expansion failures.</td>
+</tr>
+<tr>
+<td>H02a</td>
+<td>Preserve caller-selected and introduced term binders</td>
+<td align="right">3</td>
+<td>H01a</td>
+<td>I07/I12 generated globals: caller-selected distinct helper names and ordinary duplicate-name diagnostics.</td>
+</tr>
+<tr>
+<td>H02b</td>
+<td>Preserve caller-selected and introduced non-term binders</td>
+<td align="right">3</td>
+<td>H01a</td>
+<td>I01/I02/I03/I04/I12 type, constructor, interface and method contexts with captured-versus-introduced refusals.</td>
+</tr>
+<tr>
+<td>H03a</td>
+<td>Preserve definition-context public imports and aliases</td>
+<td align="right">3</td>
+<td>H01a/H02a; retained CP-0033 contexts</td>
+<td>I13 qualified, renamed and facade routes retain identity under caller shadowing.</td>
+</tr>
+<tr>
+<td>H03b</td>
+<td>Resolve definition-private references and retain checked closure</td>
+<td align="right">2</td>
+<td>H03a</td>
+<td>I13/I16 private helper survives linking; ordinary resolution rejects direct caller access and inaccessible opaque members. No per-reference grant objects.</td>
+</tr>
+<tr>
+<td>H04</td>
+<td>Connect generated declarations to ordinary publication</td>
+<td align="right">3</td>
+<td>H01a/H02a/H02b</td>
+<td>I03/I04/I12/I16 importer visibility, ordinary duplicate names and impls, and opaque controls.</td>
+</tr>
+<tr>
+<td>V01a</td>
+<td>Report malformed expansion and transformer failures</td>
+<td align="right">3</td>
+<td>D02b/R01b/P02; common origin interface</td>
+<td>I14/I15 invalid output, authored rejection and bounded failure retain causes and locations in human and JSON.</td>
+</tr>
+<tr>
+<td>V01b</td>
+<td>Report ordinary generated-program failures with multiple origins</td>
+<td align="right">2</td>
+<td>D02a/H02a; common origin interface</td>
+<td>I15 generated type/name errors retain input, invocation and definition causes in human and JSON.</td>
+</tr>
+<tr>
+<td>V02</td>
+<td>End-to-end graph, runtime/build consumers and validation</td>
+<td align="right">4</td>
+<td>D03/R02b/P02/H03b/H04/V01a/V01b</td>
+<td>I08–I16 and handwritten comparisons; public driver, supported image and Core mutation controls.</td>
+</tr>
+<tr>
+<td>V03</td>
+<td>Final specification audit, integrated QA/review and retained gate</td>
+<td align="right">3</td>
+<td>All preceding units and incremental units below</td>
+<td>Complete I01–I21, documentation/link/authority checks, review repairs, fresh required workspace gate and acceptance record. Earlier QA and reviews proceed per unit.</td>
+</tr>
+<tr>
+<td><strong>Original subtotal</strong></td>
+<td></td>
+<td align="right"><strong>65</strong></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>The D units sum to 14, R units to 12, P units to 7, H units to 20, and V units
+to 12. Each point belongs to one row; an integration graph may support several
+rows only through separately identified assertions.</p>
+<p>The following units are the 30-point estimate for scope added after that
+prediction. They are not earned credit and do not change the original points.
+The named assertions are parts of the same integration corpus, not replacement
+tests. A task can start when its producer/consumer interface and prerequisites
+are agreed; its acceptance still requires its stated connected evidence.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>ID</th>
+<th>Incremental work</th>
+<th align="right">Points</th>
+<th>Prerequisites</th>
+<th>Acceptance gate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G01</td>
+<td>Parse matcher/template repetition and trailing generator clauses</td>
+<td align="right">3</td>
+<td>D01a/D01b; grammar agreement</td>
+<td>I17/I19 nested repetitions, clause ownership, malformed binding and separator refusals.</td>
+</tr>
+<tr>
+<td>G02</td>
+<td>Bind unique generator names and their lexical scopes</td>
+<td align="right">3</td>
+<td>G01</td>
+<td>I17 duplicate-name refusal, independent names and references confined to their owning template.</td>
+</tr>
+<tr>
+<td>G03</td>
+<td>Check and evaluate seed expressions in the compile-time environment</td>
+<td align="right">4</td>
+<td>G02/P01; compile-time call interface</td>
+<td>I17 inline and imported seeds execute; caller-global and wrong-type seeds reject at their source.</td>
+</tr>
+<tr>
+<td>G04</td>
+<td>Construct ordinary step calls and preserve syntax fragment contexts</td>
+<td align="right">4</td>
+<td>G02/P01/P02; compile-time call interface</td>
+<td>I17 checked fragment-returning step, wrong return type, fragment admission and source origins.</td>
+</tr>
+<tr>
+<td>G05</td>
+<td>Execute per-scope generator state and iteration caching</td>
+<td align="right">4</td>
+<td>G03/G04</td>
+<td>I17 <code>0,1,2,3</code> versus <code>0,1,0,1</code>, repeated splices, empty iterations and independent states.</td>
+</tr>
+<tr>
+<td>G06</td>
+<td>Preserve generator errors, origins and atomic failure</td>
+<td align="right">3</td>
+<td>G03/G04/V01a/V01b</td>
+<td>I15/I17 checked-step, bound and generated-code failures retain causes and publish no partial result.</td>
+</tr>
+<tr>
+<td>G07</td>
+<td>Run generator integration and generator-specific review</td>
+<td align="right">2</td>
+<td>G05/G06; connected driver</td>
+<td>I17 complete public-driver graphs, source and structured diagnostics, focused review and repairs.</td>
+</tr>
+<tr>
+<td>R03</td>
+<td>Disambiguate deriving clauses at type boundaries</td>
+<td align="right">2</td>
+<td>R01a; retained CP-0033 parser</td>
+<td>I09/I21 clause precedence, syntax rename and unchanged expression-syntax controls.</td>
+</tr>
+<tr>
+<td>R04</td>
+<td>Expand ordered multiple derives and generated deriving subjects</td>
+<td align="right">3</td>
+<td>R01b/H01b/R03</td>
+<td>I09 multiple derives retain one original subject, preserve order and fail atomically; nested output is bounded.</td>
+</tr>
+<tr>
+<td>R05</td>
+<td>Bind the subject name in declarative and procedural derives</td>
+<td align="right">2</td>
+<td>R01a/P01; capture-order contract</td>
+<td>I09/I10 subject and identifier captures retain source origin and caller context; missing optional binding is reported.</td>
+</tr>
+<tr>
+<td><strong>Incremental subtotal</strong></td>
+<td></td>
+<td align="right"><strong>30</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Revised total</strong></td>
+<td></td>
+<td align="right"><strong>95</strong></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="order-and-parallel-work">Order and parallel work</h3>
+<p>First agree the declaration-fragment, derive-capture, hygiene and diagnostic
+interfaces and define the complete fixture source. D01a, D01b, D02a and H01a
+establish the first connected declaration path. D02b depends on H01a's staging;
+R01a can proceed after D02a, and H01b supplies the derive entry needed by
+R01b. P01 can proceed after D02a and the syntax API agreement; P02 and R02a
+depend on their stated producers, and R02b combines traversal and output.</p>
+<p>After H01a establishes the shared scope policy, H02a and H02b have distinct
+term and non-term acceptance cases. H03a follows the term context and H03b
+adds private closure; H04 follows both binder units. D03, the derive path,
+the procedural path and the scope paths are candidates for parallel work once
+their producer/consumer contracts are agreed, subject to their stated
+dependencies. V01a and V01b can be designed in parallel once origin producers
+and consumers are agreed, but their gates depend on completed producers. V02
+and V03 integrate the full path after their prerequisites.</p>
+<p>G01 and R03 have separate grammar surfaces and can proceed in parallel once
+their shared token and parser interfaces are agreed. G02 follows G01; G03 and
+G04 can proceed in parallel after G02 and their host interfaces are available.
+G05 joins the two paths, while G06 can proceed when its error producers are
+available; G07 checks their connected result. R05 follows R01a and P01 and
+supplies the captured-name contract used by R02a. R04 adds multiple and nested
+derives after the single-derive and clause-entry paths. These units may overlap
+with other work only at the agreed interfaces; V03 follows all of them.</p>
+<p>A prerequisite permits the consumer to start once the named producer's
+agreed interface and focused checks are available. It does not require
+prematurely marking that producer accepted: its production-driver assertion
+may need the consumer, and remains pending until the shared vertical path runs.</p>
+<p>Development, design, planning, QA and review can run concurrently on
+different work units. An individual unit still follows its own dependencies:
+its design and input/output contract must be ready for implementation; QA and
+review assess a specified candidate; acceptance requires that unit's gates.
+There is no milestone-wide pause in development while another unit is being
+designed, tested or reviewed. V03 owns the final integrated audit; it does not
+defer all QA or review until the end.</p>
+<p>Assignments name the scope, producer/consumer interface, artifact and owner,
+and must not duplicate or conflict with another active assignment. A reviewer
+may independently inspect a developer's same pinned result; independent review
+and QA have distinct responsibilities even when they examine the same result.
+For example, while a developer implements D01b, a planner can specify R01a's
+derive input, QA can prepare or verify D01a cases, and the reviewer can inspect
+an immutable D01a candidate or challenge R01a's proposed boundary. Each action
+uses the dependencies and inputs it actually needs.</p>
+<p>Schedule access to shared checkouts, files, build caches and heavy tools so
+concurrent assignments cannot overwrite one another or change a frozen
+verification input. Follow the then-current Ash workflow, assign one integration
+owner, and serialize shared product writers and heavy builds as required.
+Review and QA identify their exact candidate; if it changes, refresh the
+affected assessment before counting its gate. The integration owner checks
+the combined production path after the independently progressing units connect.</p>
+<h2 id="before-implementation">Before implementation</h2>
+<ol>
+<li>Use the recalibrated
+<a href="https://github.com/dikini/ash-lang/blob/79c2d0723baa218a127640903f522694580bfc1e/docs/design/macros/slice2-delivery-plan.md">local plan</a>
+for the accepted
+scope. C3 reviewed the public-name contract and corpus; connected public-name
+behavior remains an implementation gate. The generator's ordinary function
+type is decided; no conversion interface or separate evidence mechanism is
+required. Preserve the earlier predictions.</li>
+<li>Establish an owning task and authorized delivery base. Product
+implementation, its mutation harness and passing integration evidence
+remain outstanding.</li>
+</ol></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#objective-and-difficulty">Objective and difficulty</a><a href="#declaration-catalogue">Declaration catalogue</a><a href="#candidate-syntax-and-contract">Candidate syntax and contract</a><a href="#integration-corpus">Integration corpus</a><a href="#prospective-tasks-and-gates">Prospective tasks and gates</a><a href="#before-implementation">Before implementation</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

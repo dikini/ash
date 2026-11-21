@@ -93,10 +93,10 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles/ash-tokens.css">
 <link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/study-chrome.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script>
-<title>Reading a bounded byte message · Ash</title><meta name="description" content="A decoder can request the next byte without knowing how the input stores it. This message has one length byte followed by exactly that many payload bytes. decode reads the prefix; read_payload requests the promised…"><meta name="robots" content="index, follow"><meta property="og:title" content="Reading a bounded byte message · Ash"><meta property="og:description" content="A decoder can request the next byte without knowing how the input stores it. This message has one length byte followed by exactly that many payload bytes. decode reads the prefix; read_payload requests the promised…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Reading a bounded byte message · Ash"><meta name="twitter:description" content="A decoder can request the next byte without knowing how the input stores it. This message has one length byte followed by exactly that many payload bytes. decode reads the prefix; read_payload requests the promised…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/cases-reading-a-bounded-message.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/cases-reading-a-bounded-message.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Reading a bounded byte message","headline":"Reading a bounded byte message","description":"A decoder can request the next byte without knowing how the input stores it. This message has one length byte followed by exactly that many payload bytes. decode reads the prefix; read_payload requests the promised…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/cases-reading-a-bounded-message.html","@id":"https://dikini.github.io/ash/study/latest/cases-reading-a-bounded-message.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/content/cases/reading-a-bounded-message/README.md","version":"c7884d38a8f839fe155eb2a89da5121543808117"}</script></head>
+<title>Reading a bounded byte message · Ash</title><meta name="description" content="The first byte of a message says how many payload bytes follow. The same three-byte backing value can represent a complete two-byte payload, or a truncated read if the producer supplied only the first two bytes. The…"><meta name="robots" content="index, follow"><meta property="og:title" content="Reading a bounded byte message · Ash"><meta property="og:description" content="The first byte of a message says how many payload bytes follow. The same three-byte backing value can represent a complete two-byte payload, or a truncated read if the producer supplied only the first two bytes. The…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Reading a bounded byte message · Ash"><meta name="twitter:description" content="The first byte of a message says how many payload bytes follow. The same three-byte backing value can represent a complete two-byte payload, or a truncated read if the producer supplied only the first two bytes. The…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/cases-reading-a-bounded-message.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/cases-reading-a-bounded-message.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Reading a bounded byte message","headline":"Reading a bounded byte message","description":"The first byte of a message says how many payload bytes follow. The same three-byte backing value can represent a complete two-byte payload, or a truncated read if the producer supplied only the first two bytes. The…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/cases-reading-a-bounded-message.html","@id":"https://dikini.github.io/ash/study/latest/cases-reading-a-bounded-message.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/cases/reading-a-bounded-message/README.md","version":"54455c88bc20e647604b4408a359a64e2105da11"}</script></head>
 
 <body class="nav-sidebar floating quarto-light">
-<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · ffi-base · Ash <a href="https://github.com/dikini/ash-lang/tree/354c76b391fe4af665cf6a03479a9874a57cb3e3">354c76b</a> · Docs <a href="https://github.com/dikini/ash-doc/tree/c7884d38a8f839fe155eb2a89da5121543808117">c7884d3</a>. Not a published book edition.</aside>
+<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · Ash <a href="https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814">ash-eff-base</a> · ash-doc <a href="https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11">54455c8</a></aside>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -313,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a value</span></a>
+  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a native reply</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -328,12 +328,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing a handler</span></a>
+  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selecting an exact native requirement</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Resuming a calculation</span></a>
+  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuing a calculation once</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -343,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Counting with a cell</span></a>
+  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Threading a scoped counter</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -353,22 +353,22 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running cleanup</span></a>
+  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Settling completion explicitly</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transforming publications</span></a>
+  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Composing transformations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Acquiring a buffer</span></a>
+  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Building and reading managed Bytes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combining effects and scopes</span></a>
+  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Scoring with scoped state</span></a>
   </div>
 </li>
       </ul>
@@ -479,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a hook pipeline</span></a>
+  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a request pipeline</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -504,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redact before publication</span></a>
+  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redacting before publication</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -519,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-trip a tagged frame</span></a>
+  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-tripping a tagged frame</span></a>
   </div>
 </li>
       </ul>
@@ -554,72 +554,87 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>A decoder can request the next byte without knowing how the input stores it. This message has one length byte followed by exactly that many payload bytes. <code>decode</code> reads the prefix; <code>read_payload</code> requests the promised payload and stops on the first failed access.</p>
-<p>Continue from <a href="./cases-running-a-scripted-session.html">the scripted session</a> and <a href="./effects-acquiring-a-buffer.html">acquiring a buffer</a>. A handler connects <code>Stream.next</code> to a scoped native buffer and advances a cell cursor only after a successful read. The decoder’s row names <code>Stream</code>; the handler owns the buffer and cursor access. Only ordinary result data leaves those scopes.</p>
-<p>From the Cases directory, enter <code>reading-a-bounded-message/src</code>. The buffer is zero-initialized, so writing just the prefix leaves zero-valued payload bytes. The four runs request a complete two-byte payload, a truncated payload, an empty payload, and an invalid allocation length. Predict each wrapper before building and running the generated executable with the buffer lesson’s native setup.</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.cell as Cell
-import @ffi.native_buffer as Buffer
+<p>The first byte of a message says how many payload bytes follow. The same three-byte backing value can represent a complete two-byte payload, or a truncated read if the producer supplied only the first two bytes. The parser must respect the supplied extent even when a further byte is available.</p>
+<p><code>extent_fits</code> verifies that every index before the supplied extent has a byte. <code>decode</code> reads byte zero as the payload length and sets the end index one position past that payload. <code>read_payload</code> advances from index one towards that end. If the supplied extent comes first, the message is truncated. <code>prepend_byte</code> keeps a byte only when the remaining payload is complete. The reader uses <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/dynamic-semantics.md#byte-and-string-execution"><code>Raw.at</code></a>, which reports whether a byte exists in the backing value.</p>
+<p>An invalid extent prevents parsing. A valid extent can still end before the header or the complete payload. The fixture <code>sample</code> appends three known byte values, each within the permitted range of 0 to 255. Validating the extent here visits each visible byte once before parsing.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.bytes as Raw
 
 type Payload = End
     | Byte(Int, Payload)
 
-effect Stream {
-    next : Unit -&gt; Buffer.Outcome&lt;Int&gt;
+type Parsed = Message(Payload)
+    | Truncated
+
+type Input = Read(Parsed)
+    | InvalidExtent
+
+extent_fits : (Bytes, Int, Int) -&gt; Bool
+extent_fits (bytes, extent, index) = match index == extent {
+    true =&gt; true
+    false =&gt; match Raw.at (bytes, index) {
+        Raw.InvalidIndex =&gt; false
+        Raw.ByteAt(ignored) =&gt; extent_fits (bytes, extent, index + 1)
+    }
 }
 
-read_payload : (Int, Int) -&gt; Buffer.Outcome&lt;Payload&gt; ! {Stream}
-read_payload (length, read) = match read == length {
-    true =&gt; Buffer.Success(End)
-    false =&gt; match perform Stream.next () {
-        Buffer.Failure(error) =&gt; Buffer.Failure(error)
-        Buffer.Success(byte) =&gt; match read_payload (length, read + 1) {
-            Buffer.Failure(error) =&gt; Buffer.Failure(error)
-            Buffer.Success(rest) =&gt; Buffer.Success(Byte(byte, rest))
+prepend_byte : (Int, Parsed) -&gt; Parsed
+prepend_byte (byte, Truncated) = Truncated
+prepend_byte (byte, Message(rest)) = Message(Byte(byte, rest))
+
+read_payload : (Bytes, Int, Int, Int) -&gt; Parsed
+read_payload (bytes, extent, index, end) = match index == end {
+    true =&gt; Message(End)
+    false =&gt; match index == extent {
+        true =&gt; Truncated
+        false =&gt; match Raw.at (bytes, index) {
+            Raw.InvalidIndex =&gt; Truncated
+            Raw.ByteAt(byte) =&gt; prepend_byte (
+                byte, read_payload (bytes, extent, index + 1, end)
+            )
         }
     }
 }
 
-decode : Unit -&gt; Buffer.Outcome&lt;Payload&gt; ! {Stream}
-decode () = match perform Stream.next () {
-    Buffer.Failure(error) =&gt; Buffer.Failure(error)
-    Buffer.Success(length) =&gt; read_payload (length, 0)
-}
-
-run : (Int, Int) -&gt; Buffer.Outcome&lt;Buffer.Outcome&lt;Payload&gt;&gt;
-run (capacity, length) = resource Buffer.Buffer&lt;R&gt; bytes = capacity {
-    match Buffer.write (bytes, 0, length) {
-        Buffer.Failure(error) =&gt; Buffer.Failure(error)
-        Buffer.Success(()) =&gt; resource cell&lt;C&gt; cursor = 0 {
-            handle (decode ()) with Stream {
-                next () =&gt; {
-                    let index = Cell.read cursor
-                    let result = Buffer.read (bytes, index)
-                    let ignored = match result {
-                        Buffer.Failure(error) =&gt; ()
-                        Buffer.Success(byte) =&gt; Cell.write (cursor, index + 1)
-                    }
-                    resume result
-                }
-            }
+decode : (Bytes, Int) -&gt; Input
+decode (bytes, extent) = match extent_fits (bytes, extent, 0) {
+    false =&gt; InvalidExtent
+    true =&gt; match extent == 0 {
+        true =&gt; Read(Truncated)
+        false =&gt; match Raw.at (bytes, 0) {
+            Raw.InvalidIndex =&gt; Read(Truncated)
+            Raw.ByteAt(length) =&gt; Read(
+                read_payload (bytes, extent, 1, length + 1)
+            )
         }
     }
 }
 
-main : Unit -&gt; (Buffer.Outcome&lt;Buffer.Outcome&lt;Payload&gt;&gt;,
-    Buffer.Outcome&lt;Buffer.Outcome&lt;Payload&gt;&gt;, Buffer.Outcome&lt;Buffer.Outcome&lt;Payload&gt;&gt;,
-    Buffer.Outcome&lt;Buffer.Outcome&lt;Payload&gt;&gt;)
-main () = (run (3, 2), run (2, 2), run (1, 0), run (0, 2))</code></pre>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash build --output ./message \
-    --cargo-target-dir "$ASH_NATIVE_CACHE" \
-    --root ffi="$ASH_LIBRARIES" main.ash
-/path/to/ash-doc/content/cases/reading-a-bounded-message/src/message
-$ ./message
-(Success(Success(Byte(0, Byte(0, End)))), Success(Failure(InvalidIndex)), Success(Success(End)), Failure(InvalidLength))</code></pre>
-<p><code>Success(Success(Byte(0, Byte(0, End))))</code> records successful acquisition and decoding. <code>Success(Failure(InvalidIndex))</code> records a buffer that was acquired but ended before the promised payload did. <code>Success(Success(End))</code> is a valid empty payload. <code>Failure(InvalidLength)</code> occurs before the resource body runs. The two outcome layers preserve that distinction.</p>
-<p>Every buffer write and read checks its outcome. The decoder propagates the first failed read, so it does not retry the unchanged cursor. Its length comes from a byte, bounding this example to at most 255 payload requests. This tiny format consumes the declared payload; it does not require that the buffer end immediately afterward.</p>
-<p>The useful separation is visible in the contracts: parsing requests bytes, while one handler supplies checked access and owns the position. The program uses an in-memory buffer, with no external stream or general FFI.</p>
-<p>As an exercise, try a prefix of one with capacity three and explain which byte is left unread. A reasonable follow-up is a second handler that supplies a fixed sequence directly, leaving <code>decode</code> unchanged. Add richer message fields only when they illustrate another concept.</p>
-<p>Continue with <a href="./cases-controlling-a-hook-pipeline.html">a hook pipeline</a>, where registered callbacks transform a value and ordinary handlers control whether processing continues.</p>
+append_fixture_byte : (Bytes, Int) -&gt; Bytes
+append_fixture_byte (bytes, value) = match Raw.append_byte (bytes, value) {
+    Raw.InvalidByte =&gt; Raw.empty ()
+    Raw.BytesAppended(result) =&gt; result
+}
+
+sample : Unit -&gt; Bytes
+sample () = {
+    let header = append_fixture_byte (Raw.empty (), 2)
+    let partial = append_fixture_byte (header, 65)
+    append_fixture_byte (partial, 66)
+}
+
+main : Unit -&gt; (Input, Input, Input, Input)
+main () = {
+    let bytes = sample ()
+    let header_only = append_fixture_byte (Raw.empty (), 0)
+    (
+        decode (bytes, 3), decode (bytes, 2),
+        decode (header_only, 1), decode (header_only, 2)
+    )
+}</code></pre>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash reading-a-bounded-message/src/main.ash
+(Read(Message(Byte(65, Byte(66, End)))), Read(Truncated), Read(Message(End)), InvalidExtent) : (Input, Input, Input, Input)</code></pre>
+<p>The first read sees <code>A</code> and <code>B</code>. The second sees the same header and <code>A</code>, then runs out at the supplied boundary. A header of zero yields an empty message. Claiming a two-byte extent for that one-byte input fails before the header is read.</p>
+<p>Try a zero extent on the same nonempty backing. How does that differ from a one-byte extent on the zero-length payload?</p>
 
 
 
@@ -993,8 +1008,8 @@ document.addEventListener('DOMContentLoaded', () => {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./cases-controlling-a-hook-pipeline.html" class="pagination-link" aria-label="Controlling a hook pipeline">
-        <span class="nav-page-text"><span class="chapter-title">Controlling a hook pipeline</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./cases-controlling-a-hook-pipeline.html" class="pagination-link" aria-label="Controlling a request pipeline">
+        <span class="nav-page-text"><span class="chapter-title">Controlling a request pipeline</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

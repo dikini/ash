@@ -1,0 +1,401 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>Syntax Expansion · Ash</title><meta name="description" content="Expression and declaration syntax let a module publish a matcher and either a template or a checked Ash transformer. An importer activates a syntax name explicitly. Expression expansion produces an ordinary…"><meta name="robots" content="index, follow"><meta property="og:title" content="Syntax Expansion · Ash"><meta property="og:description" content="Expression and declaration syntax let a module publish a matcher and either a template or a checked Ash transformer. An importer activates a syntax name explicitly. Expression expansion produces an ordinary…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Syntax Expansion · Ash"><meta name="twitter:description" content="Expression and declaration syntax let a module publish a matcher and either a template or a checked Ash transformer. An importer activates a syntax name explicitly. Expression expansion produces an ordinary…"><meta property="og:url" content="https://dikini.github.io/ash/spec/syntax-expansion/"><link rel="canonical" href="https://dikini.github.io/ash/spec/syntax-expansion/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/syntax-expansion.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Syntax Expansion","headline":"Syntax Expansion","description":"Expression and declaration syntax let a module publish a matcher and either a template or a checked Ash transformer. An importer activates a syntax name explicitly. Expression expansion produces an ordinary…","inLanguage":"en","url":"https://dikini.github.io/ash/spec/syntax-expansion/","@id":"https://dikini.github.io/ash/spec/syntax-expansion/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/syntax-expansion.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Specification</p><h1 id="syntax-expansion" data-pagefind-meta="title">Syntax Expansion</h1><p class="spec-source">Development specification · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/syntax-expansion.md">ash-lang <code>ash-eff-base</code></a></p></header><nav class="spec-chapters" aria-label="Specification chapters"><a href="/ash/spec/">Overview</a><a href="/ash/spec/lexical-structure/">Lexical Structure</a><a href="/ash/spec/syntax/">Syntax</a><a href="/ash/spec/name-resolution/">Name Resolution</a><a href="/ash/spec/static-semantics/">Static Semantics</a><a href="/ash/spec/elaboration/">Elaboration</a><a href="/ash/spec/dynamic-semantics/">Dynamic Semantics</a><a href="/ash/spec/syntax-expansion/" aria-current="page">Syntax Expansion</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<p>Expression and declaration syntax let a module publish a matcher and either a
+template or a checked Ash transformer. An importer activates a syntax name
+explicitly. Expression expansion produces an ordinary expression; declaration
+expansion produces ordinary module declarations. Both cross the usual name
+resolution, checking, elaboration, linking, and independent Core validation
+boundaries. A transformer receives syntax, not inferred types, selected
+implementations, or Core.</p>
+<h2 id="definitions-and-imports">Definitions and imports</h2>
+<p>The <a href="/ash/spec/syntax/#grammar">surface grammar</a> admits public module-level syntax
+declarations and targeted syntax import items. For example:</p>
+<pre tabindex="0"><code class="language-ash">pub syntax if $condition:expr then $yes:expr else $no:expr =&gt; {
+    match $condition {
+        true =&gt; $yes
+        false =&gt; $no
+    }
+}
+</code></pre>
+<p>The braces form the resulting block expression. A procedural declaration uses
+<code>=&gt; using transformer</code>, where <code>transformer</code> is an ordinary global in the
+defining module. Each syntax name begins with a lowercase letter and is not a
+reserved word. An expression matcher occupies one logical line and contains
+literal tokens and uniquely named <code>expr</code> or <code>ident</code> captures. It contains at
+least one capture, ends in an expression capture, and places a literal between
+adjacent captures. Expression matchers have no repetition, alternatives,
+optional items, or parser callbacks. A literal is matched by token kind and
+spelling. Groups, logical line ends, <code>$</code>, and <code>=&gt;</code> are not matcher literals.</p>
+<p>An import such as <code>import forms (syntax if as choose)</code> activates the selected
+module's own public export under <code>choose</code>. A complete module import does not
+activate syntax. Duplicate local syntax names, missing exports, local or
+private syntax declarations, syntax re-exports, and use of a module's own
+syntax in that module are rejected. A syntax-defining module may use forms
+imported from its acyclic dependencies. The local syntax name is reserved for
+unqualified source-authored term binders and references in its importing
+module; a rename can avoid a conflict. Qualified members are unaffected.</p>
+<p>Dependency headers are discovered and checked before the importing module's
+body is parsed with its selected syntax. Header discovery does not execute a
+transformer or permit expansion to add an import. A template is checked for
+syntactic validity at definition time with category-correct capture
+placeholders, without resolving its free names. When expanded, a literal free
+reference resolves in the defining module's checked environment. An
+unresolved or inaccessible name fails then; an unused template does not fail
+for that name. A caller's same-spelled binding or import cannot supply it.
+An unbound capture splice is a syntax error at definition admission, even when
+the template is unused.</p>
+<h2 id="matching-and-expansion">Matching and expansion</h2>
+<p>A non-final expression capture stops at its next matcher literal at the
+current expression level. Complete nested invocations consume their own
+separators first. An identifier capture consumes one identifier and requires
+its following literal. The final expression capture extends to the enclosing
+expression boundary. Invocations have the loose prefix precedence described
+in <a href="/ash/spec/syntax/#precedence-and-associativity">syntax</a>; parenthesize one used as
+an application or infix operand. Once a selected syntax name is encountered,
+malformed input is a syntax failure, not an ordinary-application fallback.</p>
+<p>Templates and procedures use ordered syntax nodes, balanced groups, and
+protected expression fragments. Splicing a captured expression preserves its
+grammatical boundary: inserting <code>a + b</code> after a function is equivalent to
+passing <code>(a + b)</code>. A fragment is not a lexical scope. The explicit
+<code>expression_syntax</code> operation exposes a fragment's contents without that outer
+boundary, preserving nested fragments, contexts, and origins.</p>
+<p>Expansion is outermost first. Completed subtrees are visited in source order;
+a captured nested invocation runs only when its occurrence survives in the
+output. Each occurrence of a copied fragment is resolved separately, so its
+local binders and nominal or Scope identities are distinct while its
+internal uses remain connected. Free caller references keep their context.
+Expanding a copy does not change another copy. Runtime evaluation follows the
+resulting ordinary program; duplication does not imply single evaluation.</p>
+<h2 id="imported-declaration-syntax">Imported declaration syntax</h2>
+<p>An imported declaration syntax is selected in a module declaration position.
+Its contextual header names the declaration form:</p>
+<pre tabindex="0"><code class="language-ash">pub syntax declaration: (ones) $( $name:ident ),+ =&gt; {
+    $(
+        pub $name : Unit -&gt; Int
+        $name () = 1
+    )+
+}
+</code></pre>
+<p>Declaration matchers support <code>ident</code>, <code>expr</code>, <code>type</code>, <code>pattern</code>, and
+<code>declaration</code> captures. An identifier consumes one name. The expression,
+type, and pattern captures retain their ordinary grammatical boundaries. A
+declaration capture is enclosed in braces and must contain exactly one complete
+ordinary module declaration, including its signature and equations when those
+form one declaration. Its braces are not part of the captured declaration.
+The capture retains the caller's contexts and origins until it is consumed as
+one module declaration. It cannot be used as an expression, type, pattern, or
+local declaration.</p>
+<p>A declaration matcher may use a reserved word after <code>$</code> as a capture's
+metaname, and its declaration template may read that capture with the same
+spelling, including inside a repetition. The metaname does not change keyword
+lexing: an <code>ident</code> capture still matches an identifier, and ordinary names,
+expression-macro matchers and ordinary quotation variables keep their existing
+rules.</p>
+<p>Matchers can contain balanced groups and nested <code>*</code> or <code>+</code> repetitions with an
+optional single-token separator. Captures retain their source order and nested
+shape. A variable-length capture stops at the next applicable literal,
+repetition separator, group delimiter, or invocation boundary at its own
+syntactic level. Adjacent captures and ambiguous repetition boundaries are
+rejected at definition admission. A one-or-more matcher requires an iteration;
+a separator requires another iteration after it.</p>
+<p>A declaration template can repeat its output with the same operators and
+optional separator. A repeated capture drives its corresponding template
+repetition, and multiple drivers at that level must have equal lengths. Nested
+repetitions select their current outer elements, so inner lengths may differ
+between outer iterations. A repetition without a driver is rejected when its
+definition is admitted; unequal live drivers reject the invocation. Failure
+publishes no partial expansion. Completed output is handed to the existing
+module declaration parser without re-lexing generated text.</p>
+<p>An imported declaration syntax template or one of its repetitions can have
+a <code>with</code> clause.
+Each binding has the form <code>$number from 0 step next_number</code>. Generator names
+are unique among the macro's generator and matcher-capture names. A generator
+does not drive a template repetition. Its seed is an ordinary expression that
+may splice an expression capture available at the clause's repetition depth.
+Definition-written references use the checked defining environment. A captured
+expression keeps its caller context; its available compile-time environment
+includes checked imports, but not calling-module globals unavailable during
+expansion. When a caller-written quote survives expansion into the completed
+caller, its ordinary term, constructor, nominal type, interface, and effect
+references use the authenticated caller namespace. Existing exact-context
+lexical lookup takes precedence where applicable. Some later nested syntax
+invocation and quotation bridges remain incomplete.</p>
+<p>For an expression splice, the step is an ordinary function of type
+<code>State -&gt; (State, Syntax.ExpressionFragment)</code>. It receives the current state
+and returns the next state and a fragment. It needs no compiler <code>Input</code>
+parameter; an ordinary helper receives any values it needs as ordinary
+arguments. Ordinary checking relates the step input, returned state and
+fragment, including for a zero-iteration repetition;
+where the seed expression is available, ordinary checking also relates it to
+the state. Output is admitted and checked at its actual position.</p>
+<p>A whole-template clause creates one instance of each generator per invocation;
+a repetition clause creates one instance for each of its iterations. Seeds
+are evaluated on entry in binding source order. The first read in a template
+or repetition iteration calls the step and caches its fragment; later reads in
+that iteration reuse it. Nested iterations use their own cached values, and
+returning to an outer iteration restores its value. An unused generator is not
+stepped. A zero-iteration repetition creates no instance owned by that
+repetition and evaluates neither that instance's seed nor its step.</p>
+<h2 id="derive-syntax">Derive syntax</h2>
+<p>A public derive is defined with <code>syntax derive: (name)</code> and imported through
+an explicit <code>syntax</code> selector. It has an optional <code>$name:ident</code> binding and
+either a declaration template or a checked transformer. The binding is an
+ordinary lowercase identifier; the reserved-word metaname allowance for
+declaration matchers does not extend to derive bindings. A deriving clause on
+the next logical line after a top-level <code>type</code> or <code>newtype</code> lists one or more
+imported derive names, with an optional trailing comma. <code>derive</code> and
+<code>deriving</code> remain contextual identifiers outside these forms. Generator
+clauses on derive templates remain under development.</p>
+<p>Each listed derive receives the same complete original subject, including its
+deriving clause. A template's optional binding names the subject. A checked
+transformer receives the subject as a Declaration capture at index 0 and, when
+the binding is present, its Identifier capture at index 1; otherwise index 1
+is <code>MissingCapture</code>. The declaration syntax service exposes the original
+ordered syntax without inferred types or selected implementations.</p>
+<p>Derives are selected and invoked from left to right. Each returned output is
+admitted before the next invocation; generated nested expansions are processed
+after the whole list succeeds. The subject is retained once, followed by the
+outputs in list order. Failure publishes no partial module. Generated
+declarations continue through ordinary resolution, visibility, duplicate and
+type checking.</p>
+<h2 id="quotation-and-template-escapes">Quotation and template escapes</h2>
+<p>A checked ordinary helper used during syntax expansion can construct an
+<code>ExpressionFragment</code> with <code>syntax { expression }</code>. Its braces delimit the
+quoted expression. Inside that quote, <code>$name</code> inserts the fragment held by an
+ordinary Ash variable, and <code>${ expression }</code> evaluates an inner expression
+that produces a fragment. These expressions use ordinary lexical scope and
+ordinary checking; a primitive value is not implicitly converted to syntax.
+A quotation requires an active compile-time syntax host when it is evaluated.
+Reaching one during ordinary runtime execution fails rather than publishing an
+internal fragment representation.</p>
+<p>An imported declaration syntax template can contain <code>${ expression }</code> or a
+multiline escaped block. When the token after <code>{</code> is a logical line end, the
+escape contains an ordinary block. Otherwise it contains exactly one result
+expression, and its closing <code>}</code> must occur before a logical line end at the
+escape's own level. Nested groups and blocks use their ordinary line rules.
+The inline form has no outer local-declaration list; ordinary block grammar is
+unchanged.</p>
+<p>Inside escaped code, <code>$name</code> reads an in-scope matcher capture or generator
+value. An expression, type, pattern, or declaration capture yields its matching
+fragment; an identifier capture yields an <code>(Identifier, Origin)</code> pair. Within
+a repetition it reads the current selected element. Helpers receive these
+values through ordinary explicit arguments. Quotation holes inside escaped
+code refer to ordinary Ash variables, not matcher capture names. A capture read
+counts as a use by its enclosing template repetition; a generator read does not
+drive a repetition. Reached escapes run once in source order. An escape in a
+quote constructed by another escape runs when that quote is constructed.</p>
+<p>An escape can produce <code>Syntax.ExpressionFragment</code>, <code>Syntax.TypeFragment</code>,
+<code>Syntax.PatternFragment</code>, <code>Syntax.DeclarationFragment</code>, or the
+<code>(Syntax.Identifier, Syntax.Origin)</code> pair. The resulting syntax keeps its
+category, context and origin and is admitted and checked at its output
+position. For example, an expression fragment in a type position is rejected
+by syntax admission. Primitive values are not implicitly converted to syntax;
+diagnostics for other unclassified result types remain under development.
+Escapes in a repeated template run for reached iterations; an empty repetition
+does not evaluate its body. Failures publish no partial expansion.</p>
+<p>A procedural expression transformer can return the token and group view of a
+quoted capture for reparsing, preserving contexts and origins. The supported
+protected quote round trip retains the original syntax boundary. A quotation
+written in an ordinary helper keeps the helper's definition context; a
+caller-written quotation keeps its caller context. A checked imported
+transformer can call an ordinary helper with fragment arguments, including a
+helper retained in a parsed and emitted declaration. Public declarations
+remain subject to ordinary visibility when used by an importing module. The
+caller-owned quote path described above does not yet cover every nested syntax
+invocation or name role.</p>
+<h2 id="names-and-hygiene">Names and hygiene</h2>
+<p>Names retain compiler-issued lexical and syntax contexts as well as spelling
+and diagnostic origins. The ordinary lexical scope of each binding form is
+established at its actual position in the expanded expression. A sequential
+<code>let</code> initializer precedes its binder's scope; recursive members share their
+simultaneous scope. Function parameters, match patterns, local nominals and
+lexical Scope markers use their ordinary scope rules. Captured identifiers and expressions keep their contexts. Each
+expansion gives its literal introduced identifiers the selected definition
+context and one shared fresh introduction. An introduced binder does not
+capture an unrelated same-spelled caller reference. A captured identifier used
+as a binder can bind same-context captured references in its proper body.
+An explicit type parameter in an expanded declaration binds references with
+its retained context over that declaration's ordinary type-parameter scope,
+including effect-row tails. The written parameter order and kinds are unchanged.</p>
+<p>Syntax lookup uses the leading identifier's retained syntax context. A
+captured invocation retains the caller's imports; a literal invocation in a
+template retains the defining module's imports. A same-spelled caller syntax
+cannot redirect it. <code>fresh_identifier</code> creates a distinct private context,
+<code>definition_identifier</code> chooses the definition context, and
+<code>caller_identifier</code> deliberately chooses the invocation context. Spelling or
+an origin alone cannot create any of those contexts.</p>
+<p>Definition-context lookup uses the defining module's actual lexical access.
+Published syntax may use that module's private helper or its own opaque
+constructor, without importing that name into the caller. Neither the owner
+nor the caller gains a dependency's unexported member or withheld opaque
+constructor. A captured caller name retains caller access. Qualified lookup
+first resolves the alias in its own context, then selects the member through
+that module's public exports. Existing identities survive targeted renames and
+facades. See <a href="/ash/spec/name-resolution/#public-private-and-opaque-declarations">visibility and opacity</a>.</p>
+<p>An unqualified literal type in a generated signature may name a nominal
+accessible to the defining module without importing its spelling into the
+caller. It retains that nominal's identity and kind; this use does not expose
+its constructors to the caller.</p>
+<p>A generated method reference retains its selected method identity, but does
+not import the defining module's implementation evidence into the caller.
+Ordinary caller and lexical evidence selection applies. Handler and
+continuation capabilities likewise follow the actual expanded structure;
+spelling and origins do not install a capability.</p>
+<p>An introduced implementation method head first uses the binding in its
+authenticated syntax context. A bound method keeps its exact identity, and
+ordinary interface-membership checking applies; a bound non-method does not
+select an interface method. Only when that complete context has no term
+binding may the head select the same-named member of the implemented
+interface. An unavailable context is not an unbound context. Ordinary source
+method heads retain their existing rules.</p>
+<h2 id="canonical-syntax-interface">Canonical syntax interface</h2>
+<p><code>@builtin.compiler.syntax</code> is a compiler-owned module. It exports opaque
+<code>Token</code>, <code>Identifier</code>, <code>ExpressionFragment</code>, <code>TypeFragment</code>,
+<code>PatternFragment</code>, <code>DeclarationFragment</code>, <code>Input</code>, <code>Origin</code>, and <code>ParseFailure</code>
+types. Their hidden constructors are not available to source.
+The public structural types include these declarations:</p>
+<pre tabindex="0"><code class="language-text">pub type Syntax = Syntax(Nodes)
+pub type Nodes = NoNodes
+    | MoreNodes(Node, Nodes)
+pub type Node = TokenNode(Token, Origin)
+    | IdentifierNode(Identifier, Origin)
+    | GroupNode(Delimiter, Syntax, Origin)
+    | ExpressionNode(ExpressionFragment, Origin)
+    | TypeNode(TypeFragment, Origin)
+    | PatternNode(PatternFragment, Origin)
+    | DeclarationNode(DeclarationFragment, Origin)
+pub type Delimiter = Parentheses
+    | Braces
+pub type Origins = NoOrigins
+    | MoreOrigins(Origin, Origins)
+pub type Capture = ExpressionCapture(ExpressionFragment)
+    | IdentifierCapture(Identifier, Origin)
+    | TypeCapture(TypeFragment)
+    | PatternCapture(PatternFragment)
+    | DeclarationCapture(DeclarationFragment)
+    | RepeatedCapture(Captures)
+pub type Captures = NoCaptures
+    | MoreCaptures(Capture, Captures)
+pub type CaptureResult = Captured(Capture)
+    | MissingCapture
+pub type OriginsResult = Combined(Origin)
+    | MissingOrigins
+pub type IdentifierResult = MadeIdentifier(Identifier)
+    | InvalidIdentifier
+pub type TokenResult = MadeToken(Token)
+    | InvalidToken
+pub type ParseResult = Parsed(ExpressionFragment)
+    | ParseRejected(ParseFailure)
+    | ParsedType(TypeFragment)
+    | ParsedPattern(PatternFragment)
+    | ParsedDeclaration(DeclarationFragment)
+pub type MacroDiagnostic = MacroDiagnostic(String, Origin, Origins)
+    | SyntaxDiagnostic(ParseFailure)
+pub type MacroResult = Expanded(Syntax)
+    | Rejected(MacroDiagnostic)
+</code></pre>
+<p>The closed <code>TokenKind</code> family and its spelling rules are listed in
+<a href="/ash/spec/lexical-structure/#public-token-kinds">lexical structure</a>. It includes
+<code>SyntaxKeyword</code> for <code>syntax</code> and <code>Dollar</code> for <code>$</code>; a dollar token carried as
+syntax data is not itself a template splice. The module's canonical <code>Ops</code>
+requirement identifies the following compiler-owned operations, whose ordinary functions of the
+same names request them. Each function has exactly the shown latent row;
+ordinary construction adds no allocation requirement.</p>
+<pre tabindex="0"><code class="language-text">capture : (Input, Int) -&gt; CaptureResult ! {Ops}
+invocation_origin : Input -&gt; Origin ! {Ops}
+definition_origin : Input -&gt; Origin ! {Ops}
+token_kind : Token -&gt; TokenKind ! {Ops}
+token_spelling : Token -&gt; String ! {Ops}
+identifier_spelling : Identifier -&gt; String ! {Ops}
+expression_syntax : ExpressionFragment -&gt; Syntax ! {Ops}
+type_syntax : TypeFragment -&gt; Syntax ! {Ops}
+pattern_syntax : PatternFragment -&gt; Syntax ! {Ops}
+declaration_syntax : DeclarationFragment -&gt; Syntax ! {Ops}
+make_token : (TokenKind, String) -&gt; TokenResult ! {Ops}
+parse_expression : (Input, Syntax) -&gt; ParseResult ! {Ops}
+parse_type : (Input, Syntax) -&gt; ParseResult ! {Ops}
+parse_pattern : (Input, Syntax) -&gt; ParseResult ! {Ops}
+parse_declaration : (Input, Syntax) -&gt; ParseResult ! {Ops}
+fresh_identifier : (Input, String, Origin) -&gt; IdentifierResult ! {Ops}
+definition_identifier : (Input, String, Origin) -&gt; IdentifierResult ! {Ops}
+caller_identifier : (Input, String, Origin) -&gt; IdentifierResult ! {Ops}
+combine_origins : (Input, Origins) -&gt; OriginsResult ! {Ops}
+</code></pre>
+<p>For a matcher, <code>capture</code> indexes distinct capture names in first source order.
+A derive supplies its subject and optional name at the indices described above.
+A repeated capture returns <code>RepeatedCapture</code> at each repetition depth, with
+ordered elements and <code>NoCaptures</code> for zero iterations; nested groups retain
+their boundaries and ordinary leaf categories. A negative, unrepresentable,
+or out-of-range index returns <code>MissingCapture</code>. <code>make_token</code> checks the token
+kind and exact spelling; it cannot construct an identifier or an unbalanced
+group. Identifier constructors check the spelling and return
+<code>InvalidIdentifier</code> when it is not one identifier. <code>combine_origins</code> requires
+a nonempty ordered input list and retains the current expansion frame; the
+empty list returns <code>MissingOrigins</code>.</p>
+<p>The four syntax accessors expose the fragment's ordered contents without
+consuming its handle. They remove that fragment's outer boundary while retaining
+nested protected nodes, source locations, contexts and origins. A protected
+node keeps its category until an accessor explicitly exposes its contents.
+For a source-written derive subject, <code>declaration_syntax</code> includes its deriving
+clause and preceding logical line end, but not the module-level terminator.</p>
+<p><code>parse_expression</code>, <code>parse_type</code>, <code>parse_pattern</code>, and <code>parse_declaration</code>
+accept exactly one complete fragment in their respective category. A complete
+declaration includes its signature and equations when those form one ordinary
+declaration. The parser preserves the contexts and protected fragments it
+accepts. It does not resolve names, type-check, expand a nested invocation, or
+run another transformer. A syntax rejection returns <code>ParseRejected</code>; returning
+its <code>ParseFailure</code> in <code>SyntaxDiagnostic</code> retains the structured cause.</p>
+<p>Each <code>Input</code> and other opaque handle belongs to its issuing invocation.
+Numbers, strings, source spans, and origins cannot forge one; a stale or
+foreign handle is rejected at the host boundary.</p>
+<h2 id="transformer-execution">Transformer execution</h2>
+<p>A procedural transformer is an unconstrained, monomorphic global of its
+defining module. Its actual type is <code>Input -&gt; MacroResult</code> with a closed
+latent row containing only the optional canonical <code>Ops</code> instance. The check inspects that type; it does not add effect
+subtyping. The defining module needs no source <code>main</code> for this purpose.</p>
+<p>The compiler links the already checked transformer and its helper closure into
+a compile-time entry and independently validates that new program. An
+unchanged validated entry may be reused within the compilation; a changed
+linked program is validated again. Each invocation receives fresh host input,
+captures, contexts, and service state. The host provides bounded managed
+storage and syntax services, not native callbacks, network, filesystem, clock, target
+queries, or ambient compiler mutation.</p>
+<p>The complete output is transferred to compiler-owned storage before the
+invocation's evaluation storage is released. Every exit disposes its owned
+machine and output storage. Rejection, evaluator or service failure, invalid
+output, or resource exhaustion publishes no partial expansion. A disposal
+refusal records incomplete teardown without replacing the primary failure;
+resource exhaustion does not guarantee further Ash execution. Transformer
+steps, service work, output size, and recursive expansion use bounded compiler
+work, storage, and depth policy; the numeric limits are not source constants.
+The generated runtime program does not require a syntax-service interpreter.</p>
+<h2 id="output-and-diagnostics">Output and diagnostics</h2>
+<p>Successful expression output must parse as exactly one expression.
+Declaration output must parse as an ordered sequence of complete ordinary
+module declarations, which may be empty. Neither output admits trailing input,
+missing structure, invalid groups, or recovery nodes. Declaration output cannot
+introduce an import or a syntax definition. Nested invocations use the same
+expansion boundary. Generated code receives ordinary resolution, type, evidence,
+effect, scope, and Core checks; syntax supplies no validated semantic fact by
+itself.</p>
+<p>Compiler diagnostics retain their ordinary structured reason and facts,
+source and construction causes, and relevant invocation and definition
+frames. A macro-authored rejection retains its source-authored message and
+selected origins. A generated program's ordinary failure remains an ordinary
+resolution, type, effect, or other checking failure. Human and JSON output use
+the existing diagnostic presentation and localization rules; provenance does
+not invent a DSL-specific role from a source span.</p></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#definitions-and-imports">Definitions and imports</a><a href="#matching-and-expansion">Matching and expansion</a><a href="#imported-declaration-syntax">Imported declaration syntax</a><a href="#derive-syntax">Derive syntax</a><a href="#quotation-and-template-escapes">Quotation and template escapes</a><a href="#names-and-hygiene">Names and hygiene</a><a href="#canonical-syntax-interface">Canonical syntax interface</a><a href="#transformer-execution">Transformer execution</a><a href="#output-and-diagnostics">Output and diagnostics</a></nav><div class="aside-note"><p>These rules describe the source revision linked above.</p><a href="/ash/docs/tools/ash/">Read the ash tool guide ↗</a><p><a href="/ash/docs/design/">Explore the design notes ↗</a></p><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div><nav class="spec-pagination" aria-label="Adjacent specification chapters"><a rel="prev" href="/ash/spec/dynamic-semantics/">← Dynamic Semantics</a></nav></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

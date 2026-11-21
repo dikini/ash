@@ -93,10 +93,10 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles/ash-tokens.css">
 <link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/study-chrome.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script>
-<title>Choosing a handler · Ash</title><meta name="description" content="The preceding lessons put each request under one handler. A calculation can also have a local rule inside a broader rule. To predict its result, follow where the request happens and identify the nearest handler for…"><meta name="robots" content="index, follow"><meta property="og:title" content="Choosing a handler · Ash"><meta property="og:description" content="The preceding lessons put each request under one handler. A calculation can also have a local rule inside a broader rule. To predict its result, follow where the request happens and identify the nearest handler for…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Choosing a handler · Ash"><meta name="twitter:description" content="The preceding lessons put each request under one handler. A calculation can also have a local rule inside a broader rule. To predict its result, follow where the request happens and identify the nearest handler for…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/effects-choosing-a-handler.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/effects-choosing-a-handler.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Choosing a handler","headline":"Choosing a handler","description":"The preceding lessons put each request under one handler. A calculation can also have a local rule inside a broader rule. To predict its result, follow where the request happens and identify the nearest handler for…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/effects-choosing-a-handler.html","@id":"https://dikini.github.io/ash/study/latest/effects-choosing-a-handler.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/content/effects/choosing-a-handler/README.md","version":"c7884d38a8f839fe155eb2a89da5121543808117"}</script></head>
+<title>Selecting an exact native requirement · Ash</title><meta name="description" content="Two suppliers can offer the same kind of answer. If both callables have a Unit input and an Address reply, what lets you tell which supplier a calculation uses?"><meta name="robots" content="index, follow"><meta property="og:title" content="Selecting an exact native requirement · Ash"><meta property="og:description" content="Two suppliers can offer the same kind of answer. If both callables have a Unit input and an Address reply, what lets you tell which supplier a calculation uses?"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Selecting an exact native requirement · Ash"><meta name="twitter:description" content="Two suppliers can offer the same kind of answer. If both callables have a Unit input and an Address reply, what lets you tell which supplier a calculation uses?"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/effects-choosing-a-handler.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/effects-choosing-a-handler.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Selecting an exact native requirement","headline":"Selecting an exact native requirement","description":"Two suppliers can offer the same kind of answer. If both callables have a Unit input and an Address reply, what lets you tell which supplier a calculation uses?","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/effects-choosing-a-handler.html","@id":"https://dikini.github.io/ash/study/latest/effects-choosing-a-handler.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/effects/choosing-a-handler/README.md","version":"54455c88bc20e647604b4408a359a64e2105da11"}</script></head>
 
 <body class="nav-sidebar floating quarto-light">
-<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · ffi-base · Ash <a href="https://github.com/dikini/ash-lang/tree/354c76b391fe4af665cf6a03479a9874a57cb3e3">354c76b</a> · Docs <a href="https://github.com/dikini/ash-doc/tree/c7884d38a8f839fe155eb2a89da5121543808117">c7884d3</a>. Not a published book edition.</aside>
+<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · Ash <a href="https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814">ash-eff-base</a> · ash-doc <a href="https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11">54455c8</a></aside>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -105,7 +105,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./effects-introduction.html">Working with effects and scoped resources</a></li><li class="breadcrumb-item"><a href="./effects-choosing-a-handler.html"><span class="chapter-title">Choosing a handler</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./effects-introduction.html">Working with effects and scoped resources</a></li><li class="breadcrumb-item"><a href="./effects-choosing-a-handler.html"><span class="chapter-title">Selecting an exact native requirement</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -313,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a value</span></a>
+  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a native reply</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -328,12 +328,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link active" aria-current="page"><span class="chapter-title">Choosing a handler</span></a>
+  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link active" aria-current="page"><span class="chapter-title">Selecting an exact native requirement</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Resuming a calculation</span></a>
+  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuing a calculation once</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -343,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Counting with a cell</span></a>
+  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Threading a scoped counter</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -353,22 +353,22 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running cleanup</span></a>
+  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Settling completion explicitly</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transforming publications</span></a>
+  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Composing transformations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Acquiring a buffer</span></a>
+  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Building and reading managed Bytes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combining effects and scopes</span></a>
+  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Scoring with scoped state</span></a>
   </div>
 </li>
       </ul>
@@ -479,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a hook pipeline</span></a>
+  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a request pipeline</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -504,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redact before publication</span></a>
+  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redacting before publication</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -519,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-trip a tagged frame</span></a>
+  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-tripping a tagged frame</span></a>
   </div>
 </li>
       </ul>
@@ -530,12 +530,9 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#a-local-answer-inside-an-outer-calculation" id="toc-a-local-answer-inside-an-outer-calculation" class="nav-link active" data-scroll-target="#a-local-answer-inside-an-outer-calculation">A local answer inside an outer calculation</a></li>
-  <li><a href="#a-clause-can-ask-the-surrounding-handler" id="toc-a-clause-can-ask-the-surrounding-handler" class="nav-link" data-scroll-target="#a-clause-can-ask-the-surrounding-handler">A clause can ask the surrounding handler</a></li>
-  <li><a href="#type-arguments-are-part-of-the-target" id="toc-type-arguments-are-part-of-the-target" class="nav-link" data-scroll-target="#type-arguments-are-part-of-the-target">Type arguments are part of the target</a></li>
-  <li><a href="#a-declaration-keeps-its-identity-across-imports" id="toc-a-declaration-keeps-its-identity-across-imports" class="nav-link" data-scroll-target="#a-declaration-keeps-its-identity-across-imports">A declaration keeps its identity across imports</a></li>
-  <li><a href="#a-closure-keeps-values-not-its-creating-handler" id="toc-a-closure-keeps-values-not-its-creating-handler" class="nav-link" data-scroll-target="#a-closure-keeps-values-not-its-creating-handler">A closure keeps values, not its creating handler</a></li>
-  <li><a href="#practice-trace-the-request-before-changing-the-answer" id="toc-practice-trace-the-request-before-changing-the-answer" class="nav-link" data-scroll-target="#practice-trace-the-request-before-changing-the-answer">Practice: trace the request before changing the answer</a></li>
+  <li><a href="#same-spelling-separate-declarations" id="toc-same-spelling-separate-declarations" class="nav-link active" data-scroll-target="#same-spelling-separate-declarations">Same spelling, separate declarations</a></li>
+  <li><a href="#name-the-supplier-used-by-the-function" id="toc-name-the-supplier-used-by-the-function" class="nav-link" data-scroll-target="#name-the-supplier-used-by-the-function">Name the supplier used by the function</a></li>
+  <li><a href="#keep-two-suppliers-in-a-pair" id="toc-keep-two-suppliers-in-a-pair" class="nav-link" data-scroll-target="#keep-two-suppliers-in-a-pair">Keep two suppliers in a pair</a></li>
   </ul>
 </nav>
 </nav>
@@ -546,9 +543,9 @@ ul.task-list li input[type="checkbox"] {
 <!-- main -->
 <main tabindex="-1" data-pagefind-body="" class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./effects-introduction.html">Working with effects and scoped resources</a></li><li class="breadcrumb-item"><a href="./effects-choosing-a-handler.html"><span class="chapter-title">Choosing a handler</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./effects-introduction.html">Working with effects and scoped resources</a></li><li class="breadcrumb-item"><a href="./effects-choosing-a-handler.html"><span class="chapter-title">Selecting an exact native requirement</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">Choosing a handler</span></h1>
+<h1 class="title"><span class="chapter-title">Selecting an exact native requirement</span></h1>
 </div>
 
 
@@ -565,162 +562,65 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>The preceding lessons put each request under one handler. A calculation can also have a local rule inside a broader rule. To predict its result, follow where the request happens and identify the nearest handler for that exact effect instance.</p>
-<p>An <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#computation-types-and-effect-rows">effect instance</a> consists of the declaring effect and its type arguments. Two handlers with the same target can answer differently. Two effects with the same spelling need not be the same target.</p>
-<section id="a-local-answer-inside-an-outer-calculation" class="level2">
-<h2 class="anchored" data-anchor-id="a-local-answer-inside-an-outer-calculation">A local answer inside an outer calculation</h2>
-<p>In <code>01-nested.ash</code>, the first request has a local handler. The second request comes after that local scope has finished:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Bonus {
-    amount : Unit -&gt; Int
-}
+<p>Two suppliers can offer the same kind of answer. If both callables have a <code>Unit</code> input and an <code>Address</code> reply, what lets you tell which supplier a calculation uses?</p>
+<section id="same-spelling-separate-declarations" class="level2">
+<h2 class="anchored" data-anchor-id="same-spelling-separate-declarations">Same spelling, separate declarations</h2>
+<p>The standard and guest modules each declare their own symbol named <code>Bonus</code>. Read the two C link names. The static archive makes both available for linking, and the Ash declarations give them different identities.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.foreign as F
 
-main : Unit -&gt; Int
-main () = handle {
-    let local_bonus = handle (perform Bonus.amount ()) with Bonus {
-        amount ignored =&gt; resume 2
+pub foreign library Pricing {
+    profile "x86_64-unknown-linux-gnu"
+    symbol Bonus : Unit -&gt; F.Address {
+        name "ash_doc_bonus_standard"
+        callable bonus
     }
-    local_bonus + (perform Bonus.amount ())
-} with Bonus {
-    amount ignored =&gt; resume 10
 }</code></pre>
-<p>For each <code>perform</code>, identify the matching handler that still surrounds it. Follow where the local scope finishes before predicting the sum, then run the file from this lesson’s <code>src</code> directory:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 01-nested.ash
-12 : Int</code></pre>
-<p>The inner handler supplies <code>2</code>. The later request uses the still-surrounding handler and receives <code>10</code>, so the addition produces <code>12</code>.</p>
-<p>Both requests name <code>Bonus.amount</code>. The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#effect-handlers-and-completion">handler evaluation rules</a> select the nearest matching handler at the point of each request. The effect row does not list an order of handlers.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.foreign as F
+
+pub foreign library Pricing {
+    profile "x86_64-unknown-linux-gnu"
+    symbol Bonus : Unit -&gt; F.Address {
+        name "ash_doc_bonus_guest"
+        callable bonus
+    }
+}</code></pre>
+<p>Two aliases for <code>standard</code> still refer to the same module. Predict which names in the following program must denote the same effect. Then check that the row can describe all three calls using just two members.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.foreign as F
+import standard as Standard
+import standard as Repeated
+import guest as Guest
+
+main : Unit -&gt; (Bool, Bool, Bool) ! {Standard.Bonus, Guest.Bonus}
+main () = (
+    F.is_null(Standard.bonus(())),
+    F.is_null(Repeated.bonus(())),
+    F.is_null(Guest.bonus(()))
+)</code></pre>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>ash build --cargo-target-dir "$ASH_NATIVE_CACHE" \
+    --native-static "$ASH_EFFECTS_ARCHIVE" --output ./identity 01-identities.ash
+./identity</code></pre>
+<p>The executable prints <code>(false, false, true)</code>. Both standard aliases call the symbol that returns a marker. The guest call returns null. The row’s <code>Standard.Bonus</code> accounts for both calls through the standard aliases. Each <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#computation-types-and-effect-rows">effect instance</a> includes its defining identity and, when it has parameters, its complete list of arguments.</p>
 </section>
-<section id="a-clause-can-ask-the-surrounding-handler" class="level2">
-<h2 class="anchored" data-anchor-id="a-clause-can-ask-the-surrounding-handler">A clause can ask the surrounding handler</h2>
-<p>A local rule may build on an outer answer instead of replacing it with a constant. <code>02-forwarding.ash</code> moves the second request into the inner clause:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Bonus {
-    amount : Unit -&gt; Int
-}
+<section id="name-the-supplier-used-by-the-function" class="level2">
+<h2 class="anchored" data-anchor-id="name-the-supplier-used-by-the-function">Name the supplier used by the function</h2>
+<p>This program claims to require the standard symbol while calling the guest symbol. Their domain and result are identical.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.foreign as F
+import standard as Standard
+import guest as Guest
 
-main : Unit -&gt; Int
-main () = handle {
-    handle (perform Bonus.amount ()) with Bonus {
-        amount ignored =&gt; {
-            let base = perform Bonus.amount ()
-            resume (base + 2)
-        }
-    }
-} with Bonus {
-    amount ignored =&gt; resume 10
-}</code></pre>
-<p>A clause runs outside the handler that selected it. Here, its request reaches the handlers surrounding the inner handler. With that boundary in mind, follow how <code>base</code> gets its value and predict the answer passed to the inner <code>resume</code>:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 02-forwarding.ash
-12 : Int</code></pre>
-<p>The request in the inner body selects the inner clause. The request made directly by that clause goes past its own handler to the outer handler. It receives <code>10</code>, then the inner clause resumes its suspended calculation with <code>12</code>. The clause does not repeatedly select itself.</p>
-<p>Both programs produce <code>12</code>. The preceding one adds the answers to two body requests. This one uses the outer answer to construct the inner clause’s answer. The same final value can follow different request paths.</p>
-<p>Handling removes the targeted requirement from the body. A request introduced by a clause remains an outward requirement until another handler answers it. Here the outer handler handles that requirement. The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#effects">effect rules</a> describe both boundaries.</p>
+main : Unit -&gt; Bool ! {Standard.Bonus}
+main () = F.is_null(Guest.bonus(()))</code></pre>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 02-wrong-supplier.ash
+This function body requests effects outside its declared effect row.
+  --&gt; /path/to/ash-doc/content/effects/choosing-a-handler/src/02-wrong-supplier.ash:6:11
+6 | main () = F.is_null(Guest.bonus(()))
+  |           ^ This function body requests effects outside its declared effect row.
+reason: effect.row-union-ambiguous</code></pre>
+<p>The row mismatch reports the requirement of the actual body. Choose the row member that names the guest declaration, or change the call to use the standard module to satisfy the written row.</p>
 </section>
-<section id="type-arguments-are-part-of-the-target" class="level2">
-<h2 class="anchored" data-anchor-id="type-arguments-are-part-of-the-target">Type arguments are part of the target</h2>
-<p>An operation API can be parameterized. In <code>03-instances.ash</code>, <code>Ask&lt;A&gt;</code> requests a value of type <code>A</code>:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Ask&lt;A&gt; {
-    value : Unit -&gt; A
-}
-
-main : Unit -&gt; (Int, Bool)
-main () = {
-    let points = handle (perform Ask&lt;Int&gt;.value ()) with Ask&lt;Int&gt; {
-        value ignored =&gt; resume 40
-    }
-    let enabled = handle (perform Ask&lt;Bool&gt;.value ()) with Ask&lt;Bool&gt; {
-        value ignored =&gt; resume true
-    }
-    (points, enabled)
-}</code></pre>
-<p><code>Ask&lt;Int&gt;</code> and <code>Ask&lt;Bool&gt;</code> are different instances of one declaration. Their operations return different value types. Match each requested instance to its handler, then predict the value and type of each tuple field:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 03-instances.ash
-(40, true) : (Int, Bool)</code></pre>
-<p>Each handler targets exactly the instance requested in its body. The integer request receives <code>40</code>, and the Boolean request receives <code>true</code>. Their operation result types determine what each clause may supply through <code>resume</code>.</p>
-<p>Changing only the handler’s target does not redirect the request. Consider <code>04-wrong-instance.ash</code>:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Ask&lt;A&gt; {
-    value : Unit -&gt; A
-}
-
-main : Unit -&gt; Int
-main () = handle (perform Ask&lt;Int&gt;.value ()) with Ask&lt;Bool&gt; {
-    value ignored =&gt; resume false
-}</code></pre>
-<p>Compare the type arguments on the request and the handler target before looking at the clause. Does the handler target the instance established by its body? Run the file to inspect that boundary:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 04-wrong-instance.ash
-The handled computation must explicitly request this exact effect instance, including its type arguments.
-  --&gt; /path/to/ash-doc/content/effects/choosing-a-handler/src/04-wrong-instance.ash:6:51
-6 | main () = handle (perform Ask&lt;Int&gt;.value ()) with Ask&lt;Bool&gt; {
-  |                                                   ^ The handled computation must explicitly request this exact effect instance, including its type arguments.
-reason: effect.handler-missing-input</code></pre>
-<p>The label identifies <code>Ask&lt;Bool&gt;</code>, but the body requests <code>Ask&lt;Int&gt;</code>. The handler must target that exact instance. Restore the target to <code>Ask&lt;Int&gt;</code> and supply an integer through <code>resume</code>, as in the first binding of <code>03-instances.ash</code>. Changing the target also changes the operation’s answer type, so the Boolean answer must change too. Matching operation names alone is insufficient.</p>
-</section>
-<section id="a-declaration-keeps-its-identity-across-imports" class="level2">
-<h2 class="anchored" data-anchor-id="a-declaration-keeps-its-identity-across-imports">A declaration keeps its identity across imports</h2>
-<p>Two modules can use the same spelling for independent APIs. The sibling files <code>left.ash</code> and <code>right.ash</code> each declare a public effect:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>pub effect Bonus {
-    amount : Unit -&gt; Int
-}</code></pre>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>pub effect Bonus {
-    amount : Unit -&gt; Int
-}</code></pre>
-<p>Both declarations are public, so their APIs are accessible through complete imports. The consumer <code>05-module-identities.ash</code> qualifies each one:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import left as Left
-import right as Right
-
-main : Unit -&gt; Int
-main () = handle {
-    let first = handle (perform Left.Bonus.amount ()) with Left.Bonus {
-        amount ignored =&gt; resume 2
-    }
-    first + (perform Right.Bonus.amount ())
-} with Right.Bonus {
-    amount ignored =&gt; resume 5
-}</code></pre>
-<p>For each request, follow its import alias to the declaring module. Locate the handler that targets that declaration, then predict the sum from the two answers:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 05-module-identities.ash
-7 : Int</code></pre>
-<p>The outer <code>Right.Bonus</code> handler does not answer the <code>Left.Bonus</code> request. The inner handler supplies <code>2</code> for the left declaration and the outer supplies <code>5</code> for the right. The calculation adds those answers to produce <code>7</code>.</p>
-<p>Qualification identifies the declaring module. Renaming an import alias does not create a new effect; declaring another effect does. The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#effects">effect identity rules</a> preserve this distinction even when spellings and operation signatures agree.</p>
-</section>
-<section id="a-closure-keeps-values-not-its-creating-handler" class="level2">
-<h2 class="anchored" data-anchor-id="a-closure-keeps-values-not-its-creating-handler">A closure keeps values, not its creating handler</h2>
-<p><a href="./effects-following-effect-contracts.html">Following effect contracts</a> distinguished creating a function from calling it. In <code>06-returned-function.ash</code>, creation itself includes one handled request:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Bonus {
-    amount : Unit -&gt; Int
-}
-
-make_request : Unit -&gt; Unit -&gt; Int ! {Bonus}
-make_request ignored = handle {
-    let initial = perform Bonus.amount ()
-    let request : Unit -&gt; Int ! {Bonus} = fn(ignored) {
-        initial + (perform Bonus.amount ())
-    }
-    request
-} with Bonus {
-    amount ignored =&gt; resume 2
-}
-
-main : Unit -&gt; Int
-main () = {
-    let request = make_request ()
-    handle (request ()) with Bonus {
-        amount ignored =&gt; resume 9
-    }
-}</code></pre>
-<p>Separate the creating call, <code>make_request ()</code>, from the later call, <code>request ()</code>. Trace the first request while the function is being made, then identify which handler surrounds the request inside its body when it is called later. Predict the result from the saved value and the new answer:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 06-returned-function.ash
-11 : Int</code></pre>
-<p><code>make_request ()</code> obtains <code>2</code> and saves it as <code>initial</code>. The local annotation on <code>request</code> gives the checker an expected function type. Its body has not run yet. Returning that closure retains <code>initial</code>, but does not retain the handler that supplied it.</p>
-<p>Later, <code>request ()</code> runs under a handler supplying <code>9</code>. Its result combines the saved <code>2</code> with that new answer, producing <code>11</code>.</p>
-<p>There are two separate facts to trace: which ordinary values the closure captures, and which handler surrounds a request when the closure is called.</p>
-</section>
-<section id="practice-trace-the-request-before-changing-the-answer" class="level2">
-<h2 class="anchored" data-anchor-id="practice-trace-the-request-before-changing-the-answer">Practice: trace the request before changing the answer</h2>
-<p>Start each task from a fresh copy of its named program in this lesson’s <code>src</code> directory. Keep <code>left.ash</code> and <code>right.ash</code> beside the module-example copy so its relative imports still find the same declarations.</p>
-<p>In <code>01-nested.ash</code>, change only the inner answer. Which part of the sum changes? Run the program to check.</p>
-<p>In <code>02-forwarding.ash</code>, change the outer answer. Explain the path from that answer to the value passed to the inner <code>resume</code>.</p>
-<p>Rename the <code>Left</code> import alias in <code>05-module-identities.ash</code> and update its uses. Does renaming change either answer? Predict before running.</p>
-<p>In <code>06-returned-function.ash</code>, change the handler around <code>request ()</code>. Its result combines one saved value with the new answer; predict the new result.</p>
-<p>The nearest matching handler answers a request from its body; its own clauses can request behavior from outside that handler. Exact declaration identity and type arguments determine what matches. We can now follow a request to its clause. Next we will follow what happens when that clause resumes the waiting calculation.</p>
+<section id="keep-two-suppliers-in-a-pair" class="level2">
+<h2 class="anchored" data-anchor-id="keep-two-suppliers-in-a-pair">Keep two suppliers in a pair</h2>
+<p>Put both bonus calls in separate ordinary functions with the requirements on their respective arrows. Build a pair of those functions without invoking either. Explain what the caller will require when it calls the first one.</p>
 
 
 </section>
@@ -1095,8 +995,8 @@ document.addEventListener('DOMContentLoaded', () => {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./effects-resuming-a-calculation.html" class="pagination-link" aria-label="Resuming a calculation">
-        <span class="nav-page-text"><span class="chapter-title">Resuming a calculation</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./effects-resuming-a-calculation.html" class="pagination-link" aria-label="Continuing a calculation once">
+        <span class="nav-page-text"><span class="chapter-title">Continuing a calculation once</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

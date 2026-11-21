@@ -1,16 +1,16 @@
 # A short tour of Ash
 
-> Three complete programs. A first look at values, data, and how computations ask for things.
+> Three complete programs covering values, data, and continuations.
 
 Page: https://dikini.github.io/ash/learn/tour/  
 Authority: website-guidance  
-Source revision: 5e5cb9b6c145a1b8ee66299e63e150628e7832fb
+Source revision: eb268c057262ababb7ef3df54cedee461a2e687d
 
 This tour assumes you have written programs before. New to programming? Start with the [guided learning route](/ash/learn/#new-to-programming).
 
 
 
-**The checkpoint matters.** These programs target Ash [bade38c](https://github.com/dikini/ash-lang/tree/bade38c635755a608695dd58c8cbef1254aace4c). The compiler reports a value and its type; these programs do not print text from inside Ash.
+**Compiler checkpoint** These programs target Ash [ash-eff-base](https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814). The tool reports each program’s result and its type.
 
 
 
@@ -91,11 +91,11 @@ main () = value_or 0 (Measured(42))
 
 
 
-## Effects and handlers
+## Continuations
 
 
 
-A computation can declare an operation it needs without choosing its interpretation. The effect row `! {Ask}` on `calculate` makes that request visible in its signature.
+A function can return the rest of a calculation as a continuation. Here, `prepare` takes a linear `Base` and returns a function that holds it until the caller supplies the extra value.
 
 
 
@@ -104,16 +104,19 @@ effects.ash
 
 
 ```ash
-effect Ask {
-    answer : Unit -> Int
+linear type Base = Base(Int)
+
+prepare : Base -> linear (Int -> Int)
+prepare base = fn(extra) {
+    match base {
+        Base(value) => value + extra
+    }
 }
 
-calculate : Unit -> Int ! {Ask}
-calculate () = (perform Ask.answer ()) + 2
-
 main : Unit -> Int
-main () = handle (calculate ()) with Ask {
-    answer () => resume 40
+main () = {
+    let next = prepare(Base(40))
+    next(2)
 }
 ```
 
@@ -129,11 +132,7 @@ main () = handle (calculate ()) with Ask {
 
 
 
-`perform` asks for an answer. The enclosing handler supplies `40` through `resume`, so the calculation continues with `40 + 2`. Changing the handler can change the supplied value while leaving `calculate` alone.
-
-
-
-This is a small illustration of lexical handlers, not a concurrency example. Ash checks continuation use; this example resumes it exactly once.
+The returned function has type `linear (Int -> Int)`. Its caller must use it once on each normal path because it holds the base value. Here, the caller supplies `2`, and the continuation adds it to `40`.
 
 
 
@@ -155,4 +154,4 @@ In PowerShell, use `.\target\debug\ash.exe main.ash` instead.
 
 
 
-Continue with [Study Ash](/ash/study/) for sustained lessons and exercises, or read the [language specification](https://github.com/dikini/ash-lang/blob/bade38c635755a608695dd58c8cbef1254aace4c/spec/README.md) for precise rules. Check [current limitations](/ash/status/) before planning a larger project.
+Continue with [Study Ash](/ash/study/) for sustained lessons and exercises, or read the [language specification](https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/README.md) for precise rules. Check [current limitations](/ash/status/) before planning a larger project.

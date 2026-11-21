@@ -93,10 +93,10 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles/ash-tokens.css">
 <link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/study-chrome.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script>
-<title>Implementing a persistent FIFO frontier · Ash</title><meta name="description" content="An unfinished computation can retain work in a list of frames. If each new frame is added at the front and the next step removes from that front, the newest retained work leaves first: last-in, first-out order. The…"><meta name="robots" content="index, follow"><meta property="og:title" content="Implementing a persistent FIFO frontier · Ash"><meta property="og:description" content="An unfinished computation can retain work in a list of frames. If each new frame is added at the front and the next step removes from that front, the newest retained work leaves first: last-in, first-out order. The…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Implementing a persistent FIFO frontier · Ash"><meta name="twitter:description" content="An unfinished computation can retain work in a list of frames. If each new frame is added at the front and the next step removes from that front, the newest retained work leaves first: last-in, first-out order. The…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/cases-implementing-persistent-fifo-frontier.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/cases-implementing-persistent-fifo-frontier.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Implementing a persistent FIFO frontier","headline":"Implementing a persistent FIFO frontier","description":"An unfinished computation can retain work in a list of frames. If each new frame is added at the front and the next step removes from that front, the newest retained work leaves first: last-in, first-out order. The…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/cases-implementing-persistent-fifo-frontier.html","@id":"https://dikini.github.io/ash/study/latest/cases-implementing-persistent-fifo-frontier.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/content/cases/implementing-persistent-fifo-frontier/README.md","version":"c7884d38a8f839fe155eb2a89da5121543808117"}</script></head>
+<title>Implementing a persistent FIFO frontier · Ash</title><meta name="description" content="An unfinished computation can retain work in a list of frames. If each new frame is added at the front and the next step removes from that front, the newest retained work leaves first: last-in, first-out order. The…"><meta name="robots" content="index, follow"><meta property="og:title" content="Implementing a persistent FIFO frontier · Ash"><meta property="og:description" content="An unfinished computation can retain work in a list of frames. If each new frame is added at the front and the next step removes from that front, the newest retained work leaves first: last-in, first-out order. The…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Implementing a persistent FIFO frontier · Ash"><meta name="twitter:description" content="An unfinished computation can retain work in a list of frames. If each new frame is added at the front and the next step removes from that front, the newest retained work leaves first: last-in, first-out order. The…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/cases-implementing-persistent-fifo-frontier.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/cases-implementing-persistent-fifo-frontier.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Implementing a persistent FIFO frontier","headline":"Implementing a persistent FIFO frontier","description":"An unfinished computation can retain work in a list of frames. If each new frame is added at the front and the next step removes from that front, the newest retained work leaves first: last-in, first-out order. The…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/cases-implementing-persistent-fifo-frontier.html","@id":"https://dikini.github.io/ash/study/latest/cases-implementing-persistent-fifo-frontier.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/cases/implementing-persistent-fifo-frontier/README.md","version":"54455c88bc20e647604b4408a359a64e2105da11"}</script></head>
 
 <body class="nav-sidebar floating quarto-light">
-<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · ffi-base · Ash <a href="https://github.com/dikini/ash-lang/tree/354c76b391fe4af665cf6a03479a9874a57cb3e3">354c76b</a> · Docs <a href="https://github.com/dikini/ash-doc/tree/c7884d38a8f839fe155eb2a89da5121543808117">c7884d3</a>. Not a published book edition.</aside>
+<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · Ash <a href="https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814">ash-eff-base</a> · ash-doc <a href="https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11">54455c8</a></aside>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -313,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a value</span></a>
+  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a native reply</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -328,12 +328,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing a handler</span></a>
+  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selecting an exact native requirement</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Resuming a calculation</span></a>
+  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuing a calculation once</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -343,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Counting with a cell</span></a>
+  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Threading a scoped counter</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -353,22 +353,22 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running cleanup</span></a>
+  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Settling completion explicitly</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transforming publications</span></a>
+  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Composing transformations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Acquiring a buffer</span></a>
+  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Building and reading managed Bytes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combining effects and scopes</span></a>
+  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Scoring with scoped state</span></a>
   </div>
 </li>
       </ul>
@@ -479,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a hook pipeline</span></a>
+  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a request pipeline</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -504,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redact before publication</span></a>
+  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redacting before publication</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -519,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-trip a tagged frame</span></a>
+  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-tripping a tagged frame</span></a>
   </div>
 </li>
       </ul>
@@ -579,11 +579,11 @@ rear  = More(3, More(2, More(1, End)))
 logical order = 1, 2, 3</code></pre>
 <p>Every finite pair has a logical meaning under this relationship. The front may already contain removable values, or all values may still be stored in the rear.</p>
 <p>The front may be empty while the rear is nonempty.</p>
-<p>This selected eager variant does not maintain the stronger rule that every nonempty queue has a nonempty front. It transfers the rear only when a removal needs it. The paired-list tradition and the limit imposed by persistent branching are recorded in the <a href="https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/research/persistent-paired-list-queue.md">source research</a>. That record selects Okasaki’s 1995 discussion, including its account of earlier lineage, as conceptual inspiration. The Ash code, example, derivation, prose, and exercises here are original; this chapter does not adapt the paper’s figures, pseudocode, lazy designs, or proof presentation.</p>
+<p>This selected eager variant does not maintain the stronger rule that every nonempty queue has a nonempty front. It transfers the rear only when a removal needs it. The paired-list tradition and the limit imposed by persistent branching are recorded in the <a href="https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/research/persistent-paired-list-queue.md">source research</a>. That record selects Okasaki’s 1995 discussion, including its account of earlier lineage, as conceptual inspiration. The Ash code, example, derivation, prose, and exercises here are original; this chapter does not adapt the paper’s figures, pseudocode, lazy designs, or proof presentation.</p>
 </section>
 <section id="derive-the-queue-equations" class="level2">
 <h2 class="anchored" data-anchor-id="derive-the-queue-equations">Derive the queue equations</h2>
-<p>The defining module makes <code>Option&lt;A&gt;</code> and <code>List&lt;A&gt;</code> transparent so clients can match their constructors. It makes <code>Queue&lt;A&gt;</code> opaque: clients can name, retain, and pass queues, but cannot construct or match <code>Queue</code> directly. These are the pinned rules for <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/name-resolution.md#public-private-and-opaque-declarations">public transparent and opaque declarations</a>. The three public queue operations are <code>empty</code>, <code>enqueue</code>, and <code>dequeue</code>. <code>reverse_into</code> remains private.</p>
+<p>The defining module makes <code>Option&lt;A&gt;</code> and <code>List&lt;A&gt;</code> transparent so clients can match their constructors. It makes <code>Queue&lt;A&gt;</code> opaque: clients can name, retain, and pass queues, but cannot construct or match <code>Queue</code> directly. These are the pinned rules for <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/name-resolution.md#public-private-and-opaque-declarations">public transparent and opaque declarations</a>. The three public queue operations are <code>empty</code>, <code>enqueue</code>, and <code>dequeue</code>. <code>reverse_into</code> remains private.</p>
 <p><code>empty</code> follows directly from the representation relationship: <code>Queue(End, End)</code> denotes the empty sequence. For enqueue, <code>More(value, rear)</code> reverses to the old logical rear followed by <code>value</code>. <code>Queue(front, More(value, rear))</code> therefore adds at the logical end without entering either existing list.</p>
 <p>The private helper reverses through an accumulator. Suppose its original input is divided into an entered prefix and an unentered remainder. At every call, the accumulator is the reversal of that prefix followed by the original accumulator. Entering <code>More(first, rest)</code> constructs <code>More(first, reversed)</code> and continues with <code>rest</code>. At <code>End</code>, the whole original input has moved into reverse order before the original accumulator.</p>
 <p>That gives three removal equations in source order:</p>
@@ -592,7 +592,7 @@ logical order = 1, 2, 3</code></pre>
 <li>A front <code>More(first, rest)</code> produces <code>first</code> and a queue containing <code>rest</code> with the unchanged rear.</li>
 <li>After the first equation has ruled out a completely empty queue, an empty front means the rear is the complete logical sequence in reverse. Reverse it, clear the rear, and remove from the resulting front.</li>
 </ol>
-<p>Ash checks constructor patterns and complete equation coverage under its pinned <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#patterns-matches-and-coverage">pattern, match, and coverage rules</a>. At evaluation, equations use the same source-order selection as pinned <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#tuples-constructors-and-matches">constructor matching</a>.</p>
+<p>Ash checks constructor patterns and complete equation coverage under its pinned <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#patterns-matches-and-coverage">pattern, match, and coverage rules</a>. At evaluation, equations use the same source-order selection as pinned <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/dynamic-semantics.md#tuples-constructors-and-matches">constructor matching</a>.</p>
 <p>Here is the complete dependency module:</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>pub type Option&lt;A&gt; =
     None
@@ -626,14 +626,14 @@ dequeue Queue(End, rear) = {
     let front = reverse_into rear End
     dequeue (Queue(front, End))
 }</code></pre>
-<p>This module has no <code>main</code>; the two entries below import it. Its signatures use the pinned <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#globals-and-modules">rank-1 global model</a>, in which each free type parameter is instantiated at a use, and its payload constructors have ordinary function types under the static <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#tuples-and-constructors">tuple and constructor rules</a>.</p>
-<p>In the transfer equation, the initializer of <code>front</code> completes before the following block result under the dynamic <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#bindings">binding rules</a>. The following <code>dequeue</code> call then evaluates its queue argument before entering the function under strict <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#application">application rules</a>.</p>
+<p>This module has no <code>main</code>; the two entries below import it. Its signatures use the pinned <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#globals-and-modules">rank-1 global model</a>, in which each free type parameter is instantiated at a use, and its payload constructors have ordinary function types under the static <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#tuples-and-constructors">tuple and constructor rules</a>.</p>
+<p>In the transfer equation, the initializer of <code>front</code> completes before the following block result under the dynamic <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/dynamic-semantics.md#bindings">binding rules</a>. The following <code>dequeue</code> call then evaluates its queue argument before entering the function under strict <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/dynamic-semantics.md#application">application rules</a>.</p>
 <p>The transfer is eager and complete before <code>dequeue</code> returns.</p>
 <p>There is no suspended reversal, memoized result, or mutable queue service in this source.</p>
 </section>
 <section id="predict-one-transfer" class="level2">
 <h2 class="anchored" data-anchor-id="predict-one-transfer">Predict one transfer</h2>
-<p>The first entry imports the transparent support constructors and the three queue operations through the qualified <code>Queues</code> namespace, following the pinned <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/name-resolution.md#imports-and-namespaces">import and namespace rules</a>. Its <code>drain</code> function repeatedly uses only the successor returned by <code>dequeue</code>.</p>
+<p>The first entry imports the transparent support constructors and the three queue operations through the qualified <code>Queues</code> namespace, following the pinned <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/name-resolution.md#imports-and-namespaces">import and namespace rules</a>. Its <code>drain</code> function repeatedly uses only the successor returned by <code>dequeue</code>.</p>
 <p>Before running it, follow the representation:</p>
 <ol type="1">
 <li>Removing from <code>empty_queue</code> produces <code>None</code>.</li>
@@ -678,8 +678,8 @@ main () = {
 <p>Run the entry from the Cases directory:</p>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>ash implementing-persistent-fifo-frontier/src/01-sequence.ash</code></pre>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>(None, Queue(End, More(3, More(2, More(1, End)))), 1, Queue(More(2, More(3, End)), End), More(2, More(3, End))) : (Option&lt;(Int, Queue&lt;Int&gt;)&gt;, Queue&lt;Int&gt;, Int, Queue&lt;Int&gt;, List&lt;Int&gt;)</code></pre>
-<p>The five result fields confirm the prediction in order: empty removal, pre-transfer state, oldest value, returned successor, and FIFO drain. Success uses one standard-output line and status <code>0</code> under the pinned <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/docs/tools/ash.md#successful-output"><code>ash</code> contract</a>.</p>
-<p>The line spells <code>Queue</code>, <code>More</code>, and <code>End</code> because successful <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#observation">observation</a> renders nominal data structurally. Opacity restricts constructor access in client source; it neither conceals structural output nor proves that the queue equations preserve the logical sequence.</p>
+<p>The five result fields confirm the prediction in order: empty removal, pre-transfer state, oldest value, returned successor, and FIFO drain. Success uses one standard-output line and status <code>0</code> under the pinned <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/tools/ash.md#successful-output"><code>ash</code> contract</a>.</p>
+<p>The line spells <code>Queue</code>, <code>More</code>, and <code>End</code> because successful <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/dynamic-semantics.md#observation">observation</a> renders nominal data structurally. Opacity restricts constructor access in client source; it neither conceals structural output nor proves that the queue equations preserve the logical sequence.</p>
 </section>
 <section id="count-the-named-list-work" class="level2">
 <h2 class="anchored" data-anchor-id="count-the-named-list-work">Count the named list work</h2>
@@ -702,7 +702,7 @@ main () = {
 </section>
 <section id="resume-the-same-older-queue-twice" class="level2">
 <h2 class="anchored" data-anchor-id="resume-the-same-older-queue-twice">Resume the same older queue twice</h2>
-<p>The <code>ready</code> binding remains in scope for both tuple elements under the pinned <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#bindings">binding rules</a>. The second entry retains one empty-front queue with the rear <code>3, 2, 1</code>, then uses that same binding as the argument to two calls. Predict two identical results. Each call must independently reverse the complete rear, return <code>1</code>, and produce a front containing <code>2, 3</code>.</p>
+<p>The <code>ready</code> binding remains in scope for both tuple elements under the pinned <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/dynamic-semantics.md#bindings">binding rules</a>. The second entry retains one empty-front queue with the rear <code>3, 2, 1</code>, then uses that same binding as the argument to two calls. Predict two identical results. Each call must independently reverse the complete rear, return <code>1</code>, and produce a front containing <code>2, 3</code>.</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import queues as Queues
 
 main : Unit -&gt; (
@@ -728,7 +728,7 @@ main () = {
 <section id="keep-finite-spines-and-runtime-claims-separate" class="level2">
 <h2 class="anchored" data-anchor-id="keep-finite-spines-and-runtime-claims-separate">Keep finite spines and runtime claims separate</h2>
 <p>Starting from <code>empty</code>, a finite sequence of enqueues and operations on returned successors constructs finite acyclic queue-list spines. A cyclic element payload can still be enqueued and returned because the queue equations inspect the list and queue constructors, not the element’s internal structure.</p>
-<p>Opacity does not constrain what the defining module itself could construct. Pinned Ash admits constructor-guarded recursive data under its static <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#recursive-block-groups">recursive block-group rules</a> and dynamic <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#recursive-bindings">recursive binding rules</a>. A defining module could form a cyclic front that yields values across successors indefinitely, or a cyclic rear whose reversal does not return. The nominal <code>Queue</code> type alone establishes neither finiteness nor totality.</p>
+<p>Opacity does not constrain what the defining module itself could construct. Pinned Ash admits constructor-guarded recursive data under its static <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#recursive-block-groups">recursive block-group rules</a> and dynamic <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/dynamic-semantics.md#recursive-bindings">recursive binding rules</a>. A defining module could form a cyclic front that yields values across successors indefinitely, or a cyclic rear whose reversal does not return. The nominal <code>Queue</code> type alone establishes neither finiteness nor totality.</p>
 <p>Structural rendering uses <code>&lt;cycle&gt;</code> only for a location revisited on the active observation path. Shared acyclic structure renders in full at each occurrence. Neither behavior exposes runtime identity.</p>
 <p>The metric excludes elapsed time, machine instructions, and host-stack behavior. It also excludes heap bytes, allocation count, pointer identity, physical sharing, garbage collection, and compiler optimization.</p>
 </section>

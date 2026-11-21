@@ -93,10 +93,10 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles/ash-tokens.css">
 <link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/study-chrome.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script>
-<title>Cancel a stable sort · Ash</title><meta name="description" content="A comparison budget can stop a sort before it has an answer. That creates two separate promises: a completed result must put records in the intended order, and a cancelled result must report only the comparison work…"><meta name="robots" content="index, follow"><meta property="og:title" content="Cancel a stable sort · Ash"><meta property="og:description" content="A comparison budget can stop a sort before it has an answer. That creates two separate promises: a completed result must put records in the intended order, and a cancelled result must report only the comparison work…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Cancel a stable sort · Ash"><meta name="twitter:description" content="A comparison budget can stop a sort before it has an answer. That creates two separate promises: a completed result must put records in the intended order, and a cancelled result must report only the comparison work…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/cases-cancelling-a-stable-sort.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/cases-cancelling-a-stable-sort.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Cancel a stable sort","headline":"Cancel a stable sort","description":"A comparison budget can stop a sort before it has an answer. That creates two separate promises: a completed result must put records in the intended order, and a cancelled result must report only the comparison work…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/cases-cancelling-a-stable-sort.html","@id":"https://dikini.github.io/ash/study/latest/cases-cancelling-a-stable-sort.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/content/cases/cancelling-a-stable-sort/README.md","version":"c7884d38a8f839fe155eb2a89da5121543808117"}</script></head>
+<title>Cancel a stable sort · Ash</title><meta name="description" content="A comparison budget can stop a sort before it has an answer. That creates two separate promises: a completed result must put records in the intended order, and a cancelled result must report only the comparison work…"><meta name="robots" content="index, follow"><meta property="og:title" content="Cancel a stable sort · Ash"><meta property="og:description" content="A comparison budget can stop a sort before it has an answer. That creates two separate promises: a completed result must put records in the intended order, and a cancelled result must report only the comparison work…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Cancel a stable sort · Ash"><meta name="twitter:description" content="A comparison budget can stop a sort before it has an answer. That creates two separate promises: a completed result must put records in the intended order, and a cancelled result must report only the comparison work…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/cases-cancelling-a-stable-sort.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/cases-cancelling-a-stable-sort.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Cancel a stable sort","headline":"Cancel a stable sort","description":"A comparison budget can stop a sort before it has an answer. That creates two separate promises: a completed result must put records in the intended order, and a cancelled result must report only the comparison work…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/cases-cancelling-a-stable-sort.html","@id":"https://dikini.github.io/ash/study/latest/cases-cancelling-a-stable-sort.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/cases/cancelling-a-stable-sort/README.md","version":"54455c88bc20e647604b4408a359a64e2105da11"}</script></head>
 
 <body class="nav-sidebar floating quarto-light">
-<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · ffi-base · Ash <a href="https://github.com/dikini/ash-lang/tree/354c76b391fe4af665cf6a03479a9874a57cb3e3">354c76b</a> · Docs <a href="https://github.com/dikini/ash-doc/tree/c7884d38a8f839fe155eb2a89da5121543808117">c7884d3</a>. Not a published book edition.</aside>
+<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · Ash <a href="https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814">ash-eff-base</a> · ash-doc <a href="https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11">54455c8</a></aside>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -313,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a value</span></a>
+  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a native reply</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -328,12 +328,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing a handler</span></a>
+  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selecting an exact native requirement</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Resuming a calculation</span></a>
+  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuing a calculation once</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -343,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Counting with a cell</span></a>
+  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Threading a scoped counter</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -353,22 +353,22 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running cleanup</span></a>
+  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Settling completion explicitly</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transforming publications</span></a>
+  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Composing transformations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Acquiring a buffer</span></a>
+  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Building and reading managed Bytes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combining effects and scopes</span></a>
+  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Scoring with scoped state</span></a>
   </div>
 </li>
       </ul>
@@ -479,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a hook pipeline</span></a>
+  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a request pipeline</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -504,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redact before publication</span></a>
+  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redacting before publication</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -519,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-trip a tagged frame</span></a>
+  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-tripping a tagged frame</span></a>
   </div>
 </li>
       </ul>
@@ -536,7 +536,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#bound-source-work-after-naming-its-unit" id="toc-bound-source-work-after-naming-its-unit" class="nav-link" data-scroll-target="#bound-source-work-after-naming-its-unit">Bound source work after naming its unit</a></li>
   <li><a href="#stop-before-the-next-comparison" id="toc-stop-before-the-next-comparison" class="nav-link" data-scroll-target="#stop-before-the-next-comparison">Stop before the next comparison</a></li>
   <li><a href="#an-ordered-result-can-still-be-unstable" id="toc-an-ordered-result-can-still-be-unstable" class="nav-link" data-scroll-target="#an-ordered-result-can-still-be-unstable">An ordered result can still be unstable</a></li>
-  <li><a href="#one-permission-request-gets-one-continuation-use" id="toc-one-permission-request-gets-one-continuation-use" class="nav-link" data-scroll-target="#one-permission-request-gets-one-continuation-use">One permission request gets one continuation use</a></li>
+  <li><a href="#consume-one-permission-once" id="toc-consume-one-permission-once" class="nav-link" data-scroll-target="#consume-one-permission-once">Consume one permission once</a></li>
   <li><a href="#practice-preserve-the-intended-promise" id="toc-practice-preserve-the-intended-promise" class="nav-link" data-scroll-target="#practice-preserve-the-intended-promise">Practice: preserve the intended promise</a></li>
   </ul>
 </nav>
@@ -568,14 +568,14 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>A comparison budget can stop a sort before it has an answer. That creates two separate promises: a completed result must put records in the intended order, and a cancelled result must report only the comparison work already allowed. Calling an unfinished sequence sorted would hide the distinction.</p>
-<p>Continue from <a href="./cases-searching-ordered-tree.html">ordered tree search</a>, <a href="./cases-measuring-tree-search.html">measuring comparisons</a>, and <a href="./cases-bounding-search-work.html">bounded search</a>. Those Cases separated an ordering invariant, a named unit of work, and a handler that can stop further work. Here the algorithm also preserves the input order of equal-priority records. That property is called <em>stability</em>.</p>
+<p>Continue from <a href="./cases-searching-ordered-tree.html">ordered tree search</a>, <a href="./cases-measuring-tree-search.html">measuring comparisons</a>, and <a href="./cases-bounding-search-work.html">bounded search</a>. Those Cases separated an ordering invariant, a named unit of work, and a permission test that can stop further work. Here the algorithm also preserves the input order of equal-priority records. That property is called <em>stability</em>.</p>
 <section id="choose-the-records-and-the-complete-result" class="level2">
 <h2 class="anchored" data-anchor-id="choose-the-records-and-the-complete-result">Choose the records and the complete result</h2>
 <p>A record has a priority and an identifier. Choose three priorities, ordered <code>Low</code>, then <code>Normal</code>, then <code>High</code>. This is our application’s relation, defined by the comparator below; constructor declaration order supplies no such rule. Identifiers let us recognize records and the original order of ties. They do not participate in comparison.</p>
 <p>Use this input, with slash notation meaning priority and identifier:</p>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>Normal/1, Low/2, Normal/3, High/4, Low/5</code></pre>
 <p>The intended result is <code>Low/2, Low/5, Normal/1, Normal/3, High/4</code>. Low records retain input IDs <code>2,5</code>; Normal records retain <code>1,3</code>. Preserving every complete record is a separate requirement from putting its priority in order. A result that lost one Low record could be ordered without being a permutation of the input.</p>
-<p>Derive two interfaces from complete versus cancelled work. Sorting returns <code>Records</code>; only finishing that calculation allows its caller to construct <code>Sorted(records)</code>. A handler that abandons it returns <code>Cancelled</code> instead. Before comparing two records, insertion requests <code>Compare.allow : Unit -&gt; Unit</code>. An answer lets that comparison run; discard abandons the pending comparison and the waiting <code>Sorted</code> construction.</p>
+<p>Sorting can finish or stop. The finish continuation constructs <code>Sorted(records)</code> after the entire calculation completes. Before comparing two records, <code>insert</code> checks the budget. Denial returns <code>Cancelled</code> and leaves the finish continuation unused.</p>
 <p>We will return a triple: result, used comparison count, and a comparison trace. The count belongs to the permission policy. The trace records operand IDs and the ordering actually returned by the comparator. Keeping both observations will show whether denied permission accidentally ran a comparison.</p>
 </section>
 <section id="insert-an-earlier-record-into-its-sorted-tail" class="level2">
@@ -589,10 +589,8 @@ ul.task-list li input[type="checkbox"] {
 <p>Insertion must preserve those properties while adding the head. If the current tail record has lower priority, retain it and insert into the remaining tail. If it has equal or greater priority, put the incoming record before it. At an empty tail, construct a singleton. Sorting the tail first and inserting the head into that sorted result is the <em>insertion sort</em> algorithm.</p>
 <p>The equal case follows from the recursion direction. The incoming head occurred before every record in its original tail, including equal-priority ones. Inserting it before the first equal preserves that earlier position. Inserting it after equals would reverse their order as successive earlier heads are added.</p>
 <p>These cases also preserve all records. The stopping case adds the incoming record and retains the current record and rest. The advancing case retains the current record while the recursive insertion adds the incoming one. The empty case adds just that one record. With the ordered-tail assumption, advancing passes only lower-priority records and stopping leaves no smaller record after the inserted head. The recursive calls consume smaller finite lists.</p>
-<p>Keep the representation, comparator, insertion, and budget handler in <code>sort.ash</code>:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.cell as Cell
-
-pub type Priority = Low
+<p>Keep the representation, comparator, insertion, and budget policy in <code>sort.ash</code>:</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>pub type Priority = Low
     | Normal
     | High
 pub type Record = Record(Priority, Int)
@@ -606,14 +604,6 @@ pub type Result = Sorted(Records)
 pub type Comparisons = Done
     | Comparison(Int, Int, Ordering, Comparisons)
 
-pub effect Compare {
-    allow : Unit -&gt; Unit
-}
-
-pub effect Trace {
-    compared : (Int, Int, Ordering) -&gt; Unit
-}
-
 order : (Priority, Priority) -&gt; Ordering
 order (Low, Low) = Same
 order (Low, Normal) = Before
@@ -625,29 +615,49 @@ order (High, Low) = After
 order (High, Normal) = After
 order (High, High) = Same
 
-pub compare : (Record, Record) -&gt; Ordering ! {Trace}
-compare (Record(left, left_id), Record(right, right_id)) = {
-    let ordering = order (left, right)
-    let ignored = perform Trace.compared (left_id, right_id, ordering)
-    ordering
-}
 
-pub insert : (Record, Records) -&gt; Records ! {Compare, Trace}
-insert (record, End) = More(record, End)
-insert (record, More(current, rest)) = {
-    let ignored = perform Compare.allow ()
-    match compare (record, current) {
-        Before =&gt; More(record, More(current, rest))
-        Same =&gt; More(record, More(current, rest))
-        After =&gt; More(current, insert (record, rest))
+pub compare : (Record, Record) -&gt; Ordering
+compare (Record(left, left_id), Record(right, right_id)) = order (left, right)
+
+insert : (
+    Record, Records, Int, Int, (Records, Int) -&gt; (Result, Int, Comparisons)
+) -&gt; (Result, Int, Comparisons)
+insert (record, End, budget, used, finish) = finish (More(record, End), used)
+insert (record, More(current, rest), budget, used, finish) = {
+    match used == budget {
+        true =&gt; (Cancelled, used, Done)
+        false =&gt; {
+            let Record(ignored_left, left_id) = record
+            let Record(ignored_right, right_id) = current
+            let ordering = compare (record, current)
+            let (result, count, later) = match ordering {
+                Before =&gt; finish (More(record, More(current, rest)), used + 1)
+                Same =&gt; finish (More(record, More(current, rest)), used + 1)
+                After =&gt; {
+                    let prepend : (
+                        (Records, Int) -&gt; (Result, Int, Comparisons)
+                    ) = fn(inserted, count) {
+                        finish (More(current, inserted), count)
+                    }
+                    insert (record, rest, budget, used + 1, prepend)
+                }
+            }
+            (result, count, Comparison(left_id, right_id, ordering, later))
+        }
     }
 }
 
-pub stable_sort : Records -&gt; Records ! {Compare, Trace}
-stable_sort End = End
-stable_sort (More(record, rest)) = {
-    let ordered_tail = stable_sort rest
-    insert (record, ordered_tail)
+stable_sort : (
+    Records, Int, Int, (Records, Int) -&gt; (Result, Int, Comparisons)
+) -&gt; (Result, Int, Comparisons)
+stable_sort (End, budget, used, finish) = finish (End, used)
+stable_sort (More(record, rest), budget, used, finish) = {
+    let insert_head : (
+        (Records, Int) -&gt; (Result, Int, Comparisons)
+    ) = fn(ordered_tail, count) {
+        insert (record, ordered_tail, budget, count, finish)
+    }
+    stable_sort (rest, budget, used, insert_head)
 }
 
 pub sample : Unit -&gt; Records
@@ -668,33 +678,18 @@ equals () = More (
     )
 )
 
+
 pub run : (Records, Int) -&gt; (Result, Int, Comparisons)
-run (records, budget) = resource cell&lt;R&gt; used = 0 {
-    handle {
-        let result = handle (Sorted (stable_sort records)) with Compare {
-            allow () =&gt; match Cell.read used == budget {
-                true =&gt; {
-                    let ignored = discard
-                    Cancelled
-                }
-                false =&gt; {
-                    let count = Cell.read used
-                    let ignored = Cell.write (used, count + 1)
-                    resume ()
-                }
-            }
-        }
-        (result, Cell.read used, Done)
-    } with Trace {
-        compared (left_id, right_id, ordering) =&gt; {
-            let (result, count, later) = resume ()
-            (result, count, Comparison(left_id, right_id, ordering, later))
-        }
+run (records, budget) = {
+    let finish : (
+        (Records, Int) -&gt; (Result, Int, Comparisons)
+    ) = fn(ordered, used) {
+        (Sorted(ordered), used, Done)
     }
+    stable_sort (records, budget, 0, finish)
 }</code></pre>
-<p>The nine equations for <code>order</code> define the finite relation explicitly. <code>compare</code> computes that ordering, records it through <code>Trace.compared</code>, and returns it. In each nonempty insertion step, <code>Compare.allow</code> precedes the call to <code>compare</code>. Empty insertion needs neither permission nor a comparison. The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#effect-handlers-and-completion">evaluation rules</a> explain why a denied request never reaches the expression following it when its continuation is discarded.</p>
-<p>The <code>run</code> policy assumes a nonnegative budget. Its cell starts at zero and increases by one on each admitted comparison until equality reaches the limit. The denial branch increments nothing. It discards the owned continuation and returns <code>Cancelled</code>; it does not fabricate a partial <code>Sorted</code> value. The cell surrounds both handlers, so its previous writes remain available when <code>run</code> reads the used count.</p>
-<p>The trace handler resumes once before prepending its current observation to the later trace. Thus later budget decisions do not leave that clause’s capability unconsumed, and the returned trace follows actual comparison order. The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#effects">effect rules</a> check consumption and whether discard can close this owned work. They do not establish the sort’s ordering or stability.</p>
+<p>The empty insertion calls <code>finish</code> without a comparison. For a nonempty insertion, <code>used == budget</code> stops before <code>compare</code> and adds no trace entry. Otherwise <code>insert</code> charges one comparison and chooses its next work from the ordering. Advancing captures the earlier record so it can be put back after the remaining insertion. When the continuation returns, the current trace entry precedes the entries for later work. That includes later work inside a continuation passed to <code>finish</code>.</p>
+<p>The <code>run</code> policy assumes a nonnegative budget. It starts at zero. Playback of the trace gives the comparisons actually permitted, even if a later comparison is denied. Only the final <code>finish</code> constructs <code>Sorted</code>.</p>
 </section>
 <section id="calculate-the-seven-comparisons" class="level2">
 <h2 class="anchored" data-anchor-id="calculate-the-seven-comparisons">Calculate the seven comparisons</h2>
@@ -869,7 +864,7 @@ main () = {
 <h2 class="anchored" data-anchor-id="bound-source-work-after-naming-its-unit">Bound source work after naming its unit</h2>
 <p>The seven calls describe one finite input. To obtain a general bound, let an insertion receive an ordered tail of length <code>m</code>. It makes at most <code>m</code> comparisons and reconstructs the passed prefix. The stopping case constructs both <code>More(record, ...)</code> and the current list node; reaching empty constructs one node. Altogether one insertion constructs at most <code>m + 1</code> list nodes.</p>
 <p>Sorting <code>n</code> records inserts into tails of lengths <code>0</code> through <code>n - 1</code>. Consequently, comparisons are bounded by <code>n(n - 1)/2</code> and cumulative newly constructed record-list nodes by <code>n(n + 1)/2</code>. The original nodes and unused tails are immutable; these allocation counts do not describe peak live memory or physical stack use. The trace adds one observation node per comparison.</p>
-<p>Three possible priorities still permit quadratic work. Consider <code>k</code> High records followed by <code>k</code> Low records. Sorting the Low block keeps it together. Each earlier High must pass all <code>k</code> Low records before reaching the High group or the end. Those crossings alone contribute <code>k * k</code> comparisons and prefix reconstruction. This is a source-work argument using comparisons and constructor operations as units; it is not a timing benchmark or a claim about evaluator handler search and physical representation costs.</p>
+<p>Three possible priorities still permit quadratic work. Consider <code>k</code> High records followed by <code>k</code> Low records. Sorting the Low block keeps it together. Each earlier High must pass all <code>k</code> Low records before reaching the High group or the end. Those crossings alone contribute <code>k * k</code> comparisons and prefix reconstruction. This is a source-work argument using comparisons and constructor operations as units; it is not a timing benchmark or a claim about callable construction and physical representation costs.</p>
 <p>Insertion keeps its equality position and charge point visible. A merge sort would offer a different work bound, but would need separate splitting, merging, and tie-order arguments. The present algorithm answers this smaller question with those two decisions next to each other.</p>
 </section>
 <section id="stop-before-the-next-comparison" class="level2">
@@ -927,8 +922,8 @@ main () = {
 </tr>
 </tbody>
 </table>
-<p>Both completed results contain the same complete records shown above. At six, the next comparison would be <code>Normal/1</code> against <code>Normal/3</code>. The handler denies its permission request, so that seventh call is absent and the result is <code>Cancelled</code>. At seven, that call runs and insertion completes without another request. A larger budget does not force an extra comparison.</p>
-<p>Cancellation reports earlier allowed work without returning a partial sequence. Discard does not undo the counter writes or earlier trace entries. The selected continuation contains pending insertion work and the final <code>Sorted</code> construction; abandoning it prevents both from finishing. These are synchronous permission points in this calculation, not asynchronous interrupts.</p>
+<p>Both completed results contain the same complete records shown above. At six, the next comparison would be <code>Normal/1</code> against <code>Normal/3</code>. The budget check stops before that seventh call. The result is <code>Cancelled</code>. At seven, that call runs and insertion completes without another request. A larger budget does not force an extra comparison.</p>
+<p>The return combines the used count and the trace prefix from the work already allowed. The finish continuation would have completed the remaining insertion work and constructed <code>Sorted</code>.</p>
 <p>Small inputs check the boundary where no comparison is needed, and three identical priorities make the stability condition visible:</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import sort as Sort
 
@@ -948,15 +943,14 @@ main () = (
 </section>
 <section id="an-ordered-result-can-still-be-unstable" class="level2">
 <h2 class="anchored" data-anchor-id="an-ordered-result-can-still-be-unstable">An ordered result can still be unstable</h2>
-<p>Change only the equality action: after <code>Same</code>, retain the current record and continue inserting. <code>04-unstable.ash</code> uses this alternative with the same three equal-priority records. Its handlers permit every comparison and ignore the trace:</p>
+<p>Change only the equality action: after <code>Same</code>, retain the current record and continue inserting. <code>04-unstable.ash</code> uses this alternative with the same three equal-priority records. This version runs without a work limit or a trace.</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import sort as Sort
 
 insert_after : (
     Sort.Record, Sort.Records
-) -&gt; Sort.Records ! {Sort.Compare, Sort.Trace}
+) -&gt; Sort.Records
 insert_after (record, Sort.End) = Sort.More(record, Sort.End)
 insert_after (record, Sort.More(current, rest)) = {
-    let ignored = perform Sort.Compare.allow ()
     match Sort.compare (record, current) {
         Sort.Before =&gt; Sort.More(record, Sort.More(current, rest))
         Sort.Same =&gt; Sort.More(current, insert_after (record, rest))
@@ -964,7 +958,7 @@ insert_after (record, Sort.More(current, rest)) = {
     }
 }
 
-unstable_sort : Sort.Records -&gt; Sort.Records ! {Sort.Compare, Sort.Trace}
+unstable_sort : Sort.Records -&gt; Sort.Records
 unstable_sort Sort.End = Sort.End
 unstable_sort (Sort.More(record, rest)) = {
     let ordered_tail = unstable_sort rest
@@ -972,57 +966,64 @@ unstable_sort (Sort.More(record, rest)) = {
 }
 
 main : Unit -&gt; Sort.Records
-main () = handle {
-    handle (unstable_sort (Sort.equals ())) with Sort.Compare {
-        allow () =&gt; resume ()
-    }
-} with Sort.Trace {
-    compared ignored =&gt; resume ()
-}</code></pre>
+main () = unstable_sort (Sort.equals ())</code></pre>
 <p>Predict the ID order before running. Does satisfying the types also preserve our tie-order invariant?</p>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 04-unstable.ash
 More(Record(Normal, 13), More(Record(Normal, 12), More(Record(Normal, 11), End))) : Records</code></pre>
-<p>The priority sequence remains ordered and all complete records survive, but the IDs are reversed. Tail-first recursion inserts each earlier equal record after all the later ones. This is an accepted sorting counterexample. The compiler checks the effects and connected value types; the definition of <code>Records</code> does not certify stability, and a <code>Sorted</code> constructor would not certify it either.</p>
+<p>The priority sequence remains ordered and all complete records survive, but the IDs are reversed. Tail-first recursion inserts each earlier equal record after all the later ones. This is an accepted sorting counterexample. The compiler checks the connected value types; the definition of <code>Records</code> does not certify stability, and a <code>Sorted</code> constructor would not certify it either.</p>
 </section>
-<section id="one-permission-request-gets-one-continuation-use" class="level2">
-<h2 class="anchored" data-anchor-id="one-permission-request-gets-one-continuation-use">One permission request gets one continuation use</h2>
-<p>The unstable program makes a wrong algorithmic choice. A handler that tries to resume the same permission request twice crosses a different boundary. <code>05-double-resume.ash</code> isolates that mistake without the sorting data:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Compare {
-    allow : Unit -&gt; Unit
+<section id="consume-one-permission-once" class="level2">
+<h2 class="anchored" data-anchor-id="consume-one-permission-once">Consume one permission once</h2>
+<p>The budget keeps a count for one execution. A separate obligation governs a caller that owns a one-use permission. The next example puts a linear <code>Permission</code> in the actual captures of the continuation. The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#value-usage-permissions">linear-use rule</a> requires each binding to be used once on a normal path. In <code>settle</code>, both calls try to use the same <code>next</code>. Run the example from this chapter’s <code>src</code> directory.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>linear type Permission = Permission(Unit)
+
+settle : (linear (Unit -&gt; Unit)) -&gt; Unit
+settle next = {
+    let ignored = next ()
+    next ()
 }
 
 main : Unit -&gt; Unit
-main () = handle (perform Compare.allow ()) with Compare {
-    allow () =&gt; {
-        let ignored = resume ()
-        resume ()
+main () = {
+    let permit = Permission(())
+    let next : linear (Unit -&gt; Unit) = fn(()) {
+        let Permission(()) = permit
+        ()
     }
+    settle next
 }</code></pre>
-<p>The first <code>resume ()</code> runs the waiting work. Identify what right remains before the second use, then inspect the complete message from the same <code>src</code> directory:</p>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 05-double-resume.ash
-This path has already resumed or discarded the continuation; it cannot do so again.
-  --&gt; /path/to/ash-doc/content/cases/cancelling-a-stable-sort/src/05-double-resume.ash:9:9
-9 |         resume ()
-  |         ^ This path has already resumed or discarded the continuation; it cannot do so again.
-reason: effect.resume-already-consumed</code></pre>
-<p>The label selects the second <code>resume ()</code>. The preceding resumption has already consumed this clause’s capability, so it cannot be used again. The secondary reason is <code>effect.resume-already-consumed</code>. Under the <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#effects">effect rules</a>, returning the ordinary result of the first resumption is permitted; a second resumption is not an alternative way to explore another answer.</p>
-<p><code>06-single-resume.ash</code> makes that repair and uses the handler around the full sort. Each request resumes once; the clause then returns the result it received:</p>
+The value violates a declared copy, drop, or capture permission.
+  --&gt; /path/to/ash-doc/content/cases/cancelling-a-stable-sort/src/05-double-resume.ash:4:1
+4 | settle next = {
+  | ^ The value violates a declared copy, drop, or capture permission.
+5 |     let ignored = next ()
+  | ^ The value violates a declared copy, drop, or capture permission.
+6 |     next ()
+  | ^ The value violates a declared copy, drop, or capture permission.
+7 | }
+  | ^ The value violates a declared copy, drop, or capture permission.
+reason: type.value-usage</code></pre>
+<p>The reported clause binds the linear parameter <code>next</code>. Its body uses the parameter twice, once in each call. The repair invokes the function once and returns its result, including for the full sort.</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import sort as Sort
 
+linear type Permission = Permission(Unit)
+
+settle : (linear (Unit -&gt; Sort.Result)) -&gt; Sort.Result
+settle next = next ()
+
 main : Unit -&gt; Sort.Result
-main () = handle {
-    handle (Sort.Sorted (Sort.stable_sort (Sort.sample ()))) with Sort.Compare {
-        allow () =&gt; {
-            let result = resume ()
-            result
-        }
+main () = {
+    let permit = Permission(())
+    let next : linear (Unit -&gt; Sort.Result) = fn(()) {
+        let Permission(()) = permit
+        let (result, used, trace) = Sort.run (Sort.sample (), 7)
+        result
     }
-} with Sort.Trace {
-    compared ignored =&gt; resume ()
+    settle next
 }</code></pre>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 06-single-resume.ash
 Sorted(More(Record(Low, 2), More(Record(Low, 5), More(Record(Normal, 1), More(Record(Normal, 3), More(Record(High, 4), End)))))) : Result</code></pre>
-<p>Alternatives require ordinary data representing choices or a fresh call to the calculation. They cannot reuse a consumed continuation. These full diagnostic words and source labels describe this edition’s tool presentation; the consumption requirement is the language boundary. Neither that requirement nor the successful repaired run establishes the sorting invariant by itself.</p>
 </section>
 <section id="practice-preserve-the-intended-promise" class="level2">
 <h2 class="anchored" data-anchor-id="practice-preserve-the-intended-promise">Practice: preserve the intended promise</h2>
@@ -1408,8 +1409,8 @@ document.addEventListener('DOMContentLoaded', () => {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./cases-round-tripping-tagged-frames.html" class="pagination-link" aria-label="Round-trip a tagged frame">
-        <span class="nav-page-text"><span class="chapter-title">Round-trip a tagged frame</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./cases-round-tripping-tagged-frames.html" class="pagination-link" aria-label="Round-tripping a tagged frame">
+        <span class="nav-page-text"><span class="chapter-title">Round-tripping a tagged frame</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

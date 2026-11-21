@@ -1,0 +1,401 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>First Slice: Introducing and Sequencing Requests · Ash</title><meta name="description" content="This record develops the request and sequencing facts used by the request/capture judgment and its worked example. It follows an ordinary perform and a nonrecursive single-variable binding. Function definition and…"><meta name="robots" content="index, follow"><meta property="og:title" content="First Slice: Introducing and Sequencing Requests · Ash"><meta property="og:description" content="This record develops the request and sequencing facts used by the request/capture judgment and its worked example. It follows an ordinary perform and a nonrecursive single-variable binding. Function definition and…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="First Slice: Introducing and Sequencing Requests · Ash"><meta name="twitter:description" content="This record develops the request and sequencing facts used by the request/capture judgment and its worked example. It follows an ordinary perform and a nonrecursive single-variable binding. Function definition and…"><meta property="og:url" content="https://dikini.github.io/ash/docs/design/effects-resources/first-slice-request-sequencing-judgments/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/effects-resources/first-slice-request-sequencing-judgments/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/first-slice-request-sequencing-judgments.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"First Slice: Introducing and Sequencing Requests","headline":"First Slice: Introducing and Sequencing Requests","description":"This record develops the request and sequencing facts used by the request/capture judgment and its worked example. It follows an ordinary perform and a nonrecursive single-variable binding. Function definition and…","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/effects-resources/first-slice-request-sequencing-judgments/","@id":"https://dikini.github.io/ash/docs/design/effects-resources/first-slice-request-sequencing-judgments/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/first-slice-request-sequencing-judgments.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="first-slice-introducing-and-sequencing-requests" data-pagefind-meta="title">First Slice: Introducing and Sequencing Requests</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/first-slice-request-sequencing-judgments.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<p>This record develops the request and sequencing facts used by the
+<a href="/ash/docs/design/effects-resources/first-slice-request-capture-judgments/">request/capture judgment</a> and its
+<a href="/ash/docs/design/effects-resources/first-slice-request-capture-judgments/#one-certified-computation-different-contexts">worked example</a>.
+It follows an ordinary <code>perform</code> and a nonrecursive single-variable binding.
+Function definition and application remain outside the slice; their established
+computation judgments are inputs. The candidate judgments are not current Ash
+syntax, implemented Core certificates or a complete calculus. The
+<a href="/ash/spec/">specification</a> is authoritative for current behavior.</p>
+<h2 id="why-the-continuation-matters">Why the continuation matters</h2>
+<p>Consider a checked computation <code>e</code> followed by <code>s</code>:</p>
+<pre tabindex="0"><code class="language-ash">let x = e
+s
+</code></pre>
+<p>The <a href="/ash/spec/dynamic-semantics/#bindings">binding steps</a> put a pending
+binding frame around <code>e</code>. If <code>e</code> requests an operation, a handler may capture
+that frame. If it resumes the request, the reply enters the rest of <code>e</code>; only
+if <code>e</code> then returns normally is its result bound to <code>x</code> and <code>s</code> entered. A
+later request inside the rest of <code>e</code> also has <code>s</code> pending. A discard that
+abandons the binding frame never enters <code>s</code> through that frame.</p>
+<p>The operation reply and the final value bound to <code>x</code> need not be the same
+value, or even have the same type. The reply has the operation's result type;
+the residual computation may make more requests or transform it before <code>e</code>
+returns. The type-system account must carry the actual reply's relevant facts
+into that residual and the actual final result's facts into <code>s</code>.</p>
+<p>An internal handler in <code>e</code> can discard an inner capture and still return from
+<code>e</code> normally. In that case the binding continues. It is abandonment of the
+<strong>pending binding frame</strong> that prevents this particular continuation from
+entering <code>s</code>.</p>
+<h2 id="current-source-to-core-path">Current source-to-Core path</h2>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Current path</th>
+<th>Input and output</th>
+<th>Candidate disposition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L13966">Request elaboration</a></td>
+<td>The resolved exact operation and checked operand produce a Core request with the substituted result type and operand row union the requested instance. The operand is evaluated first.</td>
+<td>Reuse the operand's established type and behavior; the request rule introduces the operation's request and reply contract without checking the operand again.</td>
+</tr>
+<tr>
+<td><a href="/ash/spec/static-semantics/#blocks">Block checking and lowering</a></td>
+<td>Source checks a binding's initializer before its remainder, with the binder in scope only in the remainder. The <a href="/ash/spec/elaboration/#surface-erasure">elaboration</a> puts a nonrecursive Core binding around that remainder.</td>
+<td>Compose the certified initializer with the certified remainder under its binder and explicit assumptions. Generalized and pattern bindings use their own rules; this record does not redefine them.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/validate.rs#L10754">Core binding validation</a></td>
+<td>Checks the initializer against the binder type and the binding result against the body type; other validation handles scopes, rows and effects.</td>
+<td>The new binding rule must establish these type and scope relationships as well as behavior. Current Core checking is not already certificate reuse.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture.rs#L2214">Current control construction</a></td>
+<td>Typed Core children become ordered control; a <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture.rs#L2914">request</a> has operand control followed by its request event. Module checking uses imported callable summaries and later follows their graph in the consuming context.</td>
+<td>Derive the new computation's behavioral judgment from the established constituent judgments and the binding or request rule. Do not reconstruct the same constituent behavior by inspecting its body or a graph of it.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/validate.rs#L13857">Core capture validation</a></td>
+<td>Where its gate applies, current linked Core validation reconstructs and checks capture relationships from the assembled nodes.</td>
+<td>Check the new composition from certified Core constituent judgments, without verifying them again. Exact per-consumer replacement and current validation authority remain unresolved.</td>
+</tr>
+</tbody>
+</table>
+<p>The existing <a href="/ash/spec/static-semantics/#row-lifting-for-existing-expression-rules">row-lifting convention</a>
+unions a block's initializer and remainder rows. A row is unordered: it records
+possible requirements, not which work is pending at a particular request.
+Static row inclusion also does not assert that every listed request occurs.</p>
+<h2 id="candidate-behavioral-interface">Candidate behavioral interface</h2>
+<p>Write <code>GAMMA; L, entry |- e : A ! epsilon ; B_e</code> for a checked computation
+and its behavior under stated assumptions. <code>GAMMA</code> contains lexical typing
+facts. <code>L</code> contains only assumptions established to remain valid across this
+composition; <code>entry</code> describes the relevant initial state and may change
+during evaluation. This follows the metanotation in the
+<a href="/ash/docs/design/effects-resources/first-slice-request-capture-judgments/#candidate-boundary-contracts">request/capture record</a>.
+<code>B_e</code> must cover the applicable possible behaviors, including:</p>
+<ul>
+<li>normal return cases with the particular result, its dependency facts and
+the relevant resulting owner, control and completion facts;</li>
+<li>request cases with exact operation and instantiation where established,
+payload facts, conditions, and a residual contract indexed by the actual
+admissible reply and its resulting facts; and</li>
+<li>other relevant possibilities, including unknown behavior and non-return,
+without treating either as a proved return or an absent request.</li>
+</ul>
+<p>These are conservative cases, not claims that each member executes. Cases and
+their conditions must cover the relevant executions and preserve correlations.
+A residual can make further requests, return or fail to return; this record
+does not assume deterministic residual behavior or a finite case list.</p>
+<p>For the following rules, <code>Seq</code> is a <strong>candidate type-level behavior
+composition</strong>, not an Ash expression, a new Core operation or a selected data
+structure. It combines established behavior judgments. The rules do not grant
+permission to replay a graph of a certified constituent to infer its behavior.
+The exact representation, coverage argument and checking procedure remain to
+be defined.</p>
+<h2 id="candidate-rule-a-binding">Candidate rule: a binding</h2>
+<p>Suppose <code>e</code> has type <code>A</code>; <code>s</code> has result type <code>C</code> and is checked once under a
+fresh <code>x : A</code> and symbolic assumptions <code>psi(x, state, deps)</code> about the
+initializer's actual normal result and the context at that return. Those
+assumptions include any value dependencies and owner or completion facts
+needed by <code>s</code>. They concern the post-initializer state: an owner available at
+entry may have been consumed before the remainder starts. The binding
+composition must establish that every applicable normal result of <code>e</code> supplies
+<code>psi</code>, or retain the missing relationship as an explicit obligation. It must
+also satisfy the ordinary type, scope, owner and partial row-union rules.</p>
+<p>The following is a candidate rule for this one binding form. <code>normal_fits</code>
+names the required relation between the initializer's covered normal returns
+and the remainder's conditional premises. <code>bind</code> in the conclusion denotes
+the ordinary binding composition; <code>(x, state, deps) -&gt; B_s</code> denotes one
+parametric established judgment, not a decision about Ash's type syntax. This
+rule covers the monomorphic single-variable binding only; pattern and
+generalized bindings keep their own rules. The variable is fresh in the
+enclosing context, initializer type and result contract. The remainder's
+ordinary type, scope and row must be established without relying on <code>psi</code>;
+only its behavioral facts may be conditional on those post-return assumptions.
+The ordinary and behavioral projections come from one certified remainder,
+not two checks of its body. <code>L</code> is reused only where its stability has been
+established. Conditions about the initial state do not automatically hold in
+the resulting state. <code>state</code> and <code>deps</code> are fresh symbolic indices of the
+single parametric remainder judgment, not requests to check the body once per
+possible runtime result. The <code>psi</code> shown here does not depend on entry; in the
+normal-return rule it is the four-argument predicate that ignores its entry
+argument. For each applicable capability crossing the binding, the
+<a href="/ash/docs/design/effects-resources/first-slice-continuation-use-trace/#candidate-usage-judgments">structural usage judgments</a>
+of the constituents must also compose. They are components of their
+established typing judgments, not another traversal of either constituent.
+Capabilities introduced and discharged within a constituent remain governed
+by that constituent's rules.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">x is fresh for Γ, A, C, epsilon_e and epsilon_s</span><span class="sequent-formula">Γ; L, entry ⊢ e : A ! epsilon_e ; B_e</span><span class="sequent-formula">Γ, x : A; L ⊢ ordinary(s) : C ! epsilon_s</span><span class="sequent-formula">Γ, x : A; L, psi(x, state, deps) ⊢ behavior(s) : B_s(x, state, deps)</span><span class="sequent-formula">ordinary(s) and behavior(s) are projections of 1 certified judgment of s</span><span class="sequent-formula">state and deps are fresh symbolic indices for the remainder judgment</span><span class="sequent-formula">Γ; L, entry ⊢ normal_fits(B_e, psi)</span><span class="sequent-formula">for each applicable crossing capability k, entry supplies u_k and U(k, e, u_k, m_k) and U(k, s, m_k, t_k)</span><span class="sequent-formula">ε = epsilon_e ∪ epsilon_s</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Bind-Behavior</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, entry ⊢ bind(x, e, s) : C ! ε ; Seq(B_e, (x, state, deps) → B_s)</span></figcaption></figure></div></div>
+<p>The remainder's judgment is conditional on its binder and post-state
+assumptions; it is not checked again for every value returned by <code>e</code>. A new
+binding instantiates that established judgment and proves the relationships
+needed for its particular initializer. <code>normal_fits</code> must relate each covered
+return's actual value, post-state, dependency facts and condition from the
+same case and activation; it cannot combine independently possible facts as
+though they were an exact result. It must use the certified interface rather
+than reanalyzing <code>e</code>. The type, freshness and row premises are the
+single-binder instance of the existing <a href="/ash/spec/static-semantics/#blocks">block rules</a>
+and <a href="/ash/spec/static-semantics/#row-lifting-for-existing-expression-rules">row lifting</a>.
+Union must be defined; an ambiguous row union cannot satisfy this rule.
+<code>normal_fits</code> has a candidate rule, but still needs a checkable representation
+and justification.
+The displayed inference applies only when all premises are established. A
+missing premise leaves an obligation; this record does not define an open
+judgment form that would carry it to a later stage.
+The <a href="/ash/docs/design/effects-resources/first-slice-normal-return-judgments/">normal-return judgment record</a>
+develops the candidate compatibility relation and applies it to both bindings
+and request operands. The usage premise checks structural state compatibility
+even when the initializer is known not to return normally; it does not assert
+that a normal return occurs. Applying <code>U-Sequence</code> to those established
+judgments supplies <code>U(k, bind(x, e, s), u_k, t_k)</code> for each applicable owner.</p>
+<p>For this rule to be useful, <code>Seq</code> must have these behavior-preserving laws,
+justified against the operational steps:</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Covered case of the initializer</th>
+<th>Required case of the binding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>e</code> requests <code>r</code> with residual family <code>rho_e</code></td>
+<td>Preserve <code>r</code>, its conditions and payload facts. The full pending control composes the applicable <code>rho_e(reply)</code> with the binding and established <code>B_s</code> at <code>e</code>'s normal exit. Preserve the binding's saved context and relevant owners. A separate boundary-selection judgment determines which part is captured and which stays outside.</td>
+</tr>
+<tr>
+<td><code>e</code> returns a value <code>v</code> normally</td>
+<td>Bind that actual <code>v</code> and its resulting facts to the remainder's established conditional judgment. The pending binding frame is discharged before <code>s</code> runs.</td>
+</tr>
+<tr>
+<td>The entered remainder requests an operation</td>
+<td>Preserve its own request and residual facts, under the corresponding initializer-return conditions and substitutions. Do not re-enter or replay <code>e</code>.</td>
+</tr>
+<tr>
+<td><code>e</code> diverges, or the pending binding frame is abandoned</td>
+<td>Do not claim that this frame enters <code>s</code>. Other branches and other established completion obligations remain accounted for.</td>
+</tr>
+<tr>
+<td>The initializer or remainder has an unknown relevant case</td>
+<td>Preserve a covering unknown case or an explicit obligation. Do not turn missing behavior into a proof of absence.</td>
+</tr>
+</tbody>
+</table>
+<p>The initializer's request reply and post-reply facts are passed together to
+<code>rho_e</code>. The account must preserve <code>e</code>'s local boundaries and, when an inner
+handler selects the request, the selected clause's continuation after resume.
+Only <code>e</code>'s eventual normal result, not necessarily the reply itself, becomes
+<code>x</code>. Actual reply, result and state facts can differ. Certified cases are
+reusable conditional facts, not predictions that a particular branch runs. The
+laws must cover all relevant cases, not just one convenient request or return.
+The <a href="/ash/docs/design/effects-resources/first-slice-sequencing-cases/">sequencing-cases record</a> spells out the
+normal-return, non-return, failure and unknown alternatives and their relation
+to the request case below.</p>
+<h2 id="candidate-rule-carry-a-request-through-a-binding">Candidate rule: carry a request through a binding</h2>
+<p>Suppose one established case of <code>B_e</code> describes a possible request <code>r</code> under
+condition <code>phi</code>. Its facts include the request's payload, dependencies,
+instantiation and activation, its ordered local control <code>K_e</code>, and a residual
+family <code>rho_e</code> indexed by an applicable interpreter context, an admissible
+reply and its relevant resulting facts. The case and its condition describe an
+upper bound: neither asserts that a request or reply actually occurs. <code>K_e</code>
+must retain local handlers, owners and their completion states; it is not
+necessarily all captured by the handler ultimately selected.</p>
+<p>Let <code>F</code> be the remainder's single established conditional judgment. Let <code>a</code> be
+a fresh symbolic binding-entry state, including its activation, scoped over
+the rule; <code>entry_a(s0)</code> means <code>entry(s0) and s0 = a</code>. Let <code>f(a)</code> stand for the
+pending binding context from that same entry: its pre-binding lexical
+environment, activation, <code>F</code> and the relevant owner and completion facts.
+<code>Seq_f(a)</code> is the same candidate behavior composition as <code>Seq</code>, with that
+binding context made explicit; it is not a proposed data structure or Core
+operation. The following rule lifts one already established request case after
+the premises of <code>J-Bind-Behavior</code> have been established. <code>z</code> denotes that
+case's symbolic, correlated payload, request state and local witnesses; the
+rule scopes it to the case, allowing multiple possibilities for one entry.
+<code>h</code> is a symbolic applicable
+interpreter context, including a source handler's clause continuation where
+relevant. <code>q</code>, <code>state_q</code> and <code>deps_q</code> are symbolic actual-reply indices,
+restricted by the residual's assumptions and <code>h</code>'s reply contract.
+The conditions, request facts and local witnesses remain correlated and
+scoped to this same case and activation. <code>h</code> must be an admissible selection
+for that request, with its own associated continuation; it does not assert
+that selection or resumption occurs.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">a is a fresh symbolic entry state; entry_a(s0) = entry(s0) and s0 = a</span><span class="sequent-formula">Γ; L, entry_a ⊢ request_case(B_e(a), φ(a, z), r(a, z), K_e(a, z), rho_e(a, z))</span><span class="sequent-formula">the premises of J-Bind-Behavior hold for B_e(a), F and binding context f(a)</span><span class="sequent-formula">under the same case's φ(a, z) and scoped facts, for every admissible h, q, state_q, deps_q, established facts entail the composition premises for rho_e(a, z, h, q, state_q, deps_q), F and f(a)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Bind-Request-Case</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, entry_a ⊢ request_case(Seq_f(a)(B_e(a), F), φ(a, z), r(a, z), K_e(a, z) ++ f(a), (h, q, state_q, deps_q) → Seq_f(a)(rho_e(a, z, h, q, state_q, deps_q), F))</span></figcaption></figure></div></div>
+<p><code>K_e(a, z) ++ f(a)</code> places the pending binding outside the initializer's local
+control; it does not choose an interpreter. The
+<a href="/ash/docs/design/effects-resources/first-slice-nearest-boundary-judgments/#candidate-composition-rules">nearest-boundary rules</a>
+determine where that ordered context is split into the selected capture and
+outside control. If the handler is inside <code>e</code>, the binding may remain
+outside its capture. <code>rho_e</code> must describe the rest of the <strong>whole
+initializer</strong>, through its eventual normal return if any. In particular, when
+the selected handler is inside <code>e</code>, it must include the selected clause's
+continuation after <code>resume</code>; it is not merely the captured inner segment.
+The binding follows the initializer's final result, not the reply. An outer
+handler's clause continuation remains in its proper position outside any
+binding frame captured by that handler.</p>
+<p>The residual family accepts only a reply and state justified by the selected
+interpreter's contract. When that residual produces another request, the
+binding remains pending and the same composition applies to that request.
+When the initializer eventually returns normally, the actual result and its
+facts instantiate <code>F</code>. If the pending binding frame is abandoned, that frame
+does not enter <code>F</code>. An inner handler can instead discard a capture that does
+not include the binding and then return normally from <code>e</code>. That no-reply case
+needs its own covered behavior; it is not established by the reply-indexed
+family in this rule.</p>
+<p>The rule uses the established request case and remainder; it does not inspect
+their implementations or traverse their summaries to reconstruct their facts.
+The original normal-return compatibility can be reused for a residual only
+when its established coverage includes that residual under the applicable
+reply and handler context. Otherwise that relationship remains an obligation,
+and the displayed unconditional conclusion cannot be derived. The universal
+premise is a symbolic proof from the certified interfaces, not a check of the
+constituents per execution or a requirement that the handler resume. One
+lifted case is not a coverage proof: every applicable case and unknown
+behavior must remain covered. The representation and the system-level
+correspondence with the operational steps remain to be established.</p>
+<p>For example, take this schematic binding and assume an outer handler resumes
+<code>Ask.ask</code> with <code>4</code>:</p>
+<pre tabindex="0"><code class="language-ash">let x = {
+    let n = perform Ask.ask ()
+    n + 1
+}
+use(x)
+</code></pre>
+<p>The reply <code>4</code> enters the initializer's residual. If that residual returns
+normally, it returns <code>5</code>; the binding then enters the established remainder
+with <code>x = 5</code>. A subsequent request in the initializer would still have the
+binding pending. If the selected handler instead discards a capture containing
+the binding, this binding does not call <code>use</code>. The example assumes the
+ordinary contracts for arithmetic and <code>use</code>; their definitions are outside
+this slice.</p>
+<p>If the handler is instead inside the initializer, its clause may do more work
+after the resume:</p>
+<pre tabindex="0"><code class="language-ash">let x = handle (perform Ask.ask ()) with Ask {
+    ask ignored =&gt; {
+        let v = resume 1
+        v + 1
+    }
+}
+use(x)
+</code></pre>
+<p>Here the initializer returns <code>2</code>, so the binding enters <code>use(2)</code>. The
+resumed inner segment returning <code>1</code> does not yet mean that the whole
+initializer has returned.</p>
+<p>This follows the <a href="/ash/spec/dynamic-semantics/#bindings">binding steps</a>,
+which save the pre-binding environment, and the
+<a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/dynamic-semantics.md#effect-handlers-and-completion">request, resume and discard steps</a>.
+The existing <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/effect_runtime.rs#L806">nested forwarding test</a>
+illustrates restoration before a later request and subsequent clause work.
+The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/effect_runtime.rs#L596">inner discard test</a> illustrates
+why discarding an inner capture need not abandon an outer binding. These tests
+were inspected, not run, and do not establish this proposed rule.</p>
+<h2 id="candidate-rule-introduce-a-request">Candidate rule: introduce a request</h2>
+<p>For <code>perform E&lt;arguments&gt;.op operand</code>, the
+<a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/static-semantics.md#effects">static request rule</a> supplies the
+instantiated operation domain <code>P</code>, result <code>Q</code>, and the operand's row union the
+exact requested instance. The
+<a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/dynamic-semantics.md#effect-handlers-and-completion">operational request step</a>
+saves the request's lexical instantiation before evaluating the operand. It
+selects an interpreter only after the operand returns.</p>
+<p>Let <code>I_lexical</code> be the source/Core effect instance, expressed in its lexical
+type context. The operation's static <code>P -&gt; Q</code> contract is instantiated at
+that instance. For each actual entry, <code>theta</code> is the instantiation saved from
+that entry's environment; the requested runtime instance is
+<code>instantiate(I_lexical, theta)</code>. The type-level row remains expressed using
+<code>I_lexical</code>. These are related views of the same request, not a claim that a
+single runtime activation is fixed by the source site.</p>
+<p>Let <code>Req(I_lexical, op, p, theta)</code> be a candidate primitive behavioral
+contract for the already evaluated operand <code>p</code>, that lexical instance,
+operation <code>op</code> and saved instantiation <code>theta</code>. It introduces a request case
+for the corresponding runtime instance, with payload facts from the actual
+operand result. If an applicable
+interpreter supplies a reply <code>q : Q</code>, its residual returns that actual reply
+with the reply's established dependency and resulting-context facts. <code>Q</code>
+alone does not prove resource independence. The source handler, builtin or
+native interpretation supplies its own reply facts; missing facts remain
+premises. <code>Req</code> does not select a handler or assert that the request is
+resumed.</p>
+<p>The following candidate rule composes the certified operand with that request
+contract. The primitive request judgment is a type-level account of the
+existing request, not an additional Core operation. <code>normal_fits</code> requires
+each applicable operand return to provide the payload and post-state premises
+under which the parameterized request contract is established. The saved
+<code>theta</code> preserves the lexical instantiation, not a claim that any owner named
+by it remains live after operand evaluation. As above, <code>L</code> contains only
+established stable facts; the operand's entry-state facts are not implicitly
+available at its return. <code>state</code> and <code>deps</code> are fresh symbolic indices of the
+parameterized request judgment. <code>a</code> is a fresh symbolic entry state, including
+its activation, and <code>theta(a)</code> is the instantiation saved at that entry. The
+predicate <code>entry_a(s0)</code> means <code>entry(s0) and s0 = a</code>. The fresh symbolic <code>a</code>
+scopes over all the rule's premises and conclusion. The operand judgment and
+request contract are parameterized by that same entry; this does not check the
+operand separately for each activation.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">a is a fresh symbolic entry state; entry_a(s0) = entry(s0) and s0 = a</span><span class="sequent-formula">θ(a) = saved_instantiation(a)</span><span class="sequent-formula">Γ; L, entry_a ⊢ operand : P ! epsilon_o ; B_o(a)</span><span class="sequent-formula">Γ; L ⊢ operation(I_lexical, op) : P → Q</span><span class="sequent-formula">Γ, p : P; L, psi(a, p, state, deps) ⊢ primitive_request(I_lexical, op, p, θ(a)) : Q ! {I_lexical} ; B_req(a, p, state, deps, θ(a))</span><span class="sequent-formula">state and deps are fresh symbolic indices for the request judgment</span><span class="sequent-formula">Γ; L, entry_a ⊢ normal_fits(B_o(a), psi)</span><span class="sequent-formula">ε = epsilon_o ∪ {I_lexical}</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Perform-Behavior</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, entry_a ⊢ perform I_lexical.op operand : Q ! ε ; Seq(B_o(a), (p, state, deps) → B_req(a, p, state, deps, θ(a)))</span></figcaption></figure></div></div>
+<p>As in the binding rule, <code>normal_fits</code> must use the established operand
+judgment and correlate each applicable returned payload, post-state,
+dependencies, condition and activation. The inference applies only once all
+premises are proved. Each request case associates <code>I_request</code> with the same
+entry's saved <code>theta(a)</code>, with
+<code>I_request = instantiate(I_lexical, theta(a))</code>; it does not substitute a
+post-operand environment. The same entry index is carried through any operand
+residual until the primitive request is introduced.
+This construction must cover both of these situations:</p>
+<ol>
+<li>If evaluating the operand requests another operation, that earlier request
+has a residual that continues the operand and then, <strong>only if the operand
+returns</strong>, introduces the <code>I_lexical.op</code> request. The saved <code>theta</code> remains the
+one from before operand evaluation.</li>
+<li>If the operand returns normally, its actual result and relevant facts become
+the <code>I_lexical.op</code> payload. The operation may then be interpreted, captured and
+resumed or discarded under the applicable separate rules.</li>
+</ol>
+<p>An operand that diverges or whose pending request frame is abandoned does not
+cause the later request through that frame. The unioned row still describes
+the static requirements of the whole expression; it does not claim that the
+later request occurs on every path.</p>
+<h2 id="returning-to-the-example">Returning to the example</h2>
+<p>In the <a href="/ash/docs/design/effects-resources/first-slice-request-capture-judgments/#one-certified-computation-different-contexts">two-context example</a>,
+let the already established invocation behavior for <code>ask ()</code> contain a
+possible <code>B.ask</code> request with residual <code>rho_ask</code>. In the context where
+<code>resume ()</code> is inside the body of the <code>B</code> handler, the candidate binding rule
+combines that established request case with the established remainder:</p>
+<pre tabindex="0"><code class="language-text">on B.ask:  residual of ask, then the pending A resume
+</code></pre>
+<p>The nearest-boundary and capture judgments then place that pending remainder
+inside the <code>B</code> capture while the <code>A</code> owner remains outside it. The discard rule
+must reject or retain the unproved outside-completion premise. When the <code>A</code>
+resume follows the whole <code>B</code> handler instead, it is outside that capture. The
+same callable facts are reused; each new composition establishes its own
+binding and boundary relationships. The example does not assert that the
+current compiler publishes or reuses these proposed certificates.</p>
+<h2 id="what-remains-to-be-established">What remains to be established</h2>
+<p>The candidate rules identify introductions and compositions, but they do not
+yet prove that <code>Seq</code>, <code>Req</code>, result cases or their assumptions are expressible
+and checkable in Ash. Define their type-level form and coverage, including
+conditional binders, recursive or unknown behavior, actual replies and owner
+activations. Establish their correspondence with the operational steps and
+the in-scope narrow-correctness obligations through separate system-level
+proofs. Identify every current consumer's replacement before retiring a check;
+the existing graph and Core validator still have other consumers and remain
+in force.</p>
+<p>The existing <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/effect_diagnostics.rs#L163">direct and helper request cases</a>,
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/effect_diagnostics.rs#L210">skipped outside completion</a>, and
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/effect_modules.rs#L178">imported caller suffix cases</a> are
+relevant evidence to inspect. They were not run for this record and do not
+prove the proposed judgments or certificate reuse.</p></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#why-the-continuation-matters">Why the continuation matters</a><a href="#current-source-to-core-path">Current source-to-Core path</a><a href="#candidate-behavioral-interface">Candidate behavioral interface</a><a href="#candidate-rule-a-binding">Candidate rule: a binding</a><a href="#candidate-rule-carry-a-request-through-a-binding">Candidate rule: carry a request through a binding</a><a href="#candidate-rule-introduce-a-request">Candidate rule: introduce a request</a><a href="#returning-to-the-example">Returning to the example</a><a href="#what-remains-to-be-established">What remains to be established</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

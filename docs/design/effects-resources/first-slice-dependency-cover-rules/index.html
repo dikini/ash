@@ -1,0 +1,884 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>First Slice: Dependency Cover Rules · Ash</title><meta name="description" content="This record develops the cover interface used by the candidate cell resource rules and the resource trace. It proposes rules for introducing, composing, specializing and consuming resource-dependency facts. They are…"><meta name="robots" content="index, follow"><meta property="og:title" content="First Slice: Dependency Cover Rules · Ash"><meta property="og:description" content="This record develops the cover interface used by the candidate cell resource rules and the resource trace. It proposes rules for introducing, composing, specializing and consuming resource-dependency facts. They are…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="First Slice: Dependency Cover Rules · Ash"><meta name="twitter:description" content="This record develops the cover interface used by the candidate cell resource rules and the resource trace. It proposes rules for introducing, composing, specializing and consuming resource-dependency facts. They are…"><meta property="og:url" content="https://dikini.github.io/ash/docs/design/effects-resources/first-slice-dependency-cover-rules/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/effects-resources/first-slice-dependency-cover-rules/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/first-slice-dependency-cover-rules.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"First Slice: Dependency Cover Rules","headline":"First Slice: Dependency Cover Rules","description":"This record develops the cover interface used by the candidate cell resource rules and the resource trace. It proposes rules for introducing, composing, specializing and consuming resource-dependency facts. They are…","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/effects-resources/first-slice-dependency-cover-rules/","@id":"https://dikini.github.io/ash/docs/design/effects-resources/first-slice-dependency-cover-rules/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/first-slice-dependency-cover-rules.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="first-slice-dependency-cover-rules" data-pagefind-meta="title">First Slice: Dependency Cover Rules</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/first-slice-dependency-cover-rules.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<p>This record develops the cover interface used by the <a href="/ash/docs/design/effects-resources/first-slice-resource-rules/#cases-and-assumptions">candidate cell resource
+rules</a> and the
+<a href="/ash/docs/design/effects-resources/first-slice-resource-trace/">resource trace</a>. It proposes rules for
+introducing, composing, specializing and consuming resource-dependency facts.
+They are not current Ash syntax, implemented certificates, or a soundness
+proof. The <a href="/ash/spec/">specification</a> defines current Ash;
+<a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/static-semantics.md#generic-cell-foundation">generic cells</a>
+and <a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/static-semantics.md#scoped-cells-and-resource-dependencies">scoped resource dependencies</a>
+state the relevant behavior.</p>
+<p>Ordinary value construction, function application, method evidence and their
+checking are outside this slice. Their established contracts supply the
+boundary facts named below. A new resource or control composition uses those
+facts and proves its own premises; it does not inspect or reverify a certified
+value, function body, selected method or other constituent. A missing boundary
+contract is an obligation, not an empty dependency set. Nothing here authorizes
+removing the current graph or independent Core validation.</p>
+<h2 id="meaning-and-subject">Meaning and subject</h2>
+<p>Write <code>Cover(v, S, D)</code> under <code>GAMMA; L, phi</code> when an established fact guarantees
+that every actual dependency of <strong>this value</strong> <code>v</code> on an owner in domain <code>S</code>
+is in <code>D</code>. <code>D</code> is an upper bound, not necessarily the exact dependency set.
+<code>S</code> and <code>D</code> contain owner <em>activations</em> or sound symbolic descriptions of
+them, not just lexical acquisition sites. <code>phi</code> identifies the correlated
+entry, path, value, state and local witnesses for the case. It may describe
+many executions; the guarantee must hold for all of them. <code>L</code> contains only
+facts established stable at this point. The subject can be a symbolic port
+whose value is supplied by that same case; it is not a claim that the port
+returns or that a particular case executes.</p>
+<p><code>actual_dep(v, d)</code> below is a proposition about the actual value and owner in
+the current correlated case. It is not an instruction to traverse a value or
+an inference from membership in an overapproximated dependency set.</p>
+<p>The cover counts the applicable retained handles, actual callable captures,
+selected evidence and indexed operation metadata. Unused environment entries,
+unselected fields and uncalled methods are not automatically dependencies of
+the selected value. This is a cell-resource domain: allocation regions,
+backing and other excluded owners need their own established domain and
+crossing facts. <code>Int</code> alone is not a proof about its allocation backing.</p>
+<p>An interface for a certified constituent must preserve the subject and
+contract identity, scope, entry and exit indices, guard, domain, and relevant
+lexical instantiation. Hidden activation witnesses remain local to their case;
+an outer conclusion may use them only through a valid scoped interface. Joining
+independent possible values and states does not prove an exact combination.
+The <a href="/ash/docs/design/effects-resources/first-slice-normal-return-judgments/#what-a-return-case-must-say">normal-return cover</a>
+gives the corresponding value and post-state correlation.</p>
+<p>The schemas below may consume facts with outstanding obligations. An
+unindexed premise denotes a fact established under the stated context and
+guard; it does not turn an unresolved obligation into an established fact.
+Where an indexed conditional fact is used, its obligations must accompany
+the conclusion under the same subjects, guards and witness scopes. In
+particular, the common cover composition and transport rules below make that
+carry explicit. Leaving a case packages its local witnesses by the applicable
+scoped-export rule; it does not erase their obligations or recheck the value.</p>
+<h2 id="introduction-and-weakening">Introduction and weakening</h2>
+<p>The following rules introduce covers for two specific established value facts.
+They concern resource owners only, not every possible kind of backing. <code>known</code>
+requires the actual value and activation from the same covered case.</p>
+<div class="sequent-document"><section class="sequent-family" aria-labelledby="sequent-family-primitive-dependency-covers"><h3 id="sequent-family-primitive-dependency-covers">primitive-dependency-covers</h3><div class="sequent-family-grid"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ known(v = ())</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Cover-Unit</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ Cover(v, S, {})</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ acquired_access(v, a)</span><span class="sequent-formula">Γ; L, φ ⊢ cell_access_contract(v, a) establishes no other cell⊸wner dependency, including metadata</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Cover-Cell-Access</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ Cover(v, S, intersection(S, {a}))</span></figcaption></figure></div></div></section></div>
+<p>The cell API contract used here states that this particular opaque access has
+no cell-owner dependency other than <code>a</code>, including applicable metadata. It
+also states that the access is non-owning; non-ownership alone would not prove
+the dependency bound. The rule does not infer an activation
+from a handle's ordinary type. The owner must be selected by the established
+acquisition fact. An ordinary copied integer can supply an empty <em>cell-owner</em>
+cover through its applicable value contract; that does not discharge a backing
+region obligation.</p>
+<p>For opaque values, define a boundary fact
+<code>Sources(v, S, members, intrinsic)</code> to mean that, for this particular subject
+and case, every dependency of <code>v</code> in <code>S</code> is either in <code>intrinsic</code> or a
+dependency in <code>S</code> of one of <code>members</code>. The ordinary value or evidence judgment
+must establish this fact, including selected fields, actual captures and
+metadata. <code>members</code> is not derived by examining a certified implementation.
+This gives a nontrivial composition rule from already established covers:</p>
+<div class="spec-notation-source"><p>Inference rule source (diagram unavailable)</p><pre tabindex="0"><code>J-Cover-From-Sources :=
+  GAMMA; L, phi |- Sources(v, S, [v_1, ..., v_n], intrinsic) [O_sources]
+  for each i, GAMMA; L, phi |- Cover(v_i, S, D_i) [O_i]
+  D = intrinsic union D_1 union ... union D_n
+  O_cover carries O_sources and each O_i under their original subjects, guards and witness scopes
+  ===&gt;
+  GAMMA; L, phi |- Cover(v, S, D) [O_cover]
+</code></pre></div>
+<p>For example, an established aggregate-value contract can supply its actual
+retained components as sources; a closure contract can supply its retained
+captures and indexed metadata. These are different from the result of calling
+that closure. If a source is unknown, the composition must use a sound cover
+for it or remain unproved. In particular, a function's result does not acquire
+all of its callable's captures merely because the function was invoked. The
+boundary contract for its <em>actual result</em> decides which sources matter. The
+rule does not prescribe how ordinary value judgments produce <code>Sources</code>.</p>
+<p>An established equality of actual value subjects transports a cover; it does
+not infer equality from matching ordinary types or a shared address alone.
+Here equality includes the same retained captures and relevant lexical
+instantiation and metadata in the same case. An established projection or
+pattern-selection judgment can identify the selected value in that sense.
+The following eliminations do not reopen an aggregate or replay a pattern:</p>
+<div class="spec-notation-source"><p>Inference rule source (diagram unavailable)</p><pre tabindex="0"><code>family dependency-subject-transport:
+  J-Cover-Same-Value :=
+    GAMMA; L, phi |- actual_value(v) = actual_value(w) [O_equal]
+    GAMMA; L, phi |- Cover(v, S, D) [O_cover]
+    O_result carries O_equal and O_cover under their original subjects, guards and witness scopes
+    ===&gt;
+    GAMMA; L, phi |- Cover(w, S, D) [O_result]
+
+  J-Cover-Selected-Field :=
+    GAMMA; L, phi |- certified_selection(container, field, selected) [O_selection]
+    GAMMA; L, phi |- actual_value(result) = actual_value(selected) [O_equal]
+    GAMMA; L, phi |- Cover(selected, S, D) [O_cover]
+    O_result carries O_selection, O_equal and O_cover under their original subjects, guards and witness scopes
+    ===&gt;
+    GAMMA; L, phi |- Cover(result, S, D) [O_result]
+</code></pre></div>
+<p>The selection fact comes from the established ordinary aggregate or pattern
+contract. It identifies the particular selected field; it does not transfer
+the dependencies of unrelated fields. A call result requires the separately
+certified result relationship below, even if its callable has a cover.</p>
+<p>Covers may safely be weakened or restricted to a smaller domain. If no better
+bound is available, the domain itself is a sound top cover for a value already
+established in this case. A top cover is not proof that the value exists or
+returns, and generally cannot establish independence from an owner in <code>S</code>.</p>
+<div class="spec-notation-source"><p>Inference rule source (diagram unavailable)</p><pre tabindex="0"><code>family cover-weakening:
+  J-Cover-Weaken :=
+    GAMMA; L, phi |- Cover(v, S, D) [O_cover]
+    GAMMA; L, phi |- S_small subset-of S and D intersect S_small subset-of D_large [O_subset]
+    O_result carries O_cover and O_subset under their original subjects, guards and witness scopes
+    ===&gt;
+    GAMMA; L, phi |- Cover(v, S_small, D_large) [O_result]
+
+  J-Cover-Top :=
+    GAMMA; L, phi |- produced_value(v) [O_value]
+    ===&gt;
+    GAMMA; L, phi |- Cover(v, S, S) [O_value]
+</code></pre></div>
+<p>A symbolic domain need not be enumerable. Its interpretation must cover the
+actual owners at the specified point; an unmentioned hidden owner is not
+excluded by choosing an incomplete domain. A top cover does not prove that an
+unknown call returns or that an unresolved request has no payload. Resource
+failure, non-return and unknown control remain governed by their own contracts.</p>
+<h2 id="producer-contracts-for-a-new-value">Producer contracts for a new value</h2>
+<p>A producer of a new value publishes the actual-value relationship at the
+point where ordinary construction is checked. The consumer uses that
+relationship and the covers of its inputs; it does not reopen the producer.
+The following contracts are conditional on the existing ordinary type,
+evidence, value and normal-completion judgments. <code>Sources</code> ranges over the
+same complete cell-owner domain <code>S</code> and includes the full resource-indexed
+metadata of the constructed value. Each premise and conclusion is guarded by
+the same actual construction case.</p>
+<div class="sequent-document"><section class="sequent-family" aria-labelledby="sequent-family-new-value-source-contracts"><h3 id="sequent-family-new-value-source-contracts">new-value-source-contracts</h3><div class="sequent-family-grid"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ v is a completed primitive value whose certified value contract excludes every cell⊸wner dependency</span><span class="sequent-formula">v is not a resource access, retained key or other owner-indexed value</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Sources-Scalar</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ Sources(v, S, [], {})</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ ordinary binding returns the same actual value v as input u</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Sources-Alias</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ Sources(v, S, [u], {})</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ checked construction produces v &amp; actual retained fields</span><span class="sequent-formula">u_1, ..., u_n</span><span class="sequent-formula">Γ; L, φ ⊢ I covers every additional cell⊸wner dependency of v's construction and indexed metadata</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Sources-Aggregate</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ Sources(v, S, [u_1, ..., u_n], I)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ checked closure creation produces v &amp; actual retained captures</span><span class="sequent-formula">u_1, ..., u_n</span><span class="sequent-formula">Γ; L, φ ⊢ I covers every additional cell⊸wner dependency of its selected evidence and indexed metadata</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Sources-Closure</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ Sources(v, S, [u_1, ..., u_n], I)</span></figcaption></figure></div></div></section></div>
+<p>The scalar rule applies only to primitive forms with the stated certified
+cell-owner independence; scalar representation or absent type metadata alone
+does not establish it. Resource accesses, retained keys and other values that
+identify an owner use their own contracts, including <code>J-Cover-Cell-Access</code>.
+Their non-owning representation does not make them dependency-free.</p>
+<p>The aggregate contract covers the complete constructed aggregate; selecting a
+field uses the selected field's own contract, not the union for unrelated
+fields. <code>I</code> is a proved upper bound, not an assumption that the ordinary type
+is independent. Closure captures mean values actually retained by the callable,
+not every binding in its implementation environment. A closure's result is
+not a capture of the closure merely because it is called. Direct access uses
+<code>J-Cover-Cell-Access</code>; an implementation-selected method and operation
+metadata require their own checked actual-value contracts. These rules do not
+traverse already certified values.</p>
+<p>For a new call composition, the callable producer supplies a normal-result
+case family and, for each case, its actual <code>Sources</code> relationship, including
+argument, selected evidence, capture, metadata and substitution relationships
+that really can contribute. The caller composes that family using
+<code>J-Cover-Call-Result</code>, <code>J-Cover-Join</code> and
+<code>J-Cover-Specialize-With-Inputs</code>. A separately certified function, recursive
+group, method, imported helper or native boundary supplies those facts as an
+opaque contract, including unknown and non-return cases; the caller does not
+inspect or recheck its body. A missing relationship remains an obligation or
+a top cover. This is a candidate producer/consumer interface, not a claim
+that existing callable summaries publish it.</p>
+<h2 id="correlated-alternatives-and-specialization">Correlated alternatives and specialization</h2>
+<p>A choice's established case cover must include every relevant execution and
+provide the actual selected value <code>v</code> in that execution. Let <code>phi_i</code> include
+all local witnesses and substitutions needed for case <code>i</code>; <code>case_cover</code> is an
+established control or return cover, not an enumeration assumed complete because
+no other case was observed. The output bound <code>D</code> must be in the outer scope.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ case_cover(subject, [phi_1, ..., phi_n])</span><span class="sequent-formula">for each case i, Γ; L, φ, phi_i ⊢ Cover(value(subject), S, D_i)</span><span class="sequent-formula">for each case i, Γ; L, φ, phi_i ⊢ D_i subset⊸f D</span><span class="sequent-formula">subject, value(subject), S and D are well scoped outside every phi_i</span><span class="sequent-formula">each case's domain denotes the same outer S</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Cover-Join</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ Cover(value(subject), S, D)</span></figcaption></figure></div></div>
+<p>Each premise holds for all executions represented by its case. An infeasible
+case may be removed only by established infeasibility; an unknown case must
+supply its own sound bound or leave the conclusion unproved. This rule permits
+a coarser upper bound; it does not assert that a root from one case and an
+activation or returned value from another occurred together. An unbounded case
+family needs an established outer upper bound; the rule does not assert finite
+representation or a terminating solver.</p>
+<p>Instantiation must preserve the contract's own subject, guards, owner mapping
+and scoping. The following rule uses an <strong>established substitution interface</strong>
+for this contract, including type/row substitution and the actual lexical
+activation mapping. <code>image(theta, S)</code> describes only the mapped domain; it is
+not automatically every owner in the caller's context.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ Cover(v, S, D)</span><span class="sequent-formula">Γ; L, φ ⊢ applicable_substitution(θ, v, S, D)</span><span class="sequent-formula">the certified cover contract is preserved by θ under phi_theta</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Cover-Specialize</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">GAMMA_theta; L_theta, phi_theta ⊢ Cover(θ(v), image(θ, S), image(θ, D))</span></figcaption></figure></div></div>
+<p>The preservation premise is an obligation of the supplied interface, not a
+new proof obtained by reopening its producer. It must account for hidden
+witness scope and actual activation identity. Different symbolic parameters may
+coincide after specialization: no injectivity is assumed. In particular,
+<code>a not-in D</code> before substitution cannot by itself prove <code>theta(a)</code> absent
+from <code>image(theta, D)</code>. Test absence again in the instantiated cover. Other
+caller owners require their own covers or a larger sound domain.</p>
+<p>One way to establish the instantiated bound without assuming that it equals
+the original bound is to use a certified substitution dependency relation.
+For the <em>actual</em> substituted value <code>v_theta</code>, let that relation establish that
+every dependency in caller domain <code>S_theta</code> is either the image of an actual
+dependency of <code>v</code> in <code>S</code>, or a member of <code>E_theta</code>. The latter accounts for
+dependencies introduced or supplied by the particular instantiation. It must
+be a sound upper bound, not a list of dependencies observed in one execution.
+This yields the following introduction, even when symbolic owners coincide:</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ Cover(v, S, D)</span><span class="sequent-formula">Γ; L, φ ⊢ the actual substituted value is v_theta under θ and phi_theta</span><span class="sequent-formula">under L_theta and phi_theta, θ's instantiation of the original cover assumptions L and φ holds</span><span class="sequent-formula">the original and substituted subjects and owner mapping refer to the same covered invocation</span><span class="sequent-formula">for every d_theta in S_theta, under phi_theta and actual_dep(v_theta, d_theta),
+  d_theta is in E_theta or there is a d in S &amp; actual_dep(v, d) and d_theta = θ(d)</span><span class="sequent-formula">image(θ, D) ∪ E_theta is well scoped at the caller</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Cover-Specialize-With-Inputs</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">GAMMA_theta; L_theta, phi_theta ⊢ Cover(v_theta, S_theta, image(θ, D) ∪ E_theta)</span></figcaption></figure></div></div>
+<p>The dependency relation is an input from the ordinary substitution or call
+interface, under its stated lexical and activation assumptions; this rule
+does not inspect the original body. If that interface proves no added
+dependencies and maps exactly the original domain, the rule gives the
+specialized bound above. If it supplies only an unknown added component, use a
+sound top bound for that component or leave the desired exclusion unproved.
+The rule does not assert that today's summaries supply this relation.</p>
+<h2 id="results-payloads-and-replies">Results, payloads and replies</h2>
+<p>A function, imported helper or selected evidence method may provide an
+established behavioral contract whose <strong>normal-return case</strong> relates its
+actual output to argument, callable, evidence and indexed-metadata sources.
+The producer must account for the actual selected method and substitutions;
+its ordinary function type does not establish the relationship. Under that
+case, <code>Sources</code> and the preceding composition rule supply a cover for the
+actual result. The following rule exposes that use. <code>case_f</code> and all covers
+share the same invocation, selected evidence and return case.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ certified_call_case(call, case_f, v)</span><span class="sequent-formula">Γ; L, φ, case_f ⊢ Sources(v, S, members, intrinsic)</span><span class="sequent-formula">for each member_i in members, Γ; L, φ, case_f ⊢ Cover(member_i, S, D_i)</span><span class="sequent-formula">D = intrinsic ∪ all D_i</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Cover-Call-Result</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ, case_f ⊢ Cover(v, S, D)</span></figcaption></figure></div></div>
+<p><code>certified_call_case</code> is an input from the existing callable and selected
+evidence interfaces, including their assumptions and return coverage. It is
+not permission to rerun the call or rederive its body. To cover all possible
+results, compose the applicable cases with <code>J-Cover-Join</code>, including unknown
+cases. The new-value producers above cover the stated constructors. Call case
+coverage, selected evidence and substitution preservation remain inputs from
+their ordinary boundary contracts; this record does not derive those contracts
+by inspecting an existing body.</p>
+<p>The <a href="/ash/docs/design/effects-resources/first-slice-request-sequencing-judgments/#candidate-rule-introduce-a-request">perform rule</a>
+first evaluates its operand. Its established normal-return case supplies the
+actual payload <code>p</code>, not a value guessed from <code>P</code> or its row. An operation
+request's selected interpreter supplies its actual reply <code>q</code>; for a source
+handler resumed with an operand, that operand's actual normal-result cover is
+the reply cover. The reply is supplied to the selected residual computation,
+whose eventual return may be a different value. The following transport rules
+need certified equality of actual subjects; same ordinary types do not suffice.</p>
+<div class="sequent-document"><section class="sequent-family" aria-labelledby="sequent-family-request-cover-transport"><h3 id="sequent-family-request-cover-transport">request-cover-transport</h3><div class="sequent-family-grid"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ operand_return_case(request, p)</span><span class="sequent-formula">Γ; L, φ ⊢ Cover(p, S, D)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Cover-Payload</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ request_payload_cover(request, p, S, D)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ selected_source_resume_case(request, resume_operand, q)</span><span class="sequent-formula">Γ; L, φ ⊢ Cover(q, S, D)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Cover-Source-Reply</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ request_reply_cover(request, q, S, D)</span></figcaption></figure></div></div></section></div>
+<p>Selection and resume contracts must establish that <code>q</code> is the particular
+normal result of the actual resume operand for that selected activation. An
+operand request alone does not supply a reply: its residual must first return
+normally. Divergence, abandonment or failure before normal return supplies no
+reply case. Other interpreters need their own reply contract;
+a result type alone supplies no <code>Cover</code>. Payload crossing is a separate
+obligation, as are any reply lifetime and crossing premises imposed by the
+restored or surviving context. Conditional selection must cover source, cell,
+native and outward cases as applicable, not just the convenient one.</p>
+<h2 id="cell-roots-snapshots-and-updates">Cell roots, snapshots and updates</h2>
+<p>A cell-state contract relates a selected live activation <code>a</code> at state <code>sigma</code>
+to its actual root <code>v</code>. It retains the corresponding <code>Cover(v, S, D)</code> and
+birth enclosure for that same activation. Successful acquisition introduces
+the initializer's actual result as the root after the separate retention and
+preparation premises. The following rule transfers its already established
+cover; it does not examine the initializer again:</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ successful_acquisition(a, v, sigma_after)</span><span class="sequent-formula">Γ; L, φ ⊢ Cover(v, S, D)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Cover-Acquired-Root</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ root_cover(sigma_after, a, v, S, D)</span></figcaption></figure></div></div>
+<p>An exact builtin read selects and authenticates <code>a</code>, prepares the reply and
+returns its current root. A successful builtin write replaces that root only
+after its separate retention and preparation checks. Those current-state
+relations yield the following cover facts:</p>
+<div class="sequent-document"><section class="sequent-family" aria-labelledby="sequent-family-cell-cover-flow"><h3 id="sequent-family-cell-cover-flow">cell-cover-flow</h3><div class="sequent-family-grid"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ selected_builtin_read(request, a, σ, v)</span><span class="sequent-formula">Γ; L, φ ⊢ root_cover(σ, a, v, S, D)</span><span class="sequent-formula">reply preparation succeeds</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Cover-Builtin-Read</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ request_reply_cover(request, v, S, D)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ selected_builtin_write(request, a, σ, v, sigma_after)</span><span class="sequent-formula">Γ; L, φ ⊢ Cover(v, S, D)</span><span class="sequent-formula">Γ; L, φ ⊢ retained_safely(v, a)</span><span class="sequent-formula">reply and replacement preparation succeeds</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Cover-Builtin-Write</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ root_cover(sigma_after, a, v, S, D)</span></figcaption></figure></div></div></section></div>
+<p>Every applicable target and root case must be covered independently, with
+its own actual handle, selected boundary and complete instantiated authority.
+The selected source-handler branch uses <code>J-Cover-Source-Reply</code>, not the cell's
+current root; an intercepted write does not itself replace that root. Writes
+that a clause or resumed computation actually performs have their own ordered
+state transitions. The current specification says that a later builtin
+replacement changes neither an earlier read's snapshot nor its retained
+dependencies. The general account must show that this replacement supplies
+the applicable stability premise below; other transitions need their own
+preservation evidence. The snapshot does not freeze mutable cells reachable
+through that value. Failed preparation does not produce a successful write
+case; internal failure after replacement has its own behavior.
+<a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/dynamic-semantics.md#scoped-cell-execution">Cell execution</a>
+defines the current steps.</p>
+<p>The following frame and snapshot rules make the state distinction explicit.
+<code>same_dependencies</code> is an established ordinary-value stability fact for the
+actual subject and domains across the indicated transition; it does not prove
+that an owner remains live. A mutable cell reachable through the value can
+change its own contents, so no rule below treats those contents as frozen.</p>
+<div class="sequent-document"><section class="sequent-family" aria-labelledby="sequent-family-cell-cover-preservation"><h3 id="sequent-family-cell-cover-preservation">cell-cover-preservation</h3><div class="sequent-family-grid"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ root_cover(σ, a, v, S, D)</span><span class="sequent-formula">Γ; L, φ ⊢ successful_builtin_write(σ, b, replacement, sigma_after)</span><span class="sequent-formula">a and b are distinct actual activations and a remains live</span><span class="sequent-formula">Γ; L, φ ⊢ same_dependencies(v, S, σ, sigma_after)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Cover-Other-Root</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ root_cover(sigma_after, a, v, S, D)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ selected_builtin_read(request, a, σ, v)</span><span class="sequent-formula">Γ; L, φ ⊢ root_cover(σ, a, v, S, D)</span><span class="sequent-formula">reply preparation succeeds</span><span class="sequent-formula">Γ; L, φ ⊢ snapshot is the actual returned value v</span><span class="sequent-formula">Γ; L, φ ⊢ same_dependencies(snapshot, S, σ, sigma_after)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Cover-Snapshot</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ Cover(snapshot, S, D) at sigma_after</span></figcaption></figure></div></div></section></div>
+<p>The builtin write changes only its actual target root; this frame rule does
+not apply to an intercepted write or an opaque intervening computation without
+an appropriate state contract. Snapshot stability preserves the snapshot's
+value dependencies, not the liveness of those dependencies or the current
+root of a cell later written. These rules compose the already established
+value and transition facts; they do not recalculate a previous read or open a
+stored value. If a transition's effect on a symbolic domain or value is
+unknown, its stability premise remains an obligation.</p>
+<h2 id="independence-retention-and-predecessor-facts">Independence, retention and predecessor facts</h2>
+<p>For a value crossing or returning past activation <code>a</code>, the resource rule needs
+independence from that <em>particular</em> owner. This consequence uses a sound cover
+without rechecking the value:</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ Cover(v, S, D)</span><span class="sequent-formula">Γ; L, φ ⊢ a is in S</span><span class="sequent-formula">Γ; L, φ ⊢ a is not in D</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Cover-Independent</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ independent(v, a)</span></figcaption></figure></div></div>
+<p><code>a not in D</code> is a proved exclusion under the same case and instantiation, not
+failure to find <code>a</code> in incomplete information. It does not establish absence
+of any other owner. Payload and result crossing additionally need the actual
+crossed boundary and recipient; the trusted interpreter exception is only for
+the owner's own admitted interpreter. Preserve dependencies on owners that
+remain live. See <a href="/ash/docs/design/effects-resources/first-slice-resource-rules/#r4-actual-result-and-payload-crossing">resource crossing rules</a>.</p>
+<p>The per-owner elimination composes into a return or payload boundary only after
+the relevant actual value and boundary cases have been covered. <code>crossed</code> is a
+certified control-selection fact, not a set guessed from the effect row. The
+first rule also retains the ordinary type, row, scheme and evidence escape
+checks; a value cover cannot replace them. The second rule treats only the
+actual owner's trusted interpreter as the exception to independence.</p>
+<div class="sequent-document"><section class="sequent-family" aria-labelledby="sequent-family-covered-resource-crossings"><h3 id="sequent-family-covered-resource-crossings">covered-resource-crossings</h3><div class="sequent-family-grid"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ normal_body_case(body, a, v)</span><span class="sequent-formula">Γ; L, φ ⊢ Cover(v, S, D) and a is in S and a is not in D</span><span class="sequent-formula">the result type, outward row, schemes and retained evidence do not expose a's local identity</span><span class="sequent-formula">all other applicable boundary obligations hold</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Cover-Body-Exit</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ result_crossing(v, a) is admitted</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ actual_request_case(request, payload, recipient)</span><span class="sequent-formula">Γ; L, φ ⊢ request_payload_cover(request, payload, S, D)</span><span class="sequent-formula">Γ; L, φ ⊢ crossed(request, recipient) = Owners</span><span class="sequent-formula">for each a in Owners, either recipient is a's admitted trusted interpreter, or a is in S and a is not in D</span><span class="sequent-formula">all other applicable boundary obligations hold</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Cover-Request-Exit</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ payload_crossing(request, payload, recipient) is admitted</span></figcaption></figure></div></div></section></div>
+<p>Each condition is checked for the same actual result or request case and its
+activation. A covering set of possibilities requires the elimination for
+every feasible result, selected recipient and crossed-owner case. An
+unknown owner or missing exclusion remains an obligation; failure to find it
+in a partial set is not admission. The check for an inner owner does not erase
+a dependency on a still-live outer owner. Actual dependence on a closing or
+nontrusted crossed owner is a violation; lack of a proof of independence is
+not by itself proof that a particular dependency occurs.</p>
+<p>For initialization and builtin replacement, let <code>ResourceDomain(S)</code> establish
+that <code>S</code> covers all resource-owner dependencies relevant to this value and
+operation. <code>birth(a)</code> is the actual acquisition's strict enclosure, fixed at
+birth. If all possible retained owners are known within that enclosure, the
+following sufficient rule establishes the retention premise:</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ ResourceDomain(v, S)</span><span class="sequent-formula">Γ; L, φ ⊢ Cover(v, S, D)</span><span class="sequent-formula">Γ; L, φ ⊢ D subset⊸f birth(a)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Cover-Retain-In-Birth</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ retained_safely(v, a)</span></figcaption></figure></div></div>
+<p>A covering domain, complete cover and subset proof are all required. In
+particular, an unknown source cannot be treated as independent by omission,
+and a later clearing write does not validate an earlier replacement. This rule
+is sufficient, not yet an account of every case admitted by the current
+analysis. An external backing domain needs its own obligations.</p>
+<p>The current <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/value.rs#L5981">retention check</a> also
+uses immutable pre-birth predecessor inputs with separately established
+validity and structural-birth premises. The following <strong>conditional</strong> candidate
+captures a sufficient semantic form without turning an overapproximation's
+membership into proof that a dependency actually occurs. <code>d</code> is a fresh
+symbolic owner in the relevant domain. The dependency
+implications and owner-enclosure facts must come from certified relationships
+under the same guard, not from a shared type, an unequal owner or a graph replay.</p>
+<div class="sequent-document"><section class="sequent-family" aria-labelledby="sequent-family-predecessor-enclosure"><h3 id="sequent-family-predecessor-enclosure">predecessor-enclosure</h3><div class="sequent-family-grid"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ frozen_prebirth_predecessor(p, a) at position j</span><span class="sequent-formula">Γ; L, φ ⊢ position j strictly encloses the acquisition of a</span><span class="sequent-formula">Γ; L, φ, actual_dep(p, d) ⊢ the owner d encloses position j</span><span class="sequent-formula">Γ; L, φ ⊢ birth(a) records the strict enclosing owners at acquisition</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Predecessor-Enclosure</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ, actual_dep(p, d) ⊢ d is in birth(a)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ frozen_prebirth_predecessor(p, a)</span><span class="sequent-formula">Γ; L, φ ⊢ predecessor_validity_and_structural_birth(p, a)</span><span class="sequent-formula">Γ; L, φ, actual_dep(v, d) ⊢ actual_dep(p, d)</span><span class="sequent-formula">Γ; L, φ, actual_dep(p, d) ⊢ d is in birth(a)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Predecessor-Birth-Implication</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ, actual_dep(v, d) ⊢ d is in birth(a)</span></figcaption></figure></div></div></section></div>
+<p>The owner-enclosure premise must come from the predecessor's established
+validity and owner-scope interface; ordinary validity at one unrelated point
+alone does not supply it. The last two premises of
+<code>J-Predecessor-Birth-Implication</code> are implications, not assertions that <code>d</code> occurs.
+The established predecessor interface must justify them for the particular
+value, activation, point and substitutions; its immutable pre-birth identity,
+ordinary validity, actual structural nesting and focus exclusion are required.
+The following rules derive the needed implication from certified source and
+owner-scope facts. In particular, the current implementation's membership in an abstract
+predecessor dependency set does <strong>not</strong> alone prove <code>actual_dep(p, d)</code>. The
+candidate below uses such proved implications to handle overapproximated owners
+outside the directly known birth set:</p>
+<p>Let <code>scope_valid(p,j)</code> be an established ordinary-value boundary fact that
+every actual resource dependency retained by this particular predecessor
+encloses the actual position <code>j</code>. This is stronger than merely knowing that
+<code>p</code> was constructed earlier or has a well-formed type. A newly formed
+acquisition supplies the frozen predecessor, its pre-birth position and the
+strict structural nesting relationship. The ordinary value interface supplies
+<code>scope_valid</code> under the same activation and guard; neither input is derived by
+revisiting <code>p</code>. At a later use position <code>t</code>, <code>same_dependencies(p,j,t)</code> must
+establish that this is the same immutable predecessor value with the same
+resource dependencies and lexical metadata as at <code>j</code>. It does not freeze the
+contents of cells referenced by that value. The following introduction gives
+one per-owner implication:</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ frozen_prebirth_predecessor(p, a) at position j</span><span class="sequent-formula">Γ; L, φ ⊢ scope_valid(p, j)</span><span class="sequent-formula">Γ; L, φ ⊢ same_dependencies(p, j, t) for this use at t</span><span class="sequent-formula">Γ; L, φ ⊢ j strictly encloses the acquisition of actual activation a</span><span class="sequent-formula">Γ; L, φ ⊢ birth(a) records the strict enclosing owners at acquisition</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Predecessor-From-Scope</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ, actual_dep(p, d) ⊢ d is in birth(a)</span></figcaption></figure></div></div>
+<h3 id="produce-scope-validity-and-the-immediate-pre-birth-relationship">Produce scope validity and the immediate pre-birth relationship</h3>
+<p>The following are sufficient producers for two concrete input cases. They do
+not give every opaque input a scope-validity fact. <code>Enclosing(j,A)</code> states
+that <code>A</code> is exactly the set of actual resource activations whose scopes
+strictly enclose this particular entry point in each execution of the guard.
+It is a control fact, not a list of all live owners. <code>ResourceDomain(v,S)</code> includes
+every resource dependency relevant to <code>v</code>, including metadata, in the same
+guarded case.</p>
+<div class="sequent-document"><section class="sequent-family" aria-labelledby="sequent-family-scope-validity-producers"><h3 id="sequent-family-scope-validity-producers">scope-validity-producers</h3><div class="sequent-family-grid"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ ResourceDomain(v,S) and Cover(v,S,D) at j</span><span class="sequent-formula">Γ; L, φ ⊢ Enclosing(j,A) and D ∩ S subset⊸f A</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Scope-Valid-From-Cover</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ scope_valid(v,j)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ acquired_access(v,d) for this actual activation</span><span class="sequent-formula">Γ; L, φ ⊢ cell_access_contract(v,d) establishes no other cell⊸wner dependency, including metadata</span><span class="sequent-formula">Γ; L, φ ⊢ ResourceDomain(v,S) and Enclosing(j,A) and d is in A</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Scope-Valid-Enclosing-Access</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ scope_valid(v,j)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ known(v = ()) and ResourceDomain(v,S) at j</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Scope-Valid-Unit</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ scope_valid(v,j)</span></figcaption></figure></div></div></section></div>
+<p>The first rule eliminates a <em>complete</em> existing cover against actual
+enclosure; it does not infer that every owner in a may-set is used. The
+access and unit cases instantiate that rule with <code>J-Cover-Cell-Access</code> and
+<code>J-Cover-Unit</code>. A retained access to an outer cell is valid when that exact
+outer activation encloses <code>j</code>. An access to a live but non-enclosing owner
+does not satisfy this producer merely because its handle exists. A top cover
+is usable here only when its whole relevant domain is proved enclosing; an
+unknown value's type alone does not produce that proof.</p>
+<p>For one successful generic acquisition, <code>j</code> is the pre-publication point
+after the initializer's actual normal return, and <code>t_body</code> is the immediately
+entered body point. <code>E_scope</code> is the saved preceding lexical environment;
+<code>E_body</code> is its extension by this acquisition. A binding <code>b</code> for <code>p</code> must
+already be visible in <code>E_scope</code> and remain the same binding after extension.
+In particular, an initializer-local value does not acquire that status
+automatically. The transition must preserve the input's own retained
+dependencies and metadata; extending the ambient instantiation is not, by
+itself, proof of preservation for every opaque value.</p>
+<div class="sequent-document"><section class="sequent-family" aria-labelledby="sequent-family-cell-prebirth-producers"><h3 id="sequent-family-cell-prebirth-producers">cell-prebirth-producers</h3><div class="sequent-family-grid"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ at j the saved E_scope binds b to the actual value p</span><span class="sequent-formula">Γ; L, φ ⊢ scope_valid(p,j) and Enclosing(j,A)</span><span class="sequent-formula">Γ; L, φ ⊢ the same generic acquisition succeeds from j &amp; fresh a and enters t_body</span><span class="sequent-formula">Γ; L, φ ⊢ acquisition_birth(a,j,A) and birth(a) = A</span><span class="sequent-formula">Γ; L, φ ⊢ E_body preserves b's binding to p and p's retained dependencies and metadata through this transition</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Cell-Input-At-Birth</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ frozen_prebirth_predecessor(p,a) at j and same_dependencies(p,j,t_body) and j strictly encloses the acquisition of this a</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ same_dependencies(p,j,t_1)</span><span class="sequent-formula">Γ; L, φ ⊢ the certified transition from t_1 to t_2 preserves this same p's retained resource dependencies and metadata</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Same-Dependencies-By-Transition</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ same_dependencies(p,j,t_2)</span></figcaption></figure></div></div></section></div>
+<p>The successful <a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/dynamic-semantics.md#scoped-cell-execution"><code>E-Generic-Acquire</code></a>
+step installs the fresh cell boundary around the body while retaining the
+saved environment. The evaluator's
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/eval/machine.rs#L4210"><code>acquire_resource</code></a> prepares the
+instantiation and handle, publishes one boundary, and enters the body after
+successful preflight. These steps support the control relationship above;
+the environment-binding and value-metadata preservation premises still need
+their ordinary-value contracts. <code>frozen_prebirth_predecessor</code> is the proposed
+semantic fact for this case, not a claim that the current graph's frozen atom
+is a complete runtime proof. The recorded <code>birth(a)</code> is fixed even if later
+control is captured or restored.</p>
+<p><code>J-Same-Dependencies-By-Transition</code> composes a preservation fact supplied
+by the actual transition. A builtin write to a different cell can preserve an
+immutable access value without preserving that cell's contents; no general
+rule assumes all opaque transitions, captured controls, or mutable referenced
+objects preserve a value's dependency metadata. For a path with intermediate
+requests, replies or multiple transitions, their certified preservation
+contracts must compose in order to reach the later use. If the path or its
+binding and metadata are unknown, the preservation premise stays an
+obligation. No initializer, prior value or certified constituent is rechecked.</p>
+<h3 id="an-opaque-pre-birth-input-returned-from-the-cell-body">An opaque pre-birth input returned from the cell body</h3>
+<p>An important instance is a value <code>p</code> already supplied at the point where a
+cell is acquired, then returned unchanged by its body. Its ordinary type may
+be polymorphic; no particular data representation is needed. The checker of
+the enclosing boundary supplies a validity contract for that <strong>actual input</strong>.
+The cell composition introduces a fresh owner and uses the contract; it does
+not check the enclosing function or inspect the value. This derivation is
+conditional on that contract and on the actual result being the same value.</p>
+<p>The current value graph can seed a symbolic function parameter with
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/value.rs#L2772"><code>Atom::Unknown</code></a>, propagate it
+through a <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/value.rs#L6633">variable alias</a>, and
+then <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/value.rs#L7294">drop the completeness flag</a>
+when computing resource candidates. The <a href="/ash/docs/design/effects-resources/first-slice-verification-audit/#unknown-value-at-a-resource-result">audit's concrete trace</a>
+explains why an empty projected list does not establish independence. The
+<a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/static-semantics.md#scoped-cells-and-resource-dependencies">specification</a>
+requires the normal body result to be independent of the closing acquisition
+and preserves dependencies on still-live outer acquisitions. The following
+rules propose how to obtain that result without turning the unknown atom into
+an empty cover.</p>
+<p><code>same_dependencies(p,j,t)</code> identifies the same input and its dependency
+metadata at the pre-birth position <code>j</code> and later body-result position <code>t</code>.
+<code>scope_valid(p,j)</code> has the stronger, established meaning above: every actual
+resource owner on which that input depends encloses <code>j</code>. The acquisition
+contract records the actual strict enclosing owners as <code>birth(a)</code> and ensures
+the fresh <code>a</code> is not one of them. These are guarded facts about the same
+execution and dynamic activation; a source location or the fact that <code>p</code> was
+created earlier is insufficient.</p>
+<div class="sequent-document"><section class="sequent-family" aria-labelledby="sequent-family-prebirth-input-result"><h3 id="sequent-family-prebirth-input-result">prebirth-input-result</h3><div class="sequent-family-grid"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ frozen_prebirth_predecessor(p, a) at position j</span><span class="sequent-formula">Γ; L, φ ⊢ scope_valid(p, j) and same_dependencies(p, j, t)</span><span class="sequent-formula">Γ; L, φ ⊢ j strictly encloses acquisition of this actual a</span><span class="sequent-formula">Γ; L, φ ⊢ birth(a) records that acquisition's strict enclosing owners</span><span class="sequent-formula">Γ; L, φ ⊢ a is not in birth(a)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Prebirth-Input-Independent</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ independent(p, a) at t</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ Cover(p, S_without_a, D) at t</span><span class="sequent-formula">Γ; L, φ ⊢ independent(p, a) at t</span><span class="sequent-formula">Γ; L, φ ⊢ S = S_without_a ∪ {a} and a is not in S_without_a</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Cover-Extend-Fresh-Owner</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ Cover(p, S, D ∩ S_without_a) at t</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ normal_body_case(body, a, v) at t</span><span class="sequent-formula">Γ; L, φ ⊢ actual_value(v) = actual_value(p) at t</span><span class="sequent-formula">Γ; L, φ ⊢ Cover(p, S_without_a, D) at t</span><span class="sequent-formula">Γ; L, φ ⊢ J-Prebirth-Input-Independent's premises hold for this p, a and t</span><span class="sequent-formula">Γ; L, φ ⊢ S = S_without_a ∪ {a} and a is not in S_without_a</span><span class="sequent-formula">the result type, outward row, schemes and retained evidence do not expose a's local identity</span><span class="sequent-formula">all other applicable boundary obligations hold</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Return-Prebirth-Input</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ result_crossing(v, a) is admitted</span></figcaption></figure></div></div></section></div>
+<p>The first rule follows <code>J-Predecessor-From-Scope</code>: an assumed actual dependency
+on <code>a</code> would put <code>a</code> in its own strict birth set, contradicting freshness. The
+second combines that exclusion with the input's complete cover on the rest of
+the stated domain; it does not claim that <code>D</code> is exact. The final rule
+transports the resulting cover through the established actual-value equality
+and applies <code>J-Cover-Body-Exit</code>. If no more precise input cover exists,
+<code>J-Cover-Top</code> supplies <code>D = S_without_a</code> for the established input. This still
+preserves possible outer dependencies while excluding only the new <code>a</code>.</p>
+<p>The frozen predecessor and scope-validity contracts must be produced at the
+appropriate boundary and transported through any intervening control. A
+certificate for an unknown or later-produced value does not automatically
+supply them. In particular, a body that constructs a wrapper, reads a mutable
+root, calls an opaque computation, or returns a different value needs its own
+certified source, snapshot or call-result relationship; identity cannot be
+assumed from the result type. Non-return, request and failure cases remain in
+their existing behavior covers. The implementation-to-contract completeness
+and scope-validity correspondence, including contexts and recursive
+activations, remains to be proved before any legacy check is removed.</p>
+<p>For a result assembled from several certified sources, the next rule combines
+any number of such predecessor implications with covers for the other
+sources. The <code>Sources</code> relation accounts for <em>all</em> actual resource dependencies
+of the result within the complete resource domain. <code>I</code> contains intrinsic
+dependencies; <code>v_i</code> are the remaining sources. The condition <code>D_i intersect S</code>
+avoids imposing a birth constraint on irrelevant owners outside the domain.
+Every predecessor and ordinary source remains correlated with the actual
+result, birth and guard. The per-<code>d</code> conclusion is universal over the symbolic
+owner; it does not assert any dependency is present.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ ResourceDomain(v, S)</span><span class="sequent-formula">Γ; L, φ ⊢ Sources(v, S, [p_1, ..., p_m, v_1, ..., v_n], I)</span><span class="sequent-formula">for each predecessor p_j, Γ; L, φ, actual_dep(p_j, d) ⊢ d is in birth(a)</span><span class="sequent-formula">Γ; L, φ ⊢ I ∩ S subset⊸f birth(a)</span><span class="sequent-formula">for each other source v_i, Γ; L, φ ⊢ Cover(v_i, S, D_i) and D_i ∩ S subset⊸f birth(a)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Predecessor-Sources-Birth</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ, actual_dep(v, d) ⊢ d is in birth(a)</span></figcaption></figure></div></div>
+<p>To use this result with <code>J-Cover-Retain-Conditional</code>, obtain <code>Cover(v,S,D)</code>
+from the certified source covers, or use the top cover <code>D = S</code> when no tighter
+bound is established. The latter remains sound: the new implication, rather
+than an absent set member, establishes the birth condition for each actual
+dependency. This composes wrappers, selected fields and call results only when
+their ordinary boundary contracts supply the corresponding actual <code>Sources</code>
+relationship. It also supports a mix of predecessors and direct enclosing
+dependencies; a younger or incomparable actual source cannot satisfy the
+birth premise. A later write cannot change the frozen birth relation.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ ResourceDomain(v, S)</span><span class="sequent-formula">Γ; L, φ ⊢ Cover(v, S, D)</span><span class="sequent-formula">for each d in D, Γ; L, φ, actual_dep(v, d) ⊢ d is in birth(a)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Cover-Retain-Conditional</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ retained_safely(v, a)</span></figcaption></figure></div></div>
+<p>All applicable cases must satisfy the implication. This rule cannot discharge
+an unknown case without a sound cover and implication, nor establish that a
+younger or incomparable actual owner encloses <code>a</code>. Whether the sufficient
+predecessor interface matches every current accepted program, and how its
+proof composes without reanalysis, remain open correspondence questions.</p>
+<p>One access or acquisition can have several possible targets, values and
+interpreter selections. The next elimination combines the case-specific
+retention proofs into the new composition's admission; it does not select one
+convenient target. The cover must include every applicable successful
+acquisition and builtin replacement, with its own activation, value and birth.
+Source-intercepted requests contribute their clause behavior rather than a
+builtin replacement; any writes actually performed by that clause or resumed
+control appear in their own covered cases. Unknown cases need a sound
+conditional proof or prevent the unconditional conclusion.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ case_cover(composition, Cases)</span><span class="sequent-formula">for each case phi_i in Cases and every successful acquisition or builtin replacement (a_i, v_i) it represents,
+  Γ; L, φ, phi_i ⊢ retained_safely(v_i, a_i)</span><span class="sequent-formula">all other cases preserve their established behavior and applicable boundary obligations</span><span class="sequent-formula">ordinary type, row, evidence and structural continuation checks hold</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Retention-All-Cases</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ retention_admitted(composition)</span></figcaption></figure></div></div>
+<p>The conclusion concerns retention at these operations only. It does not prove
+result or payload independence, completion, capacity or preparation success.
+An infeasible case may be omitted only when its infeasibility is established;
+source-site equality cannot merge recursive activations or their birth facts.</p>
+<h2 id="focused-predecessor-producer-and-consumer-correspondence">Focused predecessor: producer and consumer correspondence</h2>
+<p>The current focused analysis is more specific than the semantic sufficient
+rules above. <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/value.rs#L4355"><code>focused</code></a> freezes
+previous slots and their atom sets, keeps the initializer's original value,
+and creates a fresh focus marker. <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/value.rs#L5233"><code>cell_predecessors</code></a>
+collects existing free-input ports at the original resource context, excluding
+the resource subtree; it does not create a missing port. The control analysis
+records the actual initializer and each possible builtin replacement with the
+enclosing and predecessor facts at birth. It intersects those facts when a
+symbolic occurrence recurs, and focuses the retention check on each fresh
+designated marker (<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/control.rs#L6470">initialization</a>,
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/control.rs#L6551">replacement</a>,
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/control.rs#L6644">focused check</a>).</p>
+<p>For a closed root dependency atom, the current
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/value.rs#L5981"><code>cell_retention</code></a> accepts if the
+atom is in the recorded enclosing set, or if it occurs in at least one
+frozen predecessor's dependency set and is not the focus marker. The frozen
+port must be terminal and have an original context. These sets are abstract
+may-information. In particular, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/value.rs#L7293"><code>dependencies</code></a>
+uses the resource list and discards the completeness flag returned by the
+underlying traversal. This observation describes the current query; it does
+not by itself prove that an unknown reachable dependency is safe or that the
+whole current analysis accepts an unsafe program.</p>
+<p>The proposed producer carries two different facts. <code>Prebirth(p,a,j)</code> names
+the same immutable input value and actual acquisition case; it records its
+validity at the strictly enclosing position <code>j</code>. <code>same_dependencies(p,j,t)</code>
+establishes the same value, its retained resource dependencies and relevant
+lexical metadata from <code>j</code> to this use at <code>t</code>; it is a separate stable-value
+contract and does not freeze mutable cells reachable through access values.
+<code>BirthSafe(v,a,S)</code> means
+that every actual dependency of <code>v</code> in the complete resource domain <code>S</code>
+strictly encloses this actual activation <code>a</code>. The following rules construct
+the facts when a new resource scope and value are composed:</p>
+<div class="sequent-document"><section class="sequent-family" aria-labelledby="sequent-family-prebirth-producer-contracts"><h3 id="sequent-family-prebirth-producer-contracts">prebirth-producer-contracts</h3><div class="sequent-family-grid"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ p is an actual existing input at acquisition position j</span><span class="sequent-formula">Γ; L, φ ⊢ p is immutable through this acquisition and scope_valid(p,j)</span><span class="sequent-formula">Γ; L, φ ⊢ j strictly encloses the actual acquisition a</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Prebirth-Input</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ Prebirth(p,a,j)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ Prebirth(p,a,j)</span><span class="sequent-formula">Γ; L, φ ⊢ same_dependencies(p,j,t) for this source use at t</span><span class="sequent-formula">Γ; L, φ ⊢ ResourceDomain(v,S) and Sources(v,S,[p],I)</span><span class="sequent-formula">Γ; L, φ ⊢ I ∩ S subset⊸f birth(a)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Prebirth-Source</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ BirthSafe(v,a,S)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ ResourceDomain(v,S) and Sources(v,S,[u_1, ..., u_n],I)</span><span class="sequent-formula">Γ; L, φ ⊢ I ∩ S subset⊸f birth(a)</span><span class="sequent-formula">for each i, Γ; L, φ ⊢ BirthSafe(u_i,a,S)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-BirthSafe-Sources</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ BirthSafe(v,a,S)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ ResourceDomain(v,S) and Cover(v,S,D)</span><span class="sequent-formula">Γ; L, φ ⊢ D ∩ S subset⊸f birth(a)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-BirthSafe-From-Cover</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ BirthSafe(v,a,S)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ ResourceDomain(v,S) and BirthSafe(v,a,S)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-BirthSafe-Retain</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ retained_safely(v,a)</span></figcaption></figure></div></div></section></div>
+<p><code>J-Prebirth-Source</code> follows from <code>J-Predecessor-From-Scope</code> and the complete
+<code>Sources</code> relationship: every actual dependency of the result is either a
+proved birth-safe intrinsic or an actual dependency of that same predecessor.
+<code>J-BirthSafe-Sources</code> composes any already established safe sources, including
+several predecessors and direct enclosing handles. Instantiation preserves
+the actual activation and scope facts, and rechecks exclusions after owner
+parameters coincide. An abstract predecessor port is not itself <code>Prebirth</code>:
+the ordinary value interface and structural control case must provide its
+validity, position and the particular value. A scope or call boundary which
+cannot publish these facts leaves the corresponding conditional obligation.</p>
+<p>At a join, the producer retains guarded <code>BirthSafe(v_i,a_i,S_i)</code> for each
+covered actual value, target and birth case. It may publish one outer fact
+only when the target, value and domain have valid outer identities and every
+case establishes the same fact. An unknown case requires its own proof;
+otherwise <code>J-Retention-All-Cases</code> cannot admit it. This preserves the current
+intent of intersecting birth information, without replacing distinct runtime
+activations by a lexical source site. Normal reads preserve a snapshot's
+already certified cover; a successful replacement publishes a new root cover
+for that selected activation and state. Intercepted writes use their actual
+clause behavior, and every later builtin write has its own retention check.</p>
+<p>The distinction from may-set overlap is necessary. Suppose <code>p</code> may be either
+a closure capturing <code>d</code> or an independent closure, while the current root
+<code>v</code> actually captures <code>d</code> in the latter case. Both abstract sets can contain
+the atom for <code>d</code>, but <code>actual_dep(p,d)</code> is false in this case. Thus overlap
+cannot establish <code>actual_dep(v,d) implies actual_dep(p,d)</code> and cannot produce
+<code>J-Prebirth-Source</code> without an additional correlated source contract. This is
+a counterexample to that proposed inference, not a claimed accepted Ash
+program or a proof of a bug in the current analyzer.</p>
+<h3 id="a-birth-safe-upper-bound-without-actual-predecessor-membership">A birth-safe upper bound without actual predecessor membership</h3>
+<p>There is another way to use an upper bound: prove that <strong>every owner it can
+denote</strong> encloses the target's birth. This does not require the predecessor to
+actually retain the owner. It does require more than membership in today's
+predecessor atom set.</p>
+<p>In a guarded case, write <code>Class(alpha, t)</code> for the set of actual owner
+activations represented by a symbolic owner class <code>alpha</code> at the use point
+<code>t</code>. Its interpretation is indexed by the execution and the class's scoped
+owner bindings. A class may be a singleton or a union. <code>ClassBirth(alpha, a, t)</code> states that, in every execution represented by this case, <strong>every</strong>
+member of that class is in the recorded <code>birth(a)</code>. This is a historical birth
+fact, not a claim that those owners are still live at <code>t</code>. Current scope,
+crossing and authority requirements are separate.</p>
+<p><code>ClassCover(v,S,M,t)</code> is a complete upper bound: every actual dependency of
+<code>v</code> in the complete domain <code>S</code> belongs to at least one <code>Class(alpha,t)</code> for
+<code>alpha</code> in <code>M</code>. It does not assert that every class member is an actual
+dependency, or that <code>v</code> exists on a non-returning path. The producer of <code>v</code>
+establishes the cover when <code>v</code> is checked and carries it across the boundary.
+The consumer does not reopen <code>v</code> or reconstruct its sources.</p>
+<p>The following candidate rules produce and use this stronger fact. <code>A</code> is
+the strict enclosing-owner set recorded for <strong>this actual acquisition</strong>,
+not the owners that happen to be live later. A scoped exact owner binding
+names the same actual activation throughout the indicated interval, in each
+represented execution; different executions need not choose the same
+activation. The ordinary control and acquisition contracts establish these
+premises, including the selected path and any captured or restored boundary.</p>
+<div class="sequent-document"><section class="sequent-family" aria-labelledby="sequent-family-class-bound-producers"><h3 id="sequent-family-class-bound-producers">class-bound-producers</h3><div class="sequent-family-grid"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ initializer has returned value v at pre-acquisition point j</span><span class="sequent-formula">Γ; L, φ ⊢ strict_enclosing_owners(j, A)</span><span class="sequent-formula">acquisition preparation succeeds and introduces fresh actual activation a</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Acquisition-Birth</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ acquisition_birth(a, j, A) and A = birth(a)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ acquired_access(v, d)</span><span class="sequent-formula">Γ; L, φ ⊢ cell_access_contract(v, d) establishes no other cell⊸wner dependency, including metadata</span><span class="sequent-formula">Γ; L, φ ⊢ d is in Class(α, t)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-ClassCover-Access</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ ClassCover(v, S, {α}, t)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ Sources(v, S, [v_1, ..., v_n], I)</span><span class="sequent-formula">for each i, Γ; L, φ ⊢ ClassCover(v_i, S, M_i, t)</span><span class="sequent-formula">Γ; L, φ ⊢ every member of I ∩ S belongs to a class in M_0 at t</span><span class="sequent-formula">M = M_0 ∪ M_1 ∪ ... ∪ M_n</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-ClassCover-Sources</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ ClassCover(v, S, M, t)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ ClassCover(v, S, M, t)</span><span class="sequent-formula">Γ; L, φ ⊢ same_dependencies(v, S, t, t_after)</span><span class="sequent-formula">S has the same interpretation at t and t_after</span><span class="sequent-formula">for each α in M, Class(α, t) subset⊸f Class(α, t_after)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-ClassCover-Frame</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ ClassCover(v, S, M, t_after)</span></figcaption></figure></div></div></section></div>
+<p><code>strict_enclosing_owners(j,A)</code> describes the selected control case and its
+actual structurally enclosing owners, rather than all currently live owners.
+The successful acquisition step binds a fresh <code>a</code> and records that fixed
+relation; failed preparation introduces no successful birth. The class-cover
+source rule uses the already certified construction relation and covers for
+its actual retained inputs, including a cover for intrinsic metadata. It
+supports aggregates and closures through their existing <code>Sources</code> contracts;
+an opaque function or selected evidence supplies its own result contract.
+Read snapshots use the particular root's class cover at the read point, and a
+successful replacement installs the replacement's class cover for the
+selected activation. <code>J-ClassCover-Frame</code> transports the established bound
+when the value dependencies, domain and class interpretations satisfy its
+premises; it does not assume that a mutable cell reachable through <code>v</code> is
+unchanged. These transfers use the same value and transition premises as the
+<a href="#cell-roots-snapshots-and-updates">cell cover rules</a>; they do not recheck an
+initializer, a previous root or a function body. Case joins
+retain every guarded cover unless their subjects, domains and class bindings
+can be soundly abstracted at the outer boundary.</p>
+<div class="sequent-document"><section class="sequent-family" aria-labelledby="sequent-family-birth-safe-owner-classes"><h3 id="sequent-family-birth-safe-owner-classes">birth-safe-owner-classes</h3><div class="sequent-family-grid"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ acquisition_birth(a, j, A) and A = birth(a)</span><span class="sequent-formula">Γ; L, φ ⊢ scoped_exact_owner(α, d, j, t)</span><span class="sequent-formula">Γ; L, φ ⊢ d is in A</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-ClassBirth-Exact-Owner</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ ClassBirth(α, a, t)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ cases phi_1, ..., phi_n cover this use of α</span><span class="sequent-formula">for each feasible phi_i, Γ; L, φ, phi_i ⊢ ClassBirth(alpha_i, a, t)</span><span class="sequent-formula">under each phi_i, Class(α, t) is a subset of Class(alpha_i, t)</span><span class="sequent-formula">the target a, its birth and the class binders are valid in the conclusion scope</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-ClassBirth-Guarded-Union</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ ClassBirth(α, a, t)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ ResourceDomain(v, S) and ClassCover(v, S, M, t)</span><span class="sequent-formula">for each α in M, Γ; L, φ ⊢ ClassBirth(α, a, t)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-ClassBirth-Retention</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ retained_safely(v, a)</span></figcaption></figure></div></div></section></div>
+<p><code>scoped_exact_owner(alpha,d,j,t)</code> supplies the universal class-membership
+claim, not just a type name or a syntactic acquisition site: for each
+represented execution and every <code>d'</code>, membership of <code>d'</code> in the class at
+<code>t</code> implies <code>d' = d</code> for that execution. An acquired enclosing access can
+provide such a binding when its established lexical instantiation and control
+contract select that exact activation at birth and preserve the binding until
+the use. A captured activation remains identified by its original binding;
+restoration cannot add a new enclosing owner to an earlier <code>birth(a)</code>.
+Recursive executions at one source site have distinct activation bindings.
+No singleton follows merely from a fresh-looking type variable, an abstract
+graph atom, or equality of acquisition sites. A class containing several
+possible owners needs the guarded union rule or another independently
+established all-members bound.</p>
+<p>For example, if <code>outer</code> is the exact owner selected by an established enclosing
+access when a child is acquired, the acquisition contract records <code>outer</code> in
+the child's birth. A singleton class for that same access is therefore safe
+for the child, even on a branch where a predecessor value does not capture
+<code>outer</code>. A root may then retain <code>outer</code> if its complete class cover contains
+only classes proved safe. In contrast, a class which might also denote a
+younger activation created after that birth has no such proof; sharing its
+abstract label with a predecessor cannot establish safe retention.</p>
+<p>The next rule makes the possible correspondence with the current predecessor
+branch explicit. It accepts overlap only after establishing an all-world bound
+for each reused class and a complete root cover. <code>P</code> is the union of the
+predecessor classes made available by the producer, not evidence that any
+particular predecessor actually contains a dependency.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ ResourceDomain(v, S) and ClassCover(v, S, M, t)</span><span class="sequent-formula">Γ; L, φ ⊢ birth_safe_classes(a, t, E)</span><span class="sequent-formula">Γ; L, φ ⊢ certified_predecessor_classes_at_birth(a, j, P)</span><span class="sequent-formula">M subset⊸f E ∪ P</span><span class="sequent-formula">for each α in P used by M, Γ; L, φ ⊢ ClassBirth(α, a, t)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Predecessor-Class-Bound</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ retained_safely(v, a)</span></figcaption></figure></div></div>
+<p><code>birth_safe_classes(a,t,E)</code> abbreviates the same <code>ClassBirth</code> proposition for
+every member of <code>E</code>; it is not an unchecked enclosing-set lookup. Its producer
+can use exact enclosing-owner bindings and guarded joins above. Each
+predecessor class in <code>P</code> needs its own all-world proof, or a stronger
+producer-supplied safe set can be used directly without mentioning a
+predecessor. This rule is a specialization of <code>J-ClassBirth-Retention</code> and
+performs no second analysis. When substitution makes two owner parameters
+coincide, their class denotations are interpreted under the same actual
+substitution and guard; all class-safety and cover premises remain required.
+An unresolved class, unproved coverage or unscoped existential is an
+obligation and cannot grant unconditional retention.</p>
+<p>This provides a concrete producer and consumer for class bounds, but it does
+not establish that today's atoms already have these denotations or that all
+currently accepted predecessor cases provide the required class certificates.
+In particular, the focused query freezes atom membership; it does not by that
+fact alone prove that every actual activation represented by an atom remains
+the same enclosing activation through recursion, joins and restoration. The
+current query also drops traversal completeness, while <code>ClassCover</code> requires
+it. A transition would need either certified class covers and class-birth
+facts at each boundary, or the separately justified actual-source path above.</p>
+<p>The exact remaining correspondence lemma is: for each feasible focused
+retention case and each <em>actual</em> root dependency <code>d</code> represented by an atom
+<code>alpha</code> outside the recorded enclosing set, if the current check accepts
+<code>alpha</code> through a frozen predecessor and <code>alpha</code> is not the focus marker,
+then this same actual <code>d</code> is in <code>birth(a)</code>. The proof must relate the
+abstract atom's creation context to the actual owner in that case, establish
+the predecessor's applicable validity and structural birth, and account for
+any root dependencies omitted by incomplete traversal. Mere membership in a
+predecessor may-set proves none of these correlations. Alternatively, the
+producer can certify a set whose members are known to enclose this birth in
+<em>every</em> represented case, and prove each actual root dependency belongs to
+that set. Neither alternative follows from the current query alone.</p>
+<h3 id="from-the-existing-atom-test-to-a-reusable-judgment">From the existing atom test to a reusable judgment</h3>
+<p>The implementation gives a more precise boundary for that lemma. The
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/value.rs#L7303"><code>dependencies_with_completeness</code></a>
+walk reports <code>complete = false</code> for an unknown atom, an empty reachable slot,
+or a missing required field or owner slot. A region view has its own
+domain-sensitive completeness treatment. <code>dependencies</code> returns only the
+resource atoms and drops that flag. In addition to <code>cell_retention</code>, the
+current <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/value.rs#L6122"><code>check_payload</code></a> and
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/value.rs#L6184"><code>check_resources</code></a> use that
+projection. By contrast,
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/value.rs#L5429"><code>check_retained_support</code></a> asks for
+the flag and rejects an incomplete applicable input. These are observations
+about particular queries, not a conclusion that the whole checker accepts an
+unsafe source program. Other control, focus, summary and ordinary checks also
+apply. Nor is a <code>complete = true</code> bit by itself a proof that the finite graph
+faithfully covers all actual runtime dependencies: that is a correspondence
+property of the producers and their composition.</p>
+<p>The coordinates also have a narrower meaning than a dynamic owner identity.
+An atom records a resource expression and an analysis creation context. The
+context <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/value.rs#L3090">lookup</a> folds repeated
+invocations to a previous context, and <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/value.rs#L3144">interning</a>
+projects some nested call and dispatch discrimination. Distinct recursive
+executions can therefore require an interpretation relating one symbolic
+coordinate to more than one actual activation. Focused reconstruction copies
+the existing atom sets into terminal slots with frozen coordinates, retains
+the initializer's original port, and creates a new focus marker. That fixes
+which abstract input is used; it does not by itself make the copied set exact,
+prove an atom occurs in a particular runtime predecessor, or supply a unique
+activation for every folded context. The
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/value.rs#L5515">origin search</a> locates an available
+causal source for a diagnostic after a resource atom has been found. Its span
+is not an owner identity or a proof of the missing enclosure relationship.</p>
+<p>For a migration adapter, <code>AtomCover(v,S,R,rep)</code> means that the result <code>R</code>
+of an <strong>already performed</strong> focused query is accompanied by a certified
+interpretation <code>rep</code> under which every actual dependency of this particular
+<code>v</code> in complete domain <code>S</code> is represented by some atom in <code>R</code>. <code>rep</code> is
+case- and activation-indexed and can map one atom to several possible actual
+owners. This is a proposed interface and proof obligation, not a claim that
+the existing <code>dependencies</code> result or its Boolean flag supplies it. The
+adapter must use the query result already established at that boundary; it
+must not rerun a focused query when a user composes the fragment.</p>
+<p>For one successfully checked focused root, write <code>E</code> for the recorded
+enclosing atom set, <code>P</code> for the union of the accepted frozen-predecessor
+dependency atoms, and <code>focus</code> for its designated fresh marker. The current
+local predicate checks each atom <code>alpha</code> in its returned root list against
+<code>alpha in E</code> <strong>or</strong> <code>alpha in P and alpha != focus</code>. In particular, the
+focus test is reached only on the predecessor branch; proving that a focus
+marker cannot be accepted by the enclosing branch is a separate structural
+obligation. Let <code>Class(alpha,t)</code> denote the set of owners represented by that
+atom in the current case and use the <code>ClassBirth</code> facts defined above.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ ResourceDomain(v,S) and AtomCover(v,S,R,rep)</span><span class="sequent-formula">Γ; L, φ ⊢ the already established focused result for this v and a admits every α in R by the recorded E, P and focus test</span><span class="sequent-formula">for each α in R and actual d, rep(α,d) implies d is in Class(α,t)</span><span class="sequent-formula">for each α in R admitted through E, Γ; L, φ ⊢ ClassBirth(α,a,t)</span><span class="sequent-formula">for each α in R admitted through P, Γ; L, φ ⊢ ClassBirth(α,a,t)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Focused-Result-To-Retention</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ retained_safely(v,a)</span></figcaption></figure></div></div>
+<p>The rule consumes the old result <strong>and</strong> a complete semantic atom cover and
+all-world birth facts. It does not derive either extra fact from membership in
+a may-set. <code>AtomCover</code> gives <code>ClassCover(v,S,R,t)</code> using the stated
+representation relation; <code>J-ClassBirth-Retention</code> then supplies the
+conclusion. A predecessor-derived actual-source implication may establish
+the same safety using <code>J-Predecessor-Sources-Birth</code> instead, without proving
+all members of a coarse atom class safe. In both cases the same actual target,
+value, birth, guard, substitutions and activation must be retained. A
+diagnostic's source span and a shared lexical site are insufficient.</p>
+<p>This exposes two separate obligations for a claimed match to current admission:</p>
+<ol>
+<li><strong>Coverage.</strong> For each actual dependency relevant to each applicable
+initialization, replacement, return or payload crossing, show that the
+producer's published interface represents that dependency in the same
+case. A graph's incomplete traversal cannot establish it by omission;
+even its complete flag still needs the system correspondence argument.</li>
+<li><strong>Predecessor enclosure.</strong> For each actual dependency represented by a
+root atom admitted by the predecessor branch, show the same actual owner
+is in that particular target's birth. Account for folded contexts and
+substitutions that can coincide. A frozen may-overlap alone is not the
+source-to-predecessor implication or an all-members class proof.</li>
+</ol>
+<p>These obligations can be proved separately for a restricted certified case;
+neither is an instruction to repeat the current query. Preserving existing
+admission additionally requires showing that each currently admitted case can
+be expressed and discharged with the new interfaces, including its
+conditional opaque inputs. Exact equality of the two acceptance sets would
+also require the reverse inclusion; semantic safety alone does not supply it.
+Until the required correspondence and the other consumers are justified,
+this record does not identify a current verification pass as removable.</p>
+<h3 id="conservative-fallback-and-a-complete-local-derivation">Conservative fallback and a complete local derivation</h3>
+<p>When an opaque value has no sufficiently precise dependency certificate, the
+existing <code>J-Cover-Top</code> supplies <code>Cover(v,S,S)</code> for an already produced value
+and a complete relevant domain <code>S</code>. This is safe but usually insufficient for
+retention: if <code>S</code> includes the target itself or a younger owner, <code>S subset-of birth(a)</code> is not established. The checker must then retain the scoped
+obligation that this actual value's relevant dependencies enclose this actual
+birth, or reject the unconditional composition. It must not read the opaque
+body, substitute an empty set, or turn a missing proof into an assertion that
+an escape actually occurs. A later boundary can discharge the obligation from
+an established more precise value/source contract under the same guard and
+activation. Existential owner witnesses must remain scoped until that use;
+a whole-program no-error conclusion cannot leave the obligation unresolved.</p>
+<p>The fallback does not force every generic payload to be opaque. Consider an
+already acquired outer generic cell <code>a</code> with opaque payload type <code>T</code>; its
+access <code>outer</code> has the API's established single-owner cover. A new child cell
+<code>b</code> stores values of type <code>Cell.Cell&lt;A,T&gt;</code> and is initialized with <code>outer</code>.
+Assume the certified control case establishes that this same actual <code>a</code>
+strictly encloses the birth of <code>b</code>. The following is the whole retention
+derivation for this covered case:</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, φ ⊢ acquired_access(outer,a) and the cell access contract excludes other cell⊸wner dependencies, including metadata</span><span class="sequent-formula">Γ; L, φ ⊢ successful child acquisition creates b &amp; a in birth(b)</span><span class="sequent-formula">Γ; L, φ ⊢ ResourceDomain(outer,S) and D = S ∩ {a}</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Example-Enclosing-Cell-Access</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, φ ⊢ retained_safely(outer,b)</span></figcaption></figure></div></div>
+<p><code>J-Cover-Cell-Access</code> establishes <code>Cover(outer,S,D)</code>, and
+<code>J-BirthSafe-From-Cover</code> followed by <code>J-BirthSafe-Retain</code> establishes the
+displayed result. If a selected builtin read of <code>b</code> later returns that same
+root and an authenticated builtin write stores that same result back into
+<code>b</code>, the read and write reuse the established root/value cover and the same
+birth fact. Their new selection, state, retention, preparation and failure
+premises still apply. They do not recheck the original outer value, reopen
+<code>T</code>, or assume an intercepted operation was builtin. This one case does not
+prove that the outer initializer was valid, that every possible target is
+safe, or that the whole program cannot fail.</p>
+<p>The before/after boundary is therefore explicit. Today the focused retention
+query checks returned atom membership against the recorded enclosing and
+predecessor sets; payload and return consumers perform their own applicable
+queries. The candidate producer publishes the complete guarded value, source,
+birth and selected-state facts once; acquisition, read, write and crossing
+consume those facts and prove only their new relationships. Unknown or
+unproved correspondences remain obligations. Existing verification continues
+until the relevant producer and <strong>every</strong> affected consumer have an
+established disposition; a composition must not rerun a constituent's
+already certified analysis merely to cross that boundary.</p>
+<p>Before any future replacement of the graph query, each value producer must
+publish complete guarded covers and source relationships; each acquisition
+must publish its actual birth and prebirth interfaces; each mutation and
+selection must preserve case-correlated state; and each consumer must retain
+all applicable cases and obligations. Current graph checks and independent
+Core validation continue unchanged. The proposal supplies sufficient
+compositional admission for the cases above; it does not yet establish that
+every case accepted by today's predecessor branch has such a certificate.</p>
+<h2 id="worked-retention-and-snapshot-cases">Worked retention and snapshot cases</h2>
+<p>In the <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/resource_scope_typing.rs#L1703">recursive acquisition case</a>,
+one invocation creates a cell and a closure <code>next</code> that captures its handle;
+the recursive invocation uses <code>next</code> as its initializer. Let <code>outer</code> be the
+first actual activation and <code>child</code> the second, even though both execute one
+lexical acquisition site. At the child's pre-birth position, the certified
+argument contract identifies the actual initializer as <code>next</code>, and the
+certified closure contract supplies <code>outer</code> as its actual source. A valid
+pre-birth scope fact establishes that <code>outer</code> encloses that position; the
+child's actual birth occurs inside it. <code>J-Predecessor-From-Scope</code> establishes
+the enclosure implication, and <code>J-Predecessor-Sources-Birth</code> transfers it
+through any certified wrapper that retains only that predecessor and otherwise
+birth-safe sources. This is conditional on those contracts and their common
+activation and guard, not a proof that today's imported summaries expose them.</p>
+<p>The opposite direction is different. An outer activation cannot retain a
+closure capturing its younger child: the child is not in the outer
+activation's birth enclosure, and the predecessor rule supplies no contrary
+fact. The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/resource_scope_typing.rs#L1761">self-retention and younger-cycle cases</a>
+also reject an invalid write followed by a clearing write. A missing exclusion
+alone is not proof of an actual younger capture, but it cannot establish safe
+retention either.</p>
+<p>In the <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/resource_scope_typing.rs#L1614">snapshot case</a>, an
+earlier read of an independent root supplies an independent closure snapshot.
+The write installs a different closure retaining an outer cell; the earlier
+snapshot keeps its own value and cover, while a later builtin read obtains the
+new root's cover. The two closures have the same ordinary type. A source
+handler's intercepted read instead uses the actual reply cover, as illustrated
+by the <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/resource_scope_typing.rs#L1818">handler reply case</a>.
+These existing tests were inspected, not run for this record; they illustrate
+the premises but do not prove the candidate judgments or their completeness.</p>
+<h2 id="current-producers-and-remaining-obligations">Current producers and remaining obligations</h2>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Current path</th>
+<th>Result to preserve and candidate consumer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/value.rs#L7303">Value dependency traversal</a> and <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/value.rs#L6184">resource check</a></td>
+<td>Actual value and capture paths, owner atoms and completeness feed result and escape checks. The proposed cover interface must preserve subject, domain, case and completeness; this table does not show that a particular graph query can be removed.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/control.rs#L6470">Cell initialization</a>, <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/control.rs#L6551">access</a> and <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/value.rs#L5972">read link</a></td>
+<td>Record target, birth, possible roots and read/write relationships. The new acquisition, read and write rules consume correlated root and cover facts.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/value.rs#L5981">Retention predicate</a></td>
+<td>Checks birth enclosure and the bounded predecessor path. Derive and justify the predecessor interface before claiming equivalent admission.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/control.rs#L7587">Crossed payload collection</a> and <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture/value.rs#L6122">payload checking</a></td>
+<td>Identify actual request payload and crossed resource owners. Selection, cover and trusted-recipient premises remain separate.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/validate.rs#L13857">Linked Core validation</a></td>
+<td>Reconstructs applicable relationships under its gate. It remains required until each applicable consumer and proof boundary has a justified disposition.</td>
+</tr>
+</tbody>
+</table>
+<p>The rules give introductions, transformations, predecessor implications and
+consumers conditional on their stated certified inputs. The remaining
+obstruction is concrete: current summaries are not shown to provide complete
+<code>Sources</code> and call/evidence cases, pre-birth <code>scope_valid</code> and structural
+nesting for the same activation, dependency-stable state transitions, or the
+substitution dependency relation needed at each opaque boundary. An
+overapproximate predecessor set alone cannot supply an actual-dependency
+implication, and an unknown cover cannot prove absence. Until those facts are
+available, the new rules cannot grant unconditional retention or crossing in
+the affected cases. Their representation and derivation, scoped abstraction
+with coincident parameters, and coverage of recursive and unknown behavior
+remain open; no constituent is rechecked to manufacture them.</p>
+<p>Separate system-level proofs must justify those interfaces, coverage,
+correspondence to the current predecessor check and execution under the stated
+assumptions. The current graph and independent validation remain in force. No
+judgment here proves termination, successful resource preparation or disposal,
+or the full first-slice correctness guarantee.</p></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#meaning-and-subject">Meaning and subject</a><a href="#introduction-and-weakening">Introduction and weakening</a><a href="#producer-contracts-for-a-new-value">Producer contracts for a new value</a><a href="#correlated-alternatives-and-specialization">Correlated alternatives and specialization</a><a href="#results-payloads-and-replies">Results, payloads and replies</a><a href="#cell-roots-snapshots-and-updates">Cell roots, snapshots and updates</a><a href="#independence-retention-and-predecessor-facts">Independence, retention and predecessor facts</a><a href="#focused-predecessor-producer-and-consumer-correspondence">Focused predecessor: producer and consumer correspondence</a><a href="#worked-retention-and-snapshot-cases">Worked retention and snapshot cases</a><a href="#current-producers-and-remaining-obligations">Current producers and remaining obligations</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

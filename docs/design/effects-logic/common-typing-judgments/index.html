@@ -1,0 +1,844 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>Common typing judgments for effects and captured resources · Ash</title><meta name="description" content="This working derivation belongs to DN-0063 and DN-0064. It starts the authorized four-step route on 2026-11-12. It is a candidate calculus fragment and derivation record, not current Ash, accepted replacement…"><meta name="robots" content="index, follow"><meta property="og:title" content="Common typing judgments for effects and captured resources · Ash"><meta property="og:description" content="This working derivation belongs to DN-0063 and DN-0064. It starts the authorized four-step route on 2026-11-12. It is a candidate calculus fragment and derivation record, not current Ash, accepted replacement…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Common typing judgments for effects and captured resources · Ash"><meta name="twitter:description" content="This working derivation belongs to DN-0063 and DN-0064. It starts the authorized four-step route on 2026-11-12. It is a candidate calculus fragment and derivation record, not current Ash, accepted replacement…"><meta property="og:url" content="https://dikini.github.io/ash/docs/design/effects-logic/common-typing-judgments/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/effects-logic/common-typing-judgments/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/common-typing-judgments.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Common typing judgments for effects and captured resources","headline":"Common typing judgments for effects and captured resources","description":"This working derivation belongs to DN-0063 and DN-0064. It starts the authorized four-step route on 2026-11-12. It is a candidate calculus fragment and derivation record, not current Ash, accepted replacement…","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/effects-logic/common-typing-judgments/","@id":"https://dikini.github.io/ash/docs/design/effects-logic/common-typing-judgments/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/common-typing-judgments.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="common-typing-judgments-for-effects-and-captured-resources" data-pagefind-meta="title">Common typing judgments for effects and captured resources</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/common-typing-judgments.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<p>This working derivation belongs to <a href="/ash/docs/design/dn-0063-resources-through-typed-capabilities-and-handlers/">DN-0063</a>
+and <a href="/ash/docs/design/dn-0064-logical-account-of-ash-effects/">DN-0064</a>. It starts the
+<a href="/ash/docs/design/effects-logic/redesign-catalogue-and-proof-plan/#recommended-route-and-replacement-criteria">authorized four-step route</a>
+on 2026-11-12. It is a candidate calculus fragment and derivation record, not
+current Ash, accepted replacement semantics or a completed soundness proof.</p>
+<p>The <a href="/ash/docs/design/effects-logic/redesign-catalogue-and-proof-plan/#concept-reference">concept reference</a>
+owns the lookup of existing results. This record uses those results to propose
+concrete judgments, derive cases, and identify the missing proof bridges.</p>
+<p>The subsequent <a href="/ash/docs/design/effects-logic/qualified-capture-and-fresh-authority/">qualified capture/fresh authority contract</a>
+selects the next bounded implementation: first-class chi, constructorless fresh
+Scope opening, foreign-abstract authority, actual completion and explicit
+native assumptions. It resolves choices this earlier candidate leaves open;
+its authorization does not make the entire calculus proved or implemented.</p>
+<h2 id="candidate-semantic-boundary">Candidate semantic boundary</h2>
+<p>Start with DN-0063's ordinary explicit-CPS foundation:</p>
+<ul>
+<li>A service is an ordinary value. Applicable interface evidence selects its
+methods. Lexical binding and explicit arguments determine the service used.</li>
+<li>A continuation is an ordinary closure, or ordinary nominal state with
+methods. An operation receives its remainder explicitly; no baseline call
+captures an unpassed runtime stack segment.</li>
+<li>Evaluation is strict and preserves the program's sequencing. An operation's
+reply type, the surrounding answer type and the method's work after invoking
+its continuation remain distinct.</li>
+<li>General type rules govern values, function application, data, evidence,
+scopes and transitions. There is no compiler-owned worker computation form.</li>
+<li>Current resource APIs are removal targets. The examples below introduce no
+successor cell, Store or Network API.</li>
+</ul>
+<p>This boundary removes the <em>implicit-capture</em> part of the old analysis only
+where every producer and consumer follows the explicit contract. A retained
+native primitive or helper that captures an unpassed remainder would violate
+this boundary. Later direct-style syntax needs a typed translation into it.
+Preserving current nearest dynamic handler selection and deep restoration
+would require an explicit context-passing translation and its own theorem;
+ordinary lexical service application does not establish that equivalence.</p>
+<p>The choice is a candidate specialization of DN-0063, not an acceptance of a
+new source language or a claim that all current programs translate unchanged.</p>
+<h2 id="judgment-basis">Judgment basis</h2>
+<p>Use the following metanotation. No spelling selects a source type constructor,
+new kind, runtime record or Core storage format.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Symbol or judgment</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A</code></td>
+<td>Ordinary value shape: base, nominal, product or function.</td>
+</tr>
+<tr>
+<td><code>q</code></td>
+<td>Structural permissions drawn from weakening <code>W</code> and contraction <code>C</code>. Linear is empty; affine is <code>{W}</code>; unrestricted is <code>{W,C}</code>.</td>
+</tr>
+<tr>
+<td><code>rho</code></td>
+<td>Bound on the lexical support retained by a value. It includes actual transitive backing/access dependencies, rather than every surrounding binding.</td>
+</tr>
+<tr>
+<td><code>tau = A[q; rho]</code></td>
+<td>Qualified value contract: shape, permitted structural use and retained support.</td>
+</tr>
+<tr>
+<td><code>Theta</code></td>
+<td>Static lexical scope parameters and their validity/outlives relationships. A scope name alone supplies neither ownership nor live access authority.</td>
+</tr>
+<tr>
+<td><code>Psi</code></td>
+<td>Evolving authority state: the live or closed phase of each introduced scope activation. It contains no second copy of an owner, loan or completion value.</td>
+</tr>
+<tr>
+<td><code>Gamma</code></td>
+<td>Reusable binding assumptions. Every binding here admits both <code>W</code> and <code>C</code>.</td>
+</tr>
+<tr>
+<td><code>Delta</code></td>
+<td>Restricted value and completion authority available to the term. Each binding has an identity and qualified type.</td>
+</tr>
+<tr>
+<td><code>F</code></td>
+<td>Typed values and completion held by surrounding evaluation, protected while this term runs. It includes pending operands and callbacks, not just source variable names.</td>
+</tr>
+<tr>
+<td><code>J</code></td>
+<td>Authenticated interface evidence and declared primitive assumptions, with their subjects and prerequisites.</td>
+</tr>
+<tr>
+<td><code>Theta; J; Gamma; F | Delta ⊢ e : tau ! epsilon [Psi_in =&gt; Psi_out]</code></td>
+<td>A normally returning computation consumes its allocated restricted context, protects F, produces the qualified result, satisfies its requirements and establishes the outgoing authority state. Unused affine inputs require weakening.</td>
+</tr>
+<tr>
+<td><code>Theta; J; Gamma; Delta; Psi ⊢v v : tau</code></td>
+<td>Value introduction/checking in the current authority state. This judgment does not itself execute a transition.</td>
+</tr>
+</tbody>
+</table>
+<p><code>epsilon</code> denotes the chosen ordinary callable/computation requirements. This
+draft does not select current <code>EffectRow</code> as their final representation or
+assume rows become ordinary interface arguments. Capability parameters and
+interface requirements can express some requirements directly. Any retained
+implicit requirement needs an explicit rule and producer.</p>
+<p>Function shapes contain qualified domain and result contracts, latent
+requirements and an authority transition contract <code>chi</code>. The function value
+has its own <code>q</code> and <code>rho</code>. Write the shape as
+<code>Function(sigma, tau, epsilon, chi)</code>, where <code>chi</code> declares its input and output
+authority assertions and the scopes it may change. It must be checked from the
+body or an admitted primitive contract; an impl cannot assert it freely.
+Here chi names the information a composition needs, not a proved necessary
+new function-type field. The <a href="#explicit-token-comparison">explicit-token comparison</a>
+below may derive it from ordinary input/output state types. Psi is likewise
+a judgment/proof index, not a selected runtime ledger.
+Thus a function may accept a linearly used argument while remaining reusable,
+or accept an unrestricted argument while holding a captured linear owner.
+Result-support and transition relationships can mention symbolic argument/scope
+parameters. Their formation, quantification and instantiation remain open
+beyond the fixed-scope fragment below; no higher-rank polymorphism is assumed.</p>
+<p>Results must have live support in <code>Psi_out</code>. Intermediate values require live
+support when used. A reusable name may remain lexically visible after its
+support closes; that name then has no variable-use derivation. Mandatory
+completion is a restricted value, never an inert reusable name.</p>
+<p>Every computation judgment requires joint context well-formedness: F and
+Delta cannot independently own the same nonduplicable authority. Shared
+backing/support is permitted where the access contracts allow it; it does not
+issue a second owner. Gamma contains only justified reusable assumptions.</p>
+<p>The value rules check administrative values and their already constructed
+environments. Source construction of a tuple, closure or dictionary also needs
+a typed construction contract accounting for allocation, initialization,
+failure and the value's own backing dependency. These value rules do not make
+source construction allocation-free.</p>
+<h3 id="types-arrows-and-invocation">Types, arrows and invocation</h3>
+<p>The candidate places the same permissions on function values as on other
+values. A separate arrow form is not yet necessary; source notation could
+abbreviate these qualified contracts. The distinctions to preserve are:</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Contract</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Function(sigma,tau,epsilon,chi)[linear;rho]</code></td>
+<td>The function value cannot be copied or structurally dropped. Its consuming use may invoke it, transfer it or use an admitted close operation.</td>
+</tr>
+<tr>
+<td>The same shape with <code>[affine;rho]</code></td>
+<td>Structural omission is permitted; copying is forbidden. Mandatory completion cannot be hidden in such a value.</td>
+</tr>
+<tr>
+<td>The same shape with <code>[unrestricted;rho]</code></td>
+<td>Sharing and omission are permitted, while each invocation still checks live support and chi.</td>
+</tr>
+<tr>
+<td>Reusable function taking <code>sigma[linear;rho_arg]</code></td>
+<td>Each call consumes its argument's authority; the function code may itself be reused with another admitted argument.</td>
+</tr>
+<tr>
+<td>Linear template returning a successor template</td>
+<td>Sequential replay can proceed without contraction. The method must re-establish its declared successor contract.</td>
+</tr>
+</tbody>
+</table>
+<p>Thus consuming a linear function argument does not mean executing its body
+exactly once. Forwarding it or invoking its consuming settlement method can
+also account for it. An operation promising exactly one <em>entry</em> rather than
+one consuming use needs that stronger operation/state contract; ordinary
+linearity alone must not be presented as its proof.</p>
+<h2 id="structural-context-rules">Structural context rules</h2>
+<p><code>Delta = Delta_1 split Delta_2</code> is an identity-preserving context allocation:
+each incoming binding occurs in at least one side unless it admits <code>W</code>, and
+in at most one side unless it admits <code>C</code>. An occurrence on both sides denotes
+permitted uses of the same value, not issuance of a second owner. A restricted
+binding cannot move into <code>Gamma</code> without a derivation of both permissions.</p>
+<p>The variable rule consumes one restricted binding. The empty restricted context
+for an unrestricted variable ensures any other linear obligations are handled
+by the surrounding derivation rather than silently ignored.</p>
+<div class="sequent-document"><section class="sequent-family" aria-labelledby="sequent-family-variable-use"><h3 id="sequent-family-variable-use">variable-use</h3><div class="sequent-family-grid"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">τ well_formed under Theta and J</span><span class="sequent-formula">support(τ) subset_of live(Psi)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">T-Restricted-Variable</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Theta; J; Gamma; x:τ; Psi ⊢v x : τ</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">x:τ in Gamma</span><span class="sequent-formula">support(τ) subset_of live(Psi)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">T-Reusable-Variable</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Theta; J; Gamma; empty; Psi ⊢v x : τ</span></figcaption></figure></div></div></section></div>
+<p>An already constructed administrative value returns without changing authority.
+This rule lifts value checking into the computation judgment; it does not
+erase the source construction effects described above.</p>
+<div class="spec-notation-source"><p>Inference rule source (diagram unavailable)</p><pre tabindex="0"><code>T-Value :=
+  Theta; J; Gamma; Delta; Psi |-v v : tau
+  F and Delta jointly well_formed with disjoint nonduplicable authority in Psi
+  ===&gt;
+  Theta; J; Gamma; F | Delta |- v : tau ! empty [Psi =&gt; Psi]
+</code></pre></div>
+<p>Weakening and contraction are explicit admissible structural steps. Here
+<code>e[x/x_1,x/x_2]</code> replaces two permitted uses with one shared binding identity;
+it does not copy an underlying ownership token. The substitution law still
+needs proving for the selected semantics.</p>
+<div class="spec-notation-source"><p>Inference rule source (diagram unavailable)</p><pre tabindex="0"><code>family structural-use:
+  T-Weaken :=
+    Theta; J; Gamma; F | Delta |- e : tau ! epsilon [Psi_in =&gt; Psi_out]
+    W in permissions(sigma)
+    ===&gt;
+    Theta; J; Gamma; F | Delta, x:sigma |- e : tau ! epsilon [Psi_in =&gt; Psi_out]
+
+  T-Contract :=
+    Theta; J; Gamma; F | Delta, x_1:sigma, x_2:sigma |- e : tau ! epsilon [Psi_in =&gt; Psi_out]
+    C in permissions(sigma)
+    ===&gt;
+    Theta; J; Gamma; F | Delta, x:sigma |- e[x/x_1,x/x_2] : tau ! epsilon [Psi_in =&gt; Psi_out]
+</code></pre></div>
+<p>Branching checks alternative arms from the same post-scrutinee restricted
+context. Each normally returning arm must account for that context according
+to its permissions. Splitting the context between mutually exclusive arms
+would incorrectly admit a branch that loses a linear obligation.</p>
+<p>Structural permissions are an upper bound. Granting fewer permissions to a
+value is safe only through a qualification rule preserving its shape, support
+and other contracts. An affine or linear value cannot gain contraction by
+wrapping it, changing an annotation or selecting an interface implementation.</p>
+<p>The conservative qualification rule preserves value shape, grants fewer
+structural permissions and permits a larger declared support bound. The
+expanded bound must itself be valid under the active scope assumptions.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Theta; J; Gamma; Delta; Psi ⊢v v : A[q; ρ]</span><span class="sequent-formula">q_new subset_of q</span><span class="sequent-formula">ρ subset_of rho_new</span><span class="sequent-formula">rho_new subset_of live(Psi)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">T-Qualify</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Theta; J; Gamma; Delta; Psi ⊢v v : A[q_new; rho_new]</span></figcaption></figure></div></div>
+<h2 id="ordinary-capture-and-aggregate-introduction">Ordinary capture and aggregate introduction</h2>
+<p>Let <code>Delta_cap</code> contain the actual restricted bindings captured by a closure;
+the remaining <code>Delta_out</code> stays with the surrounding computation. Reusable
+free bindings come from <code>Gamma</code>. The body's judgment includes its qualified
+parameter and checks that parameter's use independently of closure use.</p>
+<p>The following is the candidate closure introduction shape. <code>rho_env</code> is the
+constructed environment's own backing, and <code>rho_cap</code> bounds that backing and
+the complete retained support derived by value formation. The body is checked
+under the callable's declared input assertion, for every admitted unchanged
+outside state, and must establish its output assertion. It is not checked by
+pretending that construction executes the body. Formation of general support
+and transition contracts is a named proof gap below. The permission bound
+includes restricted completion/evidence carried by the captured context.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Theta; J; Gamma; F_any | Delta_cap, x:σ ⊢ e : τ ! ε</span><span class="sequent-formula">Psi_body_in =&gt; Psi_body_out</span><span class="sequent-formula">body derivation establishes chi for every admitted outside state</span><span class="sequent-formula">rho_env ∪ retained_support(Delta_cap, free_reusable_bindings(e)) subset_of rho_cap</span><span class="sequent-formula">constructed_environment_backing(rho_env) admitted</span><span class="sequent-formula">rho_cap subset_of live(Psi_now)</span><span class="sequent-formula">q subset_of intersection(permissions(b) for b in Delta_cap)</span><span class="sequent-formula">qualified_function_contract(σ, τ, ε, chi, rho_cap) well_formed</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">T-Closure</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Theta; J; Gamma; Delta_cap; Psi_now ⊢v fn x =&gt; e : Function(σ, τ, ε, chi)[q; rho_cap]</span></figcaption></figure></div></div>
+<p>The empty intersection permits <code>{W,C}</code>. That applies only when there is no
+retained restricted obligation; an unrelated linear variable outside the
+closure stays in <code>Delta_out</code> and does not make the closure linear. Capture
+transfers the selected bindings into the closure. They cannot remain as
+independent spendable authority outside it.</p>
+<p>An ordinary product or evidence record uses the same value-formation principle:
+split its construction context across fields, retain their support plus any
+record-backing dependency, and grant no permission forbidden by a field. An
+owning linear field therefore makes the aggregate nonduplicable and
+nonweakenable. Destructuring returns its fields with their own contracts.
+Projection may discard an unselected field only if that field admits weakening
+or is consumed by a separate typed operation. A blanket projection rule that
+drops a hidden linear field is invalid.</p>
+<p>Nominal abstraction preserves these contracts and the declared representation
+invariant. A nominal wrapper around an unrestricted foreign Address does not
+prove unique ownership of the referenced object. The constructor and primitive
+contracts must establish any claimed authority; opacity prevents clients from
+bypassing those contracts but does not prove the defining implementation.</p>
+<p>For products, the value rule makes the field split and permission bound
+explicit. <code>rho_record</code> accounts for the constructed record's own backing.
+The corresponding elimination must retain those backing dependencies for an
+inline view; exposing an independent stored reference need not retain its
+former container. This is the existing dependency/projection distinction.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Delta = Delta_1 split Delta_2</span><span class="sequent-formula">Theta; J; Gamma; Delta_1; Psi ⊢v v_1 : A_1[q_1; rho_1]</span><span class="sequent-formula">Theta; J; Gamma; Delta_2; Psi ⊢v v_2 : A_2[q_2; rho_2]</span><span class="sequent-formula">q subset_of q_1 ∩ q_2</span><span class="sequent-formula">rho_record ∪ rho_1 ∪ rho_2 subset_of ρ</span><span class="sequent-formula">constructed_record_backing(rho_record) admitted</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">T-Product</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Theta; J; Gamma; Delta; Psi ⊢v (v_1,v_2) : Product(A_1[q_1; rho_1], A_2[q_2; rho_2])[q; ρ]</span></figcaption></figure></div></div>
+<p>Materialized method dictionaries use this same field rule. Compile-time-only
+selection of a named method instead instantiates its authenticated scheme;
+it creates no runtime authority or dictionary record by itself.</p>
+<p>For the nonrecursive fragment, derive support structurally: an immediate
+literal has empty support; a variable uses its checked qualified contract;
+product support includes each field and record backing; closure support
+includes its actual captured values, evidence and environment backing.
+Introduction of an opaque nominal checks these relationships against its
+representation, and elimination exposes the declared field/result relation.
+A scope annotation with no such introduction derivation is not sufficient.
+Recursive data, abstract support parameters and mutable retention need further
+formation rules; this finite fragment does not solve them by traversing an
+opaque implementation at a call site.</p>
+<h2 id="application-and-sequencing">Application and sequencing</h2>
+<p>An application derives its callee and argument under a permitted context split,
+checks the qualified domain contract, and instantiates the declared result
+support and requirements. The callee value is used once by this application;
+reuse requires contraction or a separately typed state-returning protocol.
+F is a metacontext, not another source type or Core form. Its support is
+transitive, like a value's. The following rules show how evaluation protects
+authority reserved for later work without passing it to the running term.</p>
+<p>Define <code>retired(Psi_0,Psi_1)</code> as the scopes live in the first state and closed
+in the second. Inside a lexical boundary, transitions preserve existing
+activation identities and only move them from live to closed. They may add
+fresh live activations; they never reactivate a closed one.
+<code>stable(F,Psi_0,Psi_1)</code> means F's required support is live initially and disjoint
+from that retired set, and its authority identities are not consumed by the
+evaluating term. An affine held value may be removed by weakening before this
+check. A required linear value cannot be removed that way. This defines
+lifetime stability only: a live backing is not itself a permission to read,
+write or lend it. Access operations must additionally receive their ordinary
+qualified permission/state values. The frame contract must preserve those
+values' invariants under the admitted operations.</p>
+<div class="spec-notation-source"><p>Inference rule source (diagram unavailable)</p><pre tabindex="0"><code>T-Apply :=
+  Delta = Delta_f split Delta_a
+  Theta; J; Gamma; F, Delta_a | Delta_f |- f : Function(sigma, tau, epsilon_f, chi)[q; rho_f] ! epsilon_1 [Psi_0 =&gt; Psi_1]
+  stable(Delta_a, Psi_0, Psi_1)
+  Theta; J; Gamma; F, held_f | Delta_a |- a : sigma ! epsilon_2 [Psi_1 =&gt; Psi_2]
+  stable(held_f, Psi_1, Psi_2)
+  support(function_value) union support(argument_value) subset_of live(Psi_2)
+  instantiated chi admits Psi_2 =&gt; Psi_3 and satisfies the surrounding held frame
+  instantiated result has live support in Psi_3
+  ===&gt;
+  Theta; J; Gamma; F | Delta |- f(a) : instantiated(tau) ! compose(epsilon_1, epsilon_2, epsilon_f) [Psi_0 =&gt; Psi_3]
+</code></pre></div>
+<p>This is a rule schema, not a completed inference algorithm: the instantiation
+and requirement-composition relations must be defined without reopening the
+callee body. Evaluation remains callee then argument then body. Actual
+allocation and failure requirements cannot disappear from <code>compose</code> merely
+because the call implements an effect in CPS.</p>
+<p>The live-support check occurs again at invocation. Checking f before evaluating
+its argument is insufficient: that argument might close f's backing. A reusable
+binding can remain stale in Gamma, but cannot supply a later invocation. In
+this conservative rule, the evaluated callee is protected because application
+still needs it, so closing its support also fails the held-frame premise.</p>
+<p>Sequential binding similarly gives the first computation a context share,
+then checks the remainder with its result and the other share. Producing an
+unrestricted result is lawful after consuming linear input through an admitted
+operation. The result does not inherit the input's use restriction merely
+because that input occurred earlier. Retained dependencies, however, follow
+the result contract rather than being erased by an unrestricted qualifier.
+The suffix must use the first computation's outgoing authority state.</p>
+<div class="spec-notation-source"><p>Inference rule source (diagram unavailable)</p><pre tabindex="0"><code>T-Let :=
+  Delta = Delta_first split Delta_rest
+  Theta; J; Gamma; F, Delta_rest | Delta_first |- first : sigma ! epsilon_1 [Psi_0 =&gt; Psi_1]
+  stable(Delta_rest, Psi_0, Psi_1)
+  Theta; J; Gamma; F | Delta_rest, x:sigma |- rest : tau ! epsilon_2 [Psi_1 =&gt; Psi_2]
+  ===&gt;
+  Theta; J; Gamma; F | Delta |- let x = first in rest : tau ! compose(epsilon_1, epsilon_2) [Psi_0 =&gt; Psi_2]
+</code></pre></div>
+<p>For an ordinary Boolean branch, both arms receive the same restricted context
+after checking the condition. Their result can be conservatively joined by
+reducing permissions and enlarging the support bound through <code>T-Qualify</code>.
+Both arms must establish the same poststate at this boundary. If one returns
+an open owner and the other has closed it, a later common use is not justified.
+A typed sum carrying the distinct successor states is a possible extension;
+there is no implicit union that treats closed authority as live.</p>
+<div class="spec-notation-source"><p>Inference rule source (diagram unavailable)</p><pre tabindex="0"><code>T-Branch :=
+  Delta = Delta_condition split Delta_arms
+  Theta; J; Gamma; F, Delta_arms | Delta_condition |- condition : Bool[unrestricted; empty] ! epsilon_c [Psi_0 =&gt; Psi_1]
+  stable(Delta_arms, Psi_0, Psi_1)
+  Theta; J; Gamma; F | Delta_arms |- when_true : tau ! epsilon_t [Psi_1 =&gt; Psi_2]
+  Theta; J; Gamma; F | Delta_arms |- when_false : tau ! epsilon_f [Psi_1 =&gt; Psi_2]
+  ===&gt;
+  Theta; J; Gamma; F | Delta |- if condition then when_true else when_false : tau ! branch_compose(epsilon_c, epsilon_t, epsilon_f) [Psi_0 =&gt; Psi_2]
+</code></pre></div>
+<p><code>branch_compose</code> bounds the requirements of either arm after the condition;
+it does not assert that both branches execute. Its concrete representation
+must obey the selected computation-requirement rules.</p>
+<h2 id="lexical-validity-and-live-authority">Lexical validity and live authority</h2>
+<p>Scope checking needs two facts: a lexical validity bound and a justified live
+authority under which dependent operations are available. The source lifetime
+name and each execution's owner activation must remain related through
+substitution, recursion and suspension. They are not the same identity.</p>
+<p>The user selected early close and live-authority transitions for the initial
+foundation on 2026-11-12. Closing may therefore happen before lexical exit.
+The name remains in <code>Theta</code>; the corresponding activation is closed in <code>Psi</code>.
+Subsequent dependent access, projection, capture, invocation and return must
+fail unless their contracts no longer depend on that activation.</p>
+<p>The minimal state fragment has these rules:</p>
+<ul>
+<li>Acquisition introduces a fresh activation associated with a lexical scope
+parameter, an ordinary owner value and live authority. It cannot revive a
+closed activation. Repeated execution of the same lexical binder introduces
+distinct activations; the static-to-dynamic correspondence must prove this.</li>
+<li>Retiring an activation consumes its actual owner. Owner, loan and completion
+authority occurs once in values or held frames, not again in <code>Psi</code>.</li>
+<li>Each primitive transition has a checked or explicitly admitted contract.
+Ordinary method bodies compose those transitions. Declaring an impl or a
+<code>Live</code>-named interface cannot establish a transition by assertion.</li>
+<li>Every retained restricted frame must remain stable across a call. Before a
+close, an obligation depending on that scope must be consumed, settled or
+transferred into a close implementation that finishes it while still live.</li>
+<li>An unrestricted stale view may remain as an inert name. It cannot be read,
+passed, projected, captured or returned after close. Such a view admits
+weakening and carries no mandatory destructor. Retaining inaccessible bits
+is different from retaining usable authority.</li>
+</ul>
+<p>Here is the frame fact used by sequencing and application. Held components
+have checked qualified types; their nonduplicable authority cannot also occur
+in the running term. Primitive contracts preserve storage outside their
+admitted changes. This candidate must prove frame preservation, rather than
+assume the whole successor state is valid. The following smaller fact establishes its lifetime
+component, not arbitrary access/alias invariants.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">support(F) subset_of live(Psi_in)</span><span class="sequent-formula">support(F) ∩ retired(Psi_in, Psi_out) = empty</span><span class="sequent-formula">phase transition preserves existing identities and only moves Live to Closed</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">T-Frame-Live</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">support(F) subset_of live(Psi_out)</span></figcaption></figure></div></div>
+<p>To prove it, take any s in F's support. It is live initially. If it were not
+live afterward, it would be in <code>retired</code>, contradicting the disjointness
+premise. Fresh introduction does not change that argument. This is a set-level
+derivation; it is not a proof that source inference computed complete support.</p>
+<p>The full frame rule additionally requires that the running term cannot spend
+F's nonduplicable authority and cannot invalidate its typed access invariants.
+The first condition follows from context allocation; the second needs the
+checked body or primitive footprint. Intermediate lending must be checked at
+each internal call. Equal live input/output phases alone cannot certify a
+function that lends exclusive access and calls an incompatible callback before
+restoring it.</p>
+<p>A generic admitted transition can instantiate owner release. In this example
+<code>Owner_s</code> denotes the ordinary representation's release authority, not a
+compiler-recognized family. Its native release contract consumes that authority
+and establishes <code>Closed(s)</code>. The result is independent Unit. A library wrapper
+must first run or transfer its owned completion and loans through checked code;
+native release does not silently discharge them.</p>
+<pre tabindex="0"><code class="language-text">release_s : Owner_s[linear; s] -&gt; Unit[unrestricted; empty]
+chi_release : Psi, s:Live =&gt; Psi, s:Closed
+</code></pre>
+<p>At a call site, <code>T-Frame-Live</code> rejects release while a held linear loan or
+completion still depends on s. Moving that obligation into the release
+wrapper does not erase it: the wrapper's body must consume it before release
+or return a justified independent successor. A loan protocol must establish
+which owner/access operations are disabled while lent out; the owner name or
+a bare borrowed pointer cannot certify this. Fractional access, overlap and
+reentrancy are not supplied automatically by the phase map.</p>
+<p>Lexical scope exit requires the activation closed, owned completion settled,
+and its parameter absent from the outgoing value, evidence and outside support.
+Capture preserves an owner activation until the captured work settles it;
+textual departure alone does not release it. Internal close before scope exit
+does not relax those nonescape requirements.</p>
+<p>The existing <a href="/ash/docs/design/effects-logic/redesign-catalogue-and-proof-plan/#concept-reference">scope-support results</a>
+justify dependency bounds and nonescape in their annotated models. Some prove
+the stronger absence of <em>any</em> retained dead reference. Allowing inert reusable
+names here instead needs an erasure or usable-root correspondence argument;
+those theorems do not directly prove it. General scope introduction, transition
+formation, frame soundness and activation realization remain proof bridges.</p>
+<p>These judgments describe normal return. Typed failure, suspension and
+nonreturning branches need explicit outcomes and their residual authority:
+failure cannot make unfinished linear completion disappear. Until those
+outcomes are specified, a close that may fail or suspend is not justified by a
+single unconditional <code>Live =&gt; Closed</code> contract.</p>
+<p>For example, an ordinary result sum could distinguish successful close with
+independent Unit and <code>Closed(s)</code>, refusal returning the owner with <code>Live(s)</code>,
+and progress returning a nonweakenable state owning the unfinished work.
+The progress state replaces the consumed owner; it cannot coexist with another
+fully enabled owner. Each variant needs its own authority postcondition.
+Whether a separate closing phase is needed depends on the access operations
+admitted during progress. Two-phase backing liveness alone does not specify it.
+Linear use constrains admitted execution and outcomes; it does not prove
+termination or eventual cleanup of a diverging computation.</p>
+<h3 id="explicit-token-comparison">Explicit-token comparison</h3>
+<p>Before adding a separately represented chi, compare an ordinary token-passing
+protocol. The following names denote library-defined ordinary states. Owner
+and Access are successive forms of the <em>same</em> nonduplicable authority, not two
+independently issued tokens. The arrows consume their token arguments.</p>
+<pre tabindex="0"><code class="language-text">acquire_s : ... -&gt; Owner_s
+lend     : Owner_s -&gt; Access_s
+read     : (View_s, Access_s) -&gt; (Access_s, A)
+recover  : Access_s -&gt; Owner_s
+close    : Owner_s -&gt; Unit
+</code></pre>
+<p>After close there is no Owner or Access token with which to read a still-visible
+View. A closure performing reads must capture or accept Access and account for
+it. An opaque helper publishes its token inputs/successors; callers need not
+know its body. For this sequential protocol, ordinary qualified argument/result
+types expose the transition. A separate ambient phase transformer is not yet
+shown necessary. This is a candidate encoding, not current Ash source syntax
+or a proof that arbitrary native providers obey it.</p>
+<p>For example, <code>fn access =&gt; read(view,access)</code> captures only the reusable view
+and may remain reusable, while its argument is linear. A closure capturing
+Access instead is linear under the move-capture rule. Replay can similarly
+accept and return Access on each entry rather than duplicate it.</p>
+<p>The alternative view-only method <code>read : View_s -&gt; A</code> has no explicit access
+token. If early close remains possible, its checked contract must obtain live
+authority elsewhere, and callers must track invalidation across opaque calls.
+The Psi/chi account makes that obligation explicit. Choosing this convenience
+would need justification against the smaller token-passing discipline.</p>
+<p>Neither presentation solves complete support automatically. A separate linear
+Completion_s or held closure backing can still depend on s. The token protocol
+must bundle that work with authority, disable the closing state until it is
+settled, or establish the general frame rule. A bare <code>Owner_s -&gt; Unit</code> signature
+does not prove that no outside obligation was stranded. Alias/access laws,
+fresh activation identity, nonescape, allocation and failure remain obligations
+in both presentations. Arbitrary phantom tags around Address do not establish
+the token/owner correspondence.</p>
+<p>The token-only interface may allow moving an inert stale handle even though it
+cannot authorize referent access. The Psi fragment above deliberately rejects
+such value use through its live-support premise. These are different policies,
+not a proved equivalence. Closure invocation, projection or copying that itself
+touches reclaimed backing must remain protected in either presentation; not
+every stored value is an independently backed inert handle.</p>
+<h2 id="operations-and-alternative-continuation-eliminations">Operations and alternative continuation eliminations</h2>
+<p>An ordinary operation takes its service, payload and continuation explicitly.
+For fixed payload <code>P</code>, reply <code>Q</code> and answer <code>A</code>, its contract has the shape:</p>
+<pre tabindex="0"><code class="language-text">operation : (H, P, K) -&gt; A
+K admits entry with Q and return with A
+</code></pre>
+<p>The displayed arrow is schematic: argument consumption, support and latent
+requirements must be given by the general function contract above. <code>H</code> is the
+actual service value; evidence selects the implementation. An impl must satisfy
+that contract, including its use of <code>K</code>. A method body that uses the same
+linear receiver twice has no permitted context split.</p>
+<p>Separate interface methods can offer alternative eliminations of one ordinary
+receiver <code>K</code>: <code>enter(K,q)</code> or <code>close(K)</code>. Each consumes the same receiver.
+The method dictionary supplies code; it does not contain a second copy of K.
+This avoids a pair of independently owned closures that both capture the same
+linear environment. A linear continuation without admitted close can only use
+its available consuming operations. An affine continuation can be weakened
+only where its complete support admits that structural rule.</p>
+<p><code>close</code> is an effectful consuming elimination when it runs completion. Its
+implementation must discharge or lawfully transfer every owned obligation,
+retain valid support through completion and satisfy its interpreter/capability
+requirements. Ordinary weakening performs no such action. If a close method
+is absent or its implementation cannot be typed, the interface name supplies
+no authority to abandon the receiver.</p>
+<p>Answer polymorphism is not silently inserted into a continuation. A fixed
+answer is a valid first path. Current method-local type parameters can bind an
+answer for a generic method; constraints on an abstract continuation receiver
+must also be expressible at the relevant interface or callable boundary.
+The needed general constraint placement and support/usage quantification are
+formation questions, not solved by existing rank-1 schemes alone.</p>
+<h2 id="multi-shot-as-a-residual-state-contract">Multi-shot as a residual state contract</h2>
+<p>Compare two ordinary representations in the common design:</p>
+<ol>
+<li>A closure with reusable support may be invoked repeatedly when its complete
+function/control contract permits this. Permission to share a closure does
+not create duplicate exclusive ownership.</li>
+<li>An owned retained template can have a consuming replay operation that returns
+a successor template together with the answer. Final settlement consumes
+that successor. Repeated invocation does not require duplicating the template.</li>
+</ol>
+<p>The second contract is schematic:</p>
+<pre tabindex="0"><code class="language-text">replay : (K, Q) -&gt; (K_next, A)
+settle : K_next -&gt; Unit
+</code></pre>
+<p>Both calls consume their receiver according to the general rules. Equality
+<code>K_next = K</code> must be justified by the method's result contract; it is not a
+default. A branch may consume captured authority, acquire new authority or
+return a value retaining branch support. Restoring a template must not also
+put the same independently spendable authority in the answer. Ending branch
+backing must not invalidate that answer. An implementation that cannot prove
+the required residual relation does not supply a reusable replay method.</p>
+<p>The <a href="/ash/docs/design/effects-logic/redesign-catalogue-and-proof-plan/#concept-reference">lending and cleanup models</a>
+already supply bounded preservation and settlement results under stated
+reference, branch, framing and interpreter premises. They establish that
+one-shot consumption is not the only possible policy. They do not construct
+the source typing derivation for this state protocol or guarantee arbitrary
+resources support it. Sequential replay, overlapping replay and rollback
+remain distinct contracts; no automatic rollback is assumed.</p>
+<h2 id="worked-derivations-and-rejections">Worked derivations and rejections</h2>
+<p>These are derivations in the candidate rules, not executable current-Ash tests.
+Primitive operations below have explicit admitted contracts; their native
+implementation, where any, remains a named premise.</p>
+<h3 id="linear-capture-and-one-entry">Linear capture and one entry</h3>
+<p>Take <code>x : Token[linear; s]</code>. Suppose <code>finish</code> consumes x, preserves live s and
+produces an independent Int, and the branch code uses a Bool reply to choose
+that operation in either arm. Both arms account for the same x and establish
+the same authority state. Closure introduction transfers
+x into <code>k</code>; the permission intersection is empty, so k is linear. An operation
+using <code>k(true)</code> once can compose with it. An operation forming two calls to k
+would need contraction, which is absent. Returning an unrelated answer while
+ignoring k would need weakening, also absent. The outer computation cannot use
+x after transferring it into k.</p>
+<p>If another unrelated linear value z remains outside the closure, it stays in
+the outer context and must be consumed there; it does not become a dependency
+of k. This checks actual capture rather than the whole lexical environment.</p>
+<h3 id="affine-capture">Affine capture</h3>
+<p>Replace x with an affine permit carrying no owned completion obligation.
+Closure introduction yields affine k. Ignoring k is admitted by weakening;
+two calls still require forbidden contraction. If the closure also owns an
+independent linear completion action, that component makes the complete k
+linear. The qualifier of one saved variable cannot erase a frame obligation.</p>
+<h3 id="reusable-capture-and-distinct-replyanswer">Reusable capture and distinct reply/answer</h3>
+<p>Let k capture only unrestricted immutable support and map Bool replies to Int
+answers 1 and 2. An operation can call it with true and false, then return 3.
+The two calls are justified by contraction; Q is Bool and A is Int. Its service
+method can also do work after each call returns. No equality between reply
+and answer types or tail-call restriction is imposed.</p>
+<h3 id="alternative-entry-and-close">Alternative entry and close</h3>
+<p>Let an opaque linear K have admitted consuming <code>enter</code> and <code>close</code> methods.
+A match chooses one method in each arm using the same incoming K. This is
+alternative consumption, not duplication. Constructing two closures that each
+capture K for later independent entry/close fails the context split. Supplying
+two method-code values that each require K as an explicit argument is lawful:
+possession of code does not create another receiver.</p>
+<h3 id="replay-settlement-and-escaped-answers">Replay settlement and escaped answers</h3>
+<p>A replay operation that returns <code>(K_next,A)</code> uses product introduction, so
+exclusive authority cannot be placed independently in both fields. If A is
+an independent Int and the method restores the template invariant, another
+replay can use K_next, then settle it once. Concretely, from <code>k0:K_s</code> and live s:</p>
+<pre tabindex="0"><code class="language-text">(k1,a) = replay(k0,true)     // returns K_s and independent Int; s stays live
+(k2,b) = replay(k1,false)    // a is a stable held value; s stays live
+settle(k2)                 // a and b need no s; s becomes closed
+a + b
+</code></pre>
+<p>If A is an unrestricted view depending on s, settlement may follow justified
+weakening of the unused view, but <code>use(A)</code> afterward has no variable-use rule.
+If A carries a linear obligation depending on s, holding it across settlement
+fails <code>T-Frame-Live</code>; it must first be settled or lawfully transferred. These
+are different rejections. A later replay while A remains live also needs its
+access/alias contract preserved, not merely its backing left live.</p>
+<h3 id="early-close-through-a-captured-owner">Early close through a captured owner</h3>
+<p>Let <code>shutdown</code> capture the actual linear owner of s and call the admitted
+release operation. Its value is linear, its latent transition is
+<code>s:Live =&gt; s:Closed</code>, and its result is independent Unit. Calling it once
+consumes the owner captured in the closure. A reusable access view still
+lexically visible outside cannot be used afterward. Holding an outside linear
+completion that needs s rejects the call through the frame rule, even though
+that completion is absent from the closure's environment.</p>
+<h3 id="argument-closes-a-callees-support">Argument closes a callee's support</h3>
+<p>Let f be a reusable function retaining an access view of s. In
+<code>f({ release(owner_s); () })</code>, evaluating f succeeds while s is live. The
+proposed argument would change the authority state, invalidating the pending
+callee. <code>T-Apply</code> rejects through its held-frame premise and invocation support
+requirement. An unrestricted qualifier on f cannot turn stale support into
+valid support. The same rejection applies to a linear callee, with the added
+prohibition on omitting its required consuming use.</p>
+<h2 id="proof-reuse-and-remaining-bridges">Proof reuse and remaining bridges</h2>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Candidate obligation</th>
+<th>Existing result to reuse</th>
+<th>Missing bridge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Retained support matches actual closure dependencies</td>
+<td><code>ScopedTyping.Typed.lambda</code>, <code>typed_value_support</code>, <code>typed_return_excludes_resource</code></td>
+<td>General qualified function/data/evidence formation, support polymorphism and source inference.</td>
+</tr>
+<tr>
+<td>Capture transfers supported ownership and protects outside authority</td>
+<td><code>capture_wellFormed</code>, <code>resume_wellFormed</code>, <code>captured_private_access_cannot_cross</code></td>
+<td>Translation from the chosen explicit callable contracts to the annotated support invariant; no automatic implicit-stack equivalence.</td>
+</tr>
+<tr>
+<td>Closing owners cannot leave usable retained references</td>
+<td><code>access_run_no_completed_retained_reference</code>, lexical-region <code>trace_coherent_preserves</code></td>
+<td>General transition and frame preservation; dynamic activation realization, supported storage operations and erasure/usable-root refinement for stale unrestricted names.</td>
+</tr>
+<tr>
+<td>Replay can temporarily lend and restore authority</td>
+<td><code>retained_return_restores_owners</code>, <code>lending_return_close</code></td>
+<td>Complete method result-support contracts, alias/access validity, branch freshness and actual implementation conformance.</td>
+</tr>
+<tr>
+<td>Final settlement and interpreter conditions remain accounted for</td>
+<td><code>SingleCleanup.completed_trace</code>, generic residual-policy sublemmas</td>
+<td>General composition of typed close/replay operations and their latent requirements, including answers retaining support.</td>
+</tr>
+</tbody>
+</table>
+<p>The existing theorems remain within their original model and premises. This
+record supplies no new Lean theorem or product verification receipt. A full
+substitution theorem, value-use safety, progress/preservation, source inference
+soundness and typed elaboration/runtime correspondence are still required.</p>
+<p>Substitution must replace a <em>value</em> and its qualified authority/support
+contract together. Substituting an effectful computation twice would duplicate
+its execution and is not justified by contraction on its result type.
+Scope substitution must preserve actual activation equality and freshness;
+different parameter spellings do not establish disjoint owners. The proof
+should induct over these introduction, application, branch and frame rules,
+reusing the existing support lemmas at the stated representation boundary.</p>
+<h2 id="boundary-and-replacement-work">Boundary and replacement work</h2>
+<p>The production acceptance path should start with two modules: a public
+operation interface and opaque explicit-CPS helper, and a client supplying
+the lexical service and continuation. Use Bool replies, Int answers and work
+after continuation return. The client cases must cover unrestricted, affine
+and linear captures, evidence captures, one unrelated outside linear binding,
+alternative entry/close and a retained-template settlement protocol.</p>
+<p>The producer/consumer chain is source contract formation, inference/evidence,
+module publication, instantiation/linking, complete typed Core validation,
+ordinary execution, and a supported transform. Core validation checks the
+actual contracts and composition; it does not trust a source permission flag.
+Malformed-Core and imported-body-substitution controls remain required.</p>
+<h3 id="published-contracts-and-independent-validation">Published contracts and independent validation</h3>
+<p>These are required facts, not a selected serialization or additional Core
+expression forms. A published callable contract must be sufficient for an
+opaque call; the importing checker must not rediscover its body.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Fact</th>
+<th>Producer</th>
+<th>Consumer and validation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qualified argument/result shapes and scheme parameters</td>
+<td>Declaration formation and checked body</td>
+<td>Application, import instantiation and Core type checking authenticate the scheme and substitute consistently.</td>
+</tr>
+<tr>
+<td>Value permissions</td>
+<td>Function/data/evidence introduction and primitive contract</td>
+<td>Context allocation, structural rules, branch checking and ordinary elimination reject invented contraction/weakening.</td>
+</tr>
+<tr>
+<td>Complete retained support and result-support relationship</td>
+<td>Actual captures/fields/backing and checked abstraction</td>
+<td>Variable use, application, construction, return and lexical exit check the instantiated support. Recursive and polymorphic formation remains open.</td>
+</tr>
+<tr>
+<td>Authority transition and invalidation footprint</td>
+<td>Body derivation over ordinary calls, or explicit primitive assumption; possibly derived from ordinary token input/successor types</td>
+<td>Callee/argument sequencing, held frames, branch poststates and result validity check composition. Phase endpoints alone do not certify intermediate access. Separate chi serialization is not established as necessary.</td>
+</tr>
+<tr>
+<td>Actual scope/activation relationships</td>
+<td>Checked scope introduction and authenticated acquisition/owner representation</td>
+<td>Scope substitution, freshness, release and runtime realization preserve identity. A type parameter's name is insufficient.</td>
+</tr>
+<tr>
+<td>Completion and residual states</td>
+<td>Nonweakenable ordinary state/value construction and checked consuming methods</td>
+<td>Forwarding, entry, settlement, outcome joins and replay account for the same owned obligation. No universal completion API is required.</td>
+</tr>
+<tr>
+<td>Computation requirements and evidence</td>
+<td>Ordinary method bodies, application and admitted primitives</td>
+<td>Requirement composition, selected evidence authenticity and scope validity are checked without assuming a particular row representation.</td>
+</tr>
+<tr>
+<td>Allocation/native behavior</td>
+<td>Construction contracts and declared trusted primitive boundary</td>
+<td>Compiler/runtime correspondence and native evidence justify freshness, isolation, residency and actual release; source method typing alone does not.</td>
+</tr>
+</tbody>
+</table>
+<p>An imported body swapped under an unchanged claimed contract must fail its
+defining-module validation or artifact authentication. A transform changing
+capture, support, sequencing or transitions must supply and validate the new
+derivation; reusing the old annotation is insufficient. Independently validating
+the same general typing rules at Core is part of this type-system goal, not an
+unexplained second effect verifier.</p>
+<h3 id="disposition-of-the-current-fact-inventory">Disposition of the current fact inventory</h3>
+<p>This table assesses the <a href="/ash/docs/design/effects-resources/first-slice-facts-and-obligations/#effects-and-computation-facts">F01–F23 inventory</a>
+under explicit lexical CPS. A row can contain both a reusable general fact and
+deleted API behavior. These are design dispositions, not deletion receipts.
+The existing E/R catalogue remains the detailed source-rule cross-reference.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Fact IDs</th>
+<th>Proposed disposition and remaining obligation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F01</td>
+<td>Reuse identity, kinds, method formation, imports and substitution through ordinary interface/nominal authentication. Dedicated effect declaration identity need not remain.</td>
+</tr>
+<tr>
+<td>F02–F03</td>
+<td>Reuse requirement equality, composition and substitution. Exact rows/lacks or an ordinary replacement remain a representation decision; explicit service parameters may remove some implicit requirements.</td>
+</tr>
+<tr>
+<td>F04</td>
+<td>Reuse ordinary payload/reply application and requirement composition. No dedicated request node is forced.</td>
+</tr>
+<tr>
+<td>F05</td>
+<td>Reuse impl completeness and answer typing. Current handler clause coverage, bypass and exact row discharge need a selected translation or retirement; lexical application does not prove them.</td>
+</tr>
+<tr>
+<td>F06</td>
+<td>Add complete callable usage/support/transition contracts and prove composition. Explicit CPS removes the implicit-stack query only when no admitted producer captures an unpassed remainder.</td>
+</tr>
+<tr>
+<td>F07–F08</td>
+<td>Reuse reply/answer typing; replace hidden-capability usage/barrier checks with general context and value rules. Consuming use remains distinct from exactly one entry.</td>
+</tr>
+<tr>
+<td>F09</td>
+<td>Lexical service application replaces nearest dynamic selection in this candidate. Any retained nearest/deep semantics requires explicit context passing and correspondence evidence.</td>
+</tr>
+<tr>
+<td>F10</td>
+<td>Derive capture transfer from ordinary closure/state introduction. Delete implicit cut reconstruction only for the complete explicit boundary.</td>
+</tr>
+<tr>
+<td>F11</td>
+<td>Derive consuming close, outside framing, live dependencies and completion from ordinary transition/state contracts. The old traversal is not itself a requirement.</td>
+</tr>
+<tr>
+<td>F12</td>
+<td>Publish complete callable contracts across abstraction. A hidden request that still captures callers would leave this obligation unresolved.</td>
+</tr>
+<tr>
+<td>F13</td>
+<td>Delete builtin cell Provider/acquisition authority. Retain general scope introduction and fresh activation realization where lexical ownership remains. No successor resource API is required.</td>
+</tr>
+<tr>
+<td>F14–F15</td>
+<td>Generalize access versus ownership, support, escape and payload transfer through values/data/evidence. Remove cell-recipient exceptions. Access/loan formation still needs proof.</td>
+</tr>
+<tr>
+<td>F16–F17</td>
+<td>Delete builtin cell mutation, snapshot and interception behavior. Any admitted ordinary mutable representation must separately justify its retention and access rules.</td>
+</tr>
+<tr>
+<td>F18</td>
+<td>Delete cell interpretation and acquisition discharge. Reuse answer typing and general lexical-exit checks.</td>
+</tr>
+<tr>
+<td>F19</td>
+<td>Delete cell payload/capacity restoration. General captured ownership and dependent support remain.</td>
+</tr>
+<tr>
+<td>F20–F22</td>
+<td>Generalize completion ownership, consuming elimination, requirements, saved-result support and valid progress states. Current cleanup syntax, phase tags, dynamic reconstruction and least-residual-row algorithm are not forced.</td>
+</tr>
+<tr>
+<td>F23</td>
+<td>Retain general backing validity and construction obligations. Native allocator/isolation assumptions remain explicit. Placement inference and runtime failure guarantees need their own contracts.</td>
+</tr>
+</tbody>
+</table>
+<p>Each retirement must name the actual producer and all consumers on the retaining
+implementation. If a consumer still needs a fact not derivable from the chosen
+type rules, that part remains open; labeling its query an ordinary interface
+does not close the gap.</p>
+<h3 id="state-of-the-four-step-route">State of the four-step route</h3>
+<ol>
+<li>The common normal-return, nonrecursive, fixed-scope fragment above now has
+concrete rules and discriminating derivations. Scope acquisition, abstract
+support/transition formation, recursion, loans and non-normal outcomes are
+not yet a complete calculus or inference design.</li>
+<li>The live-frame set argument and worked positive/negative cases are derived
+here. Existing formal models are indexed with their transfer premises.
+General substitution, preservation, progress and elaboration are unproved.</li>
+<li>The published-contract boundary and every F inventory entry now have an
+initial disposition. Their concrete Core representation, full E/R consumer
+audit and invalidation/authentication path remain to be completed.</li>
+<li>The user subsequently requested token evaluation and step 4 implementation
+on 2026-11-12. The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/proposals/CP-0032-row-indexed-handler-contexts.md#authorized-initial-nominal-usage-slice">initial nominal-usage slice</a>
+and <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/tasks/TASK-0065-effects-through-ordinary-interface-composition.md#archived-execution-plans">execution plan</a> bound that
+work. It begins with ordinary nominal states and rejects restricted closure
+capture and unsupported control combinations. This does not establish the
+remaining scope, outcome or full-calculus proof bridges above.</li>
+</ol></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#candidate-semantic-boundary">Candidate semantic boundary</a><a href="#judgment-basis">Judgment basis</a><a href="#structural-context-rules">Structural context rules</a><a href="#ordinary-capture-and-aggregate-introduction">Ordinary capture and aggregate introduction</a><a href="#application-and-sequencing">Application and sequencing</a><a href="#lexical-validity-and-live-authority">Lexical validity and live authority</a><a href="#operations-and-alternative-continuation-eliminations">Operations and alternative continuation eliminations</a><a href="#multi-shot-as-a-residual-state-contract">Multi-shot as a residual state contract</a><a href="#worked-derivations-and-rejections">Worked derivations and rejections</a><a href="#proof-reuse-and-remaining-bridges">Proof reuse and remaining bridges</a><a href="#boundary-and-replacement-work">Boundary and replacement work</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

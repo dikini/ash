@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>First Slice: Sequencing Behavior Cases · Ash</title><meta name="description" content="This record develops the individual behavior cases needed by the binding judgment. The rules are candidate type-system rules, not current Ash syntax or an implemented checker. They compose established judgments for a…"><meta name="robots" content="index, follow"><meta property="og:title" content="First Slice: Sequencing Behavior Cases · Ash"><meta property="og:description" content="This record develops the individual behavior cases needed by the binding judgment. The rules are candidate type-system rules, not current Ash syntax or an implemented checker. They compose established judgments for a…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="First Slice: Sequencing Behavior Cases · Ash"><meta name="twitter:description" content="This record develops the individual behavior cases needed by the binding judgment. The rules are candidate type-system rules, not current Ash syntax or an implemented checker. They compose established judgments for a…"><meta property="og:url" content="https://dikini.github.io/ash/docs/design/effects-resources/first-slice-sequencing-cases/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/effects-resources/first-slice-sequencing-cases/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/first-slice-sequencing-cases.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"First Slice: Sequencing Behavior Cases","headline":"First Slice: Sequencing Behavior Cases","description":"This record develops the individual behavior cases needed by the binding judgment. The rules are candidate type-system rules, not current Ash syntax or an implemented checker. They compose established judgments for a…","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/effects-resources/first-slice-sequencing-cases/","@id":"https://dikini.github.io/ash/docs/design/effects-resources/first-slice-sequencing-cases/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/first-slice-sequencing-cases.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="first-slice-sequencing-behavior-cases" data-pagefind-meta="title">First Slice: Sequencing Behavior Cases</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/first-slice-sequencing-cases.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<p>This record develops the individual behavior cases needed by the
+<a href="/ash/docs/design/effects-resources/first-slice-request-sequencing-judgments/#candidate-rule-a-binding">binding judgment</a>.
+The rules are candidate type-system rules, not current Ash syntax or an
+implemented checker. They compose established judgments for a monomorphic
+single-variable binding. The <a href="/ash/spec/">specification</a> remains
+authoritative for current Ash.</p>
+<h2 id="what-the-rules-compose">What the rules compose</h2>
+<p>For <code>let x = e; s</code>, let <code>B_e</code> be the established behavior of <code>e</code>, and let
+<code>F(v, state, deps)</code> be the one established judgment for <code>s</code> under its symbolic
+value and post-state assumptions. The pending binding context <code>f</code> saves its
+pre-binding lexical environment and the relevant activation, owner and
+completion facts. A case is an upper bound under its own guard and correlated
+facts, not a claim that execution reaches that case. Entry, local witnesses,
+payloads, states and dependencies must not be mixed between cases or
+activations.</p>
+<p>The <a href="/ash/docs/design/effects-resources/first-slice-request-sequencing-judgments/#candidate-rule-a-binding">binding judgment</a>
+checks ordinary types, freshness and row union, <code>normal_fits</code>, and the
+structural usage interface. These premises are required even when an
+initializer has no normal return. The rules here describe the resulting
+behavior; they do not relax those typing premises or choose a concrete
+representation for a behavior contract.</p>
+<p>Write <code>case(B, phi, outcome)</code> for an established covered alternative under
+guard <code>phi</code>, and <code>continue_under(B, phi, F)</code> for the conditional use of the
+already established remainder. These schematic judgments preserve <code>phi</code> and
+its locally scoped witnesses. Their implementation must not inspect or
+reanalyze <code>e</code> or <code>s</code>. One alternative is not a coverage proof; the combined
+contract must cover every relevant alternative, including unknowns.</p>
+<h2 id="normal-return">Normal return</h2>
+<p>When a covered initializer return supplies <code>v</code>, its post-state <code>state</code> and
+its dependencies <code>deps</code>, the binding applies <code>F</code> to those correlated facts.
+The rule uses the existing <code>normal_fits</code> proof to establish the assumptions
+under which <code>F</code> was checked. It uses the binding's saved environment plus the
+new binding, not the environment in which the initializer happened to return.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, entry ⊢ case(B_e, φ, return(v, state, deps))</span><span class="sequent-formula">Γ; L, entry ⊢ normal_fits(B_e, psi)</span><span class="sequent-formula">F is the certified conditional behavioral projection of s under psi</span><span class="sequent-formula">the remaining premises of J-Bind-Behavior hold</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">Seq-Return</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, entry ⊢ continue_under(Seq_f(B_e, F), φ, F(v, state, deps))</span></figcaption></figure></div></div>
+<p><code>normal_fits</code> establishes an implication for every covered return; it does not
+make <code>phi</code> globally true or prove that <code>e</code> terminates. The resulting behavior
+of <code>F</code> remains guarded by that same return case. This corresponds to
+<a href="/ash/spec/dynamic-semantics/#bindings"><code>E-Let-Continue</code></a>.</p>
+<p>Once <code>F</code> is entered, each of its already established cases contributes a
+case of the composed behavior. <code>chi</code> is the remainder case's own condition;
+the implication is conditional on the same initializer result, witnesses and
+facts that allowed <code>F</code> to be entered. <code>outcome</code> retains the remainder case's
+actual value or request, local control, residual, dependencies and other
+applicable facts. This rule does not assert that either guard occurs.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, entry ⊢ continue_under(Seq_f(B_e, F), φ, F(v, state, deps))</span><span class="sequent-formula">Γ; L, entry, φ ⊢ case(F(v, state, deps), chi, outcome)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">Seq-Remainder-Case</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, entry ⊢ case(Seq_f(B_e, F), φ ∧ chi, outcome)</span></figcaption></figure></div></div>
+<p>The pending binding has already been discharged: a request in the remainder
+does not capture that binding frame or re-enter <code>e</code>. The rule carries normal
+returns, requests and their residuals, non-return, failures and unknown cases
+according to their respective contracts; it cannot turn unknown behavior into
+an absence fact. Witnesses remain locally scoped. Failure disposal and any
+effects it produces still need their own applicable covered behavior.</p>
+<h2 id="requests-and-their-continuations">Requests and their continuations</h2>
+<p>For a request during <code>e</code>,
+<a href="/ash/docs/design/effects-resources/first-slice-request-sequencing-judgments/#candidate-rule-carry-a-request-through-a-binding"><code>J-Bind-Request-Case</code></a>
+preserves the established request case and puts <code>f</code> outside the initializer's
+local control. Boundary selection determines what is captured. If an
+admissible reply continues the initializer, its whole residual behavior is
+composed with <code>F</code>; <code>F</code> begins only at an eventual normal result. Further
+requests retain the binding context. The request case and residual's
+composition premises remain conditional on their original case, actual reply
+and interpreter context.</p>
+<p>This rule covers the reply branch. When an inner handler discards without a
+reply, its handler judgment must instead supply the behavior of its clause and
+eventual handler result. If that produces a normal result of <code>e</code>, <code>Seq-Return</code>
+applies. If the discarded capture contains <code>f</code>, that binding's remainder is
+not entered. The capture and discard rules determine which situation applies;
+discard alone is not proof that the whole initializer fails to return.</p>
+<h2 id="non-return-failure-and-unknown-behavior">Non-return, failure and unknown behavior</h2>
+<p>An established non-return alternative of the initializer does not enter the
+binding's remainder. This is a behavior fact, not permission to ignore the
+structural usage premise for that remainder. <code>nonreturn</code> includes only the
+non-return behavior the established case covers; it is not a synonym for a
+failure or an unknown result.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, entry ⊢ case(B_e, φ, nonreturn)</span><span class="sequent-formula">the premises of J-Bind-Behavior hold</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">Seq-Nonreturn</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, entry ⊢ case(Seq_f(B_e, F), φ, nonreturn)</span></figcaption></figure></div></div>
+<p>The current semantics also has internal failures. If a covered initializer
+outcome is a failure, the binding does not enter <code>F</code> through a successful
+return. <code>fail_before_remainder</code> records the originating failure, not a promise
+that the eventual host report has the same reason: failure disposal and its
+own failures remain governed by their applicable semantics. The rule cannot
+silently relabel failure as divergence or prove the whole program safe.
+Whether the final type system excludes every relevant internal failure is a
+separate, unresolved narrow-correctness obligation.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ; L, entry ⊢ case(B_e, φ, failure(reason))</span><span class="sequent-formula">the premises of J-Bind-Behavior hold</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">Seq-Failure</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ; L, entry ⊢ fail_before_remainder(Seq_f(B_e, F), φ, reason)</span></figcaption></figure></div></div>
+<p>This is an intermediate fact, not a complete final-outcome case. The
+composition must also cover the applicable failure disposal, observations and
+possible later failure; this record does not yet define that behavior.</p>
+<p>An unknown alternative must continue to cover every relevant possibility it
+represents: return into the pending remainder, a request with that remainder
+pending, non-return or a possible failure. It is not evidence that any one of
+these happens, or that any is absent. If its interface cannot establish a
+required composition premise, that premise remains an obligation and no
+unconditional binding judgment follows. No new rule can infer safety from a
+missing summary.</p>
+<h2 id="coverage-and-evidence">Coverage and evidence</h2>
+<p>The cases above and the linked request and handler rules are obligations on a
+single composition; they are not a choice to analyze an initializer once per
+case. The checker must reuse its certified behavior and the single conditional
+remainder judgment. If the initializer has several alternatives, it must
+prove the applicable compatibility of each represented alternative, while
+preserving their guards and correlations. How Core represents these contracts
+and how the checker derives the necessary coverage and entailments are still
+open. Until those are established, the rules do not justify retiring a current
+analysis.</p>
+<p>The operational account is the <a href="/ash/spec/dynamic-semantics/#bindings">binding</a>
+and <a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/dynamic-semantics.md#effect-handlers-and-completion">handler</a>
+steps. Current <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/capture.rs#L2214">Core control construction</a>
+and <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/validate.rs#L13857">linked validation</a> reconstruct
+relationships from Core; the candidate rules state how to use already
+established relationships instead. Their coverage and correspondence with
+those steps, and the full treatment of failures, require separate
+system-level justification.</p></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#what-the-rules-compose">What the rules compose</a><a href="#normal-return">Normal return</a><a href="#requests-and-their-continuations">Requests and their continuations</a><a href="#non-return-failure-and-unknown-behavior">Non-return, failure and unknown behavior</a><a href="#coverage-and-evidence">Coverage and evidence</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

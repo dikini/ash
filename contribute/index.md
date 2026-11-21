@@ -4,20 +4,20 @@
 
 Page: https://dikini.github.io/ash/contribute/  
 Authority: website-guidance  
-Source revision: 5e5cb9b6c145a1b8ee66299e63e150628e7832fb  
+Source revision: eb268c057262ababb7ef3df54cedee461a2e687d  
 Updated: 2026-10-18
 
 Ash benefits from careful questions as much as implementation work. Begin with the current behavior, make the uncertainty concrete, and keep claims proportional to the evidence.
 
 ## Explore the language
 
-Run the [tour](/ash/learn/tour/), try a small variation, and compare the result with the [specification](https://github.com/dikini/ash-lang/blob/bade38c635755a608695dd58c8cbef1254aace4c/spec/README.md). A minimal program and its exact command, compiler revision, output, and expected behavior make a useful report.
+Run the [tour](/ash/learn/tour/), try a small variation, and compare the result with the [specification](https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/README.md). A minimal program and its exact command, compiler revision, output, and expected behavior make a useful report.
 
 Use the [Ash repository](https://github.com/dikini/ash-lang) to find current contribution and issue entry points. Read its contribution guidance before changing language or compiler code.
 
 ## Research a language question
 
-The [design index](https://github.com/dikini/ash-lang/blob/bade38c635755a608695dd58c8cbef1254aace4c/docs/design/README.md) and [development trajectory](https://github.com/dikini/ash-lang/blob/bade38c635755a608695dd58c8cbef1254aace4c/docs/trajectory.md) show current investigations and dependencies. Distinguish a research idea from accepted semantics. A prototype or passing example can supply evidence without establishing a new language guarantee.
+The [design index](https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/README.md) and [development trajectory](https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/trajectory.md) show current investigations and dependencies. Distinguish a research idea from accepted semantics. A prototype or passing example can supply evidence without establishing a new language guarantee.
 
 ## Improve learning material
 

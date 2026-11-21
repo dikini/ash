@@ -1,0 +1,438 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>Target judgment, observations, and control rules · Ash</title><meta name="description" content="This is an exploratory companion to DN-0064 and the six-point investigation. It fixes a target for the correspondence and gives a rule system for its context and handler boundary. It does not change Ash, select an…"><meta name="robots" content="index, follow"><meta property="og:title" content="Target judgment, observations, and control rules · Ash"><meta property="og:description" content="This is an exploratory companion to DN-0064 and the six-point investigation. It fixes a target for the correspondence and gives a rule system for its context and handler boundary. It does not change Ash, select an…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Target judgment, observations, and control rules · Ash"><meta name="twitter:description" content="This is an exploratory companion to DN-0064 and the six-point investigation. It fixes a target for the correspondence and gives a rule system for its context and handler boundary. It does not change Ash, select an…"><meta property="og:url" content="https://dikini.github.io/ash/docs/design/effects-logic/target-and-rules/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/effects-logic/target-and-rules/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/target-and-rules.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Target judgment, observations, and control rules","headline":"Target judgment, observations, and control rules","description":"This is an exploratory companion to DN-0064 and the six-point investigation. It fixes a target for the correspondence and gives a rule system for its context and handler boundary. It does not change Ash, select an…","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/effects-logic/target-and-rules/","@id":"https://dikini.github.io/ash/docs/design/effects-logic/target-and-rules/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/target-and-rules.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="target-judgment-observations-and-control-rules" data-pagefind-meta="title">Target judgment, observations, and control rules</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/target-and-rules.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<p>This is an exploratory companion to <a href="/ash/docs/design/dn-0064-logical-account-of-ash-effects/">DN-0064</a>
+and the <a href="/ash/docs/design/effects-logic/correspondence/">six-point investigation</a>. It fixes a target for the
+correspondence and gives a rule system for its context and handler boundary.
+It does not change Ash, select an implementation, or establish a soundness or
+simulation theorem. Current semantics come from the
+<a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/static-semantics.md#effects">static</a> and
+<a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/dynamic-semantics.md#effect-handlers-and-completion">dynamic</a>
+specifications. The definitions here must be proved adequate for them.</p>
+<h2 id="target-and-scope">Target and scope</h2>
+<p>The target is a <strong>typed, forward, observation-preserving simulation</strong> from the
+specified executions of the bounded Ash fragment to a logical control model.
+Every accepted configuration reached from an in-scope program should have a
+related well-formed logical configuration. A source step should correspond to
+zero or more logical steps, with the same observable event, and related
+terminal results should agree. Silent steps may be matched by stuttering.
+Coverage of initial states, preservation of the relation and agreement of
+terminal observations are separate obligations. This target does not claim a
+reverse translation, a bijection between proofs and programs, contextual
+full abstraction, or equivalence of modal and control calculi.</p>
+<p>The fragment contains strict value and computation forms, ordinary functions
+and calls, declared effect operations, ordinary source handlers, nested
+handlers, forwarding, resume, and checked resource-free discard. It includes
+polymorphic functions and exact instantiated effect identities, open rows and
+recursive calls when the program is assumed total. The current capability and
+nonescape checks apply. Effectful cleanup, scoped resources, cells, retained
+control, workers and foreign calls require further rules. Generated root
+allocation and other required trusted host behavior are parameters of the
+execution, not source handlers silently removed from the row. We assume that
+the admitted host behavior needed by the selected run succeeds. Totality is an
+external premise for the selected closed program under its admissible host
+behavior; it is not a typing rule or a termination algorithm.</p>
+<p>The account addresses recursively called functions, but does not yet derive
+frames for effectful initialization of recursive value groups or for every
+administrative Core/allocation step. Those are coverage obligations, not
+assumed consequences of the frame schema below. In particular, success of the
+host allocator does not establish correspondence for the construction steps
+that request and initialize storage.</p>
+<h2 id="judgments-and-observations">Judgments and observations</h2>
+<p>Write <code>J</code> for the fixed signature, kind, equality and row-constraint context,
+including authenticated effect and operation identities. <code>GAMMA</code> holds
+ordinary value assumptions. The judgment
+<code>J; GAMMA |- e : A ! epsilon</code> means the <strong>existing</strong> source or validated Core
+computation judgment, retaining whether it synthesized a row or checked against
+one. The row is an upper bound on requirements, not a trace. We write
+<code>r &lt;= s</code> only for the specification's admissible effect weakening, not for
+an unrestricted subset operation. Union, removal, instantiation, and row
+lacks use the existing partial operations. In particular, a tail variable is
+not assumed to lack an instance merely because a rule would benefit from it.</p>
+<p>For the logical reading, write <code>C(epsilon, A)</code> for the proposition <em>a
+computation returning an <code>A</code> with requirements bounded by <code>epsilon</code></em>. This is
+metanotation on judgments; it is not an Ash type, an assertion of a particular
+modal logic, or an unconditional proof of <code>A</code>. A closed computation can be
+read as evidence for its result only relative to interpretations of its
+requirements and the stated totality and host assumptions.</p>
+<p>A runtime logical configuration is written
+<code>&lt;H, env, c, K; O&gt;</code>, with heap <code>H</code>, lexical environment <code>env</code>, control <code>c</code>,
+ordered continuation <code>K</code>, and owner state <code>O</code>. The logical well-formedness
+judgment <code>J |- &lt;H, env, c, K; O&gt; ok : R ! omega</code> requires compatible typed
+control and frames, validated lexical instantiations and values, and ownership
+as specified below. <code>R ! omega</code> is the contract at the outside of <code>K</code>; it is
+not a claim that each frame is a newly typeable source expression. This
+judgment is a proposed relation, not a new compiler judgment.</p>
+<p>Fix the following <strong>instrumented</strong> event stream. Events are generated by the
+indicated specified transitions, in execution order; all other transitions
+are silent:</p>
+<ul>
+<li><code>enter(h, I)</code> when an ordinary handler activation <code>h</code> for exact instance
+<code>I</code> is installed; <code>return-handler(h)</code> when its body returns normally.</li>
+<li><code>select(h, o, I, op, p)</code> when the request with evaluated payload <code>p</code> selects
+ordinary handler activation <code>h</code> and creates owner <code>o</code>. The operation and
+instance are the authenticated, fully instantiated ones.</li>
+<li><code>resume(o, q)</code> at successful restoration with evaluated reply <code>q</code>;
+<code>discard(o)</code> when discard commits its close; and <code>return-clause(o)</code> when a
+consumed clause returns. A failed preflight is not a successful discard.</li>
+<li><code>result(v)</code> at normal whole-program completion. Terminal failures, if admitted
+by a comparison outside the stated successful-host premise, need explicit
+matching failure observations; they are not silently treated as results.</li>
+</ul>
+<p><code>h</code> and <code>o</code> denote <em>activation occurrences</em>, not declaration names. A
+comparison relates fresh identities consistently, up to a bijection that
+preserves equality and nesting. Payloads and results are compared using a
+specified type-indexed value/heap relation, not raw heap addresses; that
+relation, particularly for closures, remains to be defined and proved. This
+instrumentation is stronger than source observation: Ash does not expose all
+these events or activation identities as values. Matching it would not by
+itself establish contextual equivalence.</p>
+<p>A request forwarded across nonmatching boundaries has one <code>select</code> event for
+its actual selected boundary; the ordered crossed frames are recorded by the
+state relation. Clause-local requests have their own events. The generated
+allocation/native boundary is modeled as a fixed admitted external service,
+not an ordinary source <code>select</code>. Its actions may be hidden only in both models
+under the same successful-host and value-relation assumptions; <code>delta</code> stays
+in static rows. For a separately analyzed open computation, an outward request
+can be recorded at an explicit comparison boundary, but it is not asserted to
+be a successful unhandled whole-program result.</p>
+<h2 id="context-judgment">Context judgment</h2>
+<p>A frame sequence <code>K</code> is ordered innermost first. A frame contains its checked
+origin, saved values and lexical environment, instantiated types and row
+constraints, and any control certificate described below. A frame judgment</p>
+<p><code>J; O |- F : (P ! r) =&gt; (Q ! s); O'</code></p>
+<p>states that a well-typed computation of <code>P</code> with a remaining effect bound <code>r</code>
+can be run in frame <code>F</code>, producing a computation of <code>Q</code> bounded by <code>s</code>. The
+owner interface changes from <code>O</code> to <code>O'</code> on normal completion of the frame and
+its pending work. Here <code>O</code> is the state when the hole supplies its value, not
+necessarily the state when evaluation of the hole began. The computation in
+the hole has its own owner-flow judgment, which must establish that its normal
+completion supplies <code>O</code>; the row <code>r</code> alone says nothing about that flow.
+Effects during hole evaluation are handled by the full configuration
+transition relation. The judgment is conditional on the frame's saved
+environment and values being well typed and its checked origin being valid. It
+describes a runtime continuation; it does not assert that printing a fresh
+source expression for <code>F</code> would pass source checking. Rows may conservatively
+retain requirements of work already performed. A frame rule must not add an
+effect without an existing row operation and constraints justifying it.</p>
+<p>The hole and composition rules determine sequences. For composition, the
+intermediate type, row and owner state must be identical, or connected by an
+explicit admissible checking/weakening step. <code>F :: K</code> puts <code>F</code> nearest the
+hole; composing does not commute frames.</p>
+<div class="spec-notation-source"><p>Inference rule source (diagram unavailable)</p><pre tabindex="0"><code>family context-composition:
+  C-Hole :=
+    ===&gt;
+    J; O |- [] : (P ! r) =&gt; (P ! r); O
+
+  C-Push :=
+    J; O_0 |- F : (P ! r) =&gt; (Q ! s); O_1
+    J; O_1 |- K : (Q ! s) =&gt; (R ! t); O_2
+    ===&gt;
+    J; O_0 |- F :: K : (P ! r) =&gt; (R ! t); O_2
+
+  C-Input-Weaken :=
+    r &lt;= r_bound
+    J; O |- K : (P ! r_bound) =&gt; (R ! t); O'
+    ===&gt;
+    J; O |- K : (P ! r) =&gt; (R ! t); O'
+</code></pre></div>
+<p><code>C-Input-Weaken</code> uses an already admitted bound, rather than synthesizing a
+smaller or different source row. <code>O</code> records identities and current
+available/consumed status, plus ownership of captured segments. It does not
+turn the hidden capability into an ordinary variable. The frame and expression
+judgments must also agree on barriers and branching of that state.</p>
+<h3 id="ordinary-strict-frames">Ordinary strict frames</h3>
+<p>The following cases fix the local frames for the listed source forms.
+<code>r</code> is the remaining bound at the hole; each displayed <code>union</code> must be the
+specified defined partial union. Pending expressions retain their original
+lexical environments and checked derivations. Each case gives a sufficient
+bound, not necessarily a newly synthesizable least source row. For every row,
+the usual value typing, irrefutability or coverage, and owner-flow premises
+of the original form remain required.</p>
+<ul>
+<li><strong>Let:</strong> <code>let p = [ ]; body</code>, with hole <code>P</code> and body <code>A ! b</code>, gives
+<code>A ! (r union b)</code>; the pattern binds the body's environment.</li>
+<li><strong>Function position:</strong> <code>[ ] arg</code>, with hole <code>P -&gt; A ! latent</code> and pending
+argument <code>P ! a</code>, gives <code>A ! ((r union a) union latent)</code>.</li>
+<li><strong>Argument position:</strong> <code>f [ ]</code>, with hole <code>P</code> and saved callable
+<code>P -&gt; A ! latent</code>, gives <code>A ! (r union latent)</code>.</li>
+<li><strong>Primitive operand:</strong> if later operands and the primitive have bound <code>b</code>,
+the frame gives the primitive result with <code>r union b</code>.</li>
+<li><strong>Tuple or allocating constructor field:</strong> if remaining fields have bound
+<code>b</code>, the frame gives the constructed value with <code>(r union b) union {delta}</code>.</li>
+<li><strong>Match scrutinee:</strong> if the checked arms have result <code>A</code> and joined bound
+<code>b</code>, the frame gives <code>A ! (r union b)</code>.</li>
+<li><strong>Request operand:</strong> <code>perform I.op [ ]</code>, with hole <code>P</code> and authenticated
+instantiated operation <code>P -&gt; Q</code>, gives <code>Q ! (r union {I})</code>.</li>
+</ul>
+<p>These bounds apply only when each checked child is admissible at the
+indicated type and all saved prefix values, branch patterns and joins are
+valid. Existing source arrows and primitive contracts determine their actual
+allocation requirements; <code>delta</code> is not added twice merely because a frame
+uses an arrow. The constructor entry applies where the specified construction
+allocates; erased newtype conversion and code-only constructor values have
+their own allocation-free behavior. A primitive's <code>b</code> includes its own
+specified requirement and the still-pending operands, not already executed
+operands. A match retains all statically possible arm requirements. For
+higher-rank-looking syntax, use only instantiations admitted by Ash's actual
+rank-1 rules.</p>
+<p>Each entry is a rule schema: its conclusion is the frame judgment with
+its stated input and output, and its premises are the checked original form,
+the saved-state typing, the indicated child contracts and successful row
+operations. They still require an inversion/coverage proof for all source and
+Core frame constructors. Recursive function <em>calls</em> use the application cases;
+recursive group construction and allocation administration require explicit
+additional cases before claiming full configuration coverage.</p>
+<h2 id="handler-contracts-and-frames">Handler contracts and frames</h2>
+<p>An installed ordinary handler has a certificate
+<code>H = (h, I, A, sigma, eta, clauses, env_h, theta)</code>. It contains the activation
+occurrence <code>h</code>, exact instance <code>I</code>, answer type <code>A</code>, <strong>original</strong> body row
+<code>sigma</code>, shared handler output row <code>eta</code>, checked exhaustive clauses, the
+saved handler environment and its lexical instantiation <code>theta</code>. At admission,
+<code>sigma = {I} union rho</code> with exact removal and all row constraints valid;
+<code>rho &lt;= eta</code>; each operation <code>I.op_i : P_i -&gt; Q_i</code> has an irrefutable clause
+pattern and a checked <code>A ! eta</code> clause under its own capability
+<code>resume(Q_i, A, eta)</code>. Before instantiation, the output is the least row
+required by the original source handler rule. <code>eta</code> is its instantiated
+admissible bound; it need not be least after specialization makes distinct
+instances coincide. All original capability-use, capture and close admission
+checks remain premises. Instantiation is applied to both instance
+and signatures in their own saved contexts.</p>
+<p>A new source handler is admitted only from the original derivation. The
+metavariables in this rule refer to the original checking scope, before the
+instantiation retained by a runtime certificate:</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">J; Γ ⊢ body synthesizes A ! σ</span><span class="sequent-formula">σ = {I} ∪ ρ</span><span class="sequent-formula">ρ &lt;= η</span><span class="sequent-formula">clauses are exhaustive and check at A ! η &amp; their operation capabilities</span><span class="sequent-formula">η is the least row satisfying the original handler constraints</span><span class="sequent-formula">the specified capability, capture and close checks succeed</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">H-Source</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">J; Γ ⊢ handle body &amp; I { clauses } synthesizes A ! η</span></figcaption></figure></div></div>
+<p>This is the current rule expressed with the certificate fields, not an
+independent replacement for source checking. No source return clause is
+introduced. In particular, this rule cannot admit a fresh handler around a
+body that lacks <code>I</code> merely because a runtime handler could return such a value.</p>
+<p>Once admitted, an installed handler frame can surround a residual computation
+whose bound <code>r</code> is within its original body bound. Its output remains the
+original checked <code>eta</code>; it is not recomputed as a least source row.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">H is a valid admitted certificate &amp; body contract A ! σ and output η</span><span class="sequent-formula">r &lt;= σ</span><span class="sequent-formula">the residual control and owner state are compatible &amp; H</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">H-Installed</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">J; O ⊢ HANDLER(H) : (A ! r) =&gt; (A ! η); O</span></figcaption></figure></div></div>
+<p>The compatibility premise includes the checked lexical environment, the
+origin of the residual inside that installed activation and its owner-flow
+state. It is a preservation invariant to establish, not a claim that any
+expression with <code>r &lt;= sigma</code> can be substituted into any handler. It handles
+ordinary return without re-admitting the residual as a new source body. The
+proof must show that every transition inside an installed handler retains a
+suitable original bound and compatibility evidence. Open-row substitution may
+require carrying constraints or choosing a larger already justified bound.</p>
+<h2 id="selection-clause-and-continuation-rules">Selection, clause and continuation rules</h2>
+<p>Entering a handler installs a fresh activation for the checked certificate;
+normal body return removes that activation and passes the value outward. The
+first rule emits <code>enter(h, I)</code> and the second emits <code>return-handler(h)</code>.</p>
+<div class="spec-notation-source"><p>Inference rule source (diagram unavailable)</p><pre tabindex="0"><code>family installed-handler-steps:
+  H-Enter :=
+    H is the instantiated, admitted certificate for this handler occurrence
+    h is a fresh activation
+    ===&gt;
+    handle body with I { clauses }, K -&gt; body, [HANDLER(H)] ++ K
+
+  H-Return :=
+    v : A
+    ===&gt;
+    v, [HANDLER(H)] ++ K -&gt; v, K
+</code></pre></div>
+<p>The next rules describe the resource-free ordinary-handler branch after a
+request operand has evaluated. <code>K = inner ++ [HANDLER(H)] ++ outer</code> is ordered
+innermost first. <code>nearest(K, I)</code> holds when <code>H</code>'s instantiated identity equals
+<code>I</code> and no earlier source or admitted non-source interpreter accepts <code>I</code>.
+The finite selection lemma establishes uniqueness for its stated list model;
+connecting it to the actual evaluator and other interpreter classes is still a
+proof obligation. The request frame has already retained the requesting
+lexical instantiation. <code>o</code> is a fresh clause owner and <code>p</code> is the matched
+operation operand.</p>
+<div class="spec-notation-source"><p>Inference rule source (diagram unavailable)</p><pre tabindex="0"><code>H-Select :=
+  K = inner ++ [HANDLER(H)] ++ outer
+  nearest(K, I) = H
+  operation_type(I.op) = P -&gt; Q
+  p is a P value and matches the checked irrefutable clause pattern
+  captured = inner ++ [HANDLER(H)]
+  clause_env = env_h extended with the pattern bindings
+  o is fresh and owns captured
+  ===&gt;
+  request(I.op, p), K -&gt; clause_body, [CLAUSE(H, o, live(captured))] ++ outer
+</code></pre></div>
+<p>This transition emits <code>select(h, o, I, op, p)</code>. The checked clause executes
+in <code>clause_env</code>, not in the request's environment. The notation suppresses the
+heap and environment components of the configurations; they are not thrown
+away. The selected handler and all crossed frames are absent from active
+clause control. A directly performed request in the clause therefore searches
+its newly installed local frames, then <code>outer</code>, not the captured handler.
+Crossed nonmatching handlers remain in <code>captured</code>; there is no per-boundary
+source transition or independent forwarding event.</p>
+<p>For the typed cut, <code>inner</code> must take the operation reply <code>Q</code> to the handled
+body's answer <code>A</code> under the original body contract, and the installed handler
+then produces <code>A ! eta</code>. More precisely, there must exist an admitted <code>r</code>
+with <code>r &lt;= sigma</code> such that
+<code>J; O |- inner : (Q ! {}) =&gt; (A ! r); O_1</code>, followed by the compatible
+<code>H-Installed</code> frame. This contract describes plugging an already obtained
+reply. It must be derived from the actual source/Core derivation and machine
+state; the selection rule alone does not prove it. If the innermost saved
+context contains an active nested clause or an evaluated request operand,
+the corresponding owner-state transition is included in the composition.</p>
+<p>A clause boundary is a control delimiter and owner, not an ordinary source
+function. The following context rule accepts a clause result only after its
+owner has been consumed; <code>r</code> is a bound on the residual clause work already
+checked against <code>eta</code>. The rule does not grant permission to consume the owner
+or bypass checks on the clause prefix.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">H has answer contract A ! η</span><span class="sequent-formula">O(o) = consumed</span><span class="sequent-formula">r &lt;= η</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">C-Clause-Consumed</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">J; O ⊢ CLAUSE(H, o, consumed) : (A ! r) =&gt; (A ! r); O</span></figcaption></figure></div></div>
+<p>Only a consumed clause can return normally. In the following rule,
+<code>v</code> has the handler answer type <code>A</code>; the surrounding continuation starts at
+<code>outer</code>. The return emits <code>return-clause(o)</code>.</p>
+<div class="spec-notation-source"><p>Inference rule source (diagram unavailable)</p><pre tabindex="0"><code>H-Clause-Return :=
+  O(o) = consumed
+  v : A
+  ===&gt;
+  v, [CLAUSE(H, o, consumed)] ++ outer -&gt; v, outer
+</code></pre></div>
+<p>Inside a selected clause, the resume operand is evaluated <em>before</em> ownership
+is consumed. Its control may itself perform effects. When that operand returns
+<code>q : Q</code>, restoration consumes the same owner and reinstates the complete
+captured segment before the continuation of the clause. The evaluated reply
+need not have the handler answer type <code>A</code>.</p>
+<div class="spec-notation-source"><p>Inference rule source (diagram unavailable)</p><pre tabindex="0"><code>H-Resume-Restore :=
+  split_owner(clause_control, h, o) = clause_prefix, live(captured), outer
+  captured = inner ++ [HANDLER(H)]
+  q : Q
+  restored = captured ++ clause_prefix ++ [CLAUSE(H, o, consumed)] ++ outer
+  O' = O with o marked consumed
+  ===&gt;
+  q, [RESUME(h, o)] ++ clause_control, O -&gt; q, restored, O'
+</code></pre></div>
+<p>This emits <code>resume(o, q)</code>. The checked <code>resume</code> expression has type <code>A ! eta</code>
+after its operand's row is admitted by <code>eta</code>. The restoration is deep: the
+selected handler and crossed boundaries resume in their original order; after
+the restored segment returns, <code>clause_prefix</code> receives its <code>A</code> and can do
+more work. Nested requests may capture and resume the still-live outer owner
+while evaluating the operand; the existing capture and ownership admission
+checks govern those cases. No duplicate owner or replay of the already
+executed prefix is permitted.</p>
+<p>Discard consumes the owner without running the captured body. In the stated
+resource-free fragment, closing recursively processes any contained live
+clause captures, preserving outside or running completion owners; no cleanup
+or cell action is invoked. Its source result is <code>Unit</code>, and the remaining
+clause continues under its own contract. The close relation is written
+<code>close_0</code> to make its structural ownership premises explicit. For this model,
+a finite owned segment contains only ordinary frames, handler frames and
+clause boundaries; it contains no cleanup, resource, Store or running <code>CLOSE</code>
+owner. Its ownership graph is finite, acyclic and has a unique owner for each
+captured segment. Define <code>close_0</code> recursively as follows:</p>
+<ol>
+<li>An empty segment leaves the owner map unchanged.</li>
+<li>An ordinary or handler frame is abandoned; continue with the next frame.</li>
+<li>A consumed clause boundary contributes no capture; continue with the next
+frame.</li>
+<li>At a live clause boundary, recursively close its owned capture, mark that
+clause owner consumed, then continue with the next frame.</li>
+</ol>
+<p>The traversal uses inner-to-outer frame order. It is defined only when each
+live clause actually owns its listed capture and when every owner it consumes
+is within the transitive owned closure. Outside owners and running completion
+owners must remain reachable. These are candidate definitions for the
+resource-free logical model; proving that they match the specified preflight,
+owned closure and completion steps for every reachable capture remains an
+obligation.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">split_owner(clause_control, h, o) = clause_prefix, live(captured), outer</span><span class="sequent-formula">close_0(captured, O) = O_1</span><span class="sequent-formula">O_1 preserves every outside and running completion owner</span><span class="sequent-formula">O_2 = O_1 &amp; o marked consumed</span><span class="sequent-formula">remaining = clause_prefix ++</span><span class="sequent-formula">CLAUSE(H, o, consumed)</span><span class="sequent-formula">++ outer</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">H-Discard</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">discard(h, o), clause_control, O → (), remaining, O_2</span></figcaption></figure></div></div>
+<p>The event is <code>discard(o)</code> when preflight and ownership transfer succeed. This
+rule summarizes the successful resource-free <code>CLOSE</code> sequence and may match
+several specified steps; it does not assert that all closing is one machine
+step. It does not apply to effectful cleanup or private Store roots. A proof
+must connect <code>close_0</code> and its preconditions to the specified
+owned-closure relation and preflight, including nested live clauses; this is
+not a derived pure weakening rule.</p>
+<h3 id="the-request-and-resume-operand-frames">The request and resume operand frames</h3>
+<p>Request entry saves the lexical type/row instantiation before evaluating the
+operand. The operand is then evaluated using the ordinary context rules; its
+effects can themselves select a handler before the outer request is issued.
+The frame cases above give its result type and row. <code>theta</code> below denotes
+the saved lexical instantiation, not a newly evaluated value.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">θ = instantiation(env)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">H-Request-Operand</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">perform operation operand, K → operand, REQUEST(operation, θ) :: K</span></figcaption></figure></div></div>
+<p>When an operand of <code>resume</code> is pending, the existing active capability has
+contract <code>resume(Q, A, eta)</code>. Given operand type <code>Q ! r</code> with <code>r &lt;= eta</code>, its
+frame has output <code>A ! eta</code>. The owner stays live during operand evaluation and
+is consumed only by successful restoration. Thus its frame judgment records a
+normal transition from available to consumed, together with the typed captured
+segment required by the cut above. The following schematic frame rule makes
+that transition explicit; its compatible-capture premise is the typed cut and
+ownership condition, not a fresh callable value.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">O(o) = live(captured)</span><span class="sequent-formula">captured is compatible &amp; resume(Q, A, η)</span><span class="sequent-formula">r &lt;= η</span><span class="sequent-formula">resume_completion(O, o, captured, O')</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">C-Resume-Operand</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">J; O ⊢ RESUME(h, o) : (Q ! r) =&gt; (A ! η); O'</span></figcaption></figure></div></div>
+<p><code>resume_completion</code> relates the initial owner map to a normal completion of
+the restored segment under the specified ownership rules. It requires <code>o</code> to
+be consumed; other owners may also change as the restored computation runs.
+It is a semantic premise to characterize and prove, not a solver or a claim
+that marking <code>o</code> consumed is the only state change. The output state describes
+normal completion of the frame, after the resumed segment returns. It does not
+summarize every intermediate control state or the effects of a failed host
+operation. If the operand's evaluation performs
+another operation, the whole current continuation and its owners participate
+in selection; the output state is not assumed before the operand returns.</p>
+<h2 id="derivation-check-request-resume-answer">Derivation check: request, resume, answer</h2>
+<p>Take the complete <code>Ask.ask : Unit -&gt; Int</code> example in the
+<a href="/ash/docs/design/effects-logic/correspondence/#reply-type-is-not-answer-type">six-point investigation</a>.
+The request operand is <code>()</code>. The inner context is a <code>let</code> frame whose hole
+accepts <code>Int</code> and whose body compares the reply with <code>42</code>, returning <code>Bool</code>.
+Its bound includes the specified comparison requirements. The admitted
+handler certificate has <code>A = Bool</code>, <code>Q = Int</code>, and retains its original row
+containing <code>Ask</code>.</p>
+<p>Selection captures that let frame and the handler. The clause supplies <code>42</code>;
+<code>H-Resume-Restore</code> reinstalls both, and the let frame returns <code>true : Bool</code>
+to the continuation after <code>resume</code>. The clause returns that <code>Bool</code> and the
+consumed clause boundary leaves. For handler activation <code>h</code> and owner <code>o</code>,
+the instrumented trace is the following sequence; the resumed handler returns
+before the surrounding clause returns.</p>
+<pre tabindex="0"><code class="language-text">enter(h, Ask)
+select(h, o, Ask, ask, ())
+resume(o, 42)
+return-handler(h)
+return-clause(o)
+result(true)
+</code></pre>
+<p>This derivation explains the observed result for this program; it is not a
+universal simulation proof.</p>
+<p>The <a href="/ash/docs/design/dn-0064-logical-account-of-ash-effects/#worked-derivation-same-effect-in-a-clause-and-deep-resumption">same-instance and forwarding examples</a>
+exercise the other ordering: a direct clause request reaches an outside
+handler, while a subsequent request after resume sees the restored handler.
+The <a href="/ash/docs/design/dn-0064-logical-account-of-ash-effects/#worked-derivation-closing-without-resumption">resource-free discard example</a>
+checks that no dummy reply enters the abandoned suffix.</p>
+<h2 id="remaining-obligations">Remaining obligations</h2>
+<p>The <a href="/ash/docs/design/effects-logic/certificate-and-simulation/">certificate and simulation investigation</a>
+derives the conditional typed cut and local control cases, and records the
+additional premises needed to cover reachable Ash states. The target and rule
+schemas are fixed here, but their adequacy is not proved:</p>
+<ol>
+<li>Define the typed runtime value/heap and environment relations, including
+polymorphic closures, recursive bindings and saved instantiations; prove
+initial configurations and all in-scope strict/administrative frame cases
+are covered. Prove frame inversion and plugging, including partial open-row
+constraints and capability barriers.</li>
+<li>Derive the residual certificate and cut at each reachable selection from
+the original checked derivation. Show the installed handler bound remains
+valid even after <code>I</code> is absent from the residual synthesized row. Prove
+selection correspondence, including exact instantiated identities,
+forwarding and any admitted external interpreter.</li>
+<li>Prove that the candidate <code>close_0</code>, selection and restoration preserve
+ownership, nested clause completion, and compatible context typing. Match
+the logical transitions and instrumented events to each specified machine
+step; establish final value agreement. This is the
+forward simulation, not a consequence of the schemas alone.</li>
+<li>Establish compositional support across calls and modules and an independent
+validation argument. Extend the judgments and observations to cleanup and
+resource dependencies before claiming those cases. Compare other logics or
+prove a reverse correspondence only under separately stated translations
+and observational criteria.</li>
+</ol></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#target-and-scope">Target and scope</a><a href="#judgments-and-observations">Judgments and observations</a><a href="#context-judgment">Context judgment</a><a href="#handler-contracts-and-frames">Handler contracts and frames</a><a href="#selection-clause-and-continuation-rules">Selection, clause and continuation rules</a><a href="#derivation-check-request-resume-answer">Derivation check: request, resume, answer</a><a href="#remaining-obligations">Remaining obligations</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

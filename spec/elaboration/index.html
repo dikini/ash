@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
-</style><title>Elaboration · Ash</title><meta name="description" content="Elaboration converts resolved surface syntax into typed semantic terms used by the dynamic semantics. Each term has its structural type and a causal source origin. Elaboration does not change the result prescribed by…"><meta name="robots" content="index, follow"><meta property="og:title" content="Elaboration · Ash"><meta property="og:description" content="Elaboration converts resolved surface syntax into typed semantic terms used by the dynamic semantics. Each term has its structural type and a causal source origin. Elaboration does not change the result prescribed by…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Elaboration · Ash"><meta name="twitter:description" content="Elaboration converts resolved surface syntax into typed semantic terms used by the dynamic semantics. Each term has its structural type and a causal source origin. Elaboration does not change the result prescribed by…"><meta property="og:url" content="https://dikini.github.io/ash/spec/elaboration/"><link rel="canonical" href="https://dikini.github.io/ash/spec/elaboration/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/9a8b73bb6495612cbd1521a3b1cc6e0c3e1b1c9b/spec/elaboration.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Elaboration","headline":"Elaboration","description":"Elaboration converts resolved surface syntax into typed semantic terms used by the dynamic semantics. Each term has its structural type and a causal source origin. Elaboration does not change the result prescribed by…","inLanguage":"en","url":"https://dikini.github.io/ash/spec/elaboration/","@id":"https://dikini.github.io/ash/spec/elaboration/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/9a8b73bb6495612cbd1521a3b1cc6e0c3e1b1c9b/spec/elaboration.md","version":"9a8b73bb6495612cbd1521a3b1cc6e0c3e1b1c9b"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+</style><title>Elaboration · Ash</title><meta name="description" content="Elaboration converts resolved surface syntax into typed semantic terms used by the dynamic semantics. Each term has its structural type and a causal source origin. Elaboration does not change the result prescribed by…"><meta name="robots" content="index, follow"><meta property="og:title" content="Elaboration · Ash"><meta property="og:description" content="Elaboration converts resolved surface syntax into typed semantic terms used by the dynamic semantics. Each term has its structural type and a causal source origin. Elaboration does not change the result prescribed by…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Elaboration · Ash"><meta name="twitter:description" content="Elaboration converts resolved surface syntax into typed semantic terms used by the dynamic semantics. Each term has its structural type and a causal source origin. Elaboration does not change the result prescribed by…"><meta property="og:url" content="https://dikini.github.io/ash/spec/elaboration/"><link rel="canonical" href="https://dikini.github.io/ash/spec/elaboration/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/elaboration.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Elaboration","headline":"Elaboration","description":"Elaboration converts resolved surface syntax into typed semantic terms used by the dynamic semantics. Each term has its structural type and a causal source origin. Elaboration does not change the result prescribed by…","inLanguage":"en","url":"https://dikini.github.io/ash/spec/elaboration/","@id":"https://dikini.github.io/ash/spec/elaboration/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/elaboration.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
 .sequent-document { display: grid; gap: 1.5rem; }
 .sequent-family { display: grid; gap: .75rem; }
 .sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
@@ -13,14 +13,20 @@
 .sequent-formula { white-space: pre-wrap; }
 .sequent-proof-container { overflow-x: auto; }
 .sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
-</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Specification</p><h1 id="elaboration" data-pagefind-meta="title">Elaboration</h1><p class="spec-source">Development specification · <a href="https://github.com/dikini/ash-lang/blob/9a8b73bb6495612cbd1521a3b1cc6e0c3e1b1c9b/spec/elaboration.md">ash-lang <code>9a8b73b</code></a></p></header><nav class="spec-chapters" aria-label="Specification chapters"><a href="/ash/spec/">Overview</a><a href="/ash/spec/lexical-structure/">Lexical Structure</a><a href="/ash/spec/syntax/">Syntax</a><a href="/ash/spec/name-resolution/">Name Resolution</a><a href="/ash/spec/static-semantics/">Static Semantics</a><a href="/ash/spec/elaboration/" aria-current="page">Elaboration</a><a href="/ash/spec/dynamic-semantics/">Dynamic Semantics</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Specification</p><h1 id="elaboration" data-pagefind-meta="title">Elaboration</h1><p class="spec-source">Development specification · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/elaboration.md">ash-lang <code>ash-eff-base</code></a></p></header><nav class="spec-chapters" aria-label="Specification chapters"><a href="/ash/spec/">Overview</a><a href="/ash/spec/lexical-structure/">Lexical Structure</a><a href="/ash/spec/syntax/">Syntax</a><a href="/ash/spec/name-resolution/">Name Resolution</a><a href="/ash/spec/static-semantics/">Static Semantics</a><a href="/ash/spec/elaboration/" aria-current="page">Elaboration</a><a href="/ash/spec/dynamic-semantics/">Dynamic Semantics</a><a href="/ash/spec/syntax-expansion/">Syntax Expansion</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
 <p>Elaboration converts resolved surface syntax into typed semantic terms used by
 the <a href="/ash/spec/dynamic-semantics/">dynamic semantics</a>. Each term has its structural type
 and a causal source origin. Elaboration does not change the result prescribed
-by the typing rules. Checked definitions retain any selected interface evidence
-through linking. Linked interface-evidence validation authenticates that
-evidence, and Core synthesis consumes it.</p>
+by the typing rules. Each checked module completes its selected interface
+evidence and lowered representation before publication. Linking preserves
+those facts and checks new connections; the resulting Core receives its
+independent validation once.</p>
 <h2 id="surface-erasure">Surface erasure</h2>
+<p>Syntax declarations, imports, matchers, and expansion-service requests are
+compile-time forms. An admitted expansion is resolved and checked as an
+ordinary expression before it enters the semantic terms below. The checked
+transformer entry and its independently validated Core are described in
+<a href="/ash/spec/syntax-expansion/#transformer-execution">syntax expansion</a>.</p>
 <p>Parentheses group expressions and types but do not survive as semantic terms.
 Resolved spellings become their stable binder identities. Literal, application,
 and primitive-operation structure otherwise remains direct. Tuples,
@@ -39,35 +45,98 @@ interface, proof, provider, handler, or hook authority.</p>
 declaration visibility, and opacity are source-only forms and do not become
 Core terms. Resolution has already authenticated each cross-module name
 occurrence against its dependency summary. Implementation authorization routes
-remain linked metadata until validation authenticates their complete summary
-path. The resolved semantic terms and registries still retain the
+remain linked metadata while validation checks the complete route. The resolved
+semantic terms and registries still retain the
 module-qualified term, nominal, constructor, type-parameter, source, and origin
 identities that later stages require.</p>
 <p>Interface and implementation declarations likewise produce no Core declaration
-node. The interface-specific identities and registries established during
-resolution and checking remain linked metadata until linked interface-evidence
-validation authenticates their ordered parameter records, optional determinant
-positions, and complete applications. Determination metadata erases during Core
-synthesis as described below.</p>
-<p>Effect declarations also produce no runtime declaration node. A checked module
-summary retains each body-free effect identity, ordered fixed-kinded
-parameters, visibility, and ordered operation identities and types. <code>perform</code>,
-<code>handle</code>, handler clauses, <code>resume</code>, <code>discard</code>, and <code>retain</code> remain typed
-semantic operations with their exact effect, operation, handler, and
-resume-owner identities. A row tail
-or effect argument is zonked before a checked summary or Core node is retained.</p>
+node. The interface-specific identities and checked records established during
+module checking are retained for linked composition and independent Core
+validation. Determination metadata erases as described below.</p>
+<p>Exact primitive operation signatures remain authenticated registry facts. Row
+tails and operation arguments are zonked before checked publication.</p>
 <p>Foreign symbols retain immutable defining library, effect, operation, profile,
 source signature and native link-name facts. Imports and hidden signature
 closure preserve the original facts. Independent validation authenticates their
 canonical source correspondence and table membership; display aliases or a
 same-operation donor allocation cannot replace the original symbol.</p>
+<p>A declared foreign callable lowers through ordinary type abstraction,
+function and operation request forms. Its Scope formal map, original native
+requirement and complete phase contract remain attached to the ordinary types
+and existing sealed operation association. An authenticated scope or program
+entry boundary separately installs native interpretation for the exact local
+requirement instances. Generic helpers retain their latent native requirements;
+importing an unused callable does not activate a native boundary. There is no
+second callable representation or resource-name classification.</p>
+<p>Qualified closures retain inferred permissions and support on their ordinary
+function type. The compiler checks capture transfer and latent body demand
+separately, including actual selected evidence and code metadata over every
+global and implementation member root before publication. During source module
+checking, a closure checked against an available declared or contextual callable
+contract may postpone validation of captures supplied by exact registered method
+placeholders until their selected implementations are materialized. Its declared
+contract and known capture bounds remain intact. Inference requires available
+capture contracts; unresolved captures are not given unrestricted or empty
+support defaults. Source and independent Core checks apply the same formation,
+phase, support and usage obligations.</p>
+<p>When a function's expected type is genuinely unsolved, Source checking exposes
+its argument and result shape without committing that type to a bare arrow.
+It infers the callable's capture qualification and unifies the complete callable
+with the expected type at completion. Any intervening solution must agree.
+Written callable contracts and expected types already solved to callable
+contracts remain checked bounds. Capture inference here does not change effect
+row inference.</p>
+<p>Available actual capture types contribute retained support even when their use
+permission is unrestricted. Generic capture preserves symbolic <code>support(A)</code>
+and a full free type occurrence carrying the actual type's lexical Names;
+projection-only metadata and locally bound occurrences cannot supply that
+carrier. The latent body checks validity from its actual captures and argument,
+including stable live premises needed by an identity contract, while preserving
+the stored contract and checking normal-return phases. Opaque publication and
+imports retain this metadata; they do not reopen a provider body to infer it.</p>
+<p>Instantiating a support projection uses the authenticated actual type's retained
+support, including nominal and aggregate support templates. A still-generic
+Type actual retains its symbolic projection. Ordinary inference may temporarily
+defer this calculation while solving an actual's type; unknown support is never
+an empty bound. All deferred projections and dependent compatibility checks must
+resolve before successful body/module publication or canonical Core publication.
+Independent Core reconstructs the same canonical substitution from authenticated
+facts and bound kinds rather than trusting the Source result type. Unsupported
+or unresolved projection information remains a refusal.</p>
+<p>For an inferred unrestricted, unscoped callable, Source may retain a private
+support dependency on an exact registered, unsolved Type inference variable
+until ordinary generalization and normalization determine its support. A
+temporary kind classification authenticates that dependency only in its support
+role; it creates no bound type formal, capture permission or live authority.
+Ordinary type roles cannot use that private identity. Occurs checking follows
+the dependency and authenticated type and effect-row solutions, so a private
+support dependency cannot conceal a recursive type. Independent Core and
+publication still require fully normalized contracts without private inference
+dependencies.</p>
+<p>A constructor pattern whose projected payload needs an actual type before
+latent checking requires that actual from its expected pattern or parameter
+type. If it remains unsolved at that point, Source checking requests the
+expected type. Later application of an unannotated local function does not
+retroactively establish this earlier premise. No unresolved support is passed
+to latent authority checking.</p>
+<p>In a checking graph that uses the bounded qualified authority judgment, this
+requirement precedes local function generalization. An unannotated ordinary
+constructor-pattern function may therefore need an expected type in that graph
+even when its standalone unrestricted counterpart generalizes. Unresolved
+indices are not admitted into authority inference.</p>
+<p>A constructorless lexical Scope uses the existing local nominal scope Core
+form with an authenticated Scope declaration role and exact source binder.
+Unlike a local newtype scope, execution creates a fresh activation and retains
+its frozen substitution. Qualified types, phase contracts, Scope identities,
+foreign representations and implementation evidence survive supported
+transforms and private image construction; packaging follows independent Core
+validation and reconstructs that verified representation at startup.</p>
 <p>The canonical Address functions lower to pure intrinsic nodes in either dialect.
 Validation checks their original builtin function identity, canonical nominal
 Address type, exact signatures, empty rows and source provenance. No live pointer
-is an image constant. Matching-compiler private images reconstruct unchecked
-nodes and independently validate them using resident defining source data without
-reopening source paths or running source semantic checking. Paid syntax-only
-provenance reconstruction adds no resolution or executable authority.</p>
+is an image constant. A compiler-generated executable reconstructs the
+compiler-validated Core representation with fresh identities, without reopening
+source paths or repeating its semantic proof.</p>
 <p>A native entry lowers to an explicit Effect Core interpretation of its remaining
 required symbol effects. Each listed member retains the original checked symbol.
 The dynamic semantics writes this internal carrier as
@@ -75,76 +144,19 @@ The dynamic semantics writes this internal carrier as
 entry environment, and native request return preserves that continuation.
 The boundary and body have the same value type; its outward row subtracts only
 the exact listed instances. This compiler-generated boundary introduces no source
-expression or host identity. Pure Core remains closed. Ordinary source handlers
-may target a symbol and retain nearest-handler precedence.</p>
+expression or host identity. Pure Core remains closed.</p>
 <p>Validation reconstructs the duplicate-free interpretation membership, body type,
-row subtraction and defining symbol correspondence. Transforms and image
-restoration rebuild those relations and return to independent validation.
-Compilation retains this boundary without executable bindings. Execution checks
-supplied callback entries against original symbols before running Ash; this is
-not a complete-binding preflight. A selected native call requires its exact
+row subtraction and defining symbol correspondence. Compiler-side transforms
+rebuild those relations and return to independent validation before packaging.
+Compilation retains this boundary without executable bindings. Separately
+supplied callback entries are checked against original symbols; a generated host
+sets up the associations established by compilation. Neither is a complete-binding
+preflight. A selected native call requires its exact
 matching entry when invoked. Bridge generation derives typed
 pointer arguments, Address results and actual void results from the supported
 source mapping. Bytes backing is retained through synchronous invocation. These
 operations grant no memory-access, ownership or lifetime authority.</p>
-<p>A builtin resource expression lowers to one Effect <code>Resource</code> carrier with an
-initializer and body. It retains the acquisition's identity binder, handle
-binder, exact builtin API relation, generated provider methods and causal
-origin. The initializer remains outside the acquired scope. The body receives
-the authenticated lexical provider, whose ordinary method functions request
-the corresponding <code>Ops&lt;R&gt;</code> operations. This is not a generic provider registry
-or an ordinary source <code>with</code> declaration. Pure Core admits no resource carrier.</p>
-<p>The generic-cell foundation reuses this carrier. Its authenticated builtin
-origin selects the separate family; its handle type retains the complete
-<code>Cell&lt;R,T&gt;</code> application, with owned position zero. The initializer retains <code>T</code>,
-and generated provider methods retain the matching <code>Provider&lt;R,T&gt;</code> and
-<code>Ops&lt;R,T&gt;</code> arguments. Independent ordinary validation reconstructs these facts,
-checks initializer/body types, evidence, origins and exact outward rows, and
-then reconstructs generic dependency admission. Copying and row replay retain
-the complete handle type and exact effect instance.</p>
-<p>Private program images distinguish the generic builtin module role from an
-ordinary module and authenticate its canonical source bytes. They retain the
-complete carrier through the existing handle, child, origin and acquisition
-records. Restoration performs the same ordinary and dependency checks. No
-restored image or body-free source summary gains unchecked contents authority.
-Pure computational signatures retain conditional relationships; Effect scopes
-require their independently reconstructed control/value proof.</p>
-<p>The existing finite capture graphs retain immutable value ports and ordered
-control states. Generic cell states hold current root alternatives. Reads link their result ports
-to those current roots; replacements change successor states without modifying
-earlier result edges. Joins retain all possible targets and payloads. Actual
-builtin dispatch intersects exact effect matching with access-owner occurrences;
-nonmatching alternatives continue outward. Source handlers retain their ordinary
-selected-clause and continuation behavior.</p>
-<p>Acquisition fixes each activation's enclosure relation. Focused reconstruction
-introduces a fresh designated owner and checks all actual replacements against
-that relation, including after capture and restoration. Recursive context
-folding cannot supply an enclosure proof merely because two symbolic owners
-differ. Original free-input ports, frozen before the fresh owner exists, retain
-conditional predecessor-value relationships. Their validity follows from the
-original call/control environment and ordinary crossing/completion checks;
-subtree binders, absent future inputs and the fresh owner's own access cannot
-supply such a witness. Original owner atoms remain available for subsequent
-caller and escape checks.</p>
-<p>Public helper summaries retain the authenticated finite equations and ordered
-control relationships, with conditional target/payload ports. Actual imports
-and Type/Row/owner substitutions must discharge those relationships. Linked
-Core validation builds them again from actual admitted Core. Copying,
-transforms and image restoration repeat that reconstruction. No source-summary
-boolean substitutes for it. All graph insertion, state copying, joins and
-recursive replay charge their owning work ledger before proportional work;
-refusal publishes no partial checked module or permission.</p>
-<p>Execution admission remains separate from dependency proof. Interpreted and
-generated execution use the same resource machine after independent validation.
-A generic boundary retains its complete instantiated <code>Ops&lt;R,T&gt;</code> authority and
-an ordinary shared value root. Operation selection authenticates that complete
-instance and the live activation before reading or replacing the root. No
-runtime activation is allocated by Core validation or private image restoration.</p>
-<p>The carrier selects the closed cell API and retains the body's result type.
-Independent linked and Core validation authenticate the exact builtin cell,
-sealed provider, generated methods, ownership, origins and result/row relation.
-Both transforms re-establish those checks. Core contains no allocated owner.
-Resolution has already replaced source type spellings with stable nominal and
+<p>Resolution has already replaced source type spellings with stable nominal and
 type-parameter identities. Elaboration may introduce inference variables while
 checking, but it solves and removes every inference variable before constructing
 the final Core program. Ordinary source positions cross the Core boundary as
@@ -173,14 +185,20 @@ over its curried arguments. An operational multi-parameter header and a
 multi-parameter anonymous function each receive one tuple-domain value and
 match it with the source pattern in the function body.</p>
 <h2 id="module-linking-and-entry-generation">Module linking and entry generation</h2>
+<p>Syntax expansion retains the checked declaration facts and executable
+dependency fragments needed by surviving references. Linking uses those
+original checked modules without rechecking their bodies. The new compile-time
+entry and final linked program each cross their applicable independent Core
+validation boundary. Syntax imports do not become runtime module values or
+ordinary caller imports.</p>
 <p>After every module checks, linking combines the complete defining nominal,
 constructor, interface, effect, operation, and implementation registries of all
 admitted modules.
-Each checked module contributes a definition group containing its source
-definitions, global schemes, implementation-method bodies, and filled
-structural evidence slots. Linking preserves that ownership rather than
-extracting selections into a span-keyed side table. Each declaration retains
-its module-qualified identity. Distinct identities remain distinct even when
+Each checked module contributes its completed lowered definition group, global
+schemes, evidence records, closure layouts and capture metadata. Linking
+structurally relocates the group and its metadata rather than re-elaborating
+its source or selecting evidence again. Each declaration retains its
+module-qualified identity. Distinct identities remain distinct even when
 their source spellings or representations match. Access-compatible import
 routes have already converged on the same identities. Public summaries can
 carry a private nominal identity without giving it a source name. The combined
@@ -188,9 +206,9 @@ registries retain that identity so all compatible imported schemes continue to
 refer to the same type. Opaque constructor access has already been enforced and
 does not restrict the defining constructor facts needed by the linked program.</p>
 <p>A physical data-constructor scheme exists in a checked dependency summary and
-then in the authenticated imported constructor fact used to check its
-dependent. Linking consumes those body-free summary and import carriers before
-Core synthesis. The linked constructor registry retains the defining identity,
+then in the retained imported constructor fact used to check its dependent.
+Linking consumes those body-free summary and import carriers. The linked
+constructor registry retains the defining identity,
 owner, payload, and origin needed by Core, but it does not retain another copy
 of the physical constructor scheme. The scheme therefore has the lifecycle
 summary to imported fact to disposal before linked Core, rather than a
@@ -198,10 +216,15 @@ redundant linked carrier.</p>
 <p>For a <code>newtype</code>, the combined nominal registry instead retains one canonical
 hidden fact containing the declaration kind and identity, owner, ordered
 parameter records, sole same-spelled constructor, representation template,
-access, origin, and representation provenance. Linking authenticates these
-facts across direct, aliased, opaque, re-exported, and diamond routes. Hidden
-facts authorize later Core validation but create no source name, constructor
-access, coercion, or interface evidence.</p>
+access, origin, and representation provenance. Import composition checks
+agreement across direct, aliased, opaque, re-exported, and diamond routes;
+linking preserves the defining facts. Hidden facts authorize later Core
+validation but create no source name, constructor access, coercion, or
+interface evidence.</p>
+<p>Ordinary nominal and newtype facts also retain their declared value usage.
+Opaque checking projections retain that permission alongside kind and identity
+without exposing constructors or representations. Import composition requires
+agreement on permissions across every authorization route.</p>
 <p>Local canonical facts never enter dependency summaries, imports, or exports.
 Each checked module retains its lexical nominals and constructors separately
 from module declaration arrays. Linking preserves their module-qualified
@@ -224,16 +247,26 @@ atomically freezes its zonked complete obligation application, ordered method-lo
 arguments, checked occurrence type, and selected evidence. A method occurrence
 retains one selection for its interface requirement. A constrained-global
 occurrence retains one selection for each requirement in the global signature's
-order. The checked definition owns those selections through module checking
-and linking. Core synthesis consumes the slots on those exact occurrences; it
-neither joins evidence by source location nor performs implementation selection
-again.</p>
-<p>Before Core synthesis, linked interface-evidence validation receives the
-checked definition groups, their combined registries, effective implementation
-inventories, and public authorization entries. It first authenticates every
-group's local implementation inventory. In dependency order, it then
-authenticates every complete public authorization table and every effective
-inventory before inspecting occurrence evidence.</p>
+order. Module finalization consumes those exact selections to build the module's
+evidence arguments, wrappers and authentication records before publication.
+It neither joins evidence by source location nor performs implementation
+selection again. Linking transfers the completed records with their nodes.</p>
+<p>When compiler Syntax dependencies are present, runtime assembly retains the
+entry's transitive dependency closure over checked physical initializers.
+Dependencies include nested term references and authenticated evidence
+producers, including captures; an empty outward row does not establish that a
+definition is runtime-safe. The retained binder set selects executable roots
+and transferred evidence anchors; checked body-free declarations and schemes
+remain available for authentication. Catalogue
+projection preserves every retained producer reference and its authentication.
+All source bodies have already checked before this projection. Transformer
+assembly retains its separately checked compile-time entry and dependencies;
+runtime validation still rejects reachable compiler-host operations.</p>
+<p>Linked interface composition receives the completed definition groups, their
+combined registries, effective implementation inventories, and public
+authorization entries. It retains the defining checks already established by
+each module and checks the identities, availability and routes introduced by
+the combined graph and its generated entry.</p>
 <p>An empty public authorization is valid only for a public implementation defined
 by the publishing group. A nonempty route must begin at the publishing group,
 match one exact direct dependency edge and import span, and continue as the
@@ -243,7 +276,8 @@ and original method binders. A disconnected, malformed, repeated, truncated,
 or otherwise inconsistent route fails authentication. Validation then uses the
 same authenticated relation for occurrence availability; it never substitutes
 another route or candidate.</p>
-<p>The complete validation authenticates:</p>
+<p>The defining checks, module finalization and independent linked Core
+validation together establish:</p>
 <ul>
 <li>interface, method, implementation, nominal, requirement,
 implementation-method, and binder identities;</li>
@@ -274,17 +308,12 @@ and</li>
 <li>source and module provenance, complete linked definitions, and the absence of
 unresolved inference variables.</li>
 </ul>
-<p>This validation checks the recorded selections and does not choose candidates
-again. A malformed linked selection is an internal
-<code>evidence.validation.*</code> failure. The graph-wide interface-and-constraint work
-budget charges linked public-entry retention and every route hop, then continues
-through inventory and occurrence validation. Exhaustion remains
-<code>internal.resource.constraint-work</code>. Core construction begins only after the
-complete judgment succeeds.</p>
-<p>Successful linked validation produces the only capability that authorizes
-polymorphic Core evidence. A copied scheme, node annotation, or unchecked Core
-shape cannot establish that authority, and Core synthesis never reselects an
-implementation.</p>
+<p>The graph-wide interface-and-constraint work budget charges retained
+public-entry and route composition and each new connection. Exhaustion remains
+<code>internal.resource.constraint-work</code>. Completed selections are not chosen again.
+The compiler's checked module output supplies evidence authority for structural
+assembly; a copied scheme, node annotation, or unchecked Core shape cannot
+establish it. The new linked Core is independently validated before execution.</p>
 <p>Each nonempty module definition group becomes one ordinary Core recursive
 binding. Groups appear in dependency order: a dependency's group surrounds the
 groups that depend on it. An imported binder occurrence therefore refers to an
@@ -294,117 +323,61 @@ phase.</p>
 <p>Elaboration generates an occurrence of the entry module's local <code>main</code> and
 applies it to unit. This application is the innermost body of the linked module
 groups. It retains the entry's closed result type and complete row. An explicit
-host-backed region root encloses all groups before their closure construction
-starts; native interpretation covers required admitted symbol effects. The final
-outer expression has an empty row. Imports add no runtime module value, lookup
+native interpreter covers required admitted symbol effects. Ordinary module
+construction uses managed storage; no allocation service or protecting Region
+root is generated. The final outer expression has an empty row. Imports add no runtime module value, lookup
 or interface/provider selection; ordinary module definitions initialize through
 their recursive groups.</p>
 <h2 id="effect-core-lowering">Effect Core lowering</h2>
-<p>Ash has two production Core dialects over one arena, program, validation, and
+<p>Ash has two production Core dialects over one arena, program, validation and
 transform substrate. Pure Core retains the uninhabited operation family and an
-empty row at every node. Ordinary Source value-function defaults and persistent
-construction select Effect Core; deliberately closed Pure contracts remain Pure.
-A linked program lowers to Effect Core when any
-retained scheme, nominal representation, constructor payload, or expression
-requires an effectful function type, an <code>EffectRow</code> binder or argument, or an
-effect operation. Importing or declaring an effect whose identity does not
-occur in any such retained fact or expression does not by itself select Effect
-Core.</p>
-<p>Region lowering retains explicit selected-context and request operands, exact
-callback rows/targets, supplied pending storage, local fields/captures,
-initialization/publication and paired completion. Its operations are <code>Region</code>,
-<code>RegionAllocate</code>, <code>RegionValueRequest</code>, <code>RegionTuple</code>, <code>RegionBuffer</code> and
-<code>RegionClosure</code>, together with ordinary request/handler/control nodes. Source
-region access lowers to dependency-bearing access; selection lowers to explicit
-action-local default forwarding. A Unit context query saves the selected view
-beside the once-evaluated cleanup action. The owner service invokes allocation
-at its structural owner position under its saved preceding selection, including
-during required close. Body-local handlers do not become callback interpreters.
-No younger field/capture is transported through the independent request.</p>
+empty row at every node. Its constructor payloads and expression types fit its
+empty-row forms. The public file pipeline assembles and independently validates
+Effect Core, including ordinary-only programs; standalone and module-level Pure
+checking remain available. Selection of a dialect grants no allocation policy.
+Transfer of checked Pure fragments into Effect Core rebuilds common nodes with
+their actual children, identities, types and rows under the ordinary checked
+remap and independent destination validation.</p>
+<p>Ordinary tuples, nominal constructors, functions, evidence and recursive
+wrappers use common Core nodes in either dialect. The evaluator prepares their
+actual managed backing and initializes it before publication, retaining actual
+certified captures and lexical instantiation. String/Bytes and unbounded integer
+operations use their authenticated literal, primitive or intrinsic families.
+Ordinary Source lowering, including generated wrappers, retains no RegionApi,
+allocation-service row or protecting construction root.</p>
+<p>Legacy allocation-provider Core payloads and their private-image records are
+not admitted. Ordinary construction uses the common managed nodes above.</p>
 <p>The canonical integer split lowers to an authenticated intrinsic retaining its
-defining module and result constructors. Ordinary application evaluates the
-function and argument first. At builtin entry, Effect Core queries and saves the
-selected context, then its <code>RegionBuffer</code> reads the argument and constructs the
-quotient backing if needed, ordered tuple and constructor in that saved context.
-Linked validation checks the module, result identity, operand and allocation
-control; imports and supported transformations preserve or revalidate these
-facts. A same-typed replacement is not the canonical intrinsic.</p>
-<p>Private immediate Request descriptors encode checked usable bytes/alignment
-without recursively allocating a tuple or BigInt to formulate that request.
-Host startup/control storage supplies the first default pair before ordinary
-module records are materialized; there is no hidden Source heap fallback.</p>
+defining module and result constructors. Ordinary application evaluates its
+function and argument first. The intrinsic prepares any needed quotient backing,
+ordered tuple and constructor in managed storage. Linked validation checks the
+actual defining module, result identities, operand and complete type; imports
+and supported transforms preserve or independently revalidate those facts.
+A same-typed replacement is not the canonical intrinsic.</p>
+<p>Native fixed pointer-pair replies preserve exact binding, ABI and ordered Scope
+contracts. All fallible work and actual persistent tuple reservation precede
+the synchronous foreign call; normal result publication afterward is infallible.
+Independent Core admission no longer relies on a generated Host allocator
+handler. This storage fact supplies no new native validity or release proof.</p>
 <p>Every Effect Core node retains its structural value type, exact computation
 row, and causal origin. Ordinary value and computation nodes reuse the shared
-Pure Core families. Effect Core also retains these effect/control operation-family nodes:</p>
+Pure Core families. Its operation family contains only:</p>
 <ul>
-<li><code>Request(effect_instance, operation, operand)</code> evaluates the operand and has
-the operand row union the requested exact instance;</li>
-<li><code>Handler(handler, body, effect_instance, clauses)</code> removes that instance from
-the body row and retains the shared output row; authenticated hook scopes
-additionally retain their distinct scope-discharge contract;</li>
-<li>each clause retains its operation identity, checked irrefutable pattern,
-body, handler identity, and one resume-owner identity;</li>
-<li><code>Resume(handler, owner, value)</code> remains a clause-scoped Core operation rather
-than a value or function;</li>
-<li><code>Discard(handler, owner)</code> is a clause-scoped, childless operation with value
-type <code>Unit</code> and the least residual row of owned close execution;</li>
-<li><code>Resource(acquisition, handle, initializer, body)</code> retains the authenticated
-builtin relation, evaluates the initializer outside the acquired scope, and
-removes exactly its <code>Ops&lt;R&gt;</code> instance from the body row before union with
-the initializer row;</li>
-<li><code>Store(acquisition, handle, initializer, body)</code> retains its fresh identity,
-actual handle and fixed descriptor. It evaluates the Unit initializer in the
-preceding scope and discharges that Store's exact Drive and Probe instances
-from the body row before union with the initializer row;</li>
-<li><code>RetainedRoot(store, handler)</code> evaluates the actual Store operand before
-entering its private Handler. Its answer is the Store descriptor's answer,
-and its row combines the operand and handler rows;</li>
-<li><code>Retain(handler, owner)</code> is a childless structural completion of that
-private clause, producing its Store's <code>Key&lt;N&gt;</code> with <code>Drive&lt;N&gt;</code>;</li>
-<li><code>Continue(store, key, adapter)</code> evaluates the actual Store and key in that
-order. Its deferred adapter retains an answer binder and distinct Some and
-None bodies; only the selected body runs after restoration or absence;</li>
-<li><code>Registration(handler, callback, body)</code> retains the non-interpreting
-registration owner and its relation to the evaluated callback and generated
-handler; and</li>
-<li><code>Cleanup(callback, action, body)</code> retains the preceding <code>Unit -&gt; Unit</code>
-callback binding and its authenticated ordinary invocation. The scope owns
-completion, preserves the body's result, and carries the least outward row
-for body execution and required invocation.</li>
+<li><code>Request(effect_instance, operation, operand)</code>, a sealed synchronous primitive
+call whose row is the operand row union the exact requested instance; and</li>
+<li><code>NativeInterpret(body, interpretations)</code>, an exact lexical native binding
+boundary with the body's value type and its discharged requirement row.</li>
 </ul>
-<p>Effect and operation declarations remain authenticated registry facts. Core
-contains no provider choice or machine-global registration registry. Lowering does not
-encode continuations as Rust closures or expose evaluator frames as Core data.
-The final generated root/native-interpreted expression is retained only with an
-empty row; the enclosed entry application retains its complete computation row.</p>
-<p>The two canonical advance callables lower to <code>Continue</code> through ordinary
-imports, aliases and calls. Lowering obtains the fixed Unit reply, answer and
-resumed row from the actual typed Store operand. The private root association
-does not become an ordinary closure capture, a scheduler node or a value that
-owns a continuation. Its Handler and each Retain retain their real structural
-owner relationships for independent checking.</p>
-<p>A hook root lowers to an authenticated identity clause, <code>publish input =&gt; resume input</code>. A registration first binds its transformer in the preceding
-context. Its explicit owner surrounds a generated handler whose clause binds
-the result of forwarding the original payload, applies the already evaluated
-callback to that result, then resumes with the transformed value. These are
-ordinary request, binding, application and resume nodes; there is no callback
-evaluator or source-visible registration value.</p>
-<p>The root and registration contracts retain the exact target, source relation
-and generated structure needed to authenticate scope discharge. Lowering does
-not fabricate a request, inflate a literal's least row or wrap the body in a
-function that would change its enclosing resume scope. Callback applications
-retain ordinary least-row qualification from the enclosing lexical authority.
-The owner and generated handler remain through generic specialization, even
-when target parameters may later coincide. Pure Core gains no inhabited hook
-carrier.</p>
-<p>Module checking infers private control summaries from typed semantic control
-and publishes them only after capture checking succeeds. A function summary
-retains possible calls, requests, handlers and completion control, rather than
-only a preselected outward-request list. Imported calls specialize retained
-type and effect identities before selecting handlers. Summary admission
-authenticates the defining function and those hidden identities. No source
-capture annotation, dependency source body, or runtime capture registry is
-introduced.</p>
+<p>Request admission checks the original native signature or the exact compiler
+Syntax operation under its private macro-entry contract. Runtime and image
+admission have no compiler-host context. Compiler Syntax callables retain
+canonical operation/binder identities and generated provenance; independent
+reconstruction uses the same canonical signature inventory. This context is
+not a serialized permit. Primitive dispatch invokes the authenticated native
+binding or invocation-owned Syntax host without handler search or implicit
+caller capture. No retired resource/control records are admitted.</p>
+<p>The final generated native-interpreted expression has an empty row; the enclosed
+entry application retains its complete computation row.</p>
 <p>When a polymorphic occurrence instantiates an <code>EffectRow</code> binder, the shared
 <code>TypeApplication</code> node retains one complete row argument alongside the ordinary
 type arguments. Their two ordered slices follow the abstraction's one ordered
@@ -501,10 +474,10 @@ defining module's existing recursive group alongside ordinary globals.
 Global-to-method, method-to-global, direct method recursion, and mutual method
 recursion consequently use the existing recursive binding rather than a cross-
 module group.</p>
-<p>After linked interface-evidence validation, source-only interface,
-implementation, lexical selection scope, requirement, determination, and authorization-route carriers
-can erase.
-Minimal immutable method-evidence authentication facts survive Core synthesis
+<p>After their checked facts have been retained and new routes composed,
+source-only interface, implementation, lexical selection scope, requirement,
+determination and authorization-route carriers can erase.
+Minimal immutable method-evidence authentication facts survive module lowering
 so independent validation can derive and check every generated evidence
 domain, occurrence, forwarding use, adapter, and supplied local method. Their term structure uses only
 ordinary Core type abstractions, function binders, binder occurrences, type
@@ -542,7 +515,7 @@ ordinary function materialization, inert constructor value or variable, a
 transparent type-operation wrapper,
 or an authenticated generated method adapter whose checked applications only
 construct evidence functions. Each nested abstraction satisfies the same
-check. Arbitrary applications, bindings, aggregates, handlers and requests do
+check. Arbitrary applications, bindings, aggregates and requests do
 not qualify merely because their immediate row is empty. This invariant
 matches source generalization and generated evidence; it permits execution to
 materialize a direct generic function or authenticated deferred capture record
@@ -690,7 +663,7 @@ evaluation. At each Effect group entry, reserve recursive identities and
 uninitialized data slots, then materialize direct ordinary function members once
 in source member order. Run the existing source-order guarded data/alias
 initializers afterward, then enter the group body. Templates are code metadata;
-lookup returns the stored callable. Capture/resume retains completed member
+lookup returns the stored callable. Retained callables preserve completed member
 allocation and initialization progress; refusal introduces no group rollback.</p>
 <p>The recursive binding validator requires a nonempty group, distinct binders,
 equal annotations and initializer types, admitted guarded roots, valid scope
@@ -699,8 +672,8 @@ in order and then the body. A transform must preserve or rebuild the complete
 group; it cannot silently treat the members as sequential bindings.</p>
 <h2 id="validation-boundary">Validation boundary</h2>
 <p>Every semantic binder, pattern, and expression carries its type and causal
-source origin. After linked interface-evidence validation, the validator for
-the selected Core dialect receives the produced program, its combined immutable
+source origin. After linked composition, the validator for the selected Core
+dialect receives the produced program, its combined immutable
 nominal, constructor, effect, operation, canonical type-binder, and method-
 evidence authentication facts, the admitted source set, and each module's
 source identity. Both dialects independently synthesize monotype kinds, check
@@ -708,52 +681,22 @@ schemes, and check registry closure and identities, module and source
 provenance, binder scope, node and branch types, constructor ownership and
 payloads, pattern bindings, coverage, recursive groups, type-variable scope,
 type-operation substitution, origins, child handles, and reachability.</p>
+<p>Both dialects independently check the
+<a href="/ash/spec/static-semantics/#value-usage-permissions">value-use rules</a> from actual bodies
+and authenticated declaration permissions. Source declaration correspondence
+prevents deleting or changing a usage modifier in retained registry facts.
+Validation includes delayed bodies and repeated child edges; source success
+flags and cached use summaries do not establish this judgment. Existing typed
+Core forms represent the admitted subset without a token-specific operation.</p>
 <p>Pure Core validation additionally requires an empty row at every node and
 rejects every effect operation. Effect Core validation independently checks:</p>
 <ul>
 <li>every node's value type and exact row equation;</li>
 <li>effect and operation ownership, type arguments, positional kinds, and
 substituted operation types;</li>
-<li>exhaustive handler clauses, exact-instance removal, pattern scope and type,
-and one shared handler result and output row;</li>
-<li>each resume's handler and owner, input and result types, and output row;</li>
-<li>each discard's handler and owner, <code>Unit</code> type, least residual close row after
-action-local and retained builtin resource interpretation,
-owned-capture closure and inferred safety;</li>
-<li>each resource's builtin origin, unique acquisition identity and handle,
-sealed provider and operation relation, initializer scope and <code>Int</code> type,
-body scope, exact row discharge and result contract;</li>
-<li>each Store's authenticated builtin identity, fresh owner, actual handle,
-Unit initializer, descriptor kinds and effect instances, body scope and
-exact Drive/Probe discharge, including when the handle is unused;</li>
-<li>each private root's actual Store operand, fixed answer and row, unique
-Handler edge and clause owners; each Retain's nearest private owner and Unit
-reply; and each Continue's actual Store/key identities, ports, row and
-distinct deferred adapter bodies;</li>
-<li>actual retained capture, support and interpreter requirements, structural
-driver authority, completion and converged normal-release relationships,
-including source-handler interception and actual callback control;</li>
-<li>each hook API's declaration-level endomorphic shape, exact target and
-authenticated scope-discharge relation;</li>
-<li>each registration's unique owner, preceding callback binding, callback
-type/row, generated handler, forward–callback–resume order, result relation
-and source origins;</li>
-<li>each cleanup scope's unique owner, preceding action binding, <code>Unit -&gt; Unit</code>
-callback contract, ordinary invocation, preserved body result, least outward
-row and source origins;</li>
-<li>each abandoned action's structural closing position and actual transitive
-interpreter requirements, preserving exact-instance precedence and lexical
-type/row authority without restoring removed handlers;</li>
-<li>exactly-once structural completion through resume, discard or admitted
-retain, and barriers against escape into functions, recursive members,
-supplied methods, or nested clauses;</li>
-<li>handler nesting, dialect membership, provenance, child handles, and
-reachability; and</li>
-<li>exact region/API and prospective/live activation relationships, complete paired
-provider types/rows, selected and preceding contexts, layout, actual supplied
-fields/captures, pending/initialized publication, bootstrap and paired release;</li>
-<li>protecting owner/control and close-service correspondence, including actual
-transitive backend requirements; and</li>
+<li>sealed primitive admission, exact original native bindings, Scope/phase/ABI
+correspondence and compiler-host exclusion without a macro-entry contract;</li>
+<li>ordinary capture, lexical support, complete Names and authority contracts;</li>
 <li>an empty row at the final generated root/native-interpreted expression.</li>
 </ul>
 <p>A construction API does not authenticate these relations. Identity and folding
@@ -761,43 +704,16 @@ transforms traverse the effect operation family, preserve or rebuild its
 authentication data, and return the result to the same independent validator.
 Effect nodes presented to Pure Core, or forged rows, identities, owners, or
 scope relations presented to Effect Core, fail before evaluation.
-Capture validation independently derives request obligations from the actual
-linked Core control after ordinary validation. It does not trust an elaborator
-permission or imported summary in place of that derivation. A transformed
-program must re-establish the same safety property.
-Cleanup row validation also reconstructs invoked actions from those actual
-relationships. A same-typed callback substitution cannot retain a stale
-discard row, dependency, completion or interpreter permission.</p>
-<p>Resource and registration validation also reconstruct stored value and callable
-dependencies and completion obligations from actual linked Core, even when
-there is no discard. Registration requires this proof even without cells or
-publication. It checks closing results, operation payloads crossing each
-owner and skipped completion, including restored control. Retained imported
-facts and elaborator results do not replace this independent derivation.
-Identity and folding transforms rebuild resource children and authentication
-facts and return to the same full check before execution. Forged builtin
-origins, identity/handle/provider relations, lexical owners, dependencies or
-rows cannot authorize evaluation.</p>
-<p>Registration proof includes dependencies newly introduced by callback results
-and completion reached through actual linked callback targets. A source
-summary or a same-typed callback substitution does not establish that proof.
-Detached or duplicated owners and altered forwarding relationships reject;
-both transforms must re-establish the complete contract before execution.</p>
-<p>Static acquisition identities remain distinct from runtime activation keys.
-Core carries the former and contains no preallocated activation or mutable
-cell. Dynamic lexical instantiation binds each executed
-acquisition to a fresh activation; it cannot introduce an inference variable
-into validated Core or
-feed execution metadata back into source typing.</p>
-<p>The lexical registration owner is likewise distinct from each runtime
-activation of that scope. Core contains no pre-acquired callback entry or
-runtime activation key.</p>
-<p>For every resolved global with a nonempty outer binder list, validation
+Capture validation independently derives actual ordinary captured dependencies
+and callable contracts from linked Core. Elaborator permissions and imported
+summaries do not replace that derivation; transformations re-establish it.</p>
+<p>For every resolved global bound in retained Core with a nonempty outer binder list, validation
 requires its <code>TypeAbstraction</code> to be the immediate initializer of exactly one
 matching <code>RecursiveBind</code> member. The abstraction parameters must match that
 global's canonical identities, kinds, and declaration order and must match the
-outer scheme in the same order. Every such resolved-global binder-list fact is
-authenticated exactly once. A sequential <code>Bind</code> is local Core and cannot claim
+outer scheme in the same order. Every retained owner's binder-list fact is
+authenticated exactly once; all registry rows retain Source authentication,
+including declarations omitted from executable roots. A sequential <code>Bind</code> is local Core and cannot claim
 this resolved-global ownership, and a shared initializer cannot authenticate a
 second owner.</p>
 <p>Generated type binders remain local structural facts. Validation checks their
@@ -861,11 +777,8 @@ cross this boundary.</p>
 binder, node, term-scope, and type-scope passes. It is neither reset between
 passes nor supplemented by a separate kind allowance. Core validation applies
 once to the whole linked Core program, including every module group and the
-generated entry application. Effect instances, rows, operations, clauses,
-resume owners, handler scopes, resource relations, stored dependencies,
-capture metadata and capture queries charge
-that same ledger before retention or
-traversal. Failure of this boundary is an internal compiler failure, not a
+generated entry application. Exact instances, rows, primitive operations and
+capture metadata charge that same ledger before retention or traversal. Failure of this boundary is an internal compiler failure, not a
 source-language typing result.</p>
 <p>This requirement does not prescribe a Rust representation, storage strategy,
 or evaluator mechanism.</p>

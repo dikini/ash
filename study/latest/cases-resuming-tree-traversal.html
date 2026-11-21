@@ -93,10 +93,10 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles/ash-tokens.css">
 <link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/study-chrome.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script>
-<title>Resuming tree traversal · Ash</title><meta name="description" content="Suppose a caller needs the first association in a dictionary, then wants to stop and decide whether to ask for another. Balanced lookup finds one key along a logarithmic path. Traversal has a different goal: visit…"><meta name="robots" content="index, follow"><meta property="og:title" content="Resuming tree traversal · Ash"><meta property="og:description" content="Suppose a caller needs the first association in a dictionary, then wants to stop and decide whether to ask for another. Balanced lookup finds one key along a logarithmic path. Traversal has a different goal: visit…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Resuming tree traversal · Ash"><meta name="twitter:description" content="Suppose a caller needs the first association in a dictionary, then wants to stop and decide whether to ask for another. Balanced lookup finds one key along a logarithmic path. Traversal has a different goal: visit…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/cases-resuming-tree-traversal.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/cases-resuming-tree-traversal.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Resuming tree traversal","headline":"Resuming tree traversal","description":"Suppose a caller needs the first association in a dictionary, then wants to stop and decide whether to ask for another. Balanced lookup finds one key along a logarithmic path. Traversal has a different goal: visit…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/cases-resuming-tree-traversal.html","@id":"https://dikini.github.io/ash/study/latest/cases-resuming-tree-traversal.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/content/cases/resuming-tree-traversal/README.md","version":"c7884d38a8f839fe155eb2a89da5121543808117"}</script></head>
+<title>Resuming tree traversal · Ash</title><meta name="description" content="Suppose a caller needs the first association in a dictionary, then wants to stop and decide whether to ask for another. Balanced lookup finds one key along a logarithmic path. Traversal has a different goal: visit…"><meta name="robots" content="index, follow"><meta property="og:title" content="Resuming tree traversal · Ash"><meta property="og:description" content="Suppose a caller needs the first association in a dictionary, then wants to stop and decide whether to ask for another. Balanced lookup finds one key along a logarithmic path. Traversal has a different goal: visit…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Resuming tree traversal · Ash"><meta name="twitter:description" content="Suppose a caller needs the first association in a dictionary, then wants to stop and decide whether to ask for another. Balanced lookup finds one key along a logarithmic path. Traversal has a different goal: visit…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/cases-resuming-tree-traversal.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/cases-resuming-tree-traversal.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Resuming tree traversal","headline":"Resuming tree traversal","description":"Suppose a caller needs the first association in a dictionary, then wants to stop and decide whether to ask for another. Balanced lookup finds one key along a logarithmic path. Traversal has a different goal: visit…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/cases-resuming-tree-traversal.html","@id":"https://dikini.github.io/ash/study/latest/cases-resuming-tree-traversal.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/cases/resuming-tree-traversal/README.md","version":"54455c88bc20e647604b4408a359a64e2105da11"}</script></head>
 
 <body class="nav-sidebar floating quarto-light">
-<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · ffi-base · Ash <a href="https://github.com/dikini/ash-lang/tree/354c76b391fe4af665cf6a03479a9874a57cb3e3">354c76b</a> · Docs <a href="https://github.com/dikini/ash-doc/tree/c7884d38a8f839fe155eb2a89da5121543808117">c7884d3</a>. Not a published book edition.</aside>
+<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · Ash <a href="https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814">ash-eff-base</a> · ash-doc <a href="https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11">54455c8</a></aside>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -313,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a value</span></a>
+  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a native reply</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -328,12 +328,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing a handler</span></a>
+  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selecting an exact native requirement</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Resuming a calculation</span></a>
+  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuing a calculation once</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -343,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Counting with a cell</span></a>
+  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Threading a scoped counter</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -353,22 +353,22 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running cleanup</span></a>
+  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Settling completion explicitly</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transforming publications</span></a>
+  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Composing transformations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Acquiring a buffer</span></a>
+  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Building and reading managed Bytes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combining effects and scopes</span></a>
+  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Scoring with scoped state</span></a>
   </div>
 </li>
       </ul>
@@ -479,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a hook pipeline</span></a>
+  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a request pipeline</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -504,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redact before publication</span></a>
+  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redacting before publication</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -519,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-trip a tagged frame</span></a>
+  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-tripping a tagged frame</span></a>
   </div>
 </li>
       </ul>
@@ -593,7 +593,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Wrap the stack in a public iterator type:</p>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>pub opaque type Iterator&lt;K, V&gt; =
     Iterator(FrameStack&lt;K, V&gt;)</code></pre>
-<p>Inside the module, <code>Iterator</code> exposes the frame stack to its operations. Outside it, the opaque type gives callers a name for the state while withholding its constructor. This is the same <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/name-resolution.md#public-private-and-opaque-declarations">opaque-declaration boundary</a> used for the dictionary. A caller obtains states through the public operations rather than assembling frames itself.</p>
+<p>Inside the module, <code>Iterator</code> exposes the frame stack to its operations. Outside it, the opaque type gives callers a name for the state while withholding its constructor. This is the same <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/name-resolution.md#public-private-and-opaque-declarations">opaque-declaration boundary</a> used for the dictionary. A caller obtains states through the public operations rather than assembling frames itself.</p>
 <p>The saved state is ordinary immutable data. Each returned iterator is already prepared for its next request. There is no delayed expression to force: the remaining work happens when the caller explicitly invokes an operation.</p>
 </section>
 <section id="determine-the-operation-types" class="level2 page-columns page-full">
@@ -618,7 +618,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="calculate-preparation-and-one-step">Calculate preparation and one step</h2>
 <p>First express the public composition. An initial traversal has no ancestors, so prepare the whole dictionary over <code>NoFrame</code> and wrap the result:</p>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>iterator dictionary = Iterator(push_left dictionary NoFrame)</code></pre>
-<p>The wrapper does not postpone <code>push_left</code>. Ash evaluates arguments before application under its strict <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#application">application rules</a>, including arguments supplied to constructors. This call completes the initial left spine before returning an iterator, while leaving other subtrees unentered.</p>
+<p>The wrapper does not postpone <code>push_left</code>. Ash evaluates arguments before application under its strict <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/dynamic-semantics.md#application">application rules</a>, including arguments supplied to constructors. This call completes the initial left spine before returning an iterator, while leaving other subtrees unentered.</p>
 <p>Now calculate <code>next</code> from its input’s two possible stack forms. An empty stack has no association to return:</p>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>next Iterator(NoFrame) = None</code></pre>
 <p>For a frame, the key and value are ready. Remove that frame, prepare its saved right subtree over <code>rest</code>, and package the association with the later iterator:</p>
@@ -820,7 +820,7 @@ is_finished Dictionaries.Some(ignored) = false</code></pre>
 </div>
 <p>It shows the same association and prepared state. Both calls descend into the same saved right subtree and construct a frame for <code>three</code>; retaining state does not memoize that remaining source work. The complete result’s type is:</p>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>ReplayObservation</code></pre>
-<p><code>Iterator</code>, <code>MoreFrame</code>, <code>Node</code>, and their fields are visible in these observations. Ash’s structural <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#observation">observation rules</a> render nominal values even when their constructors are unavailable to the entry module. Constructor payload tuples appear as fields in this output, which is why the captured <code>Some</code> displays the association and iterator as two fields. Seeing those forms supplies no constructor binding to client source. Test that separate boundary next.</p>
+<p><code>Iterator</code>, <code>MoreFrame</code>, <code>Node</code>, and their fields are visible in these observations. Ash’s structural <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/dynamic-semantics.md#observation">observation rules</a> render nominal values even when their constructors are unavailable to the entry module. Constructor payload tuples appear as fields in this output, which is why the captured <code>Some</code> displays the association and iterator as two fields. Seeing those forms supplies no constructor binding to client source. Test that separate boundary next.</p>
 </section>
 <section id="test-the-source-boundary-in-patterns-and-values" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="test-the-source-boundary-in-patterns-and-values">Test the source boundary in patterns and values</h2>
@@ -895,7 +895,7 @@ d MoreFrame constructions</code></pre>
 <p>The quotient gives two frame operations per pair across the complete linear chain. Dividing a sequence’s total work across its steps this way is called <em>amortized analysis</em>; here it yields amortized constant frame work. One individual <code>next</code> can still pop one frame and push <code>d_i</code> frames, so its worst-case work remains <code>O(h)</code>. The complete sequence uses frame work within <code>O(n + h)</code>.</p>
 <p>The amortized account does not extend across arbitrary branching histories. Calling <code>next</code> again on an older state can repeat its saved right-subtree left-spine descent and construct the corresponding frame path again, as the replay did.</p>
 <p>The preceding case established <code>h &lt;= 2 log2(n + 1)</code> for a valid red-black dictionary under its ordering and balance premises. Inheriting those premises makes initialization and one worst-case <code>next</code> use logarithmic explicit frame work. The complete traversal remains linear because it still produces all <code>n</code> associations.</p>
-<p>These return and traversal claims apply to finite acyclic dictionary spines reached through completed public operations and to iterator states produced from them. A defining module can construct malformed or constructor-guarded cyclic spines despite opacity under Ash’s static <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#recursive-block-groups">recursive block-group rules</a>. An initial left-edge cycle can prevent <code>iterator</code> from returning. A cycle in a saved right subtree may permit earlier results and then prevent the <code>next</code> call that enters it from returning. The spine premise does not require acyclic keys or values: a cyclic key or value payload can be returned without traversal; later structural observation may render an active-path revisit as <code>&lt;cycle&gt;</code>.</p>
+<p>These return and traversal claims apply to finite acyclic dictionary spines reached through completed public operations and to iterator states produced from them. A defining module can construct malformed or constructor-guarded cyclic spines despite opacity under Ash’s static <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#recursive-block-groups">recursive block-group rules</a>. An initial left-edge cycle can prevent <code>iterator</code> from returning. A cycle in a saved right subtree may permit earlier results and then prevent the <code>next</code> call that enters it from returning. The spine premise does not require acyclic keys or values: a cyclic key or value payload can be returned without traversal; later structural observation may render an active-path revisit as <code>&lt;cycle&gt;</code>.</p>
 <p>At source level, a frame supplies existing key, value, subtree, and stack values unchanged to a new constructor application. The account counts named source applications and constructor applications only. It establishes no elapsed-time, machine-instruction, native-stack, tail-call-optimization, runtime-byte, heap-layout, pointer-identity, physical-sharing, garbage-collection, compiler-layout, or compiler-optimization property. It also introduces no mutation, laziness, hidden mutable cursor, or infinite-data claim.</p>
 </section>
 <section id="practice-and-continue" class="level2">

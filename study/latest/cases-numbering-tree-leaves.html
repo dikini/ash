@@ -93,10 +93,10 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles/ash-tokens.css">
 <link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/study-chrome.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script>
-<title>Numbering a tree's leaves · Ash</title><meta name="description" content="A tree traversal can number leaves from left to right by carrying the next unused number. This Case follows scoped cells and the earlier tree traversal. The pure version returns both the rebuilt tree and the next…"><meta name="robots" content="index, follow"><meta property="og:title" content="Numbering a tree's leaves · Ash"><meta property="og:description" content="A tree traversal can number leaves from left to right by carrying the next unused number. This Case follows scoped cells and the earlier tree traversal. The pure version returns both the rebuilt tree and the next…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Numbering a tree's leaves · Ash"><meta name="twitter:description" content="A tree traversal can number leaves from left to right by carrying the next unused number. This Case follows scoped cells and the earlier tree traversal. The pure version returns both the rebuilt tree and the next…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/cases-numbering-tree-leaves.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/cases-numbering-tree-leaves.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Numbering a tree's leaves","headline":"Numbering a tree's leaves","description":"A tree traversal can number leaves from left to right by carrying the next unused number. This Case follows scoped cells and the earlier tree traversal. The pure version returns both the rebuilt tree and the next…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/cases-numbering-tree-leaves.html","@id":"https://dikini.github.io/ash/study/latest/cases-numbering-tree-leaves.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/content/cases/numbering-tree-leaves/README.md","version":"c7884d38a8f839fe155eb2a89da5121543808117"}</script></head>
+<title>Numbering a tree's leaves · Ash</title><meta name="description" content="The leaves of a fork share one sequence of labels. If numbering begins at zero and the left subtree has two leaves, the right subtree needs to start at two. A traversal that passes the same starting number to both…"><meta name="robots" content="index, follow"><meta property="og:title" content="Numbering a tree's leaves · Ash"><meta property="og:description" content="The leaves of a fork share one sequence of labels. If numbering begins at zero and the left subtree has two leaves, the right subtree needs to start at two. A traversal that passes the same starting number to both…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Numbering a tree's leaves · Ash"><meta name="twitter:description" content="The leaves of a fork share one sequence of labels. If numbering begins at zero and the left subtree has two leaves, the right subtree needs to start at two. A traversal that passes the same starting number to both…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/cases-numbering-tree-leaves.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/cases-numbering-tree-leaves.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Numbering a tree's leaves","headline":"Numbering a tree's leaves","description":"The leaves of a fork share one sequence of labels. If numbering begins at zero and the left subtree has two leaves, the right subtree needs to start at two. A traversal that passes the same starting number to both…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/cases-numbering-tree-leaves.html","@id":"https://dikini.github.io/ash/study/latest/cases-numbering-tree-leaves.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/cases/numbering-tree-leaves/README.md","version":"54455c88bc20e647604b4408a359a64e2105da11"}</script></head>
 
 <body class="nav-sidebar floating quarto-light">
-<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · ffi-base · Ash <a href="https://github.com/dikini/ash-lang/tree/354c76b391fe4af665cf6a03479a9874a57cb3e3">354c76b</a> · Docs <a href="https://github.com/dikini/ash-doc/tree/c7884d38a8f839fe155eb2a89da5121543808117">c7884d3</a>. Not a published book edition.</aside>
+<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · Ash <a href="https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814">ash-eff-base</a> · ash-doc <a href="https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11">54455c8</a></aside>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -313,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a value</span></a>
+  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a native reply</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -328,12 +328,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing a handler</span></a>
+  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selecting an exact native requirement</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Resuming a calculation</span></a>
+  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuing a calculation once</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -343,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Counting with a cell</span></a>
+  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Threading a scoped counter</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -353,22 +353,22 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running cleanup</span></a>
+  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Settling completion explicitly</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transforming publications</span></a>
+  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Composing transformations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Acquiring a buffer</span></a>
+  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Building and reading managed Bytes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combining effects and scopes</span></a>
+  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Scoring with scoped state</span></a>
   </div>
 </li>
       </ul>
@@ -479,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a hook pipeline</span></a>
+  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a request pipeline</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -504,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redact before publication</span></a>
+  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redacting before publication</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -519,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-trip a tagged frame</span></a>
+  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-tripping a tagged frame</span></a>
   </div>
 </li>
       </ul>
@@ -554,16 +554,11 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>A tree traversal can number leaves from left to right by carrying the next unused number. This Case follows <a href="./effects-counting-with-a-cell.html">scoped cells</a> and the earlier <a href="./cases-folding-branching-data.html">tree traversal</a>. The pure version returns both the rebuilt tree and the next unused number, passing the left result’s counter into the right traversal. The effectful version requests each number through <code>Fresh.next</code>; its handler owns a scoped counter.</p>
-<p>The comparison is the same tree labeled from zero by both versions, then a fresh run starting at ten. Explicit left and right bindings preserve the visit order. The counter and its handle stay within <code>number</code>; the rebuilt tree contains only copied integers.</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.cell as Cell
-
-type Tree = Leaf(Int)
+<p>The leaves of a fork share one sequence of labels. If numbering begins at zero and the left subtree has two leaves, the right subtree needs to start at two. A traversal that passes the same starting number to both branches repeats labels. Where can the next unused number travel?</p>
+<p>After <a href="./cases-folding-branching-data.html">folding branching data</a>, you can carry it in a pair with the new tree. <code>thread_labels</code> gives that pair back to its caller. The fork reads the number from the left result before calling the right branch.</p>
+<p><code>label_with</code> takes another route. Each call receives a function describing what to do with its new tree and next unused number. A leaf calls that function with its result. A fork first supplies a function that still has the right branch to visit, then one that rebuilds the fork and sends the result onward. These functions are <em>continuations</em>. An ordinary <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#functions-and-application">function argument</a> carries the rest of the work, using <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/dynamic-semantics.md#application">lexical capture</a> to retain the unfinished branch and the enclosing continuation.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>type Tree = Leaf(Int)
     | Fork(Tree, Tree)
-
-effect Fresh {
-    next : Unit -&gt; Int
-}
 
 thread_labels : (Tree, Int) -&gt; (Tree, Int)
 thread_labels (Leaf(value), next) = (Leaf(next), next + 1)
@@ -573,23 +568,24 @@ thread_labels (Fork(left, right), next) = {
     (Fork(new_left, new_right), after_right)
 }
 
-label : Tree -&gt; Tree ! {Fresh}
-label (Leaf(value)) = Leaf(perform Fresh.next ())
-label (Fork(left, right)) = {
-    let new_left = label left
-    let new_right = label right
-    Fork(new_left, new_right)
+label_with : (Tree, Int, (Tree, Int) -&gt; Tree) -&gt; Tree
+label_with (Leaf(value), next, finish) = finish (Leaf(next), next + 1)
+label_with (Fork(left, right), next, finish) = {
+    let finish_left : (Tree, Int) -&gt; Tree = fn(new_left, after_left) {
+        let finish_right : (Tree, Int) -&gt; Tree = fn(new_right, after_right) {
+            finish (Fork(new_left, new_right), after_right)
+        }
+        label_with (right, after_left, finish_right)
+    }
+    label_with (left, next, finish_left)
 }
 
 number : (Tree, Int) -&gt; Tree
-number (tree, start) = resource cell&lt;R&gt; counter = start {
-    handle (label tree) with Fresh {
-        next () =&gt; {
-            let value = Cell.read counter
-            let ignored = Cell.write (counter, value + 1)
-            resume value
-        }
+number (tree, start) = {
+    let done : (Tree, Int) -&gt; Tree = fn(result, next) {
+        result
     }
+    label_with (tree, start, done)
 }
 
 main : Unit -&gt; (Tree, Tree, Tree)
@@ -598,12 +594,9 @@ main () = {
     let (threaded, next) = thread_labels (tree, 0)
     (threaded, number (tree, 0), number (tree, 10))
 }</code></pre>
-<p>Run the program from the Cases directory:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>ash numbering-tree-leaves/src/main.ash</code></pre>
-<p>The result is:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>(Fork(Leaf(0), Fork(Leaf(1), Leaf(2))), Fork(Leaf(0), Fork(Leaf(1), Leaf(2))), Fork(Leaf(10), Fork(Leaf(11), Leaf(12)))) : (Tree, Tree, Tree)</code></pre>
-<p>The first two trees agree: each traversal visits three leaves and assigns <code>0</code>, <code>1</code>, then <code>2</code>. The final tree begins at <code>10</code> because each call to <code>number</code> acquires its own counter. The request changes how the next number is supplied; the explicit left and right bindings still determine traversal order.</p>
-<p>Change the traversal to visit the right subtree first and predict which leaf receives each number. Then restore it. The next Case uses a handler to measure a traversal while preserving its result.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash numbering-tree-leaves/src/main.ash
+(Fork(Leaf(0), Fork(Leaf(1), Leaf(2))), Fork(Leaf(0), Fork(Leaf(1), Leaf(2))), Fork(Leaf(10), Fork(Leaf(11), Leaf(12)))) : (Tree, Tree, Tree)</code></pre>
+<p>Starting at zero gives both versions the same tree. Starting at ten changes only the labels. In both versions, a leaf advances the number once. The continuation version chooses how to deliver that number at each return point. Trace which continuation receives <code>1</code> at the first leaf. Then add a leaf to the first branch and predict the number received by the second.</p>
 
 
 

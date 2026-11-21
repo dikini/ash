@@ -93,10 +93,10 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles/ash-tokens.css">
 <link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/study-chrome.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script>
-<title>Keeping access in scope · Ash</title><meta name="description" content="A resource scope owns release, but its result can outlive that scope. The question is what the result retains. An integer read from a cell is a copy. A handle, or a function that retains the handle, still depends on…"><meta name="robots" content="index, follow"><meta property="og:title" content="Keeping access in scope · Ash"><meta property="og:description" content="A resource scope owns release, but its result can outlive that scope. The question is what the result retains. An integer read from a cell is a copy. A handle, or a function that retains the handle, still depends on…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Keeping access in scope · Ash"><meta name="twitter:description" content="A resource scope owns release, but its result can outlive that scope. The question is what the result retains. An integer read from a cell is a copy. A handle, or a function that retains the handle, still depends on…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/effects-keeping-access-in-scope.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/effects-keeping-access-in-scope.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Keeping access in scope","headline":"Keeping access in scope","description":"A resource scope owns release, but its result can outlive that scope. The question is what the result retains. An integer read from a cell is a copy. A handle, or a function that retains the handle, still depends on…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/effects-keeping-access-in-scope.html","@id":"https://dikini.github.io/ash/study/latest/effects-keeping-access-in-scope.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/content/effects/keeping-access-in-scope/README.md","version":"c7884d38a8f839fe155eb2a89da5121543808117"}</script></head>
+<title>Keeping access in scope · Ash</title><meta name="description" content="Reading a counter produces a Boolean answer about that moment. Saving the answer lets you use it after the counter closes. Saving a function that can read the counter again is different: the future call will still…"><meta name="robots" content="index, follow"><meta property="og:title" content="Keeping access in scope · Ash"><meta property="og:description" content="Reading a counter produces a Boolean answer about that moment. Saving the answer lets you use it after the counter closes. Saving a function that can read the counter again is different: the future call will still…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Keeping access in scope · Ash"><meta name="twitter:description" content="Reading a counter produces a Boolean answer about that moment. Saving the answer lets you use it after the counter closes. Saving a function that can read the counter again is different: the future call will still…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/effects-keeping-access-in-scope.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/effects-keeping-access-in-scope.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Keeping access in scope","headline":"Keeping access in scope","description":"Reading a counter produces a Boolean answer about that moment. Saving the answer lets you use it after the counter closes. Saving a function that can read the counter again is different: the future call will still…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/effects-keeping-access-in-scope.html","@id":"https://dikini.github.io/ash/study/latest/effects-keeping-access-in-scope.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/effects/keeping-access-in-scope/README.md","version":"54455c88bc20e647604b4408a359a64e2105da11"}</script></head>
 
 <body class="nav-sidebar floating quarto-light">
-<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · ffi-base · Ash <a href="https://github.com/dikini/ash-lang/tree/354c76b391fe4af665cf6a03479a9874a57cb3e3">354c76b</a> · Docs <a href="https://github.com/dikini/ash-doc/tree/c7884d38a8f839fe155eb2a89da5121543808117">c7884d3</a>. Not a published book edition.</aside>
+<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · Ash <a href="https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814">ash-eff-base</a> · ash-doc <a href="https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11">54455c8</a></aside>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -313,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a value</span></a>
+  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a native reply</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -328,12 +328,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing a handler</span></a>
+  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selecting an exact native requirement</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Resuming a calculation</span></a>
+  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuing a calculation once</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -343,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Counting with a cell</span></a>
+  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Threading a scoped counter</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -353,22 +353,22 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running cleanup</span></a>
+  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Settling completion explicitly</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transforming publications</span></a>
+  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Composing transformations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Acquiring a buffer</span></a>
+  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Building and reading managed Bytes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combining effects and scopes</span></a>
+  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Scoring with scoped state</span></a>
   </div>
 </li>
       </ul>
@@ -479,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a hook pipeline</span></a>
+  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a request pipeline</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -504,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redact before publication</span></a>
+  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redacting before publication</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -519,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-trip a tagged frame</span></a>
+  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-tripping a tagged frame</span></a>
   </div>
 </li>
       </ul>
@@ -530,12 +530,12 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#return-a-calculation-over-a-copied-integer" id="toc-return-a-calculation-over-a-copied-integer" class="nav-link active" data-scroll-target="#return-a-calculation-over-a-copied-integer">Return a calculation over a copied integer</a></li>
-  <li><a href="#reuse-captured-access-while-the-owner-remains-live" id="toc-reuse-captured-access-while-the-owner-remains-live" class="nav-link" data-scroll-target="#reuse-captured-access-while-the-owner-remains-live">Reuse captured access while the owner remains live</a></li>
-  <li><a href="#a-returned-handle-would-outlive-its-owner" id="toc-a-returned-handle-would-outlive-its-owner" class="nav-link" data-scroll-target="#a-returned-handle-would-outlive-its-owner">A returned handle would outlive its owner</a></li>
-  <li><a href="#distinguish-two-acquisitions" id="toc-distinguish-two-acquisitions" class="nav-link" data-scroll-target="#distinguish-two-acquisitions">Distinguish two acquisitions</a></li>
-  <li><a href="#a-request-can-carry-a-dependency-across-a-scope" id="toc-a-request-can-carry-a-dependency-across-a-scope" class="nav-link" data-scroll-target="#a-request-can-carry-a-dependency-across-a-scope">A request can carry a dependency across a scope</a></li>
-  <li><a href="#practice-identify-the-retained-value" id="toc-practice-identify-the-retained-value" class="nav-link" data-scroll-target="#practice-identify-the-retained-value">Practice: identify the retained value</a></li>
+  <li><a href="#read-later-or-keep-the-result" id="toc-read-later-or-keep-the-result" class="nav-link active" data-scroll-target="#read-later-or-keep-the-result">Read later or keep the result</a></li>
+  <li><a href="#the-view-still-needs-live-authority" id="toc-the-view-still-needs-live-authority" class="nav-link" data-scroll-target="#the-view-still-needs-live-authority">The view still needs live authority</a></li>
+  <li><a href="#a-tuple-retains-what-its-fields-need" id="toc-a-tuple-retains-what-its-fields-need" class="nav-link" data-scroll-target="#a-tuple-retains-what-its-fields-need">A tuple retains what its fields need</a></li>
+  <li><a href="#a-closure-retains-what-it-captures" id="toc-a-closure-retains-what-it-captures" class="nav-link" data-scroll-target="#a-closure-retains-what-it-captures">A closure retains what it captures</a></li>
+  <li><a href="#a-callables-type-can-retain-a-scope-name" id="toc-a-callables-type-can-retain-a-scope-name" class="nav-link" data-scroll-target="#a-callables-type-can-retain-a-scope-name">A callable’s type can retain a Scope name</a></li>
+  <li><a href="#save-a-boolean-instead-of-the-view" id="toc-save-a-boolean-instead-of-the-view" class="nav-link" data-scroll-target="#save-a-boolean-instead-of-the-view">Save a Boolean instead of the view</a></li>
   </ul>
 </nav>
 </nav>
@@ -565,240 +565,195 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>A resource scope owns release, but its result can outlive that scope. The question is what the result retains. An integer read from a cell is a copy. A handle, or a function that retains the handle, still depends on access to the cell.</p>
-<p>We will compare those results, then follow the same distinction through a tuple and an effect request. A type annotation alone does not describe every resource dependency stored in a value.</p>
-<section id="return-a-calculation-over-a-copied-integer" class="level2">
-<h2 class="anchored" data-anchor-id="return-a-calculation-over-a-copied-integer">Return a calculation over a copied integer</h2>
-<p><code>01-copied-result.ash</code> reads a cell before returning a function:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.cell as Cell
+<p>Reading a counter produces a Boolean answer about that moment. Saving the answer lets you use it after the counter closes. Saving a function that can read the counter again is different: the future call will still need the view and a live owner.</p>
+<section id="read-later-or-keep-the-result" class="level2">
+<h2 class="anchored" data-anchor-id="read-later-or-keep-the-result">Read later or keep the result</h2>
+<p>Use the same counter contract as before.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.foreign as F
 
-main : Unit -&gt; Int
-main () = {
-    let later = resource cell&lt;R&gt; counter = 41 {
-        let copied = Cell.read counter
-        let calculate : Unit -&gt; Int = fn(ignored) {
-            copied + 1
-        }
-        calculate
+pub foreign linear type Owner&lt;S: Scope&gt; : F.Address @ {S}
+pub foreign type View&lt;S: Scope&gt; : F.Address @ {S}
+
+pub foreign library CounterFixture {
+    profile "x86_64-unknown-linux-gnu"
+    symbol Open&lt;S: Scope&gt; : Unit -&gt; (
+        Owner&lt;S&gt;, View&lt;S&gt;
+    ) state {S: Unissued -&gt; Live} {
+        name "ash_doc_scope_open"
+        callable open
     }
-    later ()
-}</code></pre>
-<p>Inspect what <code>calculate</code> captures: does its body need the handle, or only the integer already read? Predict its result when <code>later ()</code> runs after the resource scope ends. Run from this lesson’s <code>src</code> directory:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 01-copied-result.ash
-42 : Int</code></pre>
-<p>The closure keeps the copied <code>41</code> and adds one, producing <code>42</code>. The scope releases the cell before <code>later ()</code> runs; the closure needs no access to it. This is the same split the <a href="./effects-choosing-a-handler.html">handler-selection lesson</a> drew for closures: captured values travel with the function, while a request inside its body answers to the handler in place when the function is called.</p>
-</section>
-<section id="reuse-captured-access-while-the-owner-remains-live" class="level2">
-<h2 class="anchored" data-anchor-id="reuse-captured-access-while-the-owner-remains-live">Reuse captured access while the owner remains live</h2>
-<p>Capturing a handle is useful inside its live scope. <code>02-live-access.ash</code> returns the final count rather than the function that updates it:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.cell as Cell
-
-main : Unit -&gt; Int
-main () = resource cell&lt;R&gt; counter = 0 {
-    let bump : Unit -&gt; Unit ! {Cell.Ops&lt;R&gt;} = fn(ignored) {
-        Cell.write (counter, (Cell.read counter) + 1)
+    symbol Increment&lt;S: Scope&gt; : Owner&lt;S&gt; -&gt; Owner&lt;S&gt; state {S: Live -&gt; Live} {
+        name "ash_doc_scope_increment"
+        callable increment
     }
-    let alias = bump
-    let ignored = bump ()
-    let ignored = alias ()
-    Cell.read counter
-}</code></pre>
-<p>Both names refer to a function retaining access to the same counter. Each call reads and increments it. The owner surrounds both calls and the final read. Predict that read, and identify what would have to remain live to call <code>bump</code> again:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 02-live-access.ash
-2 : Int</code></pre>
-<p>The two calls update the same cell from <code>0</code> to <code>2</code>. Both retain access within its owner; only the copied final read leaves it. Reusable access is allowed. What matters is keeping it within its owner, not limiting a handle to one use or prohibiting closures from capturing it.</p>
-</section>
-<section id="a-returned-handle-would-outlive-its-owner" class="level2">
-<h2 class="anchored" data-anchor-id="a-returned-handle-would-outlive-its-owner">A returned handle would outlive its owner</h2>
-<p><code>03-handle-escape.ash</code> attempts to keep the handle after the resource body ends:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.cell as Cell
-
-main : Unit -&gt; Int
-main () = {
-    let leaked = resource cell&lt;R&gt; counter = 0 {
-        counter
+    symbol ReadTwo&lt;S: Scope&gt; : (Owner&lt;S&gt;, View&lt;S&gt;) -&gt; (
+        Owner&lt;S&gt;, F.Address
+    ) state {S: Live -&gt; Live} {
+        name "ash_doc_scope_read_two"
+        callable read_two
     }
-    0
-}</code></pre>
-<p>What would <code>leaked</code> retain after the closing brace? Compare it with the copied integer retained by the first example:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 03-handle-escape.ash
-This value or computation depends on a resource that would be out of scope.
-  --&gt; /path/to/ash-doc/content/effects/keeping-access-in-scope/src/03-handle-escape.ash:6:9
-6 |         counter
-  |         ^ This value or computation depends on a resource that would be out of scope.
-  --&gt; /path/to/ash-doc/content/effects/keeping-access-in-scope/src/03-handle-escape.ash:5:18
-5 |     let leaked = resource cell&lt;R&gt; counter = 0 {
-  |                  ^ This resource is acquired here and must remain within its scope.
-6 |         counter
-  | ^ This resource is acquired here and must remain within its scope.
-7 |     }
-  | ^ This resource is acquired here and must remain within its scope.
-reason: type.resource-escape</code></pre>
-<p>The first label identifies the escaping value and the related label identifies its acquisition. The unused name <code>leaked</code> does not make that escape valid. Return <code>Cell.read counter</code> instead when the outside code needs only the count.</p>
-<p>Wrapping the handle in a function does not solve the problem. <code>04-closure-escape.ash</code> returns a function that would read the closing cell:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.cell as Cell
-
-main : Unit -&gt; Int
-main () = {
-    let leaked = resource cell&lt;R&gt; counter = 0 {
-        let later : Unit -&gt; Int ! {Cell.Ops&lt;R&gt;} = fn(ignored) {
-            Cell.read counter
-        }
-        later
+    symbol Close&lt;S: Scope&gt; : Owner&lt;S&gt; -&gt; Unit state {S: Live -&gt; Closed} {
+        name "ash_doc_scope_close"
+        callable close
     }
-    0
 }</code></pre>
-<p>Follow <code>later</code>’s captured value back to its owner. Could that function perform its read after the owner closes?</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 04-closure-escape.ash
-This value or computation depends on a resource that would be out of scope.
-  --&gt; /path/to/ash-doc/content/effects/keeping-access-in-scope/src/04-closure-escape.ash:9:9
-9 |         later
-  |         ^ This value or computation depends on a resource that would be out of scope.
-  --&gt; /path/to/ash-doc/content/effects/keeping-access-in-scope/src/04-closure-escape.ash:5:18
-5 |     let leaked = resource cell&lt;R&gt; counter = 0 {
-  |                  ^ This resource is acquired here and must remain within its scope.
-6 |         let later : Unit -&gt; Int ! {Cell.Ops&lt;R&gt;} = fn(ignored) {
-  | ^ This resource is acquired here and must remain within its scope.
-7 |             Cell.read counter
-  | ^ This resource is acquired here and must remain within its scope.
-8 |         }
-  | ^ This resource is acquired here and must remain within its scope.
-9 |         later
-  | ^ This resource is acquired here and must remain within its scope.
-10 |     }
-   | ^ This resource is acquired here and must remain within its scope.
-reason: type.resource-escape</code></pre>
-<p>The error is at the returned <code>later</code> value. Compare the correction in <code>01-copied-result.ash</code>: read inside the scope, then capture only the copied integer. Alternatively, call the access-retaining function while the owner still surrounds it, as in <code>02-live-access.ash</code>.</p>
-</section>
-<section id="distinguish-two-acquisitions" class="level2">
-<h2 class="anchored" data-anchor-id="distinguish-two-acquisitions">Distinguish two acquisitions</h2>
-<p>A nested resource scope owns a separate cell. In <code>05-two-acquisitions.ash</code>, a tuple carries handles to both cells while both owners are live:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.cell as Cell
+<p>The helper <code>delay</code> captures the view and returns a function that accepts the owner later. Read its result type from the inside out. The function makes a read with phase <code>Live -&gt; Live</code>, returns the owner and Boolean answer, and retains support <code>@ {S}</code> because of the captured view.</p>
+<p>The main calculation reads the starting count before creating that function. It increments twice and calls the stored reader while the owner is live. Before returning from the scope, the calculation closes the owner and saves two plain Booleans.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.foreign as F
+import counter as Counter
 
-main : Unit -&gt; (Int, Int)
-main () = resource cell&lt;R&gt; outer = 1 {
-    let copied = resource cell&lt;S&gt; inner = 2 {
-        let handles = (outer, inner)
-        let (first, second) = handles
-        let ignored = Cell.write (first, 10)
-        Cell.read second
+is_two&lt;S: Scope&gt; : (Counter.Owner&lt;S&gt;, Counter.View&lt;S&gt;) -&gt; (
+    Counter.Owner&lt;S&gt;, Bool
+) ! {Counter.ReadTwo&lt;S&gt;} state {S: Live -&gt; Live}
+is_two (owner, view) = {
+    let (owner, flag) = Counter.read_two((owner, view))
+    let at_two = match F.is_null(flag) {
+        true =&gt; false
+        false =&gt; true
     }
-    (Cell.read outer, copied)
-}</code></pre>
-<p><code>R</code> and <code>S</code> identify different acquisitions. Match each tuple field to its owner, then trace the write and the read. Predict both returned integers and identify which owner is still live when the final pair is constructed:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 05-two-acquisitions.ash
-(10, 2) : (Int, Int)</code></pre>
-<p>The write changes <code>outer</code> to <code>10</code>, while <code>inner</code> stays <code>2</code>. Its copied read leaves the inner scope; the outer owner still surrounds the final read. Tuples can transport access within a live owner. They cannot hide an escape. <code>07-aggregate-escape.ash</code> attempts to return one handle beside an integer:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.cell as Cell
-
-main : Unit -&gt; Int
-main () = {
-    let leaked = resource cell&lt;R&gt; counter = 0 {
-        (7, counter)
-    }
-    0
-}</code></pre>
-<p>The integer field needs no cell access. What does the other field retain when the whole tuple leaves the resource body?</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 07-aggregate-escape.ash
-This value or computation depends on a resource that would be out of scope.
-  --&gt; /path/to/ash-doc/content/effects/keeping-access-in-scope/src/07-aggregate-escape.ash:6:9
-6 |         (7, counter)
-  |         ^ This value or computation depends on a resource that would be out of scope.
-  --&gt; /path/to/ash-doc/content/effects/keeping-access-in-scope/src/07-aggregate-escape.ash:5:18
-5 |     let leaked = resource cell&lt;R&gt; counter = 0 {
-  |                  ^ This resource is acquired here and must remain within its scope.
-6 |         (7, counter)
-  | ^ This resource is acquired here and must remain within its scope.
-7 |     }
-  | ^ This resource is acquired here and must remain within its scope.
-reason: type.resource-escape</code></pre>
-<p>The tuple retains its second field’s dependency. Replace that field with a read of the count when the result needs only data. The same reasoning applies to a data constructor that stores a handle.</p>
-</section>
-<section id="a-request-can-carry-a-dependency-across-a-scope" class="level2">
-<h2 class="anchored" data-anchor-id="a-request-can-carry-a-dependency-across-a-scope">A request can carry a dependency across a scope</h2>
-<p>Returning from the resource body is not the only way to send a value outside its owner. <code>06-payload-escape.ash</code> sends a closure to an outer effect handler:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.cell as Cell
-
-effect Send&lt;A&gt; {
-    value : A -&gt; Unit
+    (owner, at_two)
 }
 
-main : Unit -&gt; Int
-main () = handle (resource cell&lt;R&gt; counter = 41 {
-    let later : Unit -&gt; Int = fn(ignored) {
-        let saved = counter
-        42
-    }
-    let ignored = perform Send&lt;Unit -&gt; Int&gt;.value later
-    0
-}) with Send&lt;Unit -&gt; Int&gt; {
-    value later =&gt; {
-        let reported = later ()
-        let result = resume ()
-        result + reported
-    }
+delay&lt;S: Scope&gt; : Counter.View&lt;S&gt; -&gt; (
+    (
+        Counter.Owner&lt;S&gt; -&gt; (Counter.Owner&lt;S&gt;, Bool)
+            ! {Counter.ReadTwo&lt;S&gt;} state {S: Live -&gt; Live}
+    ) @ {S}
+) state {S: Live -&gt; Live}
+delay view = fn(owner) {
+    is_two((owner, view))
+}
+
+main : Unit -&gt; (Bool, Bool)
+main () = scope&lt;S&gt; {
+    let (owner, view) : (Counter.Owner&lt;S&gt;, Counter.View&lt;S&gt;) = Counter.open(())
+    let (owner, before) = is_two((owner, view))
+    let later = delay(view)
+    let owner = Counter.increment(owner)
+    let owner = Counter.increment(owner)
+    let (owner, after) = later(owner)
+    let closed = Counter.close(owner)
+    (before, after)
 }</code></pre>
-<p>The type <code>Unit -&gt; Int</code> mentions no resource. Inspect the function body as well: what does <code>let saved = counter</code> retain? The selected handler is outside the acquisition. Does the constant return value remove that captured access?</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 06-payload-escape.ash
-This value or computation depends on a resource that would be out of scope.
-  --&gt; /path/to/ash-doc/content/effects/keeping-access-in-scope/src/06-payload-escape.ash:13:19
-13 |     let ignored = perform Send&lt;Unit -&gt; Int&gt;.value later
-   |                   ^ This value or computation depends on a resource that would be out of scope.
-  --&gt; /path/to/ash-doc/content/effects/keeping-access-in-scope/src/06-payload-escape.ash:8:18
-8 | main () = handle (resource cell&lt;R&gt; counter = 41 {
-  |                  ^ This resource is acquired here and must remain within its scope.
-9 |     let later : Unit -&gt; Int = fn(ignored) {
-  | ^ This resource is acquired here and must remain within its scope.
-10 |         let saved = counter
-   | ^ This resource is acquired here and must remain within its scope.
-11 |         42
-   | ^ This resource is acquired here and must remain within its scope.
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>ash build --cargo-target-dir "$ASH_NATIVE_CACHE" \
+    --native-static "$ASH_EFFECTS_ARCHIVE" --output ./saved 01-delayed-read.ash
+./saved</code></pre>
+<p>The result is <code>(false, true)</code>. Either Boolean can leave the scope. Each describes one observation. The reader had to run before close because its captured view still relied on the native counter.</p>
+</section>
+<section id="the-view-still-needs-live-authority" class="level2">
+<h2 class="anchored" data-anchor-id="the-view-still-needs-live-authority">The view still needs live authority</h2>
+<p>In the next program the phase changes to <code>Closed</code> before a binding tries to use the view.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import counter as Counter
+
+main : Unit -&gt; Unit
+main () = scope&lt;S&gt; {
+    let (owner, view) : (Counter.Owner&lt;S&gt;, Counter.View&lt;S&gt;) = Counter.open(())
+    let closed = Counter.close(owner)
+    let copied = view
+    ()
+}</code></pre>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 02-closed-view.ash
+The value violates a declared copy, drop, or capture permission.
+  --&gt; /path/to/ash-doc/content/effects/keeping-access-in-scope/src/02-closed-view.ash:3:1
+3 | main : Unit -&gt; Unit
+  | ^ The value violates a declared copy, drop, or capture permission.
+reason: type.value-usage</code></pre>
+<p>The label identifies the definition with a value use violation. Inside that definition, the first invalid use is <code>let copied = view</code>. Closing the owner changes the phase while the local name <code>view</code> is still in lexical scope. Read the counter while it is live and retain the Boolean result if you need to use it after close.</p>
+</section>
+<section id="a-tuple-retains-what-its-fields-need" class="level2">
+<h2 class="anchored" data-anchor-id="a-tuple-retains-what-its-fields-need">A tuple retains what its fields need</h2>
+<p>Packing a view into a tuple while the owner is live does not remove the view’s support.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import counter as Counter
+
+main : Unit -&gt; Bool
+main () = scope&lt;S&gt; {
+    let (owner, view) : (Counter.Owner&lt;S&gt;, Counter.View&lt;S&gt;) = Counter.open(())
+    let packed = (true, view)
+    let closed = Counter.close(owner)
+    let (flag, saved) = packed
+    flag
+}</code></pre>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 03-packed-view.ash
+The value violates a declared copy, drop, or capture permission.
+  --&gt; /path/to/ash-doc/content/effects/keeping-access-in-scope/src/03-packed-view.ash:3:1
+3 | main : Unit -&gt; Bool
+  | ^ The value violates a declared copy, drop, or capture permission.
+reason: type.value-usage</code></pre>
+<p>The second field still holds the view. Inspecting the tuple after close would transfer that field along with the Boolean. Build the tuple from independent results if it needs to outlive the counter.</p>
+</section>
+<section id="a-closure-retains-what-it-captures" class="level2">
+<h2 class="anchored" data-anchor-id="a-closure-retains-what-it-captures">A closure retains what it captures</h2>
+<p>A closure can fail for the same reason. Here <code>remember</code> captures the view in a function that takes <code>()</code>. The function never needs to read native memory to retain the view’s dependence on the live phase.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import counter as Counter
+
+remember&lt;S: Scope&gt; : Counter.View&lt;S&gt; -&gt; (
+    (Unit -&gt; Bool state {S: Live -&gt; Live}) @ {S}
+) state {S: Live -&gt; Live}
+remember view = fn(()) {
+    let saved = view
+    true
+}
+
+main : Unit -&gt; Bool
+main () = scope&lt;S&gt; {
+    let (owner, view) : (Counter.Owner&lt;S&gt;, Counter.View&lt;S&gt;) = Counter.open(())
+    let saved = remember(view)
+    let closed = Counter.close(owner)
+    saved(())
+}</code></pre>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 04-closed-reader.ash
+The value violates a declared copy, drop, or capture permission.
+  --&gt; /path/to/ash-doc/content/effects/keeping-access-in-scope/src/04-closed-reader.ash:3:1
+3 | remember&lt;S: Scope&gt; : Counter.View&lt;S&gt; -&gt; (
+  | ^ The value violates a declared copy, drop, or capture permission.
+reason: type.value-usage</code></pre>
+<p>The label appears on <code>remember</code>’s declaration. Compare the call order in <code>main</code> with the live precondition. The <code>remember</code> call builds the function during the live phase. The <code>saved(())</code> call comes after <code>Counter.close(owner)</code>, during the closed phase.</p>
+</section>
+<section id="a-callables-type-can-retain-a-scope-name" class="level2">
+<h2 class="anchored" data-anchor-id="a-callables-type-can-retain-a-scope-name">A callable’s type can retain a Scope name</h2>
+<p>A function can mention <code>S</code> in its signature without capturing any value. In this example the scope stays unissued, but the function’s parameter type still names <code>S</code>.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import counter as Counter
+
+main : Unit -&gt; Bool
+main () = {
+    let escaped = scope&lt;S&gt; {
+        let inspect : (
+            Counter.View&lt;S&gt; -&gt; Bool state {S: Live -&gt; Live}
+        ) = fn(view) {
+            true
+        }
+        inspect
+    }
+    true
+}</code></pre>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 05-escaping-type.ash
+This type or effect row exposes a local nominal type outside its scope.
+  --&gt; /path/to/ash-doc/content/effects/keeping-access-in-scope/src/05-escaping-type.ash:11:9
+11 |         inspect
+   |         ^ This type or effect row exposes a local nominal type outside its scope.
+  --&gt; /path/to/ash-doc/content/effects/keeping-access-in-scope/src/05-escaping-type.ash:5:19
+5 |     let escaped = scope&lt;S&gt; {
+  |                   ^ This scope owns the local nominal type.
+6 |         let inspect : (
+  | ^ This scope owns the local nominal type.
+7 |             Counter.View&lt;S&gt; -&gt; Bool state {S: Live -&gt; Live}
+  | ^ This scope owns the local nominal type.
+8 |         ) = fn(view) {
+  | ^ This scope owns the local nominal type.
+9 |             true
+  | ^ This scope owns the local nominal type.
+10 |         }
+   | ^ This scope owns the local nominal type.
+11 |         inspect
+   | ^ This scope owns the local nominal type.
 12 |     }
-   | ^ This resource is acquired here and must remain within its scope.
-13 |     let ignored = perform Send&lt;Unit -&gt; Int&gt;.value later
-   | ^ This resource is acquired here and must remain within its scope.
-14 |     0
-   | ^ This resource is acquired here and must remain within its scope.
-15 | }) with Send&lt;Unit -&gt; Int&gt; {
-   | ^ This resource is acquired here and must remain within its scope.
-reason: type.resource-escape</code></pre>
-<p>The label points at the request crossing the boundary, with the acquisition identified below it. The closure explicitly captures <code>counter</code>, even though it returns a constant. The body’s eventual zero result does not authorize that earlier transfer. The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#scoped-cells-and-resource-dependencies">resource-dependency rules</a> track stored handles and captures as well as exposed types and rows.</p>
-<p><code>08-copied-payload.ash</code> reads first and sends a closure retaining only the copy:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.cell as Cell
-
-effect Send&lt;A&gt; {
-    value : A -&gt; Unit
-}
-
-main : Unit -&gt; Int
-main () = handle (resource cell&lt;R&gt; counter = 41 {
-    let copied = Cell.read counter
-    let later : Unit -&gt; Int = fn(ignored) {
-        copied + 1
-    }
-    let ignored = perform Send&lt;Unit -&gt; Int&gt;.value later
-    0
-}) with Send&lt;Unit -&gt; Int&gt; {
-    value later =&gt; {
-        let reported = later ()
-        let result = resume ()
-        result + reported
-    }
-}</code></pre>
-<p>This closure retains the copied integer. Trace the handler’s two bindings: predict <code>reported</code> from the closure call, then <code>result</code> from resumption. Which value does their addition produce?</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 08-copied-payload.ash
-42 : Int</code></pre>
-<p>The closure call produces <code>42</code>. At that point, the cell scope is still suspended in the continuation. <code>resume ()</code> restores that scope and the body returns <code>0</code>; normal completion releases the cell before resumption returns that result to the clause. Their addition gives <code>42</code>.</p>
-<p>The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#scoped-cell-execution">cell evaluation rules</a> preserve the owned scope during suspension and restore it without reacquiring the cell. A payload retaining only copied data may cross to the outer handler. The earlier rejected payload retained access whose owner was in the suspended work.</p>
+   | ^ This scope owns the local nominal type.
+reason: type.local-nominal-escape</code></pre>
+<p>The first label marks the returned <code>inspect</code> value. The second identifies the scope that binds its parameter’s type argument. The callable cannot leave that lexical boundary with <code>S</code> still present in its type.</p>
 </section>
-<section id="practice-identify-the-retained-value" class="level2">
-<h2 class="anchored" data-anchor-id="practice-identify-the-retained-value">Practice: identify the retained value</h2>
-<p>For each task, start with a fresh copy of its named program in a scratch directory outside this lesson’s <code>src</code> tree. Run your copy from that directory.</p>
-<p>Change the cell’s initial value in <code>01-copied-result.ash</code>. What does the returned function remember? Answer that before predicting its result.</p>
-<p>Add another call through <code>alias</code> in <code>02-live-access.ash</code>. Which owner must remain live during all three calls?</p>
-<p>Change the initial values and the write in <code>05-two-acquisitions.ash</code>. Predict each tuple field separately.</p>
-<p>In <code>08-copied-payload.ash</code>, change the calculation over <code>copied</code>. Why does the closure need no cell access while the resource scope is suspended?</p>
-<p>A dependency follows the access retained by a value, even through functions, aggregates, or request payloads. Ordinary copies can travel farther. Next we will use a still-live resource to observe work that must run when a scope finishes, including when a handler abandons its body.</p>
+<section id="save-a-boolean-instead-of-the-view" class="level2">
+<h2 class="anchored" data-anchor-id="save-a-boolean-instead-of-the-view">Save a Boolean instead of the view</h2>
+<p>Change <code>delay</code> to capture the Boolean from a completed read and return a <code>Unit -&gt; Bool</code> function. Predict where that function can be called. Compare its type with the <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#qualified-values-and-lexical-authority">supported reader</a>.</p>
 
 
 </section>
@@ -1168,13 +1123,13 @@ document.addEventListener('DOMContentLoaded', () => {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./effects-counting-with-a-cell.html" class="pagination-link" aria-label="Counting with a cell">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Counting with a cell</span></span>
+      <a href="./effects-counting-with-a-cell.html" class="pagination-link" aria-label="Threading a scoped counter">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Threading a scoped counter</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./effects-running-cleanup.html" class="pagination-link" aria-label="Running cleanup">
-        <span class="nav-page-text"><span class="chapter-title">Running cleanup</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./effects-running-cleanup.html" class="pagination-link" aria-label="Settling completion explicitly">
+        <span class="nav-page-text"><span class="chapter-title">Settling completion explicitly</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

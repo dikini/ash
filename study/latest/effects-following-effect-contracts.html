@@ -93,10 +93,10 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles/ash-tokens.css">
 <link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/study-chrome.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script>
-<title>Following effect contracts · Ash</title><meta name="description" content="In the previous lesson, score requested a bonus and main supplied a handler. A larger calculation may reach score through other functions. Each caller must account for the request, even when its own body contains no…"><meta name="robots" content="index, follow"><meta property="og:title" content="Following effect contracts · Ash"><meta property="og:description" content="In the previous lesson, score requested a bonus and main supplied a handler. A larger calculation may reach score through other functions. Each caller must account for the request, even when its own body contains no…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Following effect contracts · Ash"><meta name="twitter:description" content="In the previous lesson, score requested a bonus and main supplied a handler. A larger calculation may reach score through other functions. Each caller must account for the request, even when its own body contains no…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/effects-following-effect-contracts.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/effects-following-effect-contracts.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Following effect contracts","headline":"Following effect contracts","description":"In the previous lesson, score requested a bonus and main supplied a handler. A larger calculation may reach score through other functions. Each caller must account for the request, even when its own body contains no…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/effects-following-effect-contracts.html","@id":"https://dikini.github.io/ash/study/latest/effects-following-effect-contracts.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/content/effects/following-effect-contracts/README.md","version":"c7884d38a8f839fe155eb2a89da5121543808117"}</script></head>
+<title>Following effect contracts · Ash</title><meta name="description" content="A helper can request a reply while producing its result. It can also return a function that will request a reply when called later. Both patterns can eventually yield the same score. A caller needs to know at which…"><meta name="robots" content="index, follow"><meta property="og:title" content="Following effect contracts · Ash"><meta property="og:description" content="A helper can request a reply while producing its result. It can also return a function that will request a reply when called later. Both patterns can eventually yield the same score. A caller needs to know at which…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Following effect contracts · Ash"><meta name="twitter:description" content="A helper can request a reply while producing its result. It can also return a function that will request a reply when called later. Both patterns can eventually yield the same score. A caller needs to know at which…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/effects-following-effect-contracts.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/effects-following-effect-contracts.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Following effect contracts","headline":"Following effect contracts","description":"A helper can request a reply while producing its result. It can also return a function that will request a reply when called later. Both patterns can eventually yield the same score. A caller needs to know at which…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/effects-following-effect-contracts.html","@id":"https://dikini.github.io/ash/study/latest/effects-following-effect-contracts.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/effects/following-effect-contracts/README.md","version":"54455c88bc20e647604b4408a359a64e2105da11"}</script></head>
 
 <body class="nav-sidebar floating quarto-light">
-<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · ffi-base · Ash <a href="https://github.com/dikini/ash-lang/tree/354c76b391fe4af665cf6a03479a9874a57cb3e3">354c76b</a> · Docs <a href="https://github.com/dikini/ash-doc/tree/c7884d38a8f839fe155eb2a89da5121543808117">c7884d3</a>. Not a published book edition.</aside>
+<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · Ash <a href="https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814">ash-eff-base</a> · ash-doc <a href="https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11">54455c8</a></aside>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -313,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a value</span></a>
+  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a native reply</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -328,12 +328,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing a handler</span></a>
+  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selecting an exact native requirement</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Resuming a calculation</span></a>
+  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuing a calculation once</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -343,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Counting with a cell</span></a>
+  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Threading a scoped counter</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -353,22 +353,22 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running cleanup</span></a>
+  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Settling completion explicitly</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transforming publications</span></a>
+  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Composing transformations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Acquiring a buffer</span></a>
+  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Building and reading managed Bytes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combining effects and scopes</span></a>
+  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Scoring with scoped state</span></a>
   </div>
 </li>
       </ul>
@@ -479,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a hook pipeline</span></a>
+  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a request pipeline</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -504,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redact before publication</span></a>
+  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redacting before publication</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -519,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-trip a tagged frame</span></a>
+  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-tripping a tagged frame</span></a>
   </div>
 </li>
       </ul>
@@ -530,11 +530,9 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#follow-the-request-through-calls" id="toc-follow-the-request-through-calls" class="nav-link active" data-scroll-target="#follow-the-request-through-calls">Follow the request through calls</a></li>
-  <li><a href="#a-pure-contract-cannot-hide-a-request" id="toc-a-pure-contract-cannot-hide-a-request" class="nav-link" data-scroll-target="#a-pure-contract-cannot-hide-a-request">A pure contract cannot hide a request</a></li>
-  <li><a href="#make-a-function-that-requests-the-bonus-later" id="toc-make-a-function-that-requests-the-bonus-later" class="nav-link" data-scroll-target="#make-a-function-that-requests-the-bonus-later">Make a function that requests the bonus later</a></li>
-  <li><a href="#request-the-bonus-before-returning-a-function" id="toc-request-the-bonus-before-returning-a-function" class="nav-link" data-scroll-target="#request-the-bonus-before-returning-a-function">Request the bonus before returning a function</a></li>
-  <li><a href="#practice-place-the-handler-around-the-work" id="toc-practice-place-the-handler-around-the-work" class="nav-link" data-scroll-target="#practice-place-the-handler-around-the-work">Practice: place the handler around the work</a></li>
+  <li><a href="#follow-the-request-through-applications" id="toc-follow-the-request-through-applications" class="nav-link active" data-scroll-target="#follow-the-request-through-applications">Follow the request through applications</a></li>
+  <li><a href="#an-earlier-request-belongs-on-the-earlier-arrow" id="toc-an-earlier-request-belongs-on-the-earlier-arrow" class="nav-link" data-scroll-target="#an-earlier-request-belongs-on-the-earlier-arrow">An earlier request belongs on the earlier arrow</a></li>
+  <li><a href="#move-the-decision-inside-the-closure" id="toc-move-the-decision-inside-the-closure" class="nav-link" data-scroll-target="#move-the-decision-inside-the-closure">Move the decision inside the closure</a></li>
   </ul>
 </nav>
 </nav>
@@ -564,151 +562,137 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>In the previous lesson, <code>score</code> requested a bonus and <code>main</code> supplied a handler. A larger calculation may reach <code>score</code> through other functions. Each caller must account for the request, even when its own body contains no <code>perform</code>.</p>
-<p>There is another distinction to make when a function returns a function. Does the request happen while making that function, or when calling it later? The position of the effect row in the signature tells us which call needs a handler.</p>
-<section id="follow-the-request-through-calls" class="level2">
-<h2 class="anchored" data-anchor-id="follow-the-request-through-calls">Follow the request through calls</h2>
-<p><code>01-call-chain.ash</code> adds two calls around the familiar score calculation:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Bonus {
-    amount : Unit -&gt; Int
+<p>A helper can request a reply while producing its result. It can also return a function that will request a reply when called later. Both patterns can eventually yield the same score. A caller needs to know at which application it must account for the request.</p>
+<p>The standard symbol still returns the reply that selects two points. The fixture’s new <code>called_once</code> operation returns a nonnull pointer when exactly one standard request occurred since its last call. It resets the count each time.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.foreign as F
+
+pub foreign library BonusFixture {
+    profile "x86_64-unknown-linux-gnu"
+    symbol Standard : Unit -&gt; F.Address {
+        name "ash_doc_bonus_standard"
+        callable standard
+    }
+    symbol Guest : Unit -&gt; F.Address {
+        name "ash_doc_bonus_guest"
+        callable guest
+    }
+    symbol CalledOnce : Unit -&gt; F.Address {
+        name "ash_doc_bonus_called_once"
+        callable called_once
+    }
+}</code></pre>
+<section id="follow-the-request-through-applications" class="level2">
+<h2 class="anchored" data-anchor-id="follow-the-request-through-applications">Follow the request through applications</h2>
+<p><code>bonus</code> translates the standard reply to points. <code>score</code> calls <code>bonus</code> and adds those points. Follow both arrows through <code>main</code>. The <code>Bonus.Standard</code> requirement reaches the entry through the call chain.</p>
+<p>The next two helpers calculate the same score at different times. In <code>make_later</code>, the <strong>inner</strong> arrow carries the row. Building the function remembers the base score. Calling it makes the request. In <code>make_now</code>, the <strong>outer</strong> arrow carries the row. Building the function makes the request and saves the total. Calling the result returns that saved value.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.foreign as F
+import bonuses as Bonus
+
+bonus : Unit -&gt; Int ! {Bonus.Standard}
+bonus () = match F.is_null(Bonus.standard(())) {
+    true =&gt; 5
+    false =&gt; 2
 }
 
-score : Int -&gt; Int ! {Bonus}
-score points = points + (perform Bonus.amount ())
+score : Int -&gt; Int ! {Bonus.Standard}
+score base = base + bonus(())
 
-round_score : Int -&gt; Int ! {Bonus}
-round_score points = score points
+make_later : Int -&gt; (Unit -&gt; Int ! {Bonus.Standard})
+make_later base = fn(()) {
+    score(base)
+}
 
-total : Int -&gt; Int ! {Bonus}
-total points = round_score points
+make_now : Int -&gt; (Unit -&gt; Int) ! {Bonus.Standard}
+make_now base = {
+    let total = score(base)
+    fn(()) {
+        total
+    }
+}
 
-main : Unit -&gt; Int
-main () = handle (total 40) with Bonus {
-    amount ignored =&gt; resume 2
+did_call : Unit -&gt; Bool ! {Bonus.CalledOnce}
+did_call () = match F.is_null(Bonus.called_once(())) {
+    true =&gt; false
+    false =&gt; true
+}
+
+main : Unit -&gt; (
+    (Int, Int, Int), (Bool, Bool, Bool, Bool, Bool)
+) ! {Bonus.Standard, Bonus.CalledOnce}
+main () = {
+    let from_score = score(40)
+    let called_through_score = did_call(())
+    let later = make_later(40)
+    let called_when_made_later = did_call(())
+    let from_later = later(())
+    let called_when_invoked_later = did_call(())
+    let now = make_now(40)
+    let called_when_made_now = did_call(())
+    let from_now = now(())
+    let called_when_invoked_now = did_call(())
+    (
+        (from_score, from_later, from_now),
+        (called_through_score, called_when_made_later,
+            called_when_invoked_later, called_when_made_now,
+            called_when_invoked_now)
+    )
 }</code></pre>
-<p>Start at <code>main</code> and follow <code>total 40</code>, then <code>round_score 40</code>, then <code>score 40</code>. Only <code>score</code> contains a request, but each call needs that request answered before it can return. This is why all three signatures contain <code>! {Bonus}</code>. An effect row describes the requirements of calling the function, including work done through other calls.</p>
-<p>Trace the answer back from the handler through the addition and the two callers. Predict the result, then run the file from this lesson’s <code>src</code> directory:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 01-call-chain.ash
-42 : Int</code></pre>
-<p>The handler around <code>total 40</code> supplies <code>2</code> when the calculation reaches the request. The addition produces <code>42</code>, and the two callers return that same value. Neither caller writes <code>perform</code>; each still requires that request to be answered.</p>
-<p>None of these functions needs a separate handler merely because it calls an effectful function. It may pass the requirement outward through its contract. Here <code>main</code> handles it, leaving the entry computation with an empty row.</p>
+<p>Before running it, mark the line of <code>main</code> where each standard request takes place. <code>did_call</code> tests the reply from <code>called_once</code> after each step.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>ash build --cargo-target-dir "$ASH_NATIVE_CACHE" \
+    --native-static "$ASH_EFFECTS_ARCHIVE" --output ./timing 01-timing.ash
+./timing</code></pre>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>((42, 42, 42), (true, false, true, true, false))</code></pre>
+<p>All three calculations return 42. The first Boolean confirms that the call through <code>score</code> reaches the native symbol. Then <code>make_later</code> creates its closure without making a request, and <code>later(())</code> makes the request. The last two Booleans show the opposite timing for <code>make_now</code>: it makes the request before <code>now(())</code> reads the saved result. Both timings follow from <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#computation-types-and-effect-rows">rows on nested arrows</a> and ordinary application.</p>
 </section>
-<section id="a-pure-contract-cannot-hide-a-request" class="level2">
-<h2 class="anchored" data-anchor-id="a-pure-contract-cannot-hide-a-request">A pure contract cannot hide a request</h2>
-<p>In <code>04-missing-row.ash</code>, only the signature of <code>total</code> changes. It now promises a pure call:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Bonus {
-    amount : Unit -&gt; Int
+<section id="an-earlier-request-belongs-on-the-earlier-arrow" class="level2">
+<h2 class="anchored" data-anchor-id="an-earlier-request-belongs-on-the-earlier-arrow">An earlier request belongs on the earlier arrow</h2>
+<p>This version of <code>make_now</code> promises an empty row on its first arrow. Read its body and find the call that contradicts the promise.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import @builtin.foreign as F
+import bonuses as Bonus
+
+make_now : Int -&gt; (Unit -&gt; Int)
+make_now base = {
+    let absent = F.is_null(Bonus.standard(()))
+    let total = match absent {
+        true =&gt; base + 5
+        false =&gt; base + 2
+    }
+    fn(()) {
+        total
+    }
 }
 
-score : Int -&gt; Int ! {Bonus}
-score points = points + (perform Bonus.amount ())
-
-round_score : Int -&gt; Int ! {Bonus}
-round_score points = score points
-
-total : Int -&gt; Int
-total points = round_score points
-
 main : Unit -&gt; Int
-main () = handle (total 40) with Bonus {
-    amount ignored =&gt; resume 2
-}</code></pre>
-<p>Compare <code>total</code>’s new signature with the contract of the function it calls. Can that body meet the promise of a pure call? Keep the handler in <code>main</code> in view while you run the file and inspect where Ash reports the mismatch:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 04-missing-row.ash
+main () = make_now(40)(())</code></pre>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 02-hidden-request.ash
 This function body requests effects outside its declared effect row.
-  --&gt; /path/to/ash-doc/content/effects/following-effect-contracts/src/04-missing-row.ash:12:16
-12 | total points = round_score points
-   |                ^ This function body requests effects outside its declared effect row.
+  --&gt; /path/to/ash-doc/content/effects/following-effect-contracts/src/02-hidden-request.ash:5:17
+5 | make_now base = {
+  |                 ^ This function body requests effects outside its declared effect row.
+6 |     let absent = F.is_null(Bonus.standard(()))
+  | ^ This function body requests effects outside its declared effect row.
+7 |     let total = match absent {
+  | ^ This function body requests effects outside its declared effect row.
+8 |         true =&gt; base + 5
+  | ^ This function body requests effects outside its declared effect row.
+9 |         false =&gt; base + 2
+  | ^ This function body requests effects outside its declared effect row.
+10 |     }
+   | ^ This function body requests effects outside its declared effect row.
+11 |     fn(()) {
+   | ^ This function body requests effects outside its declared effect row.
+12 |         total
+   | ^ This function body requests effects outside its declared effect row.
+13 |     }
+   | ^ This function body requests effects outside its declared effect row.
+14 | }
+   | ^ This function body requests effects outside its declared effect row.
 reason: effect.row-union-ambiguous</code></pre>
-<p>The label points at <code>round_score points</code>, the call that brings the requirement into <code>total</code>. The words of the message explain the mismatch: the body requests an effect outside the declared row. Ash checks <code>total</code> against its own signature. The handler in <code>main</code> can answer the eventual request, but it does not repair that definition’s incorrect promise. Restore <code>! {Bonus}</code> on <code>total</code>, as in <code>01-call-chain.ash</code>, and the contract again describes what the body does.</p>
-<p>This diagnostic uses <code>effect.row-union-ambiguous</code>. Here the source contains only closed rows; the message identifies a body that exceeds its declared row. Read the explanation and source label rather than assuming that the reason code alone describes the particular mistake.</p>
+<p>The body makes the request while producing the closure. The empty row cannot describe this computation. Putting the row on the inner arrow would describe a request during a different call.</p>
 </section>
-<section id="make-a-function-that-requests-the-bonus-later" class="level2">
-<h2 class="anchored" data-anchor-id="make-a-function-that-requests-the-bonus-later">Make a function that requests the bonus later</h2>
-<p>Suppose we want to remember the points now and calculate the score later. <code>02-request-later.ash</code> returns a function that keeps those points:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Bonus {
-    amount : Unit -&gt; Int
-}
-
-make_score : Int -&gt; Unit -&gt; Int ! {Bonus}
-make_score points = fn(ignored) {
-    points + (perform Bonus.amount ())
-}
-
-main : Unit -&gt; Int
-main () = {
-    let calculate = make_score 40
-    handle (calculate ()) with Bonus {
-        amount ignored =&gt; resume 2
-    }
-}</code></pre>
-<p><code>make_score 40</code> and <code>calculate ()</code> are separate calls. Follow the body of <code>make_score</code>: it returns an anonymous function. Which call reaches the <code>perform</code> expression? Trace the request from that point to its handler, then predict the score:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 02-request-later.ash
-42 : Int</code></pre>
-<p>Calling <code>make_score 40</code> creates a function that keeps the points. It does not run the anonymous function’s body, so it does not request a bonus yet. The local name <code>calculate</code> holds that returned function. Calling <code>calculate ()</code> runs the body and makes the request; that is the call enclosed by the handler. The clause supplies <code>2</code> for the bonus, so the addition produces <code>42</code>.</p>
-<p>Read <code>Int -&gt; Unit -&gt; Int ! {Bonus}</code> from the outside inward. The first call takes an <code>Int</code> and purely returns a function. That function takes <code>Unit</code>, returns an <code>Int</code>, and may request <code>Bonus</code>. The effect is <em>latent</em>: it belongs to a future call of the returned function.</p>
-<p>The function value has a type describing that later call. The computation that creates the value has its own effects—in this case, none. Creating an anonymous function is pure even when its body contains a request.</p>
-<p>The row’s placement explains why <code>make_score 40</code> can appear before the handler. Moving the request into a function body changes when the request happens.</p>
-</section>
-<section id="request-the-bonus-before-returning-a-function" class="level2">
-<h2 class="anchored" data-anchor-id="request-the-bonus-before-returning-a-function">Request the bonus before returning a function</h2>
-<p>In <code>03-request-now.ash</code>, we instead obtain the bonus while preparing the score. The returned function remembers both ordinary integers:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>effect Bonus {
-    amount : Unit -&gt; Int
-}
-
-prepare_score : Int -&gt; (Unit -&gt; Int) ! {Bonus}
-prepare_score points = {
-    let bonus = perform Bonus.amount ()
-    fn(ignored) {
-        points + bonus
-    }
-}
-
-main : Unit -&gt; Int
-main () = {
-    let calculate = handle (prepare_score 40) with Bonus {
-        amount ignored =&gt; resume 2
-    }
-    calculate ()
-}</code></pre>
-<p>Follow the initializer of <code>calculate</code> before moving to the final call. Does the request happen before or after <code>prepare_score 40</code> returns its function? Trace where the bonus is supplied and what the returned function keeps, then predict the result:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 03-request-now.ash
-42 : Int</code></pre>
-<p>The block first requests the bonus and binds its answer to <code>bonus</code>. Only then does it create the anonymous function. The handler therefore surrounds <code>prepare_score 40</code>. Once that call returns, <code>calculate ()</code> adds the captured integers without making another request. It produces the same <code>42</code> as the preceding program, through a different sequence of work.</p>
-<p>Compare the two signatures:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Signature</th>
-<th style="text-align: left;">First call</th>
-<th style="text-align: left;">Returned function’s call</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><code>Int -&gt; Unit -&gt; Int ! {Bonus}</code></td>
-<td style="text-align: left;">Pure</td>
-<td style="text-align: left;">May request <code>Bonus</code></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>Int -&gt; (Unit -&gt; Int) ! {Bonus}</code></td>
-<td style="text-align: left;">May request <code>Bonus</code></td>
-<td style="text-align: left;">Pure</td>
-</tr>
-</tbody>
-</table>
-<p>Arrows associate to the right. Without the parentheses, the row attaches to the innermost result computation. With them, the result of the first call is the whole pure function type <code>Unit -&gt; Int</code>, and <code>! {Bonus}</code> describes producing that result. The matching scores do not make the contracts interchangeable: one handler surrounds the call that constructs the function, and the other surrounds the later call of the returned function.</p>
-<p>The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#computation-types-and-effect-rows">computation-type rules</a> explain how rows attach to arrows. The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#functions-and-application">function rules</a> distinguish creating a function from applying it. The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#application">application rules</a> describe when its stored body runs. When checking a call, Ash accounts for evaluating the function expression, evaluating its argument, and running the function body. Putting an effectful calculation in an argument does not hide its requirement either.</p>
-</section>
-<section id="practice-place-the-handler-around-the-work" class="level2">
-<h2 class="anchored" data-anchor-id="practice-place-the-handler-around-the-work">Practice: place the handler around the work</h2>
-<p>Start each task from a fresh copy of its named program in this lesson’s <code>src</code> directory.</p>
-<p>Add another function between <code>total</code> and <code>round_score</code> in <code>01-call-chain.ash</code>, writing its signature before its body. Does the new function need an effect row? Run it to confirm your answer.</p>
-<p>In <code>02-request-later.ash</code>, change the remembered points and the handler’s answer. Predict the result and identify which call makes the request.</p>
-<p>In <code>03-request-now.ash</code>, call <code>calculate ()</code> twice and return both results as a tuple. Do those later calls request another bonus? Run the program and explain the result from the saved values.</p>
-<p>An effectful contract follows the work that can make the request. Ordinary callers carry the requirement outward until a handler answers it. A returned function carries its later requirements in its own function type.</p>
-<p>We can now describe a particular effectful function accurately. The next question is how a reusable helper can call functions with different effects without fixing its contract to <code>Bonus</code>.</p>
+<section id="move-the-decision-inside-the-closure" class="level2">
+<h2 class="anchored" data-anchor-id="move-the-decision-inside-the-closure">Move the decision inside the closure</h2>
+<p>Extend the example by making a function that returns the standard bonus only when given <code>true</code>, and returns zero for <code>false</code>. Decide which arrow carries the requirement when the choice remains inside the returned function.</p>
 
 
 </section>
@@ -1078,8 +1062,8 @@ document.addEventListener('DOMContentLoaded', () => {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./effects-requesting-a-value.html" class="pagination-link" aria-label="Requesting a value">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Requesting a value</span></span>
+      <a href="./effects-requesting-a-value.html" class="pagination-link" aria-label="Requesting a native reply">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Requesting a native reply</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

@@ -93,10 +93,10 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles/ash-tokens.css">
 <link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/study-chrome.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script>
-<title>Stopping a calculation · Ash</title><meta name="description" content="A list of scores can contain a marker meaning that processing should stop. Use zero as that marker. We want the total before the marker, and we want to leave later items unprocessed."><meta name="robots" content="index, follow"><meta property="og:title" content="Stopping a calculation · Ash"><meta property="og:description" content="A list of scores can contain a marker meaning that processing should stop. Use zero as that marker. We want the total before the marker, and we want to leave later items unprocessed."><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Stopping a calculation · Ash"><meta name="twitter:description" content="A list of scores can contain a marker meaning that processing should stop. Use zero as that marker. We want the total before the marker, and we want to leave later items unprocessed."><meta property="og:url" content="https://dikini.github.io/ash/study/latest/effects-stopping-a-calculation.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/effects-stopping-a-calculation.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Stopping a calculation","headline":"Stopping a calculation","description":"A list of scores can contain a marker meaning that processing should stop. Use zero as that marker. We want the total before the marker, and we want to leave later items unprocessed.","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/effects-stopping-a-calculation.html","@id":"https://dikini.github.io/ash/study/latest/effects-stopping-a-calculation.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/content/effects/stopping-a-calculation/README.md","version":"c7884d38a8f839fe155eb2a89da5121543808117"}</script></head>
+<title>Stopping a calculation · Ash</title><meta name="description" content="A list of scores can use zero as a checkpoint. One reader stops there and gets the subtotal. Another reader wants the total of the whole list. Give both readers an outcome that says how much work the calculation…"><meta name="robots" content="index, follow"><meta property="og:title" content="Stopping a calculation · Ash"><meta property="og:description" content="A list of scores can use zero as a checkpoint. One reader stops there and gets the subtotal. Another reader wants the total of the whole list. Give both readers an outcome that says how much work the calculation…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Stopping a calculation · Ash"><meta name="twitter:description" content="A list of scores can use zero as a checkpoint. One reader stops there and gets the subtotal. Another reader wants the total of the whole list. Give both readers an outcome that says how much work the calculation…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/effects-stopping-a-calculation.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/effects-stopping-a-calculation.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Stopping a calculation","headline":"Stopping a calculation","description":"A list of scores can use zero as a checkpoint. One reader stops there and gets the subtotal. Another reader wants the total of the whole list. Give both readers an outcome that says how much work the calculation…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/effects-stopping-a-calculation.html","@id":"https://dikini.github.io/ash/study/latest/effects-stopping-a-calculation.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/effects/stopping-a-calculation/README.md","version":"54455c88bc20e647604b4408a359a64e2105da11"}</script></head>
 
 <body class="nav-sidebar floating quarto-light">
-<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · ffi-base · Ash <a href="https://github.com/dikini/ash-lang/tree/354c76b391fe4af665cf6a03479a9874a57cb3e3">354c76b</a> · Docs <a href="https://github.com/dikini/ash-doc/tree/c7884d38a8f839fe155eb2a89da5121543808117">c7884d3</a>. Not a published book edition.</aside>
+<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · Ash <a href="https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814">ash-eff-base</a> · ash-doc <a href="https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11">54455c8</a></aside>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -313,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a value</span></a>
+  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a native reply</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -328,12 +328,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing a handler</span></a>
+  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selecting an exact native requirement</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Resuming a calculation</span></a>
+  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuing a calculation once</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -343,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Counting with a cell</span></a>
+  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Threading a scoped counter</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -353,22 +353,22 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running cleanup</span></a>
+  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Settling completion explicitly</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transforming publications</span></a>
+  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Composing transformations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Acquiring a buffer</span></a>
+  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Building and reading managed Bytes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combining effects and scopes</span></a>
+  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Scoring with scoped state</span></a>
   </div>
 </li>
       </ul>
@@ -479,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a hook pipeline</span></a>
+  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a request pipeline</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -504,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redact before publication</span></a>
+  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redacting before publication</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -519,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-trip a tagged frame</span></a>
+  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-tripping a tagged frame</span></a>
   </div>
 </li>
       </ul>
@@ -530,12 +530,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#return-an-outcome-directly" id="toc-return-an-outcome-directly" class="nav-link active" data-scroll-target="#return-an-outcome-directly">Return an outcome directly</a></li>
-  <li><a href="#ask-the-handler-whether-to-continue" id="toc-ask-the-handler-whether-to-continue" class="nav-link" data-scroll-target="#ask-the-handler-whether-to-continue">Ask the handler whether to continue</a></li>
-  <li><a href="#choose-to-continue-instead" id="toc-choose-to-continue-instead" class="nav-link" data-scroll-target="#choose-to-continue-instead">Choose to continue instead</a></li>
-  <li><a href="#discard-does-not-supply-the-clauses-result" id="toc-discard-does-not-supply-the-clauses-result" class="nav-link" data-scroll-target="#discard-does-not-supply-the-clauses-result">Discard does not supply the clause’s result</a></li>
-  <li><a href="#finish-without-selecting-a-clause" id="toc-finish-without-selecting-a-clause" class="nav-link" data-scroll-target="#finish-without-selecting-a-clause">Finish without selecting a clause</a></li>
-  <li><a href="#practice-compare-the-two-choices" id="toc-practice-compare-the-two-choices" class="nav-link" data-scroll-target="#practice-compare-the-two-choices">Practice: compare the two choices</a></li>
+  <li><a href="#return-the-outcome-directly" id="toc-return-the-outcome-directly" class="nav-link active" data-scroll-target="#return-the-outcome-directly">Return the outcome directly</a></li>
+  <li><a href="#offer-the-remaining-work-to-the-caller" id="toc-offer-the-remaining-work-to-the-caller" class="nav-link" data-scroll-target="#offer-the-remaining-work-to-the-caller">Offer the remaining work to the caller</a></li>
+  <li><a href="#the-stop-branch-still-owes-an-outcome" id="toc-the-stop-branch-still-owes-an-outcome" class="nav-link" data-scroll-target="#the-stop-branch-still-owes-an-outcome">The stop branch still owes an outcome</a></li>
+  <li><a href="#move-the-checkpoint" id="toc-move-the-checkpoint" class="nav-link" data-scroll-target="#move-the-checkpoint">Move the checkpoint</a></li>
   </ul>
 </nav>
 </nav>
@@ -565,190 +563,102 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>A list of scores can contain a marker meaning that processing should stop. Use zero as that marker. We want the total before the marker, and we want to leave later items unprocessed.</p>
-<p>A pure function can express that decision by returning an outcome. An effect lets the calculation request the decision from a handler. We will compare the two approaches before using <code>discard</code> to stop the waiting work.</p>
-<section id="return-an-outcome-directly" class="level2">
-<h2 class="anchored" data-anchor-id="return-an-outcome-directly">Return an outcome directly</h2>
-<p><code>01-pure-outcome.ash</code> uses the finite recursive data and accumulated total introduced in Learn and the list Cases:</p>
+<p>A list of scores can use zero as a checkpoint. One reader stops there and gets the subtotal. Another reader wants the total of the whole list. Give both readers an outcome that says how much work the calculation completed.</p>
+<section id="return-the-outcome-directly" class="level2">
+<h2 class="anchored" data-anchor-id="return-the-outcome-directly">Return the outcome directly</h2>
+<p><code>Finished(total)</code> means the traversal reached the end. <code>Stopped(total)</code> means it encountered zero and left the suffix unvisited. Before running <code>ash 01-pure-outcome.ash</code>, find the branch that decides whether to visit 99.</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>type Scores = End
     | Item(Int, Scores)
 type Outcome = Finished(Int)
     | Stopped(Int)
 
 sum_scores : (Scores, Int) -&gt; Outcome
-sum_scores (End, total) = Finished total
+sum_scores (End, total) = Finished(total)
 sum_scores (Item(value, rest), total) = match value == 0 {
-    true =&gt; Stopped total
-    false =&gt; sum_scores (rest, total + value)
+    true =&gt; Stopped(total)
+    false =&gt; sum_scores((rest, total + value))
 }
 
 main : Unit -&gt; Outcome
-main () = sum_scores (Item(20, Item(0, Item(99, End))), 0)</code></pre>
-<p><code>End</code> completes the calculation. An <code>Item</code> with value zero returns <code>Stopped</code> immediately. Every other item adds to the total and continues with its tail. Trace the list <code>20, 0, 99</code>: which items contribute to the accumulated total, and which tail is left untouched? Predict the outcome before running the file from this lesson’s <code>src</code> directory:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 01-pure-outcome.ash
-Stopped(20) : Outcome</code></pre>
-<p>The first item adds <code>20</code>; the next item selects <code>Stopped</code> with that total. The call never recurses into the tail containing <code>99</code>. The constructors make the result meaningful to this program. Their names do not give them any special failure or control behavior in Ash.</p>
+main () = sum_scores((Item(20, Item(0, Item(99, End))), 0))</code></pre>
+<p>The result is <code>Stopped(20) : Outcome</code>. At zero, the true arm has no recursive call. The total is still 20.</p>
 </section>
-<section id="ask-the-handler-whether-to-continue" class="level2">
-<h2 class="anchored" data-anchor-id="ask-the-handler-whether-to-continue">Ask the handler whether to continue</h2>
-<p><code>02-stop-at-zero.ash</code> makes reaching zero an operation request instead:</p>
+<section id="offer-the-remaining-work-to-the-caller" class="level2">
+<h2 class="anchored" data-anchor-id="offer-the-remaining-work-to-the-caller">Offer the remaining work to the caller</h2>
+<p>The list and the subtotal are ordinary values. At a checkpoint, wrap the remaining traversal in a function and return it alongside the subtotal. This time it is safe to omit the call when the reader stops. The <code>affine</code> qualification permits zero or one use, so the API also prevents the client from accidentally continuing the same traversal twice.</p>
+<p>Use a separate <code>Step</code> type for halfway results. <code>AtEnd</code> reports an exhausted list. <code>AtZero</code> exposes the subtotal and the optional continuation. <code>decide</code> turns either form back into a final outcome.</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>type Scores = End
     | Item(Int, Scores)
 type Outcome = Finished(Int)
     | Stopped(Int)
+linear type Step = AtEnd(Int)
+    | AtZero(Int, affine (Unit -&gt; Int))
 
-effect Stop {
-    at_zero : Int -&gt; Unit
-}
+sum_rest : (Scores, Int) -&gt; Int
+sum_rest (End, total) = total
+sum_rest (Item(value, rest), total) = sum_rest((rest, total + value))
 
-sum_scores : (Scores, Int) -&gt; Int ! {Stop}
-sum_scores (End, total) = total
-sum_scores (Item(value, rest), total) = {
-    let ignored = match value == 0 {
-        true =&gt; perform Stop.at_zero total
-        false =&gt; ()
-    }
-    sum_scores (rest, total + value)
-}
-
-main : Unit -&gt; Outcome
-main () = {
-    let values = Item(20, Item(0, Item(99, End)))
-    handle (Finished (sum_scores (values, 0))) with Stop {
-        at_zero partial =&gt; {
-            let ignored = discard
-            Stopped partial
+find_checkpoint : (Scores, Int) -&gt; Step
+find_checkpoint (End, total) = AtEnd(total)
+find_checkpoint (Item(value, rest), total) = match value == 0 {
+    true =&gt; {
+        let remaining : affine (Unit -&gt; Int) = fn(()) {
+            sum_rest((rest, total))
         }
+        AtZero(total, remaining)
     }
+    false =&gt; find_checkpoint((rest, total + value))
+}
+
+decide : (Bool, Step) -&gt; Outcome
+decide (continue, AtEnd(total)) = Finished(total)
+decide (continue, AtZero(total, remaining)) = match continue {
+    true =&gt; Finished(remaining(()))
+    false =&gt; Stopped(total)
+}
+
+main : Unit -&gt; (Outcome, Outcome, Outcome)
+main () = {
+    let scores = Item(20, Item(0, Item(99, End)))
+    let uninterrupted = Item(20, Item(22, End))
+    (
+        decide((false, find_checkpoint((scores, 0)))),
+        decide((true, find_checkpoint((scores, 0)))),
+        decide((false, find_checkpoint((uninterrupted, 0))))
+    )
 }</code></pre>
-<p>The operation carries the partial total and expects a <code>Unit</code> answer. If it receives that answer, the calculation can continue to its recursive call. The surrounding handler instead executes <code>discard</code>, consuming the continuation without running the waiting remainder. The clause then returns <code>Stopped partial</code>. <code>discard</code> itself returns <code>Unit</code>, which the <code>ignored</code> binding sets aside.</p>
-<p>At the zero request, identify the accumulated prefix and all the waiting work. Follow the call back to <code>main</code> as well: what must happen before <code>Finished</code> can be constructed? Predict the clause’s outcome after discard:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 02-stop-at-zero.ash
-Stopped(20) : Outcome</code></pre>
-<p>The request carries <code>20</code>. Discard abandons the recursive call that would visit <code>99</code> and the pending outer construction of <code>Finished</code>. The clause instead constructs <code>Stopped(20)</code>, producing the same outcome as the pure version. The difference is where the stopping choice lives. The pure function chooses in its match. The effectful function requests a decision; its handler chooses how to consume the waiting continuation.</p>
+<p>Run <code>ash 02-checkpoint.ash</code> and follow the three calls to <code>decide</code>.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>(Stopped(20), Finished(119), Finished(42)) : (Outcome, Outcome, Outcome)</code></pre>
+<p>The first two calls have the same input list. One returns 20 without invoking the continuation. The other supplies <code>()</code> and adds the suffix’s 99 points. The third list reaches <code>AtEnd</code>, so no continuation is constructed on its path.</p>
 </section>
-<section id="choose-to-continue-instead" class="level2">
-<h2 class="anchored" data-anchor-id="choose-to-continue-instead">Choose to continue instead</h2>
-<p>In <code>03-continue-at-zero.ash</code>, the calculation and input are unchanged. The clause supplies the operation’s <code>Unit</code> answer through <code>resume ()</code>:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>type Scores = End
-    | Item(Int, Scores)
-type Outcome = Finished(Int)
+<section id="the-stop-branch-still-owes-an-outcome" class="level2">
+<h2 class="anchored" data-anchor-id="the-stop-branch-still-owes-an-outcome">The stop branch still owes an outcome</h2>
+<p><code>affine</code> allows <code>decide</code> to leave <code>remaining</code> unused. The result type of the whole operation still requires an <code>Outcome</code>.</p>
+<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>type Outcome = Finished(Int)
     | Stopped(Int)
 
-effect Stop {
-    at_zero : Int -&gt; Unit
+decide : (Bool, Int, affine (Unit -&gt; Int)) -&gt; Outcome
+decide (continue, total, remaining) = match continue {
+    true =&gt; Finished(remaining(()))
+    false =&gt; ()
 }
 
-sum_scores : (Scores, Int) -&gt; Int ! {Stop}
-sum_scores (End, total) = total
-sum_scores (Item(value, rest), total) = {
-    let ignored = match value == 0 {
-        true =&gt; perform Stop.at_zero total
-        false =&gt; ()
-    }
-    sum_scores (rest, total + value)
-}
-
-main : Unit -&gt; Outcome
-main () = {
-    let values = Item(20, Item(0, Item(99, End)))
-    handle (Finished (sum_scores (values, 0))) with Stop {
-        at_zero partial =&gt; {
-            resume ()
-        }
-    }
-}</code></pre>
-<p>Resume continues after the zero request. Predict the total when the remaining recursive calls finish, and which constructor <code>main</code> will then use:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 03-continue-at-zero.ash
-Finished(119) : Outcome</code></pre>
-<p>The zero adds nothing, but the later <code>99</code> adds to the existing <code>20</code>. Normal completion supplies <code>119</code> to the waiting <code>Finished</code> construction. <code>resume</code> and <code>discard</code> consume the same clause capability. One continues the waiting work; the other abandons it. Neither is an ordinary stored function.</p>
+main : Unit -&gt; Unit
+main () = ()</code></pre>
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 03-missing-outcome.ash
+The function body must return `Outcome`, but returns `Unit`.
+  --&gt; /path/to/ash-doc/content/effects/stopping-a-calculation/src/03-missing-outcome.ash:7:14
+7 |     false =&gt; ()
+  |              ^ This has type `Unit`.
+  --&gt; /path/to/ash-doc/content/effects/stopping-a-calculation/src/03-missing-outcome.ash:4:47
+4 | decide : (Bool, Int, affine (Unit -&gt; Int)) -&gt; Outcome
+  |                                               ^ This signature requires result type `Outcome`.
+reason: type.definition-result</code></pre>
+<p>The branch supplies <code>()</code> where its result must be an <code>Outcome</code>. Return <code>Stopped(total)</code> to report the subtotal that remains after the choice.</p>
 </section>
-<section id="discard-does-not-supply-the-clauses-result" class="level2">
-<h2 class="anchored" data-anchor-id="discard-does-not-supply-the-clauses-result">Discard does not supply the clause’s result</h2>
-<p>In <code>04-discard-result.ash</code>, the clause stops the continuation and returns only the value of <code>discard</code>:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>type Scores = End
-    | Item(Int, Scores)
-type Outcome = Finished(Int)
-    | Stopped(Int)
-
-effect Stop {
-    at_zero : Int -&gt; Unit
-}
-
-sum_scores : (Scores, Int) -&gt; Int ! {Stop}
-sum_scores (End, total) = total
-sum_scores (Item(value, rest), total) = {
-    let ignored = match value == 0 {
-        true =&gt; perform Stop.at_zero total
-        false =&gt; ()
-    }
-    sum_scores (rest, total + value)
-}
-
-main : Unit -&gt; Outcome
-main () = {
-    let values = Item(20, Item(0, Item(99, End)))
-    handle (Finished (sum_scores (values, 0))) with Stop {
-        at_zero partial =&gt; {
-            discard
-        }
-    }
-}</code></pre>
-<p>Compare that value’s type with the handler’s <code>Outcome</code> result requirement. Which step from the stopping version is missing?</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 04-discard-result.ash
-This expression must have type `Outcome`, but it has type `Unit`.
-  --&gt; /path/to/ash-doc/content/effects/stopping-a-calculation/src/04-discard-result.ash:25:13
-25 |             discard
-   |             ^ This has type `Unit`.
-reason: type.mismatch</code></pre>
-<p><code>discard</code> produces <code>Unit</code>. The handler’s body and clauses must produce <code>Outcome</code>, so returning that <code>Unit</code> fails. The label points at <code>discard</code>, where the wrong result is supplied. Restore the following <code>Stopped partial</code> expression from <code>02-stop-at-zero.ash</code>. The <code>let ignored</code> binding lets discard finish before that result is constructed.</p>
-<p>Stopping work and choosing a result are separate steps. This distinction will matter again when abandonment must also close owned scopes.</p>
-</section>
-<section id="finish-without-selecting-a-clause" class="level2">
-<h2 class="anchored" data-anchor-id="finish-without-selecting-a-clause">Finish without selecting a clause</h2>
-<p><code>05-no-stop.ash</code> uses a list with no zero marker:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="ash"><code>type Scores = End
-    | Item(Int, Scores)
-type Outcome = Finished(Int)
-    | Stopped(Int)
-
-effect Stop {
-    at_zero : Int -&gt; Unit
-}
-
-sum_scores : (Scores, Int) -&gt; Int ! {Stop}
-sum_scores (End, total) = total
-sum_scores (Item(value, rest), total) = {
-    let ignored = match value == 0 {
-        true =&gt; perform Stop.at_zero total
-        false =&gt; ()
-    }
-    sum_scores (rest, total + value)
-}
-
-main : Unit -&gt; Outcome
-main () = {
-    let values = Item(20, Item(22, End))
-    handle (Finished (sum_scores (values, 0))) with Stop {
-        at_zero partial =&gt; {
-            let ignored = discard
-            Stopped partial
-        }
-    }
-}</code></pre>
-<p>Trace the two items. Will either select <code>at_zero</code>, and if no clause runs, where does the handler’s result come from?</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 05-no-stop.ash
-Finished(42) : Outcome</code></pre>
-<p>Both items take the recursive branch, so no request occurs. The body finishes with <code>Finished(42)</code>; the discarding clause never runs. The static <code>Stop</code> row still describes what <code>sum_scores</code> may require for other inputs. The handler supplies that contract even when one execution does not request it. The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#effect-handlers-and-completion">evaluation rules</a> distinguish a handler body’s normal return from a selected clause’s consumption of waiting work.</p>
-<p>The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#effects">effect rules</a> also check whether abandoned work can be closed safely. These examples own no resources or cleanup actions. Do not conclude that every discard is pure or that it can skip any enclosing obligation. We will return to those questions after introducing scoped state and cleanup.</p>
-</section>
-<section id="practice-compare-the-two-choices" class="level2">
-<h2 class="anchored" data-anchor-id="practice-compare-the-two-choices">Practice: compare the two choices</h2>
-<p>For each task, start with fresh copies of <code>01-pure-outcome.ash</code>, <code>02-stop-at-zero.ash</code>, and <code>03-continue-at-zero.ash</code> in a scratch directory outside this lesson’s <code>src</code> tree. Make the same input change in the copies you compare, then run them from that directory.</p>
-<p>Move the zero marker to the beginning of the list. Predict the pure outcome and the discarding handler’s outcome before running either.</p>
-<p>Put zero at the end of the list instead. What total has accumulated at the request?</p>
-<p>Change the values that come after zero. Which result — the stopping handler’s or the continuing handler’s — can depend on those later values?</p>
-<p>We can now trace a request, continue its waiting work, or stop that work and return a chosen outcome. The next question is how a calculation can keep mutable state whose access and release belong to one scope.</p>
+<section id="move-the-checkpoint" class="level2">
+<h2 class="anchored" data-anchor-id="move-the-checkpoint">Move the checkpoint</h2>
+<p>Predict both outcomes when the first item is zero. Then move that zero to the end of the list and explain which traversals visit the same set of scores.</p>
 
 
 </section>
@@ -1118,13 +1028,13 @@ document.addEventListener('DOMContentLoaded', () => {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./effects-resuming-a-calculation.html" class="pagination-link" aria-label="Resuming a calculation">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Resuming a calculation</span></span>
+      <a href="./effects-resuming-a-calculation.html" class="pagination-link" aria-label="Continuing a calculation once">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Continuing a calculation once</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./effects-counting-with-a-cell.html" class="pagination-link" aria-label="Counting with a cell">
-        <span class="nav-page-text"><span class="chapter-title">Counting with a cell</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./effects-counting-with-a-cell.html" class="pagination-link" aria-label="Threading a scoped counter">
+        <span class="nav-page-text"><span class="chapter-title">Threading a scoped counter</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

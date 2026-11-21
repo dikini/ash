@@ -1,0 +1,170 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>One captured cleanup owner: witness contracts and preservation · Ash</title><meta name="description" content="Related: DN-0064: Logical account of Ash effects, captured support, replay and close."><meta name="robots" content="index, follow"><meta property="og:title" content="One captured cleanup owner: witness contracts and preservation · Ash"><meta property="og:description" content="Related: DN-0064: Logical account of Ash effects, captured support, replay and close."><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="One captured cleanup owner: witness contracts and preservation · Ash"><meta name="twitter:description" content="Related: DN-0064: Logical account of Ash effects, captured support, replay and close."><meta property="og:url" content="https://dikini.github.io/ash/docs/design/effects-logic/single-cleanup-preservation/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/effects-logic/single-cleanup-preservation/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/single-cleanup-preservation.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"One captured cleanup owner: witness contracts and preservation","headline":"One captured cleanup owner: witness contracts and preservation","description":"Related: DN-0064: Logical account of Ash effects, captured support, replay and close.","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/effects-logic/single-cleanup-preservation/","@id":"https://dikini.github.io/ash/docs/design/effects-logic/single-cleanup-preservation/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/single-cleanup-preservation.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="one-captured-cleanup-owner-witness-contracts-and-preservation" data-pagefind-meta="title">One captured cleanup owner: witness contracts and preservation</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/single-cleanup-preservation.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<p>Related: <a href="/ash/docs/design/dn-0064-logical-account-of-ash-effects/">DN-0064: Logical account of Ash effects</a>,
+<a href="/ash/docs/design/effects-logic/context-support-and-close/">captured support, replay and close</a>.</p>
+<p>This draft refines that note's clone-owned example. It is a candidate model,
+not an Ash language rule, a proof about every Ash state, or a decision that
+multi-shot must clone resources.</p>
+<h2 id="scope-and-assumptions">Scope and assumptions</h2>
+<p>The selected capture contains, inner to outer, a pending frame <code>F</code>, one armed
+cleanup owner <code>o</code>, and the selected handler <code>H</code>. There is one surviving outside
+handler <code>J</code>. The pending frame contains a reference to <code>o</code>. The cleanup action
+was evaluated before capture; on invocation it emits one audit operation and
+returns <code>Unit</code>. Its required interpreter has identity <code>j</code>. The example has no
+other owners, captures, effects or aliasing, and each resumed suffix and action
+completes normally. Execution is sequential: a branch finishes before the next
+one begins. Values and answer types are represented in the model by <code>Bool</code>
+replies and <code>Int</code> answers. Owner references are the only modeled saved values.</p>
+<p>Current Ash acquires a single cleanup invocation obligation after initialization
+and preparation, and action completion transitions from armed through running
+to complete. Copying a callable does not create another obligation; see
+<a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/dynamic-semantics.md#scoped-cleanup-actions">current scoped cleanup</a>.
+The candidate therefore assumes an owner-specific operation capable of
+<em>creating</em> an independent invocation obligation. It is not derived from the
+ordinary callable type or from a structural witness declaration.</p>
+<h2 id="witness-contracts-and-composition">Witness contracts and composition</h2>
+<p>A continuation witness <code>w_k</code> admits an arbitrary finite sequence of sequential
+replays followed by close. Its subject supplies the reply and answer interface;
+it does not promise ownership safety by itself.</p>
+<p>A cleanup-owner witness <code>w_o</code> is attached to the actual armed template owner
+and the captured frame reference. In this model it guarantees that, on each
+successful preparation:</p>
+<ul>
+<li>the template remains armed and retains its original owner identity;</li>
+<li>the branch receives a fresh, distinct owner identity and a new armed
+invocation obligation, created by the owner operation;</li>
+<li>every reference to the template owner within this modeled pending frame is
+rebound to the branch owner; its saved action and required interpreter are
+otherwise preserved;</li>
+<li>the operation leaves the template witness usable for the next branch.</li>
+</ul>
+<p>The owner witness also guarantees that each such obligation can start once
+and, assuming its action completes under the required interpreter, can finish
+once. Preparation is pure and cannot fail <strong>in this model</strong>. A real owner may
+need effectful, fallible acquisition; those effects, failure states and actual
+resource semantics require separate contracts.</p>
+<p>A handler witness records the identity and order of <code>H</code> and <code>J</code>. Its
+compatibility with <code>w_o</code> has two separate requirements:</p>
+<ol>
+<li>In a replay, handler selection in the restored stack <code>H :: [J]</code> finds <code>j</code>
+for the audit operation.</li>
+<li>At template close, selection in the surviving stack <code>[J]</code> also finds <code>j</code>.</li>
+</ol>
+<p>For this example <code>H</code> does not handle the audit effect, and <code>J</code> handles it with
+identity <code>j</code>. The first requirement is not evidence for the second: if only
+<code>H</code> handles audit, branch execution can select <code>j</code> but template close has no
+interpreter. Conversely an intervening restored handler that handles audit
+with a different identity can invalidate the first requirement even when <code>J</code>
+is available for template close. A row containing the audit effect does not
+identify either selected interpreter.</p>
+<p>The combined support witness consists of <code>w_o</code>, the handler evidence, and the
+proofs above, bound to the same template, saved frame, required identity and
+outside context. The <code>w_k</code> use policy and combined support must agree on
+sequential replay and final close. This is a concrete instance of <code>combine</code>
+and <code>link</code>; it does not define those relations for arbitrary frame graphs.</p>
+<h2 id="state-transitions-and-observation">State, transitions and observation</h2>
+<p>Let a ready state be <code>R(n, closed, events)</code>. <code>n</code> is the next branch identity,
+<code>closed</code> lists completed branch identities newest first, and <code>events</code> is the
+instrumented cleanup trace newest first. The template has a distinct tagged
+identity <code>template</code>; branch identities have the form <code>branch(i)</code>. Initially
+<code>R(0, [], [])</code> owns the armed template. A typed active state carries a branch
+owner, saved reference and phase. The only branches represented are owned by
+the current active frame; the template is retained separately. Finished branch
+identities are historical records, not live owners.</p>
+<p>The successful transitions are:</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">compatible(w_k, w_o, H, J, j)</span><span class="sequent-formula">i = n</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">Prepare</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">R(n, closed, events) → Armed(i, ref=i, R(n+1, closed, events), H :: [J])</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">select_audit(H :: [J]) = j</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">Start-Branch-Cleanup</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Armed(i, ref=i, r, H :: [J]) → Running(i, ref=i, r, H :: [J])</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">audit action for branch(i) completes under j</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">Finish-Branch-Cleanup</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Running(i, ref=i, R(n, closed, events), stack) → R(n, i :: closed, branch(i) :: events)</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">select_audit([J]) = j</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">Start-Template-Close</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">R(n, closed, events) → Closing(R(n, closed, events), [J])</span></figcaption></figure></div><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">audit action for template completes under j</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">Finish-Template-Close</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Closing(R(n, closed, events), [J]) → Done(n, closed, template :: events)</span></figcaption></figure></div></div>
+<p><code>Prepare</code> models acquisition, rebinding, restoration of the handler stack and
+entry of the pending frame; the latter's reply produces <code>1</code> for <code>true</code> and <code>2</code>
+for <code>false</code>. Starting and finishing are separate so that running cleanup cannot
+be closed a second time. In this bounded model no transition captures a running
+action. <code>Done</code> offers neither replay nor another close. The event tags expose
+owner identity for verification; the corresponding source audit observation
+forgets the tags, and is one audit event per finished action.</p>
+<h2 id="invariant-and-proof">Invariant and proof</h2>
+<p>For every reachable ready state <code>R(n, closed, events)</code>, require:</p>
+<ol>
+<li><code>closed</code> has no duplicate branch identity, and every member is less than <code>n</code>.</li>
+<li><code>events = map branch closed</code>; in particular, exactly one cleanup event has
+been recorded for each completed branch and none for the still-armed
+template.</li>
+<li>The template is the sole template owner, remains armed, and no branch is
+active. The datatype of ready states records these facts. Handler evidence
+remains unchanged.</li>
+</ol>
+<p>In an armed or running branch, its <code>owner</code> and <code>ref</code> are both the fresh <code>i</code>,
+<code>i</code> is below the new counter and absent from <code>closed</code>, and the template
+remains armed. The active state owns exactly that branch obligation; an armed
+state can start, and a running state can finish. A closing state owns the
+running template obligation and admits no branch. A done state has exactly one
+template event and no live owner. These structural claims are relative to the
+model's state types, not a claim about a concrete heap.</p>
+<p><strong>One replay.</strong> From the ready invariant, <code>n</code> is absent from <code>closed</code>, because
+each closed identity is strictly less than <code>n</code>. <code>Prepare</code> allocates <code>n</code>,
+advances the counter, and sets both the owner and its saved reference to <code>n</code>;
+the distinct template tag prevents collision with the template. Compatibility
+selects <code>j</code> on the restored stack. After start and successful finish, prepending
+<code>n</code> preserves distinctness and the strict bound. Prepending <code>branch(n)</code> to the
+event list restores the event-map equality. The same witness remains applicable
+because the template, interpreter context and required identity were not
+changed. Thus the resulting ready state satisfies the invariant.</p>
+<p><strong>Template close.</strong> In a ready state there is no active branch. Compatibility
+selects <code>j</code> in <code>[J]</code>; start transfers the template from armed to running and
+finish records its one cleanup event. The <code>Done</code> state has no operation that can
+reuse or close the template. No branch owner is closed again, and <code>J</code> is not
+owned or closed by this capture.</p>
+<p><strong>Finite repetition.</strong> Induction over a finite reply list starts from the
+initial ready invariant and applies one-replay preservation at each element.
+For <code>n</code> replies it produces <code>n</code> distinct completed branch owners, in creation
+order when the history is read oldest first, and one branch audit event per
+owner. Closing the remaining template adds exactly one more event, so the
+source audit trace has length <code>n + 1</code>. Each answer follows the stated reply
+mapping. This conditional progress result assumes preparation and each action
+succeed and terminate; it is not a totality result for Ash code.</p>
+<h2 id="bounded-proof-experiment">Bounded proof experiment</h2>
+<p>Question: do the stated local transitions preserve fresh owner identities,
+consistent rebinding, the ordered cleanup trace and the two independent
+interpreter checks for every finite sequence of sequential branches? The Lean
+model should represent branch owner identities, the saved reference, separate
+armed/running states and actual interpreter selection; it should prove local
+preservation and the finite result without proof holes or custom axioms, and
+exhibit the missing-outside-interpreter counterexample. Retain it only if these
+claims check. The model assumes the resource-specific owner witness is valid;
+it does not prove cloning real Ash owners, compiler evidence construction,
+actual runtime simulation, arbitrary aliases, failures, or nested captures.</p>
+<p><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-logic/SingleCleanup.lean">SingleCleanup.lean</a> is the retained model. Its <code>Step</code>
+relation has the five state transitions above. <code>step_preserves</code> proves the
+state invariant for each transition and <code>reachable_invariant</code> proves it for
+every state reachable from <code>initial</code>; <code>done_has_no_step</code> proves that this
+relation cannot replay or close after completion. <code>prepare_is_fresh</code> and
+<code>prepare_preserves_reference</code> isolate fresh allocation and rebinding.</p>
+<p>For any finite reply list, <code>many_reachable</code> and <code>closed_reachable</code> connect the
+replay function and final close to the transition relation. <code>many_answers</code>
+checks the reply-to-answer mapping, and <code>completed_trace</code> proves distinct
+completed branch identities, the owner-tagged cleanup trace and its length
+<code>n + 1</code>. The two interpreter counterexamples check that neither selection
+premise entails the other. <code>two_branches_example</code> checks replies <code>[true, false]</code>, answers <code>[1, 2]</code>, and—when read oldest first—cleanup events for
+branch 0, branch 1 and the template.</p>
+<p>The owner witness is represented by the model's defined <code>prepare</code>, <code>start</code> and
+<code>finish</code> operations; it is not a proof that any external resource supports
+those operations. The step relation abstracts away reply values and action
+execution; the reply-list function and event update provide the bounded
+observations. No model step changes the compatible interpreter context. The
+proofs use only standard Lean axioms (<code>propext</code> and <code>Quot.sound</code> where
+reported), with no proof holes or custom axioms. Reproduce the check with:</p>
+<pre tabindex="0"><code class="language-sh">cd docs/design/retained-control
+lean -DwarningAsError=true ../effects-logic/SingleCleanup.lean
+</code></pre></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#scope-and-assumptions">Scope and assumptions</a><a href="#witness-contracts-and-composition">Witness contracts and composition</a><a href="#state-transitions-and-observation">State, transitions and observation</a><a href="#invariant-and-proof">Invariant and proof</a><a href="#bounded-proof-experiment">Bounded proof experiment</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

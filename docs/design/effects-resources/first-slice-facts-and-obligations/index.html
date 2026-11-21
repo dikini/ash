@@ -1,0 +1,545 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>Effects and Resources: Facts and Obligations · Ash</title><meta name="description" content="This record belongs to DN-0061. It identifies the facts and obligations behind the rules in the historical rule catalogue and implementation map. It identifies needed forms and judgments without choosing source…"><meta name="robots" content="index, follow"><meta property="og:title" content="Effects and Resources: Facts and Obligations · Ash"><meta property="og:description" content="This record belongs to DN-0061. It identifies the facts and obligations behind the rules in the historical rule catalogue and implementation map. It identifies needed forms and judgments without choosing source…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Effects and Resources: Facts and Obligations · Ash"><meta name="twitter:description" content="This record belongs to DN-0061. It identifies the facts and obligations behind the rules in the historical rule catalogue and implementation map. It identifies needed forms and judgments without choosing source…"><meta property="og:url" content="https://dikini.github.io/ash/docs/design/effects-resources/first-slice-facts-and-obligations/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/effects-resources/first-slice-facts-and-obligations/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/first-slice-facts-and-obligations.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Effects and Resources: Facts and Obligations","headline":"Effects and Resources: Facts and Obligations","description":"This record belongs to DN-0061. It identifies the facts and obligations behind the rules in the historical rule catalogue and implementation map. It identifies needed forms and judgments without choosing source…","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/effects-resources/first-slice-facts-and-obligations/","@id":"https://dikini.github.io/ash/docs/design/effects-resources/first-slice-facts-and-obligations/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/first-slice-facts-and-obligations.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="effects-and-resources-facts-and-obligations" data-pagefind-meta="title">Effects and Resources: Facts and Obligations</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/first-slice-facts-and-obligations.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<p>This record belongs to <a href="/ash/docs/design/dn-0061-effects-and-resources-first-slice/">DN-0061</a>.
+It identifies the facts and obligations behind the rules in the
+<a href="/ash/docs/design/effects-resources/first-slice-catalogue-and-map/">historical rule catalogue and implementation map</a>.
+It identifies needed forms and judgments without choosing source syntax or a
+compiler implementation.
+The <a href="/ash/spec/">specification</a> is the authority for current Ash;
+this record indexes the original checks and their obligations. Legacy entries
+are historical after the wholesale deletion. The
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/tasks/TASK-0065-effects-through-ordinary-interface-composition.md#bounded-scope-acceptance-2026-11-21">acceptance record</a>
+records the retained foundation.
+The separate <a href="/ash/docs/design/effects-resources/first-slice-judgment-requirements/">judgment and composition requirements</a>
+describe the proposed next design boundary.</p>
+<p>The question for each entry is: <strong>what must be known, where is it established,
+which rule consumes it, and what must survive composition?</strong> A declaration or
+subexpression is opaque to its users: they should use its established judgment,
+not derive the same fact again from its implementation. Any unproved premise
+remains an explicit obligation, and dependent conclusions remain conditional.</p>
+<p>The entries describe facts about identified subjects and their premises. A
+resource-dependency fact, for example, concerns a particular value and owner;
+it does not follow solely from the value's payload type. “Absent” or “unknown”
+below refers to the indicated current representation, not a proof that the fact
+cannot be expressed by a future type system.</p>
+<h2 id="surface-and-core">Surface and Core</h2>
+<p>For this work, typed Core must carry all types resulting from checking and
+inference, including the type-system facts needed for the selected rules.
+Surface declarations may state information explicitly or leave it to inference;
+the language may increase what it infers. Inference must establish a fact under
+the applicable premises, not assume it, and later users must reuse the result.
+The complete inferred types must be present in typed Core. How additional
+justification is represented as propositions or other checked evidence remains
+open; that choice does not permit inferred type information to be omitted.</p>
+<p>Successful type checking of Core must certify the checked program or fragment
+under its stated premises. Later consumers reuse that certification without
+running verification over that verified program or fragment again. A
+composition is a new fragment: check the composition using the certifications
+of its previously verified constituents, without verifying those constituents
+again. The certificate's representation and storage are not selected here.</p>
+<p>Current Ash already retains a value type, exact computation row and origin on
+each <a href="/ash/spec/elaboration/#effect-core-lowering">Effect Core node</a>,
+plus structural effect, owner and resource metadata. Source schemes can carry
+types, effects and interface requirements, with some inference subject to
+<a href="/ash/spec/static-semantics/#inference-and-rank-1-restrictions">rank-1 restrictions</a>.
+Some control and dependency information is currently computed and carried in
+private callable summaries or reconstructed by analyses; it is not yet a
+general source-expressible behavioral type. A Core node's existing type or a
+private summary is not by itself evidence that every target fact below is
+already represented in the desired type system. The certification and reuse
+boundary above is the target. Current linked Core validation conditionally
+reconstructs capture, resource and completion relationships from assembled
+Core rather than using source summaries as permissions; see the
+<a href="/ash/docs/design/effects-resources/first-slice-catalogue-and-map/#source-to-execution-implementation-map">implementation map</a>.</p>
+<p>In the tables:</p>
+<ul>
+<li><strong>Surface</strong> identifies what can currently be written or inferred in source
+types, declarations or checking. It does not require explicit annotation.</li>
+<li><strong>Current checking</strong> identifies structural judgments or analyses that
+establish additional facts; a private summary can retain some results for
+later source checking. It is not an arbitrary user-written proof.</li>
+<li><strong>Core</strong> identifies retained types, rows or structural data. It is not a
+claim that the current type representation already expresses the complete
+behavior. The detailed consumers and code paths are in the linked map.</li>
+</ul>
+<p>The requirements below are about static composition unless explicitly marked
+as operational or environmental. Runtime selection or a test observation is
+not, by itself, a reusable type-system proof. System-level soundness and
+correctness are separate from checking an individual program.</p>
+<h2 id="effects-and-computation-facts">Effects and computation facts</h2>
+<p>The current source rules for these facts are
+<a href="/ash/spec/static-semantics/#computation-types-and-effect-rows">effect-row formation</a>
+and <a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/spec/static-semantics.md#effects">effects</a>. E1–E10 refer to the
+rule IDs in the companion catalogue.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>ID</th>
+<th>Subject, fact and establishing premises</th>
+<th>Consumer, preservation or discharge</th>
+<th>Current representation and boundary need</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F01</td>
+<td>An effect declaration has an authenticated defining identity, ordered parameter kinds and operations with input/output types. Forming an instance requires all arguments with matching kinds.</td>
+<td>Requests and handlers use that exact operation and substituted signature; import and instantiation preserve identity and argument positions. E1–E2, E4–E6.</td>
+<td><strong>Surface:</strong> declarations and parameterized instances. <strong>Current checking/Core:</strong> resolved identities and authenticated registry facts. A user needs the declaration's contract, not its implementation.</td>
+</tr>
+<tr>
+<td>F02</td>
+<td>A computation has a value result type and effect requirements represented by a row of exact effect instances, possibly with a tail. The row is unordered and does not itself describe operation order or multiplicity.</td>
+<td>Calls, operands, clauses and scopes compose required rows; a handler can remove only its exact target. Substitution preserves instance arguments and the meaning of the remaining row. E2–E5, R1–R2, R7.</td>
+<td><strong>Surface:</strong> computation types, explicit or inferred rows and permitted polymorphism. <strong>Core:</strong> value types and exact rows. A row is not a complete description of captured control, stored dependencies or completion.</td>
+</tr>
+<tr>
+<td>F03</td>
+<td>A row member is present, absent under a known lacks condition, or not established. Exact instance equality requires the same identity and equal instantiated arguments; different type variables may later coincide.</td>
+<td>Union, weakening and exact removal require the applicable equality and absence facts. A handler cannot claim to remove an instance hidden in an unconstrained tail. Substitution preserves kinds and lacks. E2–E5, E10.</td>
+<td><strong>Surface/checking:</strong> written rows and checked or inferred tail/lacks relationships; schemes do not retain general qualified row-union or membership constraints. <strong>Core:</strong> complete type and row arguments are retained. Missing proof can make row composition ambiguous.</td>
+</tr>
+<tr>
+<td>F04</td>
+<td>A request's operand satisfies the selected operation's input type; the result has that operation's output type. Its row includes the operand's requirements and the exact requested instance.</td>
+<td><code>perform</code> consumes the operand judgment and declaration F01; its result feeds surrounding computation and handler selection. The static request does not itself select the runtime handler. E4, E6.</td>
+<td><strong>Surface/Core:</strong> operand/result types and computed row; <strong>Core:</strong> operation and instance identities. Other value facts cross from the operand's established judgment.</td>
+</tr>
+<tr>
+<td>F05</td>
+<td>An ordinary handler's target is established in its body row, its operation clauses cover that declaration exactly once, and clause patterns and answers satisfy the required types.</td>
+<td>Handling discharges that exact body requirement, preserves other requirements, and incorporates direct clause effects into the least output row. Direct requests in a clause are not interpreted by the selected handler itself. E5–E6.</td>
+<td><strong>Surface:</strong> handler and types/rows. <strong>Current checking/Core:</strong> clause coverage, patterns, result and output row. The rule consumes the body and clause judgments without requiring their concrete data representations.</td>
+</tr>
+<tr>
+<td>F06</td>
+<td>A callable or opaque computation has an established value/computation type and effect requirements. Its actual control and resource relationships may depend on arguments and the caller's context.</td>
+<td>An in-scope handler or scope composes the callable's facts with its surrounding context. Each call can introduce a new obligation; it does not require the callable's unchanged body to be checked again. E4–E10, R4–R10.</td>
+<td><strong>Surface:</strong> schemes and effect rows. <strong>Current checking:</strong> private summaries carry possible calls, requests, handlers and completion control across imports. The general typed contract for all needed contextual control and resource relationships is not yet defined.</td>
+</tr>
+</tbody>
+</table>
+<p>An effect row describes interpretation requirements, not a complete execution
+trace. Ordinary source function arrows carry no implicit <code>DefaultAlloc</code>
+requirement: managed construction is not an Ash-visible allocation service.
+Exact written requirements, row tails/lacks, q/support/Names/chi and dependencies
+of actual fields/captures remain. Store association and explicit foreign Scope
+obligations are unchanged. See
+<a href="/ash/spec/static-semantics/#computation-types-and-effect-rows">computation rows</a>.</p>
+<h2 id="continuation-and-control-facts">Continuation and control facts</h2>
+<p>The current static and dynamic rules are in
+<a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/spec/static-semantics.md#effects">effects</a> and
+<a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/spec/dynamic-semantics.md#effect-handlers-and-completion">handler execution</a>.
+The single-use rules below concern ordinary clauses; private Store <code>retain</code>
+rules are outside this slice.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>ID</th>
+<th>Subject, fact and establishing premises</th>
+<th>Consumer, preservation or discharge</th>
+<th>Current representation and boundary need</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F07</td>
+<td>A selected ordinary clause has a capability associated with its handler and owner, an operation-result input type, handler-answer type and output row.</td>
+<td><code>resume</code> requires an input of the operation's result type, with operand effects contained in the shared output row, and produces the handler answer under that row; operand evaluation must leave the capability available. <code>discard</code> has <code>Unit</code> result and a close row. E5, E7–E8.</td>
+<td><strong>Current checking:</strong> structural active capability; it is not a source value or source-level continuation type. <strong>Core:</strong> explicit handler/owner, input/answer types and rows on control nodes.</td>
+</tr>
+<tr>
+<td>F08</td>
+<td>The capability is available or consumed along a normally completing path. A clause starts available and every such path must consume it exactly once.</td>
+<td>Sequencing passes the state forward; branches must agree; <code>resume</code> and <code>discard</code> consume it. Function bodies, nested clauses and specified other boundaries cannot capture an enclosing capability. E7–E9.</td>
+<td><strong>Current checking:</strong> structural dataflow and escape barriers; <strong>Core:</strong> owner/use metadata and structural scope validation. A general source type for this usage relationship is not currently exposed. Divergence does not prove completion.</td>
+</tr>
+<tr>
+<td>F09</td>
+<td>An evaluated request and each candidate boundary have their own saved lexical instantiations; the runtime context has ordered candidate interpreters.</td>
+<td>Runtime selects the nearest accepting exact instance using those instantiations. A source clause runs outside its selected handler; nonmatching crossed boundaries form part of captured control. E6, E10.</td>
+<td><strong>Surface:</strong> exact effect identities and rows. <strong>Core/runtime:</strong> handler identities, lexical instantiation and context. A row alone does not determine which dynamic boundary is selected.</td>
+</tr>
+<tr>
+<td>F10</td>
+<td>The selected capture has a particular delimited segment, including its selected handler and intervening control, and is owned by its live clause. Nested live clauses can own further captures.</td>
+<td><code>resume</code> consumes and restores that segment in order, then returns to the clause suffix. <code>discard</code> consumes the owner and closes its recursively owned segment without executing the abandoned suffix. E6–E8, E10.</td>
+<td><strong>Current checking:</strong> capture/control analysis and summaries; <strong>Core/runtime:</strong> structural owner IDs and actual frames. The ordinary function type or row alone does not name the segment or its ownership.</td>
+</tr>
+<tr>
+<td>F11</td>
+<td>For an attempted discard, the owned closure and the completion owners inside, outside and currently running are identified under the actual context.</td>
+<td>The owned closure may close; required completion outside it and running actions/unfinished closes must remain reachable. Unproved safety rejects the relevant discard; it is not automatically proof of an unsafe execution. E8, E10, R6, R8.</td>
+<td><strong>Current checking:</strong> capture and completion analysis; <strong>Core:</strong> owner structure plus validation, with contextual relationships reconstructed where required. <a href="/ash/docs/design/effects-resources/first-slice-close-derivation-rules/">Candidate plan and ticket judgments</a> expose these obligations for reuse; their coverage and correspondence remain to be justified.</td>
+</tr>
+<tr>
+<td>F12</td>
+<td>A computation's callable graph can contain latent requests even when its stored value has no resource dependency; conversely a value can store a dependency without immediately requesting an effect.</td>
+<td>Calls compose both relationships with the caller's context. Do not use an empty stored dependency set as proof of no request, or an effect row as proof of no stored dependency. E10, R4–R5.</td>
+<td><strong>Current checking:</strong> distinct value and control graphs and imported summaries. <strong>Surface:</strong> ordinary types and rows do not by themselves encode both relationships.</td>
+</tr>
+</tbody>
+</table>
+<p>The logical account of these facts may use introduction, elimination and
+structural rules where justified. Whether shift/reset, propositions, effect
+rows or other forms express them is an open design question; no translation or
+new source form is assumed here. Future multi-shot and broader discardable
+control must distinguish permission to repeat, abandon and own resources.</p>
+<h2 id="resource-and-cleanup-facts">Resource and cleanup facts</h2>
+<p>The current rules are in <a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/spec/static-semantics.md#generic-cell-foundation">generic cells</a>,
+<a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/spec/static-semantics.md#scoped-cells-and-resource-dependencies">scoped cells</a>,
+<a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/spec/static-semantics.md#scoped-cleanup-actions">cleanup</a>,
+<a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/spec/dynamic-semantics.md#scoped-cell-execution">cell execution</a> and
+<a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/spec/dynamic-semantics.md#scoped-cleanup-actions">cleanup execution</a>. R1–R10
+refer to the companion catalogue. R1 describes the current legacy cell; its
+removal is proposed in <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/proposals/CP-0031-remove-legacy-integer-cell.md">CP-0031</a>.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>ID</th>
+<th>Subject, fact and establishing premises</th>
+<th>Consumer, preservation or discharge</th>
+<th>Current representation and boundary need</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F13</td>
+<td>An acquisition establishes a fresh rigid lexical resource identity, an access handle, exact sealed provider/operation authority and a scope-owned completion obligation. Each execution creates a fresh runtime activation, including repeated executions of one lexical site. The initializer is checked and evaluated in the preceding scope.</td>
+<td>The body can use the provider and exact operations while the owner is live. The initializer cannot use the new identity or handle. R1–R3.</td>
+<td><strong>Surface:</strong> generic <code>Cell&lt;R,T&gt;</code>, <code>Provider&lt;R,T&gt;</code>, <code>Ops&lt;R,T&gt;</code> and acquisition; legacy equivalents remain current. <strong>Core:</strong> authenticated acquisition, binder, handle and provider relations; runtime instantiates an activation.</td>
+</tr>
+<tr>
+<td>F14</td>
+<td>A handle is reusable non-owning access; the scope or captured control owns completion. Copying access does not create a second owner or release authority.</td>
+<td>Calls and values may retain access only while its owner remains valid; normal completion or an admitted owned close discharges the owner. R3–R6.</td>
+<td><strong>Surface:</strong> opaque handle and provider relation. <strong>Current checking:</strong> dependency/escape and completion analyses establish actual ownership relationships; a handle type alone does not encode every retained dependency.</td>
+</tr>
+<tr>
+<td>F15</td>
+<td>A particular value, callable, selected evidence or operation payload may depend on identified live owners, independently of what its exposed ordinary type reveals.</td>
+<td>A result or payload cannot cross the owner it depends on to a context outside that owner. Independent values may cross; an unrelated enclosing owner can remain available. The cell's own trusted interpreter is an admitted recipient. R4, R10.</td>
+<td><strong>Surface:</strong> types may mention some identities and constraints, but an identity-free result type is not proof of independence. <strong>Current checking:</strong> inferred stored dependencies, actual selected fields/calls and imported summaries; missing relevant proof is conservatively rejected.</td>
+</tr>
+<tr>
+<td>F16</td>
+<td>A generic cell has a fixed payload type for an acquisition and a current payload root with its own dependencies. Each possible target and actual initializer/replacement must retain only resource owners strictly enclosing that activation.</td>
+<td>Read/write preserve the payload type. Reject self-retention, cycles or younger/incomparable owner retention at the initializer or actual replacement; clearing later does not repair an earlier invalid write. R2–R5.</td>
+<td><strong>Surface/Core:</strong> payload <code>T</code>, exact provider and operation types. <strong>Current checking:</strong> possible target, current contents and enclosure analysis. A polymorphic <code>T</code> does not establish the payload's dependencies.</td>
+</tr>
+<tr>
+<td>F17</td>
+<td>A read snapshot refers to the value and dependencies returned at that point, separately from the cell's later contents and access handle. An intercepted read uses the actual handler reply; an intercepted write does not itself replace the builtin slot.</td>
+<td>A later builtin replacement does not change the earlier snapshot or its retained dependencies. The general preservation rule must account for that specified guarantee; other transitions need their own preservation evidence. The snapshot does not freeze mutable state reachable through it. Only a snapshot independent of a closing owner can cross it. Other clause or resumed writes affect the current cell in control order. R3–R5.</td>
+<td><strong>Surface:</strong> read result has type <code>T</code>. <strong>Current checking:</strong> value/control analysis connects actual reply, snapshots and replacements. The ordinary result type alone need not express the particular value's retained owners.</td>
+</tr>
+<tr>
+<td>F18</td>
+<td>A resource scope has an answer type and an outward effect row; its own exact cell operation instance is interpreted within the scope.</td>
+<td>Remove only the scope's exact instance, preserve initializer and other body effects, and prohibit the closing identity and dependent result/evidence from escaping. A nearer exact source handler still has ordinary precedence. R1–R4.</td>
+<td><strong>Surface/Core:</strong> exact rows, value type, identity and provider types. <strong>Current checking:</strong> escape and actual-dependency analysis adds obligations not settled solely by row removal.</td>
+</tr>
+<tr>
+<td>F19</td>
+<td>Capture can contain a particular cell activation, its contents and its completion owner. A live cell's capacity remains in use while captured.</td>
+<td>Resume restores the same owner and contents; normal completion releases it. An admissible discard closes owned cells in structural order without skipping outside obligations. R6, E6–E8.</td>
+<td><strong>Current checking:</strong> captured resource and completion relationships; <strong>Core/runtime:</strong> acquisition identity, owner structure and runtime activation. An abstract context must preserve relevant outside facts rather than assume it owns them.</td>
+</tr>
+<tr>
+<td>F20</td>
+<td>A cleanup action has an established callable type and latent effects. After initialization and successful acquisition, its scope owns one invocation obligation distinct from copies of the callable.</td>
+<td>The scope's row includes initializer, body and action requirements. Normal return or admitted close starts the armed action at most once and must complete it before returning the saved result or continuing close. R7–R8.</td>
+<td><strong>Surface/Core:</strong> callback type, effect row and cleanup structure. <strong>Current checking:</strong> callback control, dependencies and completion analysis; the callable's ordinary type does not by itself establish all actual closing relationships.</td>
+</tr>
+<tr>
+<td>F21</td>
+<td>A cleanup owner is armed, running or finished; a running action and unfinished close have completion obligations. Action-local, retained and surviving interpreters differ by structural position and lexical instantiation.</td>
+<td>Capture/resume preserve phase and saved result. Discard may start an armed action, but may not skip running completion. A removed required interpreter cannot be replaced merely by an outer same-instance handler. R8–R9, E8.</td>
+<td><strong>Current checking:</strong> control and interpreter-compatibility analysis, including transitive actual requests and summaries. <strong>Core/runtime:</strong> owner and control structure; the current outward row alone does not name the needed interpreter.</td>
+</tr>
+<tr>
+<td>F22</td>
+<td>Closing an owned capture has a least residual effect row derived from its actual actions after action-local and still-enclosing retained builtin resource interpretation; it may carry dependencies of saved results, action captures and operation payloads.</td>
+<td><code>discard</code> consumes the owned continuation, yields <code>Unit</code> with that residual row and preserves outside obligations. Surviving source handlers, including clause-local handlers, check and discharge appropriate residual effects at their own boundaries. R9–R10, E8.</td>
+<td><strong>Surface/Core:</strong> the resulting computation row. <strong>Current checking:</strong> close-requirement inference and strict validation establish action/interpreter relationships not expressed by the row alone.</td>
+</tr>
+<tr>
+<td>F23</td>
+<td>A value or computation can also carry backing-storage and external assumptions, even when its type is <code>Int</code>; resource ownership and storage residency are different facts.</td>
+<td>Preserve those established outside facts through values, cells, calls and captured contexts. At failure or close, apply the relevant external and operational premises rather than classifying every internal failure as external. R3–R6, R8.</td>
+<td><strong>Current checking:</strong> region/dependency machinery and boundary contracts; explicit region rules are outside this slice. <strong>Specification:</strong> internal work/capacity failure and external assumptions still require classification against the target guarantee.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-the-rules-compose-the-facts">How the rules compose the facts</h2>
+<p>This index identifies the required flow, not proposed new inference rules or a
+complete per-subject producer/consumer ledger. It uses existing E/R IDs and the
+fact IDs above so that a fact serving several rules has one entry rather than
+being re-established independently. Runtime completion claims below describe
+successful transitions under their applicable premises; they do not assert
+termination or promise completion after an internal failure.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Rule family</th>
+<th>Consumes</th>
+<th>Establishes, preserves or discharges</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1–E3: declaration, instance and rows</td>
+<td>Parameter kinds, identities and row constraints.</td>
+<td>F01–F03; substitution preserves applicable identity, equality and lacks facts.</td>
+</tr>
+<tr>
+<td>E4: request</td>
+<td>F01–F03 and the operand's established judgment and relevant dependencies F15/F23.</td>
+<td>Establishes the request judgment F04 and its exact effect requirement; later runtime selection uses F09.</td>
+</tr>
+<tr>
+<td>E5: handler typing</td>
+<td>F01–F03 and the body judgment. Introduce F07 to check each clause, including structural use F08.</td>
+<td>Establishes the handler judgment F05; removes the handled exact body requirement and preserves the other row requirements.</td>
+</tr>
+<tr>
+<td>E6: runtime handler selection</td>
+<td>F01, F04 and F09, the evaluated operand and the actual ordered control context.</td>
+<td>Selects an interpreter and, for the source-handler branch, moves the delimited segment into owned capture F10. This transition is distinct from E5's static premises.</td>
+</tr>
+<tr>
+<td>E9: structural capability use</td>
+<td>F07–F08 and the checked clause's sequential and branching structure.</td>
+<td>Tracks availability and consumption on each normally completing path and rejects prohibited capture; it does not itself restore runtime frames.</td>
+</tr>
+<tr>
+<td>E7: resume</td>
+<td>F07–F08 and the operand judgment; runtime restoration also uses F09–F11 and relevant F19–F23.</td>
+<td>Consumes the capability; runtime restores its control and preserves applicable owned and outside obligations. The clause can complete after the resumed computation returns.</td>
+</tr>
+<tr>
+<td>E8: discard</td>
+<td>F07–F12 and relevant owner, dependency, interpreter and cleanup facts F14–F23.</td>
+<td>Consumes the capability and yields the static result and row F22. On successful owned close, discharges its close obligations; outside and running obligations must remain valid.</td>
+</tr>
+<tr>
+<td>E10: contextual capture analysis</td>
+<td>F01–F04 and F09–F12, plus relevant resource and cleanup facts F14–F23.</td>
+<td>Establishes the relationships needed for a particular request and context. A resume-only composition does not by itself consume a capability by discard or discharge a close obligation.</td>
+</tr>
+<tr>
+<td>R1–R3: cell acquisition and access</td>
+<td>Acquisition consumes the API declaration, preceding initializer judgment, payload type, dependency facts F15 and applicable backing facts F23. Access consumes the resulting F13–F14 and value facts.</td>
+<td>Acquisition establishes fresh scope/owner F13–F14 and exact cell authority; access uses that established provider and handle.</td>
+</tr>
+<tr>
+<td>R4–R6: dependency, state and cell completion</td>
+<td>F10–F12 and F14–F19, including facts about actual payloads and owners.</td>
+<td>Preserves type, dependencies, activation and snapshot facts as applicable; discharges owned completion at normal return or admitted discard; rejects unproved escape/retention.</td>
+</tr>
+<tr>
+<td>R7–R10: cleanup and close</td>
+<td>Action/body judgments and F11–F12, F15 and F20–F23.</td>
+<td>Establishes the cleanup owner and computes the residual close row under the actual interpretation context. On successful completion, discharges that owner while preserving the saved result and outside obligations.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="use-a-complete-upper-bound">Use a complete upper bound</h3>
+<p>A dependency check is one use of a more general type-level relationship.
+For a relation <code>Rel(subject, x)</code> and a domain <code>S</code>, write
+<code>Upper(subject, Rel, S, U)</code> when the established proposition guarantees that
+every <code>x</code> in <code>S</code> related to this subject belongs to <code>U</code>. <code>U</code> may include
+additional possibilities; it is not necessarily exact. The subject, relation,
+domain, guard and relevant state or activation are part of the fact. A
+contract or other common rule must establish completeness over <code>S</code>; an
+incomplete list is not an upper bound merely because no further item was
+found.</p>
+<div class="spec-notation-source"><p>Inference rule source (diagram unavailable)</p><pre tabindex="0"><code>J-Upper-Exclude :=
+  GAMMA; L, phi |- Upper(subject, Rel, S, U) [O_upper]
+  GAMMA; L, phi |- x is in S and x is not in U [O_membership]
+  the evidence is about the same subject, relation and guarded case
+  O_out retains O_upper and O_membership under their original guards and scopes
+  ===&gt;
+  GAMMA; L, phi |- not Rel(subject, x) [O_out]
+</code></pre></div>
+<p>This is implication elimination and set reasoning over already certified
+facts; it does not inspect the subject. For a resource dependency, <code>Rel</code> can
+describe the actual dependency on an owner; for an effect behavior, a
+separately established contract can use a suitable relation over possible
+requests. Neither interpretation follows automatically from an ordinary
+payload type or from a list of observed operations. A top bound <code>U = S</code> is
+safe but cannot exclude a member of <code>S</code>. Missing completeness, an unresolved
+membership or a different actual activation remains an obligation. The
+<a href="/ash/docs/design/effects-resources/first-slice-dependency-cover-rules/#meaning-and-subject">dependency-cover rules</a>
+are a concrete instance of this general form, not a reason for a second
+resource-specific proof mechanism.</p>
+<h3 id="preserve-an-established-fact-across-a-transition">Preserve an established fact across a transition</h3>
+<p>The same preservation rule applies to a request, handler, resource operation
+or other in-slice transition. Let <code>P(subject, s)</code> be a persistent proposition
+about a particular subject at state <code>s</code>. Let <code>T(s, s')</code> be one correlated
+transition case from the applicable certified contract. The proposition
+<code>Stable(T, P, subject)</code> says that, for every admitted pair of states in this
+case, <code>P(subject, s)</code> and <code>T(s, s')</code> entail <code>P(subject, s')</code>. The transition
+contract or another established proof must supply this implication; merely
+having the same ordinary type at both points does not supply it.</p>
+<div class="spec-notation-source"><p>Inference rule source (diagram unavailable)</p><pre tabindex="0"><code>J-Preserve-Fact :=
+  GAMMA; L, entry, phi |- the same certified case relates subject, s and s' by T [O_case]
+  GAMMA; L, entry, phi |- P(subject, s) [O_before]
+  GAMMA; L, entry, phi |- Stable(T, P, subject) [O_stable]
+  the same subject, witnesses and assumptions are in scope at s'
+  the evidence is non-circular, including for any recursive transition contract
+  O_out retains O_case, O_before and O_stable under their original guards and scopes
+  ===&gt;
+  GAMMA; L, entry, phi |- P(subject, s') [O_out]
+</code></pre></div>
+<p>This rule uses the already established transition and preservation facts; it
+does not inspect the implementation again. The conclusion is for the same
+guarded case. A claim covering the entire composition needs this consequence
+for every applicable case, including separately covered failures and unknowns;
+a terminal outcome with no post-state cannot be treated as a successful
+post-state. <code>P</code> describes a fact and does not itself duplicate a capability:
+the relevant ownership or usage judgment still governs any authority moved or
+consumed by <code>T</code>. In particular, preservation of a value's identity or its
+declared dependency cover does not automatically freeze mutable state reached
+through that value. If a transition's contract does not establish the needed
+stability, retain the proposition as an obligation and record any missing
+general form or rule in the <a href="/ash/docs/design/effects-resources/first-slice-rule-resolution/">rule ledger</a>.</p>
+<h3 id="export-a-fact-from-a-local-scope">Export a fact from a local scope</h3>
+<p>The proposition and obligation rules already require local witnesses not to
+escape, but they do not by themselves establish what a particular scope may
+export. The following candidate schema states that relationship for any
+certified local scope. It does not prescribe which declarations may hide or
+transfer an identity or authority. <code>x</code> is a local type identity, dynamic
+owner, value or case witness with its own sort; it need not be a runtime
+value. <code>F_out</code> is well scoped in the enclosing context or under an explicitly
+permitted shared binder.</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">Γ, x; DELTA_local, φ ⊢ the certified local case establishes F_local</span><span class="sequent-formula">O_local</span><span class="sequent-formula">the same actual scope entry establishes the local assumptions and authority under which F_local was derived, or retains their scoped obligations O_entry</span><span class="sequent-formula">the established scope and crossing contracts admit this actual normal exit and determine its related result, state, outside authority DELTA_out and well-scoped guard phi_out</span><span class="sequent-formula">the applicable authority protocol accounts for every local and outside capability and completion obligation, including any permitted transfer or discharge, or retains scoped O_authority</span><span class="sequent-formula">an admissible logical elimination derives F_out from these same local facts without exposing x, or a separately justified scoped interface binds x</span><span class="sequent-formula">every feasible local exit represented by phi_out is covered by the established case or other certified cases that also entail this F_out, &amp; all remaining obligations retained</span><span class="sequent-formula">O_out retains O_local, O_entry, O_authority and all exit and derivation obligations under their original guards and local binders</span><span class="sequent-formula">Out is the tuple (DELTA_out, phi_out, F_out, O_out) when x is absent, or 1 justified scoped package binding x around that entire tuple</span><span class="sequent-formula">Out is well scoped in Γ, and any permitted hidden x denotes the same witness in all four components</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">J-Export-Scoped-Fact</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">Γ ⊢ scoped_export(Out)</span></figcaption></figure></div></div>
+<p>The exit and derivation establish the same <code>DELTA_out</code> and <code>phi_out</code> used in
+<code>Out</code>; they cannot widen the case guard without covering the added
+executions, silently discard a linear obligation, duplicate
+authority or export an unbound witness. A conditional result remains
+conditional on <code>O_out</code>. When no <code>x</code> is hidden, the tuple carries the ordinary
+judgment <code>GAMMA; DELTA_out, phi_out |- F_out [O_out]</code>. When an existential or
+other scoped interface is allowed, a <strong>single</strong> binder encloses the whole
+tuple; unpacking uses that same witness for its guard, fact, authority and
+obligations. Four independent existential packages do not establish that
+correlation. The binder and scope must be explicit, and the applicable contract must permit
+every retained dependency or authority. Hiding an owner behind an existential
+does not extend its lifetime or permit access after it has ended. Historical
+facts about a completed owner do not themselves recreate its authority.</p>
+<p>This rule describes one covered <strong>normal exit</strong>. Requests, abandonment,
+failure and non-return retain their own cases and applicable obligations;
+they do not manufacture a normal export. It reuses the local certificate and
+checks only the new boundary relationship. The available representations for
+scoped obligations and permitted existential interfaces, and their
+correspondence with existing escape checks, remain design gaps.</p>
+<h2 id="current-gaps-and-follow-up">Current gaps and follow-up</h2>
+<h3 id="declarable-contracts-and-the-shared-rules-they-need">Declarable contracts and the shared rules they need</h3>
+<p>The following inventory distinguishes current language forms from the
+proposed contracts needed by this slice. A <strong>new form or rule</strong> means a
+type-system facility must be specified; it does not necessarily mean a
+source annotation. Surface inference or an authenticated builtin declaration
+may supply a fact, but typed Core must retain the complete resulting type
+and the applicable behavioral facts and obligations. These proposals do not
+introduce a user-extensible resource facility or a separate verifier for each
+effect or resource.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Needed contract or fact</th>
+<th>Current declarable form and precise gap</th>
+<th>Producer, consumer and required addition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Require an interface of effect parameters.</strong> For example, associate <code>Error&lt;E&gt;</code> with <code>Failure&lt;E&gt;</code> and specialize it for the same actual <code>E</code>.</td>
+<td><a href="/ash/spec/syntax/#grammar">Effect declarations</a> admit parameters and operations but no declaration-level interface requirement. Existing <a href="/ash/spec/static-semantics/#interfaces-and-constrained-schemes">interface requirements</a> apply to supported declarations; they do not add an effect-parameter bound.</td>
+<td>The general effect declaration states the requirement. Instantiation uses established evidence or carries a scoped obligation; Core retains that relationship for later use. <strong>Needed:</strong> general formation, specialization and evidence-scope rules, not a checker specific to <code>Failure</code>.</td>
+</tr>
+<tr>
+<td><strong>Attach behavior to an effect operation.</strong> Relate the actual operand, request, admissible replies and their effects, state and dependencies.</td>
+<td>An <a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/spec/static-semantics.md#effects">effect declaration</a> gives exact identity, parameters and one pure <code>P -&gt; Q</code> signature per operation; the <a href="/ash/spec/syntax/#grammar">syntax</a> admits no operation-local requirement or body. A <a href="/ash/spec/static-semantics/#computation-types-and-effect-rows">row</a> is an unordered effect requirement, not that behavior.</td>
+<td>The authenticated effect/operation declaration or a sound producer supplies the contract; shared request, selection and handler composition consume it. <strong>Needed:</strong> a general way to associate behavioral propositions and scoped obligations with an operation and instantiate them. Whether source may write them is undecided.</td>
+</tr>
+<tr>
+<td><strong>Attach behavior to a resource and its operations.</strong> State acquisition, authority, access, completion and applicable state/row relations without making every resource a cell.</td>
+<td>The <a href="/ash/spec/syntax/#grammar">resource grammar</a> permits a named nominal form; current resolution and static admission restrict it to the documented builtin and named families, not arbitrary provider instantiation. Current <a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/spec/static-semantics.md#generic-cell-foundation">generic-cell semantics</a> specifies read, write, retention and completion in the language rules; it does not offer an ordinary source declaration for those behavioral contracts.</td>
+<td>The existing authenticated builtin or another established contract producer supplies each applicable fact; common resource-scope, access, crossing, transfer and completion judgments consume it. <strong>Needed:</strong> general contract association and shared introduction/elimination rules. This need does not by itself extend the set of source-declarable resources.</td>
+</tr>
+<tr>
+<td><strong>Describe guarded behavior at a boundary.</strong> Relate actual values, source or Core states, request/reply cases, non-return, failure and residual control without inspecting an opaque producer.</td>
+<td><a href="/ash/spec/static-semantics/#computation-types-and-effect-rows">Computation types</a> retain a result type and row. <a href="/ash/spec/elaboration/#effect-core-lowering">Core lowering</a> retains types, rows and structural operation identities, while current capture and dependency checking establish additional relationships separately. Those forms are not a general complete behavioral contract.</td>
+<td>The first checker of a fragment supplies a guarded case interface; a new call, handler, resource or sequencing composition consumes it. <strong>Needed:</strong> propositions or an equivalent general type-level judgment for correlated behavior and delimited residuals, plus coverage rules. Unknown cases remain obligations.</td>
+</tr>
+<tr>
+<td><strong>Name and preserve dynamic ownership and dependency facts.</strong> Relate a specific value and actual owner to applicable authority, resource state, crossing and completion conditions.</td>
+<td>Source <a href="/ash/spec/static-semantics/#kinds-monotypes-and-schemes">types, kinds and schemes</a> and <a href="/ash/spec/static-semantics/#interfaces-and-constrained-schemes">interface constraints</a> express ordinary type and provider relationships. The <a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/spec/static-semantics.md#scoped-cells-and-resource-dependencies">resource rules</a> require more, including hidden dependencies and separate control obligations; an ordinary payload type alone cannot express them.</td>
+<td>Acquisition, selection and certified value producers establish scoped owner, dependency and state relationships; access, capture, crossing and close consume them. <strong>Needed:</strong> general scoped propositions and ownership/usage judgments, including complete dependency bounds when a particular contract requires them. No uniform retention or one-shot policy is assumed for all resources.</td>
+</tr>
+<tr>
+<td><strong>Compose a capability and its control.</strong> Preserve an actual selected capture, its one-shot use, outside obligations and the cases after resume or discard.</td>
+<td>The <a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/spec/static-semantics.md#effects">ordinary handler rules</a> and <a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/spec/dynamic-semantics.md#effect-handlers-and-completion">operational rules</a> specify and check current one-shot use and control, but source function types and rows do not declare a general capture or residual-control relation.</td>
+<td>Selection and the certified captured segment supply its case-specific interface; resume, discard and owned-close compositions consume it. <strong>Needed:</strong> general control and capability propositions with introduction, elimination, move and scoped case rules. Future multishot and discardable continuation policies need their own contracts; this inventory does not choose them.</td>
+</tr>
+<tr>
+<td><strong>Retain and discharge conditional evidence.</strong> Carry a proof's subject, guards, local witnesses, assumptions and outstanding obligations through instantiation and composition.</td>
+<td>Current <a href="/ash/spec/static-semantics/#interfaces-and-constrained-schemes">schemes and interface requirements</a> are not a general source proposition or proof language. <a href="/ash/spec/elaboration/">Module and Core elaboration</a> retain specified identities and structural evidence; they do not specify the proposed reusable behavioral-certificate interface.</td>
+<td>A fragment's first checker or an authenticated external boundary supplies the judgment; later compositions reuse it and prove only new premises. <strong>Needed:</strong> scoped proposition/evidence and obligation-transport rules, including a separate capability discipline and a non-circular account of discharge. A registry is optional; a verified fragment is not checked again merely because it crosses a boundary.</td>
+</tr>
+<tr>
+<td><strong>Relate exact rows and possible failure.</strong> Preserve conditional row relations and the actual failure phases that affect narrow correctness.</td>
+<td>Current <a href="/ash/spec/static-semantics/#computation-types-and-effect-rows">row formation and partial operations</a> provide exact members, tails and lacks; they do not provide a general behavioral contract or establish an unknown tail's contents. The <a href="https://github.com/dikini/ash-lang/blob/23cd784809422f1551ddeb91e1b4f564dc6b7dbc/spec/dynamic-semantics.md#effect-handlers-and-completion">operational semantics</a> and <a href="/ash/spec/elaboration/#validation-boundary">Core boundary</a> separately describe applicable execution and validation.</td>
+<td>Row composition, resource/handler boundaries and the closed-program check consume the established relationships and failure assumptions. <strong>Needed:</strong> sufficiently expressive row and failure propositions with shared inference/composition rules, or another equivalent checked form. The exact solver, external assumptions and any failure-semantics revision remain design work.</td>
+</tr>
+</tbody>
+</table>
+<p>Existing <a href="/ash/spec/static-semantics/#interfaces-and-constrained-schemes">interfaces</a>
+remain useful for selecting and forwarding ordinary provider evidence; their
+existence does not by itself supply these behavioral propositions. Likewise,
+the current builtin cell implementation is evidence for its declared contract,
+not a reason to create another cell-specific verification algorithm. The
+<a href="/ash/docs/design/effects-resources/first-slice-resource-rules/#common-resource-judgments-and-concrete-instances">shared resource schemas</a>
+and <a href="/ash/docs/design/effects-resources/first-slice-judgment-requirements/#candidate-propositions-and-evidence">judgment requirements</a>
+develop candidate forms. Their expressiveness, producer/consumer correspondence
+and system soundness are still to be established.</p>
+<ol>
+<li><strong>Boundary language.</strong> Source types and rows already state part of F01–F06
+and F13–F18. The current private summaries and analyses carry more, but the
+type language does not yet provide a general contract for every contextual
+fact in F07–F12 and F19–F23. Determine the required judgments and where
+inference can supply them; do not assume all facts must be source-written.</li>
+<li><strong>Composition.</strong> Specify the premises and conclusions for composing
+previously established facts. Check the new composition without verifying
+its verified constituents again. Do not reconstruct an opaque producer to
+fill an absent contract silently.</li>
+<li><strong>Evidence and correctness.</strong> Relate the selected judgments to the intended
+operational rules and failure assumptions. The existing
+<a href="/ash/docs/design/direct-effects/one-shot/">one-shot formalization</a> supplies
+bounded model evidence, not a complete Ash implementation theorem.</li>
+<li><strong>Before and after.</strong> The companion map records current shared analyses and
+consumers. Decide each fact's eventual producer and every consumer's
+disposition, retaining shared machinery where other slices still use it.
+Account for the current independent-validation requirement in
+<a href="/ash/docs/decisions/ad-0007-typed-core-dialects/">AD-0007</a> when the work reaches
+that implementation boundary. The present design checks compositions using
+the certifications of verified constituent fragments.</li>
+</ol>
+<p>Source propositions, laws and general proofs are not implemented as current Ash
+facilities; see the <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/trajectory.md">trajectory</a>. Whether they, existing
+types or new rules should express a particular missing relationship is a
+design question for the next step, not a fact established by this inventory.</p></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#surface-and-core">Surface and Core</a><a href="#effects-and-computation-facts">Effects and computation facts</a><a href="#continuation-and-control-facts">Continuation and control facts</a><a href="#resource-and-cleanup-facts">Resource and cleanup facts</a><a href="#how-the-rules-compose-the-facts">How the rules compose the facts</a><a href="#current-gaps-and-follow-up">Current gaps and follow-up</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

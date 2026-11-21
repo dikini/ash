@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171c18"><link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="preload" href="/ash/fonts/source-sans-3-regular.woff2" as="font" type="font/woff2" crossorigin=""><link rel="preload" href="/ash/fonts/texgyrepagella-regular.otf" as="font" type="font/otf" crossorigin=""><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script><link rel="stylesheet" href="/ash/_astro/Site.Cnl9yVxH.css"><style>.spec-source{margin-top:var(--space-5);color:var(--muted);font-size:var(--text-sm)}.spec-source code{font-family:var(--mono)}.design-status,.decision-status{border-left:2px solid var(--accent);font-size:var(--text-base);margin-top:1.5rem;padding-left:1rem}.reference-support li{margin-block:1rem}.reference-support li span{overflow-wrap:anywhere;font:var(--text-sm)/1.6 var(--mono);color:var(--muted);display:block}.spec-notation-source>p{font-size:var(--text-sm);color:var(--muted)}.spec-chapters{border-top:1px solid var(--line);font-size:var(--text-sm);flex-wrap:wrap;gap:.4rem 1.25rem;padding-block:1rem;display:flex}.spec-chapters a{padding-block:.6rem}.spec-chapters a[aria-current]{color:var(--accent);font-weight:var(--weight-semibold)}.spec-prose pre{margin-block:1.5rem}.spec-prose table{border-collapse:collapse;max-width:100%;font-size:var(--text-base);margin-block:1.5rem;display:block;overflow-x:auto}.spec-prose th,.spec-prose td{border:1px solid var(--line);text-align:left;padding:.6rem}.spec-prose .rrd-diagram{max-width:100%;margin-block:1.5rem;padding:.5rem;overflow-x:auto}.spec-prose .rrd-diagram figcaption{font:14px var(--mono);font-weight:var(--weight-semibold);margin-bottom:.75rem}.spec-prose .rrd-diagram svg{max-width:none;display:block}.spec-prose .rrd-diagram .librrd-rail,.spec-prose .rrd-diagram .librrd-station rect,.spec-prose .rrd-diagram path{fill:none;stroke:var(--ink);stroke-width:1px}.spec-prose .rrd-diagram text{fill:var(--ink)}.spec-prose .sequent-document{font:14px/1.6 var(--mono);margin-block:1.5rem}.spec-prose .sequent-proof-container{min-width:0;max-width:100%}.spec-prose details{font-size:var(--text-base);margin-block:1.5rem}.spec-prose summary{cursor:pointer;padding-block:.5rem}.spec-pagination{border-top:1px solid var(--line);font-size:var(--text-base);justify-content:space-between;gap:1.5rem;margin-top:3rem;padding-block:1.5rem 3rem;display:flex}
+</style><title>First Slice: One-Shot Continuation Use · Ash</title><meta name="description" content="This working trace refines V3 in the verification audit. It maps one existing check from operational behavior through source and Core verification to candidate type judgments. It does not define a new Ash calculus or…"><meta name="robots" content="index, follow"><meta property="og:title" content="First Slice: One-Shot Continuation Use · Ash"><meta property="og:description" content="This working trace refines V3 in the verification audit. It maps one existing check from operational behavior through source and Core verification to candidate type judgments. It does not define a new Ash calculus or…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="First Slice: One-Shot Continuation Use · Ash"><meta name="twitter:description" content="This working trace refines V3 in the verification audit. It maps one existing check from operational behavior through source and Core verification to candidate type judgments. It does not define a new Ash calculus or…"><meta property="og:url" content="https://dikini.github.io/ash/docs/design/effects-resources/first-slice-continuation-use-trace/"><link rel="canonical" href="https://dikini.github.io/ash/docs/design/effects-resources/first-slice-continuation-use-trace/"><link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/dikini/ash-lang/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/first-slice-continuation-use-trace.md" title="Markdown"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"First Slice: One-Shot Continuation Use","headline":"First Slice: One-Shot Continuation Use","description":"This working trace refines V3 in the verification audit. It maps one existing check from operational behavior through source and Core verification to candidate type judgments. It does not define a new Ash calculus or…","inLanguage":"en","url":"https://dikini.github.io/ash/docs/design/effects-resources/first-slice-continuation-use-trace/","@id":"https://dikini.github.io/ash/docs/design/effects-resources/first-slice-continuation-use-trace/#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/first-slice-continuation-use-trace.md","version":"931aaebd2cf2ec874d705e8e6b61b6de6f67f814"}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ash-tree" viewBox="0 0 64 64"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></symbol></svg><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/" aria-current="true">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><main id="main" tabindex="-1"><style>
+.sequent-document { display: grid; gap: 1.5rem; }
+.sequent-family { display: grid; gap: .75rem; }
+.sequent-family > h3 { margin: 0; font: inherit; font-weight: 600; }
+.sequent-family-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--sequent-family-min-width, 22rem)), 1fr)); }
+.sequent-proof { display: grid; grid-template-columns: max-content auto; width: max-content; margin: 0; padding: .5rem; }
+.sequent-premises { grid-column: 1; grid-row: 1; display: flex; align-items: end; justify-content: center; gap: 1rem; }
+.sequent-inference { display: contents; }
+.sequent-bar { grid-column: 1; grid-row: 2; align-self: center; width: 100%; border-top: 1px solid currentColor; min-width: 3rem; }
+.sequent-rule-label { grid-column: 2; grid-row: 2; align-self: center; margin-left: .5rem; font-style: italic; white-space: nowrap; }
+.sequent-conclusion { grid-column: 1; grid-row: 3; justify-self: center; margin-top: .25rem; white-space: pre-wrap; }
+.sequent-formula { white-space: pre-wrap; }
+.sequent-proof-container { overflow-x: auto; }
+.sequent-diagnostic { border-left: .25rem solid #b42318; background: #fff1f0; color: #5c1111; padding: .75rem; white-space: pre-wrap; }
+</style><div class="article-shell spec-reading"><header class="article-heading"><p class="eyebrow"><a href="/ash/docs/">Documentation</a> / Design notes</p><h1 id="first-slice-one-shot-continuation-use" data-pagefind-meta="title">First Slice: One-Shot Continuation Use</h1><p class="spec-source">Development design notes · <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/design/effects-resources/first-slice-continuation-use-trace.md">ash-lang <code>ash-eff-base</code></a></p><p class="design-status">Informative design work. Proposals and experiments may be incomplete or superseded. Read the <a href="/ash/spec/">language specification</a> for current rules.</p></header><nav class="spec-chapters" aria-label="Design notes"><a href="/ash/docs/design/">All design notes</a></nav><div class="article-grid"><article class="prose spec-prose" data-pagefind-body="">
+<p>This working trace refines V3 in the
+<a href="/ash/docs/design/effects-resources/first-slice-verification-audit/#continuations-and-closing-control">verification audit</a>.
+It maps one existing check from operational behavior through source and Core
+verification to candidate type judgments. It does not define a new Ash
+calculus or establish the full effects-and-resources slice. Current semantics
+come from the specification; the proposed judgment below is design work.</p>
+<h2 id="behavior-and-correctness-obligation">Behavior and correctness obligation</h2>
+<p>On a source-handler request, the
+<a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/dynamic-semantics.md#effect-handlers-and-completion">operational semantics</a>
+moves the selected handler and intervening control into a live clause-owned
+capture. <code>resume</code> requires the matching owner to be live before evaluating its
+operand. After the operand returns, the owner must still be live; resume then
+marks it consumed, restores its captured control in lexical
+order, and retains the surrounding clause continuation. A consumed clause may
+return. There is no current transition that makes the same owner live again.</p>
+<p>The corresponding <a href="https://github.com/dikini/ash-lang/blob/d87e1a13a7c1107ff42cdbc3e3a61d1d60840299/spec/static-semantics.md#effects">static rules</a>
+give an ordinary clause a local capability <code>resume(Q, A, epsilon_out)</code>. A
+normally completing clause must consume it exactly once with <code>resume</code> or
+<code>discard</code>; the operand of <code>resume</code> must leave it available before <code>resume</code>
+consumes it. The clause cannot capture the enclosing capability in an
+anonymous function, recursive member, supplied method or nested handler
+clause. The private Store-associated <code>retain</code> form is outside this trace; its
+current usage is a boundary that must remain supported by its own rules.</p>
+<p>The type-system account must rule out reaching a resume with no matching live
+owner, using the same one-shot owner twice, or normally leaving an ordinary
+clause without its required completion. It must preserve the matching owner
+and captured control facts across the operand. It must also type the operand
+at <code>Q</code>, the resume result at <code>A</code>, and its effects at <code>epsilon_out</code>.</p>
+<p>These obligations are necessary, not sufficient, for narrow program
+correctness. They do not establish that discarded control is safely closable,
+that resource and cleanup obligations are respected, or that all program
+boundaries and execution failures have been accounted for. Those are separate
+premises and rules in the slice or established outside it. The execution
+guarantee depends on all applicable rules and the separately justified
+correspondence between typing and operational semantics.</p>
+<h2 id="current-source-and-core-checks">Current source and Core checks</h2>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Check</th>
+<th>Input and result</th>
+<th>Meaning and disposition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L30759">Source clause usage</a></td>
+<td>A resolved clause, its owner and initial <code>available</code> state; it visits expressions in evaluation order and requires final <code>consumed</code>. A missing use is <code>ResumeNotConsumed</code>, a second use is <code>ResumeAlreadyConsumed</code>.</td>
+<td>Candidate usage judgments must establish the same one-shot relationship. The current traversal is an analysis to replace for the in-scope path, not a new traversal the type system must reproduce.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L30964">Source branching</a></td>
+<td>Check the match scrutinee first; give each arm the same incoming state and require equal outgoing states. Mismatch is <code>ResumeNotConsumed</code>.</td>
+<td>A match rule must compose the scrutinee judgment with each certified arm judgment and establish a common outgoing usage fact.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L30994">Source barriers</a></td>
+<td>Reject an occurrence of the outer owner in a nested function, recursive member, supplied method or nested handler clause as <code>ResumeCapture</code>. A nested clause's own owner does not consume the outer one.</td>
+<td>The enclosing capability must not be assumed available inside these opaque boundaries. The relevant checked boundary judgment must establish the absence of that capture; ordinary function typing stays outside this slice.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/elaborate.rs#L14147">Source resume typing</a></td>
+<td>Resolve an active matching owner and check the operand against its input type; create a resume node marked consumed and give it the handler answer type. The initial node row comes from the operand.</td>
+<td>The handler's later row processing determines the completed output contract; the initial operand row alone is not the final resume contract. Structural usage is checked separately.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/validate.rs#L12552">Core scope and usage</a></td>
+<td>Bottom-up scope requirements track owner keys and usage counts. Branches must agree; a clause must discharge its own owner exactly once and cannot carry a foreign continuation. Free owners at roots and owner capture across Core barriers are rejected.</td>
+<td>Core currently reconstructs structural usage. A certified constituent judgment must supply its usage facts to the new composition instead. The treatment of Core-only barriers and each existing consumer still needs a complete correspondence audit.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/src/core/validate.rs#L17059">Core resume contract</a></td>
+<td>Match handler and owner contract; check the consumed marker, operand type, answer type, exact handler output row and operand-row inclusion.</td>
+<td>A typed resume rule needs each premise. A consumed marker by itself is not a proof that all paths use the capability correctly.</td>
+</tr>
+</tbody>
+</table>
+<p>The Core analysis and source traversal use different representations and
+operate on different inputs. They establish overlapping structural facts, but
+the per-constituent correspondence and the replacement of every Core check are
+not yet established. The current <a href="/ash/spec/elaboration/#validation-boundary">Core validation boundary</a>
+remains in force until the governing artifacts change.</p>
+<h2 id="candidate-usage-judgments">Candidate usage judgments</h2>
+<p>Write <code>U(k, e, s, t)</code> for the judgment that fragment <code>e</code>, checked under the
+capability identity <code>k</code> in usage state <code>s</code>, has structural outgoing usage
+state <code>t</code> for checking subsequent expressions. Here <code>s</code> and <code>t</code> are
+<code>available</code> or <code>consumed</code>. This state is determined by the structural rules
+even if <code>e</code> cannot return normally. When it does return normally, the state
+must also describe the capability at that return.
+The judgment is conditional on its stated input state and other typing and
+scope assumptions. It is metanotation, not proposed source syntax or a choice
+of certificate representation. Other owners and their facts are accounted for
+by their own applicable judgments; this notation does not assert they can
+never change while <code>e</code> runs. For the same one-shot owner, the rules must never
+derive <code>consumed</code> to <code>available</code>: no construct restores its availability.</p>
+<p>The following candidate rules describe the one-owner usage component. Their
+premises are established judgments of the constituents, not instructions to
+recheck their implementations. They do not replace ordinary typing, effect
+checking, or discard safety.</p>
+<p>For a construct that makes no use of <code>k</code>, its usage judgment preserves the
+incoming state, subject to its other applicable rules:</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">an established applicable judgment says e has no use of k</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">U-Preserve</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">U(k, e, s, s)</span></figcaption></figure></div></div>
+<p>For a strict sequence of two constituents, the second receives the first's
+structural outgoing state. This premise applies even if the first has a
+proved empty normal-return cover. <code>sequence(e1, e2)</code> names evaluation order
+here; it does not propose a new Ash expression:</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">U(k, e1, s, m)</span><span class="sequent-formula">U(k, e2, m, t)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">U-Sequence</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">U(k, sequence(e1, e2), s, t)</span></figcaption></figure></div></div>
+<p>For a match, <code>scrutinee</code> is checked first and each arm must have the same
+incoming and outgoing state. Exhaustiveness and pattern typing are separate
+premises supplied by the applicable match rules:</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">U(k, scrutinee, s, m)</span><span class="sequent-formula">for each arm_i, U(k, arm_i, m, t)</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">U-Match</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">U(k, match(scrutinee, arms), s, t)</span></figcaption></figure></div></div>
+<p>For <code>resume value</code>, its operand must leave <code>k</code> available, after which the
+resume consumes it. The active matching contract, operand type and effect
+constraints remain separate premises of the full resume typing rule:</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">U(k, value, s, available)</span><span class="sequent-formula">k is the active capability for this resume</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">U-Resume</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">U(k, resume value, s, consumed)</span></figcaption></figure></div></div>
+<p>For an ordinary <code>discard</code>, usage alone goes from available to consumed. The
+full discard rule additionally requires owned-close safety and the residual
+close row; this usage rule does not grant permission to discard:</p>
+<div class="sequent-document"><div class="sequent-proof-container" tabindex="0" role="region" aria-label="Inference rule"><figure class="sequent-proof"><div class="sequent-premises"><span class="sequent-formula">k is the active ordinary capability for this discard</span></div><div class="sequent-inference"><span class="sequent-bar"></span><span class="sequent-rule-label">U-Discard</span></div><figcaption class="sequent-conclusion"><span class="sequent-formula">U(k, discard, available, consumed)</span></figcaption></figure></div></div>
+<p>At the handler boundary, the clause-local capability is introduced as
+available and the handler must establish a clause usage judgment ending in
+consumed before discharging that local capability. Its operation signature,
+answer type, handler row, clause pattern and capture/context obligations are
+additional premises. A nested clause introduces its own capability rather than
+using its enclosing clause's capability.</p>
+<p>An opaque boundary that cannot capture <code>k</code> needs an established no-capture
+fact under its own applicable rules. It is not enough to omit <code>k</code> from the
+boundary's ordinary value type. For the first slice, decide how this fact is
+expressed and supplied without reopening a certified function, method or
+other opaque constituent. This is an outstanding design obligation.</p>
+<h2 id="consequences-for-checking-and-reuse">Consequences for checking and reuse</h2>
+<p>The source checker may infer usage judgments, but complete Core types must
+carry the applicable information. The exact judgment representation and how
+the Core type system carries or recovers it from already certified evidence are
+open. A constituent's judgment can be conditional on its input usage state;
+the enclosing rule establishes that state and composes its result. It must not
+revisit the constituent to infer usage again. An unproved input or boundary
+premise is not a successful unconditional judgment.</p>
+<p>The <a href="/ash/docs/design/effects-resources/first-slice-close-derivation-rules/#introduce-references-to-pending-completion">completion-site rules</a>
+extend the same structural derivation with a guarded cover of where this
+owner's completion can be carried. The cover is needed when an inner discard
+captures a pending outer resume. It is produced with the usage judgment and
+reused at the new control boundary, not reconstructed by a second inspection.
+Its possible sites do not establish that any particular site executes.</p>
+<p>Before retiring an existing source or Core check, record which new judgment
+establishes its result, which consumer uses it, and how the checked Core
+composition establishes the remaining premises without rechecking any
+certified fragment. This trace identifies a candidate disposition, not an
+implemented replacement. In particular, no-capture evidence, identity and
+type/row contract checks, discard safety, and Core-only scope barriers still
+need their full mappings.</p>
+<p>Existing <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/effect_diagnostics.rs#L461">usage diagnostics</a> cover
+zero, double, unequal branch and captured uses;
+<a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/tests/effect_typing.rs#L497">effect typing</a> includes branch usage.
+These are examples for subsequent validation, not a completeness proof. They
+were inspected but not run for this documentation trace.</p></article><aside class="article-aside"><nav class="ash-contents" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#behavior-and-correctness-obligation">Behavior and correctness obligation</a><a href="#current-source-and-core-checks">Current source and Core checks</a><a href="#candidate-usage-judgments">Candidate usage judgments</a><a href="#consequences-for-checking-and-reuse">Consequences for checking and reuse</a></nav><div class="aside-note"><p>These notes record research, alternatives, and evidence at the source revision linked above. Their status is preserved in each document.</p><a href="/ash/spec/">Read the language specification ↗</a><p><a href="/ash/docs/decisions/">Read the architectural decisions ↗</a></p><p><a href="/ash/docs/install/">Build the website’s example checkpoint ↗</a></p></div></aside></div></div></main><footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="/ash/" aria-label="Ash home"><svg class="brand-icon" width="32" height="32" aria-hidden="true"><use href="#ash-tree" /></svg><span>ash</span></a><p>Typed functional programming.<br>Parametric effects and scoped resources.</p></div><div class="footer-links"><a href="/ash/diaries/">Developer diaries</a><a href="/ash/study/">Study Ash</a><a href="/ash/contribute/">Contribute</a><a href="https://github.com/dikini/ash-lang">GitHub</a><a href="/ash/status/">Project status</a></div><p class="footer-note">Implementation, documentation,<br>and open language research.</p><svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#ash-tree" /></svg></div></footer></body></html>

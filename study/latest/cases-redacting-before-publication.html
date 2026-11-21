@@ -93,10 +93,10 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles/ash-tokens.css">
 <link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/study-chrome.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script>
-<title>Redact before publication · Ash</title><meta name="description" content="An internal event can carry information that a public consumer must never receive. Suppose event 1 has public code 7 and sensitive value 424242. The public consumer needs the identifier and code. Removing the…"><meta name="robots" content="index, follow"><meta property="og:title" content="Redact before publication · Ash"><meta property="og:description" content="An internal event can carry information that a public consumer must never receive. Suppose event 1 has public code 7 and sensitive value 424242. The public consumer needs the identifier and code. Removing the…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Redact before publication · Ash"><meta name="twitter:description" content="An internal event can carry information that a public consumer must never receive. Suppose event 1 has public code 7 and sensitive value 424242. The public consumer needs the identifier and code. Removing the…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/cases-redacting-before-publication.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/cases-redacting-before-publication.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Redact before publication","headline":"Redact before publication","description":"An internal event can carry information that a public consumer must never receive. Suppose event 1 has public code 7 and sensitive value 424242. The public consumer needs the identifier and code. Removing the…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/cases-redacting-before-publication.html","@id":"https://dikini.github.io/ash/study/latest/cases-redacting-before-publication.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/content/cases/redacting-before-publication/README.md","version":"c7884d38a8f839fe155eb2a89da5121543808117"}</script></head>
+<title>Redacting before publication · Ash</title><meta name="description" content="An internal event has an identifier, a public status code, and a secret. For event (1, 7, 424242), the public feed should carry only (1, 7). Even after the event is masked, an observer may still hold the original…"><meta name="robots" content="index, follow"><meta property="og:title" content="Redacting before publication · Ash"><meta property="og:description" content="An internal event has an identifier, a public status code, and a secret. For event (1, 7, 424242), the public feed should carry only (1, 7). Even after the event is masked, an observer may still hold the original…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Redacting before publication · Ash"><meta name="twitter:description" content="An internal event has an identifier, a public status code, and a secret. For event (1, 7, 424242), the public feed should carry only (1, 7). Even after the event is masked, an observer may still hold the original…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/cases-redacting-before-publication.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/cases-redacting-before-publication.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Redacting before publication","headline":"Redacting before publication","description":"An internal event has an identifier, a public status code, and a secret. For event (1, 7, 424242), the public feed should carry only (1, 7). Even after the event is masked, an observer may still hold the original…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/cases-redacting-before-publication.html","@id":"https://dikini.github.io/ash/study/latest/cases-redacting-before-publication.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/cases/redacting-before-publication/README.md","version":"54455c88bc20e647604b4408a359a64e2105da11"}</script></head>
 
 <body class="nav-sidebar floating quarto-light">
-<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · ffi-base · Ash <a href="https://github.com/dikini/ash-lang/tree/354c76b391fe4af665cf6a03479a9874a57cb3e3">354c76b</a> · Docs <a href="https://github.com/dikini/ash-doc/tree/c7884d38a8f839fe155eb2a89da5121543808117">c7884d3</a>. Not a published book edition.</aside>
+<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · Ash <a href="https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814">ash-eff-base</a> · ash-doc <a href="https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11">54455c8</a></aside>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -105,7 +105,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./cases-introduction.html">Explore algorithms and effects in Ash</a></li><li class="breadcrumb-item"><a href="./cases-redacting-before-publication.html"><span class="chapter-title">Redact before publication</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./cases-introduction.html">Explore algorithms and effects in Ash</a></li><li class="breadcrumb-item"><a href="./cases-redacting-before-publication.html"><span class="chapter-title">Redacting before publication</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -313,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a value</span></a>
+  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a native reply</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -328,12 +328,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing a handler</span></a>
+  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selecting an exact native requirement</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Resuming a calculation</span></a>
+  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuing a calculation once</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -343,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Counting with a cell</span></a>
+  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Threading a scoped counter</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -353,22 +353,22 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running cleanup</span></a>
+  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Settling completion explicitly</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transforming publications</span></a>
+  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Composing transformations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Acquiring a buffer</span></a>
+  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Building and reading managed Bytes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combining effects and scopes</span></a>
+  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Scoring with scoped state</span></a>
   </div>
 </li>
       </ul>
@@ -479,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a hook pipeline</span></a>
+  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a request pipeline</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -504,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link active" aria-current="page"><span class="chapter-title">Redact before publication</span></a>
+  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link active" aria-current="page"><span class="chapter-title">Redacting before publication</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -519,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-trip a tagged frame</span></a>
+  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-tripping a tagged frame</span></a>
   </div>
 </li>
       </ul>
@@ -530,12 +530,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#derive-the-public-boundary-from-the-data" id="toc-derive-the-public-boundary-from-the-data" class="nav-link active" data-scroll-target="#derive-the-public-boundary-from-the-data">Derive the public boundary from the data</a></li>
-  <li><a href="#locate-the-first-observer-before-redacting" id="toc-locate-the-first-observer-before-redacting" class="nav-link" data-scroll-target="#locate-the-first-observer-before-redacting">Locate the first observer before redacting</a></li>
-  <li><a href="#an-inner-root-can-bypass-the-outer-transformation" id="toc-an-inner-root-can-bypass-the-outer-transformation" class="nav-link" data-scroll-target="#an-inner-root-can-bypass-the-outer-transformation">An inner root can bypass the outer transformation</a></li>
-  <li><a href="#two-rejected-connections-and-their-repairs" id="toc-two-rejected-connections-and-their-repairs" class="nav-link" data-scroll-target="#two-rejected-connections-and-their-repairs">Two rejected connections and their repairs</a></li>
-  <li><a href="#a-public-shape-still-needs-correct-public-values" id="toc-a-public-shape-still-needs-correct-public-values" class="nav-link" data-scroll-target="#a-public-shape-still-needs-correct-public-values">A public shape still needs correct public values</a></li>
-  <li><a href="#practice-choose-the-observation-boundary" id="toc-practice-choose-the-observation-boundary" class="nav-link" data-scroll-target="#practice-choose-the-observation-boundary">Practice: choose the observation boundary</a></li>
+  <li><a href="#observe-before-and-after-masking" id="toc-observe-before-and-after-masking" class="nav-link active" data-scroll-target="#observe-before-and-after-masking">Observe before and after masking</a></li>
+  <li><a href="#check-the-shape-and-the-policy" id="toc-check-the-shape-and-the-policy" class="nav-link" data-scroll-target="#check-the-shape-and-the-policy">Check the shape and the policy</a></li>
   </ul>
 </nav>
 </nav>
@@ -546,9 +542,9 @@ ul.task-list li input[type="checkbox"] {
 <!-- main -->
 <main tabindex="-1" data-pagefind-body="" class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./cases-introduction.html">Explore algorithms and effects in Ash</a></li><li class="breadcrumb-item"><a href="./cases-redacting-before-publication.html"><span class="chapter-title">Redact before publication</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./cases-introduction.html">Explore algorithms and effects in Ash</a></li><li class="breadcrumb-item"><a href="./cases-redacting-before-publication.html"><span class="chapter-title">Redacting before publication</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">Redact before publication</span></h1>
+<h1 class="title"><span class="chapter-title">Redacting before publication</span></h1>
 </div>
 
 
@@ -565,32 +561,12 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>An internal event can carry information that a public consumer must never receive. Suppose event <code>1</code> has public code <code>7</code> and sensitive value <code>424242</code>. The public consumer needs the identifier and code. Removing the sensitive value before that consumer runs is a property of the whole path from producer to consumer, including the values seen by intermediate callbacks.</p>
-<p>The <a href="./cases-controlling-a-hook-pipeline.html">hook pipeline</a> showed how each callback receives the preceding stage’s result. The <a href="./effects-transforming-publications.html">hook lesson</a> established that every callback preserves the hook’s payload type. Those two facts give us separate jobs: choose which internal stages can inspect the sensitive field, then construct a public value before crossing the public interface.</p>
-<section id="derive-the-public-boundary-from-the-data" class="level2">
-<h2 class="anchored" data-anchor-id="derive-the-public-boundary-from-the-data">Derive the public boundary from the data</h2>
-<p>Represent the internal event by three integers: identifier, public code, and secret, in that order. A public event has only the first two. The intended calculation is non-executable notation:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>public_view(InternalEvent(id, code, secret)) = PublicEvent(id, code)
-redact(InternalEvent(id, code, secret)) = InternalEvent(id, code, 0)</code></pre>
-<p>These operations answer different questions. Redaction preserves the internal shape so it can participate in an internal hook. Projection — choosing a subset of fields to form the new value — changes the shape so the secret field has no position in the public result. Both operations must preserve the identifier and code. We also assume those two input fields are suitable for publication; a type with two integers cannot establish that policy.</p>
-<p>Work backward from the consumer. Give <code>collect_public</code> input type <code>PublicEvent</code>; it returns that value as the observation collected here. Then <code>public_view : InternalEvent -&gt; PublicEvent</code> supplies exactly its input. Separate <code>InternalFeed</code> and <code>PublicFeed</code> hooks preserve their own payloads. <code>CollectInternal.capture</code> instead requests an ordinary snapshot collection; it is an effect operation interpreted by our surrounding handler.</p>
-<p>Keep these definitions in <code>events.ash</code>:</p>
+<p>An internal event has an identifier, a public status code, and a secret. For event <code>(1, 7, 424242)</code>, the public feed should carry only <code>(1, 7)</code>. Even after the event is masked, an observer may still hold the original data. Where should projection and observation happen?</p>
+<p>The <a href="./cases-controlling-a-hook-pipeline.html">request pipeline</a> orders ordinary callbacks. Here the internal stage’s callback has the type <code>InternalEvent -&gt; InternalEvent</code>. The public collector accepts <code>PublicEvent</code>. Only <code>public_view</code> changes the shape across that boundary. The <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#functions-and-application">function-application rule</a> checks both call sites.</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>pub type InternalEvent = InternalEvent(Int, Int, Int)
 pub type PublicEvent = PublicEvent(Int, Int)
 pub type Snapshots = End
     | Snapshot(InternalEvent, Snapshots)
-
-pub effect InternalFeed {
-    publish : InternalEvent -&gt; InternalEvent
-}
-
-pub effect PublicFeed {
-    publish : PublicEvent -&gt; PublicEvent
-}
-
-pub effect CollectInternal {
-    capture : InternalEvent -&gt; Unit
-}
 
 pub public_view : InternalEvent -&gt; PublicEvent
 public_view (InternalEvent(event_id, code, ignored_secret)) = {
@@ -605,142 +581,84 @@ redact (InternalEvent(event_id, code, ignored_secret)) = {
 pub collect_public : PublicEvent -&gt; PublicEvent
 collect_public event = event
 
-pub snapshot : InternalEvent -&gt; InternalEvent ! {CollectInternal}
-snapshot event = {
-    let ignored = perform CollectInternal.capture event
-    event
+pub stage : (InternalEvent, InternalEvent -&gt; InternalEvent) -&gt; InternalEvent
+stage (event, transform) = transform event
+
+pub observe : (InternalEvent, Snapshots) -&gt; Snapshots
+observe (event, later) = Snapshot(event, later)
+
+pub append_snapshots : (Snapshots, Snapshots) -&gt; Snapshots
+append_snapshots (End, later) = later
+append_snapshots (Snapshot(first, rest), later) = {
+    Snapshot(first, append_snapshots (rest, later))
 }</code></pre>
-<p>The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/name-resolution.md#public-private-and-opaque-declarations">module rules</a> make the exported types, constructors, functions, and effects available through an importing alias. <code>pub</code> controls that access; it does not classify data as confidential. <code>InternalEvent</code> and <code>PublicEvent</code> are distinct nominal types, and the public constructor deliberately remains available. This lets us examine what the chosen interface actually guarantees.</p>
-<p><code>public_view</code> selects the first two fields and constructs a different type. <code>redact</code> constructs another internal event with secret <code>0</code>. Neither can change the original event saved by an earlier snapshot. Each calculation inspects three fields and constructs one fixed-size value; its source-level work is constant in this representation.</p>
-<p>Enter <code>redacting-before-publication/src</code> from the Cases directory. In <code>01-public-view.ash</code>, projection happens before public publication:</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import events as Events
 
 main : Unit -&gt; Events.PublicEvent
-main () = hook Events.PublicFeed {
-    register Events.PublicFeed Events.collect_public {
-        let internal = Events.InternalEvent(1, 7, 424242)
-        perform Events.PublicFeed.publish (Events.public_view internal)
-    }
+main () = {
+    let event = Events.InternalEvent(1, 7, 424242)
+    Events.collect_public (Events.public_view event)
 }</code></pre>
-<p>Predict the exact public event. Its identifier and code should be unchanged, with no third field:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 01-public-view.ash
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash redacting-before-publication/src/01-public-view.ash
 PublicEvent(1, 7) : PublicEvent</code></pre>
-<p>The ordinary collector is also a valid public callback because its type is <code>PublicEvent -&gt; PublicEvent</code>. It returns the value it receives. The public hook never carries an internal event. The <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#synchronous-typed-hooks">hook contract</a> checks these connections; the equation for <code>public_view</code> explains why these particular public fields are the intended ones.</p>
-</section>
-<section id="locate-the-first-observer-before-redacting" class="level2">
-<h2 class="anchored" data-anchor-id="locate-the-first-observer-before-redacting">Locate the first observer before redacting</h2>
-<p>A public projection does not explain what happened earlier inside an internal pipeline. To examine that path, <code>snapshot</code> requests collection and returns its input unchanged. Place one snapshot outside <code>redact</code> and another inside it:</p>
+<section id="observe-before-and-after-masking" class="level2">
+<h2 class="anchored" data-anchor-id="observe-before-and-after-masking">Observe before and after masking</h2>
+<p>The snapshots retain the actual event passed to <code>observe</code>. Construct a trace by observing the original value, masking it, and observing the masked value. The next version keeps only the observation before masking.</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import events as Events
 
 main : Unit -&gt; (Events.InternalEvent, Events.Snapshots)
-main () = handle {
-    let final_event = hook Events.InternalFeed {
-        register Events.InternalFeed Events.snapshot {
-            register Events.InternalFeed Events.redact {
-                register Events.InternalFeed Events.snapshot {
-                    perform Events.InternalFeed.publish (
-                        Events.InternalEvent(1, 7, 424242)
-                    )
-                }
-            }
-        }
-    }
-    (final_event, Events.End)
-} with Events.CollectInternal {
-    capture event =&gt; {
-        let (final_event, later) = resume ()
-        (final_event, Events.Snapshot(event, later))
-    }
+main () = {
+    let initial = Events.InternalEvent(1, 7, 424242)
+    let before = Events.observe (initial, Events.End)
+    let masked = Events.stage (initial, Events.redact)
+    let after = Events.observe (masked, Events.End)
+    (masked, Events.append_snapshots (before, after))
 }</code></pre>
-<p>The collector handler surrounds the code that establishes all registrations. A handler installed only around <code>perform InternalFeed.publish</code> would not supply the callback’s context. As in the previous pipeline, its clause resumes once and prepends the current event to the returned later snapshots. The base list is <code>End</code>, so the returned list follows the collection order.</p>
-<p>Before running, calculate the stages from the <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#synchronous-hook-execution">execution rule</a>. For outer callback <code>A</code> and inner callback <code>B</code>, publication computes <code>B(A(payload))</code>. Here the complete chain is non-executable notation:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>snapshot_after(redact(snapshot_before(InternalEvent(1, 7, 424242))))</code></pre>
-<p>The outer snapshot returns its unchanged input. Redaction then constructs an event with secret <code>0</code>, which reaches the inner snapshot. Predict the two snapshots and final internal payload, then inspect the single returned pair:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 02-snapshot-order.ash
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash redacting-before-publication/src/02-snapshot-order.ash
 (InternalEvent(1, 7, 0), Snapshot(InternalEvent(1, 7, 424242), Snapshot(InternalEvent(1, 7, 0), End))) : (InternalEvent, Snapshots)</code></pre>
-<p>The pair’s first field is the final payload. Its second field contains first <code>InternalEvent(1, 7, 424242)</code>, then <code>InternalEvent(1, 7, 0)</code>. The first snapshot remains sensitive even though the final payload is redacted. The handler retains ordinary event values; a later construction cannot erase a value it has already collected. Each snapshot adds one list node, so retained snapshot space grows with the number collected. Hook work also includes one ordinary callback application per participating registration, plus handler search and the callback’s own work.</p>
-<p>Now suppose the collector itself is treated as the public observer, while redaction remains a later stage. Remove the second snapshot, leaving <code>03-early-collector.ash</code>:</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import events as Events
 
 main : Unit -&gt; (Events.InternalEvent, Events.Snapshots)
-main () = handle {
-    let final_event = hook Events.InternalFeed {
-        register Events.InternalFeed Events.snapshot {
-            register Events.InternalFeed Events.redact {
-                perform Events.InternalFeed.publish (
-                    Events.InternalEvent(1, 7, 424242)
-                )
-            }
-        }
-    }
-    (final_event, Events.End)
-} with Events.CollectInternal {
-    capture event =&gt; {
-        let (final_event, later) = resume ()
-        (final_event, Events.Snapshot(event, later))
-    }
+main () = {
+    let event = Events.InternalEvent(1, 7, 424242)
+    let early = Events.observe (event, Events.End)
+    (Events.stage (event, Events.redact), early)
 }</code></pre>
-<p>Does a redacted final payload imply that this earlier collector saw no secret? Use the same outer-to-inner calculation before running:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 03-early-collector.ash
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash redacting-before-publication/src/03-early-collector.ash
 (InternalEvent(1, 7, 0), Snapshot(InternalEvent(1, 7, 424242), End)) : (InternalEvent, Snapshots)</code></pre>
-<p>The answer is no: the saved snapshot contains <code>424242</code>. This is an accepted program and a confidentiality counterexample for that placement. Every callback preserves <code>InternalEvent</code>, and the ordinary handler receives exactly the type it requests. The compiler has no reason to reject those connections. An internal observer can be appropriate, but calling it public does not remove its access to the internal shape.</p>
-</section>
-<section id="an-inner-root-can-bypass-the-outer-transformation" class="level2">
-<h2 class="anchored" data-anchor-id="an-inner-root-can-bypass-the-outer-transformation">An inner root can bypass the outer transformation</h2>
-<p>It is also tempting to place one redactor around a larger computation and assume that every internal publication passes through it. In <code>04-nested-root.ash</code>, locate the second root for the same exact <code>InternalFeed</code> inside that registration:</p>
+<p>The early observation keeps <code>424242</code> after masking has produced an event with zero in its third slot. A separate entry path can publish from an unmasked event. The public projection still omits the secret, while the internal observer on that path can see it.</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import events as Events
 
 main : Unit -&gt; (Events.InternalEvent, Events.PublicEvent, Events.Snapshots)
-main () = handle {
-    let internal = hook Events.InternalFeed {
-        register Events.InternalFeed Events.redact {
-            hook Events.InternalFeed {
-                register Events.InternalFeed Events.snapshot {
-                    perform Events.InternalFeed.publish (
-                        Events.InternalEvent(1, 7, 424242)
-                    )
-                }
-            }
-        }
-    }
-    let public = Events.collect_public (Events.public_view internal)
-    (internal, public, Events.End)
-} with Events.CollectInternal {
-    capture event =&gt; {
-        let (internal, public, later) = resume ()
-        (internal, public, Events.Snapshot(event, later))
-    }
+main () = {
+    let entry = Events.InternalEvent(1, 7, 424242)
+    let snapshots = Events.observe (entry, Events.End)
+    let public = Events.collect_public (Events.public_view entry)
+    (entry, public, snapshots)
 }</code></pre>
-<p>An <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#synchronous-hook-execution">exact nested root</a> starts a separate identity chain. The inner publication reaches its snapshot and then that root; it never reaches the outer redactor. Predict the internal event, projected public event, and saved snapshot, in that order:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 04-nested-root.ash
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash redacting-before-publication/src/04-nested-root.ash
 (InternalEvent(1, 7, 424242), PublicEvent(1, 7), Snapshot(InternalEvent(1, 7, 424242), End)) : (InternalEvent, PublicEvent, Snapshots)</code></pre>
-<p>Both internal observations keep <code>424242</code>. The explicit public projection still produces the intended two-field event. Placing the conversion directly before the public consumer makes the data boundary visible even when the internal chain changes. A surrounding registration alone cannot establish that every producer uses its chain.</p>
 </section>
-<section id="two-rejected-connections-and-their-repairs" class="level2">
-<h2 class="anchored" data-anchor-id="two-rejected-connections-and-their-repairs">Two rejected connections and their repairs</h2>
-<p>Could projection itself be an internal transformation? Try registering <code>public_view</code> in <code>06-type-changing-registration.ash</code>:</p>
+<section id="check-the-shape-and-the-policy" class="level2">
+<h2 class="anchored" data-anchor-id="check-the-shape-and-the-policy">Check the shape and the policy</h2>
+<p>An internal stage may return a different internal event. Try to use <code>public_view</code> at that stage. Run from this chapter’s <code>src</code> directory.</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import events as Events
 
 main : Unit -&gt; Events.InternalEvent
-main () = hook Events.InternalFeed {
-    register Events.InternalFeed Events.public_view {
-        perform Events.InternalFeed.publish (Events.InternalEvent(1, 7, 424242))
-    }
-}</code></pre>
-<p>The target’s payload is <code>InternalEvent</code>, so the callback must accept and return that type. Predict which end of <code>public_view</code> fails that requirement. Run from the same <code>src</code> directory:</p>
+main () = Events.stage (Events.InternalEvent(1, 7, 424242), Events.public_view)</code></pre>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en 06-type-changing-registration.ash
-This expression must have type `InternalEvent -&gt; InternalEvent`, but it has type `InternalEvent -&gt; PublicEvent`.
-  --&gt; /path/to/ash-doc/content/cases/redacting-before-publication/src/06-type-changing-registration.ash:5:5
-5 |     register Events.InternalFeed Events.public_view {
-  |     ^ This has type `InternalEvent -&gt; PublicEvent`.
-6 |         perform Events.InternalFeed.publish (Events.InternalEvent(1, 7, 424242))
-  | ^ This has type `InternalEvent -&gt; PublicEvent`.
-7 |     }
-  | ^ This has type `InternalEvent -&gt; PublicEvent`.
-reason: type.mismatch</code></pre>
-<p>The message compares <code>InternalEvent -&gt; InternalEvent</code>, required by the registration, with <code>InternalEvent -&gt; PublicEvent</code>, supplied by <code>public_view</code>. Its label spans the registration and its body, where that callback contract is imposed. The input agrees; the result does not. Both feed declarations qualify as hooks, so this is an ordinary type mismatch, reported secondarily as <code>type.mismatch</code>.</p>
-<p>The repair is the complete program <code>01-public-view.ash</code>: project the internal value before publishing on <code>PublicFeed</code>, and register <code>collect_public</code>, whose input and result are both <code>PublicEvent</code>. Changing just the hook name while keeping <code>public_view</code> as callback would still leave its input type wrong. The repaired program returns the public event already observed above.</p>
-<p>The consumer’s input boundary can reject an internal value even without a hook. <code>07-internal-to-public.ash</code> attempts that connection directly:</p>
+This function argument must have type `(InternalEvent, InternalEvent -&gt; InternalEvent)`, but has type `(InternalEvent, InternalEvent -&gt; PublicEvent)`.
+  --&gt; /path/to/ash-doc/content/cases/redacting-before-publication/src/06-type-changing-registration.ash:4:24
+4 | main () = Events.stage (Events.InternalEvent(1, 7, 424242), Events.public_view)
+  |                        ^ This has type `(InternalEvent, InternalEvent -&gt; PublicEvent)`.
+  --&gt; /path/to/ash-doc/content/cases/redacting-before-publication/src/events.ash:19:5
+19 | pub stage : (InternalEvent, InternalEvent -&gt; InternalEvent) -&gt; InternalEvent
+   |     ^ This function requires an argument of type `(InternalEvent, InternalEvent -&gt; InternalEvent)`.
+  --&gt; /path/to/ash-doc/content/cases/redacting-before-publication/src/06-type-changing-registration.ash:4:11
+4 | main () = Events.stage (Events.InternalEvent(1, 7, 424242), Events.public_view)
+  |           ^ This is the containing function application.
+reason: type.argument</code></pre>
+<p>The stage requires a callback returning <code>InternalEvent</code>, while <code>public_view</code> returns <code>PublicEvent</code>. Use <code>redact</code> for the internal stage and call <code>public_view</code> at the public boundary. The collector also detects an internal argument that skipped the projection.</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import events as Events
 
 main : Unit -&gt; Events.PublicEvent
@@ -750,52 +668,25 @@ This function argument must have type `PublicEvent`, but has type `InternalEvent
   --&gt; /path/to/ash-doc/content/cases/redacting-before-publication/src/07-internal-to-public.ash:4:33
 4 | main () = Events.collect_public (Events.InternalEvent(1, 7, 424242))
   |                                 ^ This has type `InternalEvent`.
-  --&gt; /path/to/ash-doc/content/cases/redacting-before-publication/src/events.ash:28:5
-28 | pub collect_public : PublicEvent -&gt; PublicEvent
+  --&gt; /path/to/ash-doc/content/cases/redacting-before-publication/src/events.ash:16:5
+16 | pub collect_public : PublicEvent -&gt; PublicEvent
    |     ^ This function requires an argument of type `PublicEvent`.
   --&gt; /path/to/ash-doc/content/cases/redacting-before-publication/src/07-internal-to-public.ash:4:11
 4 | main () = Events.collect_public (Events.InternalEvent(1, 7, 424242))
   |           ^ This is the containing function application.
 reason: type.argument</code></pre>
-<p>The first label identifies the supplied <code>InternalEvent</code>. The label in <code>events.ash</code> points to <code>collect_public</code>, whose declared domain requires <code>PublicEvent</code>; the final label locates the containing application. These three labels connect the rejected argument to the consumer contract. The secondary identifier is <code>type.argument</code>.</p>
-<p>For this second repair, replace the argument with the explicit projection. The following replacement expression is a non-executable fragment, to use as the body of <code>main</code> in a scratch copy of the preceding program:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>Events.collect_public (Events.public_view (Events.InternalEvent(1, 7, 424242)))</code></pre>
-<p>Run the repaired copy. It produces the same <code>PublicEvent(1, 7)</code> as the public pipeline. The two repairs enforce the intended connection at different places: the public hook carries only public values, and the ordinary consumer accepts only public values. Diagnostic wording and source layout describe this tool’s presentation; the nominal type and callback requirements are the language boundary.</p>
-</section>
-<section id="a-public-shape-still-needs-correct-public-values" class="level2">
-<h2 class="anchored" data-anchor-id="a-public-shape-still-needs-correct-public-values">A public shape still needs correct public values</h2>
-<p>The rejected argument prevents passing the whole internal event to this consumer. It does not prevent constructing a public event whose code contains the wrong integer. <code>05-copy-secret.ash</code> deliberately copies the secret into that position:</p>
+<p>The collector accepts two public fields. It has no information about where those integers came from. The following call type-checks and leaks the secret by copying it into the public status slot.</p>
 <pre tabindex="0" aria-label="Code or transcript" class="ash"><code>import events as Events
 
 main : Unit -&gt; Events.PublicEvent
 main () = {
-    let Events.InternalEvent(event_id, ignored_code, secret) = (
-        Events.InternalEvent(1, 7, 424242)
-    )
-    hook Events.PublicFeed {
-        register Events.PublicFeed Events.collect_public {
-            perform Events.PublicFeed.publish (
-                Events.PublicEvent(event_id, secret)
-            )
-        }
-    }
+    let internal = Events.InternalEvent(1, 7, 424242)
+    let Events.InternalEvent(event_id, ignored_code, secret) = internal
+    Events.collect_public (Events.PublicEvent(event_id, secret))
 }</code></pre>
-<p>The public constructor takes two integers. Predict whether this program meets its type and whether its value meets our publication policy:</p>
-<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash 05-copy-secret.ash
+<pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash redacting-before-publication/src/05-copy-secret.ash
 PublicEvent(1, 424242) : PublicEvent</code></pre>
-<p>The program is accepted. Its public shape has no secret field, yet its code now discloses <code>424242</code>. The type checker distinguishes the two nominal event types; it does not track where each integer originated or supply an automatic secrecy policy. Transparent constructor access also permits this explicit construction. The wrong result exposes the application mistake without changing the language’s guarantee.</p>
-<p>For every internal event whose identifier and code are suitable for public use, the definition of <code>public_view</code> preserves those two fields and omits the third. That conclusion follows from its single constructor equation. The finite observations above check our chosen examples and distinguish the plausible wrong paths. Same-type redaction is useful within an internal chain, but the separate public type supplies a boundary the ordinary collector can check. Correct field selection and the placement of earlier observers remain program design obligations.</p>
-</section>
-<section id="practice-choose-the-observation-boundary" class="level2">
-<h2 class="anchored" data-anchor-id="practice-choose-the-observation-boundary">Practice: choose the observation boundary</h2>
-<p>Make scratch copies outside this lesson’s <code>src</code> directory, keeping a copy of <code>events.ash</code> beside each entry. Predict the result before running each change.</p>
-<ol type="1">
-<li>In <code>02-snapshot-order.ash</code>, move both snapshot registrations inside <code>redact</code>. Explain what they can observe and what earlier code could still have seen.</li>
-<li>In <code>04-nested-root.ash</code>, move the inner root outside the redactor’s registration. Trace the root and registrations used by each publication.</li>
-<li>Change only the secret in <code>01-public-view.ash</code>. Explain from the projection equation which parts of the public result can change.</li>
-<li>In <code>05-copy-secret.ash</code>, repair the field selection while preserving the public constructor’s input shape. Explain why type checking alone could not distinguish the original and repaired versions.</li>
-</ol>
-<p>The public boundary now has two parts: an explicit conversion that chooses values, and a nominal interface that checks how they connect. Internal hook order answers which earlier observers have already received a value. The next question is how an ordinary handler should judge a proposed action when safe continuation and application approval are separate responsibilities.</p>
+<p>Change which value the first snapshot retains, then add a public call that bypasses <code>public_view</code>. Predict which bug a type check can discover and which needs a test of the actual public data.</p>
 
 
 </section>

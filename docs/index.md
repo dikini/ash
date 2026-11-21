@@ -4,8 +4,8 @@
 
 Page: https://dikini.github.io/ash/docs/  
 Authority: website-guidance  
-Source revision: 5e5cb9b6c145a1b8ee66299e63e150628e7832fb  
-Updated: 2026-10-19
+Source revision: eb268c057262ababb7ef3df54cedee461a2e687d  
+Updated: 2026-11-21
 
 Use these entry points to move from an introduction to a working program or a precise language rule.
 
@@ -25,9 +25,8 @@ the grammar and proof trees for inference rules. Its chapters cover:
 - [Elaboration into typed Core](/ash/spec/elaboration/)
 - [Evaluation](/ash/spec/dynamic-semantics/)
 
-The specification is imported from ash-lang main at build time. Each page links
-to its exact source revision. It may describe a newer language than the
-[compiler checkpoint used by the tour](https://github.com/dikini/ash-lang/blob/bade38c635755a608695dd58c8cbef1254aace4c/spec/README.md).
+The specification is imported from a pinned ash-lang revision. Each page links
+to its source. The tour uses the [ash-eff-base checkpoint](https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814).
 
 ## Command-line tool
 
@@ -36,8 +35,8 @@ output, diagnostics, locales, and failure statuses. The [tools overview](/ash/do
 links the available executables.
 
 The guide and specification come from the same ash-lang revision. The
-[installation instructions](/ash/docs/install/) and tour retain their pinned compiler
-checkpoint; use the guide's source revision when exploring newer commands.
+[installation instructions](/ash/docs/install/) give the exact compiler checkout
+for the tour.
 
 ## Design notes
 
@@ -58,7 +57,7 @@ imported ash-lang revision.
 
 ## Lessons and worked programs
 
-[Study Ash](/ash/study/) leads to ash-doc's sequential lessons, examples, exercises, and cases. Its current study target is separate from the website's language checkpoint. Use the instructions accompanying the material you choose.
+[Study Ash](/ash/study/) leads to ash-doc's sequential lessons, examples, exercises, and cases. The study setup gives the exact compiler target for those examples.
 
 ## Before planning a project
 

@@ -93,10 +93,10 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles/ash-tokens.css">
 <link rel="icon" type="image/svg+xml" href="/ash/favicon.svg?v=ash-tree"><link rel="stylesheet" href="/ash/theme.css"><link rel="stylesheet" href="/ash/study-chrome.css"><link rel="stylesheet" href="/ash/navigation.css"><script type="module" src="/ash/navigation.js"></script>
-<title>Protecting the dictionary invariant · Ash</title><meta name="description" content="The preceding case made key order reusable, but its tree remained transparent. A client could still construct a Node whose keys occupied the wrong branches. Lookup trusted the ordering invariant, followed one branch,…"><meta name="robots" content="index, follow"><meta property="og:title" content="Protecting the dictionary invariant · Ash"><meta property="og:description" content="The preceding case made key order reusable, but its tree remained transparent. A client could still construct a Node whose keys occupied the wrong branches. Lookup trusted the ordering invariant, followed one branch,…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Protecting the dictionary invariant · Ash"><meta name="twitter:description" content="The preceding case made key order reusable, but its tree remained transparent. A client could still construct a Node whose keys occupied the wrong branches. Lookup trusted the ordering invariant, followed one branch,…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/cases-protecting-dictionary-invariant.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/cases-protecting-dictionary-invariant.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Protecting the dictionary invariant","headline":"Protecting the dictionary invariant","description":"The preceding case made key order reusable, but its tree remained transparent. A client could still construct a Node whose keys occupied the wrong branches. Lookup trusted the ordering invariant, followed one branch,…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/cases-protecting-dictionary-invariant.html","@id":"https://dikini.github.io/ash/study/latest/cases-protecting-dictionary-invariant.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/c7884d38a8f839fe155eb2a89da5121543808117/content/cases/protecting-dictionary-invariant/README.md","version":"c7884d38a8f839fe155eb2a89da5121543808117"}</script></head>
+<title>Protecting the dictionary invariant · Ash</title><meta name="description" content="The preceding case made key order reusable, but its tree remained transparent. A client could still construct a Node whose keys occupied the wrong branches. Lookup trusted the ordering invariant, followed one branch,…"><meta name="robots" content="index, follow"><meta property="og:title" content="Protecting the dictionary invariant · Ash"><meta property="og:description" content="The preceding case made key order reusable, but its tree remained transparent. A client could still construct a Node whose keys occupied the wrong branches. Lookup trusted the ordering invariant, followed one branch,…"><meta property="og:type" content="article"><meta property="og:site_name" content="Ash"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Protecting the dictionary invariant · Ash"><meta name="twitter:description" content="The preceding case made key order reusable, but its tree remained transparent. A client could still construct a Node whose keys occupied the wrong branches. Lookup trusted the ordering invariant, followed one branch,…"><meta property="og:url" content="https://dikini.github.io/ash/study/latest/cases-protecting-dictionary-invariant.html"><link rel="canonical" href="https://dikini.github.io/ash/study/latest/cases-protecting-dictionary-invariant.html"><link rel="describedby" type="application/json" href="/ash/content-index.json" data-ash-discovery=""><link rel="alternate" type="text/plain" href="/ash/llms.txt" title="Agent guide" data-ash-discovery=""><link rel="sitemap" type="application/xml" href="/ash/sitemap.xml"><script type="application/ld+json" data-ash-discovery="">{"@context":"https://schema.org","@type":"TechArticle","name":"Protecting the dictionary invariant","headline":"Protecting the dictionary invariant","description":"The preceding case made key order reusable, but its tree remained transparent. A client could still construct a Node whose keys occupied the wrong branches. Lookup trusted the ordering invariant, followed one branch,…","inLanguage":"en","url":"https://dikini.github.io/ash/study/latest/cases-protecting-dictionary-invariant.html","@id":"https://dikini.github.io/ash/study/latest/cases-protecting-dictionary-invariant.html#document","isPartOf":{"@type":"WebSite","@id":"https://dikini.github.io/ash/#website","name":"Ash","url":"https://dikini.github.io/ash/"},"isBasedOn":"https://github.com/dikini/ash-doc/blob/54455c88bc20e647604b4408a359a64e2105da11/content/cases/protecting-dictionary-invariant/README.md","version":"54455c88bc20e647604b4408a359a64e2105da11"}</script></head>
 
 <body class="nav-sidebar floating quarto-light">
-<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · ffi-base · Ash <a href="https://github.com/dikini/ash-lang/tree/354c76b391fe4af665cf6a03479a9874a57cb3e3">354c76b</a> · Docs <a href="https://github.com/dikini/ash-doc/tree/c7884d38a8f839fe155eb2a89da5121543808117">c7884d3</a>. Not a published book edition.</aside>
+<a class="ash-skip-link" href="#quarto-document-content">Skip to content</a><header class="ash-study-header" data-pagefind-ignore=""><a class="ash-study-brand wordmark" href="/ash/" aria-label="Ash home"><svg class="ash-tree-mark brand-icon" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><path d="M28 7C21 12 22 19 28 23C34 19 35 12 28 7Z" /><path d="M10 15C20 14 25 20 24 29C15 28 10 23 10 15Z" /><path d="M46 15C36 14 31 20 32 29C41 28 46 23 46 15Z" /><path d="M8 30C17 28 25 33 25 42C15 43 9 38 8 30Z" /><path d="M48 30C39 28 31 33 31 42C41 43 47 38 48 30Z" /><path d="M22 53C25 52 26 49 26 45H30C30 49 31 52 34 53Z" /></g><path d="M28 49V21M28 33L18 23M28 33L38 23M28 44L16 35M28 44L40 35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>ash</span></a><nav class="desktop-nav" aria-label="Main navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a></nav><div class="header-tools"><a class="search-link" href="/ash/search/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>Search</span></a><a class="source-link" href="https://github.com/dikini/ash-lang">Source <img src="/ash/github.svg" width="16" height="16" alt="" aria-hidden="true"></a></div><details class="mobile-nav"><summary role="button" aria-label="Menu"><svg class="menu-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-line menu-line-top" d="M4 7h16" /><path class="menu-line menu-line-mid" d="M4 12h16" /><path class="menu-line menu-line-bottom" d="M4 17h16" /></svg></summary><nav class="ash-page-menu" aria-label="Mobile navigation"><a href="/ash/discover/">Discover</a><a href="/ash/learn/">Learn</a><a href="/ash/docs/">Docs</a><a href="/ash/status/">Status</a><a href="/ash/updates/">Updates</a><a href="/ash/study/" aria-current="true">Study Ash</a><a href="/ash/contribute/">Contribute</a></nav></details></header><aside class="ash-study-banner" aria-label="Documentation snapshot" data-pagefind-ignore="">Development snapshot · Ash <a href="https://github.com/dikini/ash-lang/tree/931aaebd2cf2ec874d705e8e6b61b6de6f67f814">ash-eff-base</a> · ash-doc <a href="https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11">54455c8</a></aside>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -313,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a value</span></a>
+  <a href="./effects-requesting-a-value.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Requesting a native reply</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -328,12 +328,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing a handler</span></a>
+  <a href="./effects-choosing-a-handler.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Selecting an exact native requirement</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Resuming a calculation</span></a>
+  <a href="./effects-resuming-a-calculation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Continuing a calculation once</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -343,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Counting with a cell</span></a>
+  <a href="./effects-counting-with-a-cell.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Threading a scoped counter</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -353,22 +353,22 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Running cleanup</span></a>
+  <a href="./effects-running-cleanup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Settling completion explicitly</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Transforming publications</span></a>
+  <a href="./effects-transforming-publications.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Composing transformations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Acquiring a buffer</span></a>
+  <a href="./effects-acquiring-a-buffer.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Building and reading managed Bytes</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Combining effects and scopes</span></a>
+  <a href="./effects-combining-effects-and-scopes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Scoring with scoped state</span></a>
   </div>
 </li>
       </ul>
@@ -479,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a hook pipeline</span></a>
+  <a href="./cases-controlling-a-hook-pipeline.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Controlling a request pipeline</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -504,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redact before publication</span></a>
+  <a href="./cases-redacting-before-publication.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Redacting before publication</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -519,7 +519,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-trip a tagged frame</span></a>
+  <a href="./cases-round-tripping-tagged-frames.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Round-tripping a tagged frame</span></a>
   </div>
 </li>
       </ul>
@@ -684,7 +684,7 @@ main () = {
     )
     invariant_holds malformed
 }</code></pre>
-<p>Under Ash’s <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/name-resolution.md#public-private-and-opaque-declarations">public, private, and opaque declaration rules</a>, <code>Dictionary&lt;K, V&gt;</code> is nameable in an importing module, but <code>Empty</code> and <code>Node</code> are not available there as values or patterns. Both constructors remain available throughout this defining module.</p>
+<p>Under Ash’s <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/name-resolution.md#public-private-and-opaque-declarations">public, private, and opaque declaration rules</a>, <code>Dictionary&lt;K, V&gt;</code> is nameable in an importing module, but <code>Empty</code> and <code>Node</code> are not available there as values or patterns. Both constructors remain available throughout this defining module.</p>
 <p>The public API is:</p>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>empty : Unit -&gt; Dictionary&lt;K, V&gt;
 lookup : K -&gt; Dictionary&lt;K, V&gt; -&gt; Option&lt;V&gt; where Order&lt;K&gt;
@@ -692,8 +692,8 @@ insert : K -&gt; V -&gt; Dictionary&lt;K, V&gt; -&gt; Dictionary&lt;K, V&gt; whe
 build : List&lt;(K, V)&gt; -&gt; Dictionary&lt;K, V&gt; where Order&lt;K&gt;
 invariant_holds : Dictionary&lt;K, V&gt; -&gt; Bool where Order&lt;K&gt;</code></pre>
 <p>Of these operations, <code>empty</code>, <code>insert</code>, and <code>build</code> are the exported routes that return <code>Dictionary</code> values. <code>lookup</code> and <code>invariant_holds</code> observe those values without exposing their representation constructors.</p>
-<p>The <code>where Order&lt;K&gt;</code> requirements still declare the needed comparison evidence under the pinned <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#interfaces-and-constrained-schemes">interface and constrained-scheme rules</a>. Opacity changes who can name the representation constructors; it does not select implementation evidence, change lookup’s branch selection, or change insertion’s equations.</p>
-<p>The module also contains a private <code>main</code>. When <code>dictionaries.ash</code> is selected directly as the entry source, that <code>main</code> runs. When another source imports the module, its private <code>main</code> is not exported or evaluated as module initialization. Ash modules are passive dependencies, and only the selected entry module supplies the executed <code>main</code>, as described by the specification <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/README.md#current-ash">overview</a>.</p>
+<p>The <code>where Order&lt;K&gt;</code> requirements still declare the needed comparison evidence under the pinned <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#interfaces-and-constrained-schemes">interface and constrained-scheme rules</a>. Opacity changes who can name the representation constructors; it does not select implementation evidence, change lookup’s branch selection, or change insertion’s equations.</p>
+<p>The module also contains a private <code>main</code>. When <code>dictionaries.ash</code> is selected directly as the entry source, that <code>main</code> runs. When another source imports the module, its private <code>main</code> is not exported or evaluated as module initialization. Ash modules are passive dependencies, and only the selected entry module supplies the executed <code>main</code>, as described by the specification <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/README.md#current-ash">overview</a>.</p>
 </section>
 <section id="construct-through-the-public-operations" class="level2">
 <h2 class="anchored" data-anchor-id="construct-through-the-public-operations">Construct through the public operations</h2>
@@ -721,7 +721,7 @@ main () = {
         Dictionaries.lookup Dictionaries.Zero dictionary
     )
 }</code></pre>
-<p>The two imports perform independent static work. The complete import binds public names beneath <code>Dictionaries</code>, but selects no implementation facts. The <code>impl Order</code> item binds no name; it selects the dependency’s public <code>Order</code> facts for evidence selection in this entry. The pinned <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/name-resolution.md#imports-and-namespaces">import rules</a> define that separation. Selecting evidence neither reveals <code>Empty</code> or <code>Node</code> nor weakens their opaque access boundary. This private selector does not re-export the facts, make them transitively available to another client, or create a runtime implementation lookup.</p>
+<p>The two imports perform independent static work. The complete import binds public names beneath <code>Dictionaries</code>, but selects no implementation facts. The <code>impl Order</code> item binds no name; it selects the dependency’s public <code>Order</code> facts for evidence selection in this entry. The pinned <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/name-resolution.md#imports-and-namespaces">import rules</a> define that separation. Selecting evidence neither reveals <code>Empty</code> or <code>Node</code> nor weakens their opaque access boundary. This private selector does not re-export the facts, make them transitively available to another client, or create a runtime implementation lookup.</p>
 <p>Predict the resulting shape from the insertion equations:</p>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>        three
        /     \
@@ -797,7 +797,7 @@ insert two 99</code></pre>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>ash protecting-dictionary-invariant/src/dictionaries.ash</code></pre>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>false : Bool</code></pre>
 <p>The defining module can construct this malformed value because its own constructors remain accessible. The value never crosses the public API.</p>
-<p>The four bindings in <code>valid_between</code> evaluate the two bound checks and both recursive validations before the nested <code>both</code> applications combine them. Bindings evaluate their initializers before continuing under the pinned <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#bindings">binding rules</a>, and function arguments evaluate strictly under the pinned <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#application">application rules</a>. A completed validation therefore enters both branches even when an earlier Boolean is already <code>false</code>.</p>
+<p>The four bindings in <code>valid_between</code> evaluate the two bound checks and both recursive validations before the nested <code>both</code> applications combine them. Bindings evaluate their initializers before continuing under the pinned <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/dynamic-semantics.md#bindings">binding rules</a>, and function arguments evaluate strictly under the pinned <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/dynamic-semantics.md#application">application rules</a>. A completed validation therefore enters both branches even when an earlier Boolean is already <code>false</code>.</p>
 <p>For a finite dictionary with <code>n</code> structural <code>Node</code> occurrences whose required bound comparisons return, completed <code>invariant_holds</code> visits exactly those <code>n</code> occurrences. Let <code>B</code> be the number of validator-initiated <code>compare</code> calls. It equals the number of present lower bounds plus the number of present upper bounds:</p>
 <ul>
 <li><code>B = 0</code> for an empty or one-node dictionary; and</li>
@@ -840,7 +840,7 @@ inspect Dictionaries.Empty = 0
 
 main : Unit -&gt; Int
 main () = inspect(Dictionaries.empty())</code></pre>
-<p>Predict the same resolution reason. The defining module can pattern-match on <code>Empty</code> and <code>Node</code>; an importer cannot. Imported opaque values may still be passed to functions or covered without representation inspection, but their withheld constructors cannot occur in importer patterns under the pinned <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/name-resolution.md#public-private-and-opaque-declarations">opaque declaration rules</a> and <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#patterns-matches-and-coverage">coverage rules</a>.</p>
+<p>Predict the same resolution reason. The defining module can pattern-match on <code>Empty</code> and <code>Node</code>; an importer cannot. Imported opaque values may still be passed to functions or covered without representation inspection, but their withheld constructors cannot occur in importer patterns under the pinned <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/name-resolution.md#public-private-and-opaque-declarations">opaque declaration rules</a> and <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#patterns-matches-and-coverage">coverage rules</a>.</p>
 <p>Run the pattern entry:</p>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>$ ash --message-format human --locale en protecting-dictionary-invariant/src/05-match.ash
 The constructor `Empty` belongs to an opaque type and is not accessible here.
@@ -855,14 +855,14 @@ reason: resolve.opaque-constructor</code></pre>
 <p>Return to the accepted observation and predict its result. The client obtains the dictionary through <code>empty</code>, so the program checks and evaluates even though the result type is opaque.</p>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>ash protecting-dictionary-invariant/src/03-observe.ash</code></pre>
 <pre tabindex="0" aria-label="Code or transcript" class="text"><code>Empty : Dictionary&lt;Natural, Int&gt;</code></pre>
-<p>The output still renders the constructor structure. Ash’s <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#observation">observation rules</a> render nominal data structurally, and the tool’s <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/docs/tools/ash.md#successful-output">successful-output contract</a> prints the resulting value and closed type.</p>
+<p>The output still renders the constructor structure. Ash’s <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/dynamic-semantics.md#observation">observation rules</a> render nominal data structurally, and the tool’s <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/docs/tools/ash.md#successful-output">successful-output contract</a> prints the resulting value and closed type.</p>
 <p>That rendering does not create a source binding named <code>Dictionaries.Empty</code>. It also does not expose a pointer, promise representation secrecy, or provide cryptographic privacy or runtime access control. Opacity is a static source-access boundary.</p>
 </section>
 <section id="keep-the-guarantees-attached-to-their-premises" class="level2">
 <h2 class="anchored" data-anchor-id="keep-the-guarantees-attached-to-their-premises">Keep the guarantees attached to their premises</h2>
 <p>For finite valid dictionaries and the fixed ordering premises, completed <code>insert</code> preserves the invariant. Starting from <code>empty</code>, completed <code>build</code> preserves it across a finite input list by applying <code>insert</code> in list order. The exact module gives clients no constructor route around those operations.</p>
-<p>That does not make finiteness a property proved by <code>Dictionary&lt;K, V&gt;</code>. Code inside the defining module could create a constructor-guarded dictionary-spine cycle or export a bad operation. Ash’s static <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/static-semantics.md#recursive-block-groups">recursive block-group rules</a> and dynamic <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#recursive-bindings">recursive-binding rules</a> admit guarded recursive data; opacity does not change that semantic boundary.</p>
-<p>The selected public operations produce finite acyclic dictionary spines when they start from finite prior dictionaries and finite input lists and their required calls return. The generic key or value payloads may independently contain cycles. A cyclic value payload does not add a dictionary <code>Node</code>, and a completed lookup can return <code>Some(cyclic_value)</code> without inspecting that payload. If the entry <code>main</code> returns that option, final structural <a href="https://github.com/dikini/ash-lang/blob/354c76b391fe4af665cf6a03479a9874a57cb3e3/spec/dynamic-semantics.md#observation">observation</a> traverses the option and its payload and renders an active-path revisit as <code>&lt;cycle&gt;</code>. A comparison that follows a cyclic key or otherwise fails to return can prevent lookup, insertion, build, or validation from returning.</p>
+<p>That does not make finiteness a property proved by <code>Dictionary&lt;K, V&gt;</code>. Code inside the defining module could create a constructor-guarded dictionary-spine cycle or export a bad operation. Ash’s static <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/static-semantics.md#recursive-block-groups">recursive block-group rules</a> and dynamic <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/dynamic-semantics.md#recursive-bindings">recursive-binding rules</a> admit guarded recursive data; opacity does not change that semantic boundary.</p>
+<p>The selected public operations produce finite acyclic dictionary spines when they start from finite prior dictionaries and finite input lists and their required calls return. The generic key or value payloads may independently contain cycles. A cyclic value payload does not add a dictionary <code>Node</code>, and a completed lookup can return <code>Some(cyclic_value)</code> without inspecting that payload. If the entry <code>main</code> returns that option, final structural <a href="https://github.com/dikini/ash-lang/blob/931aaebd2cf2ec874d705e8e6b61b6de6f67f814/spec/dynamic-semantics.md#observation">observation</a> traverses the option and its payload and renders an active-path revisit as <code>&lt;cycle&gt;</code>. A comparison that follows a cyclic key or otherwise fails to return can prevent lookup, insertion, build, or validation from returning.</p>
 <p>A reachable dictionary-spine cycle can prevent the whole-tree validator from returning because it enters both branches. Lookup and insertion follow only their selected path, so a cycle in an unentered branch need not affect that call. A cyclic input list can prevent <code>build</code> from reaching <code>End</code>.</p>
 <p>Ash exposes no source-level mutation here. Returning a new dictionary value does not establish pointer identity, physical sharing, heap layout, garbage-collection behavior, native-stack use, tail-call optimization, or compiler allocation strategy. The source equations show only which previous branch values are supplied to new <code>Node</code> applications.</p>
 </section>

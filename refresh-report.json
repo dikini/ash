@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "completedAt": "2026-12-04T09:34:59.971Z",
+  "completedAt": "2026-12-04T09:41:37.037Z",
   "event": "manual",
-  "reason": "Publish ELF and modules developer diary",
+  "reason": "Publish Google verification tag on the home page",
   "checks": [
     "check",
     "build",
@@ -10,8 +10,8 @@
     "test:browser",
     "prepare:pages"
   ],
-  "buildManifestSha256": "415d53c3e0787df489c211d9e533f7c59ce6404153208029415d37b1cad06e91",
-  "artifactSha256": "e00c6e95a975380abc3ffc5fc13e8c6e711d6268454d34cf60566d66b775a8fe",
-  "sourceBuildManifestSha256": "7f5b4f81d15e0de147fc72614f19a7af57c7ab26c5c38cff73e3570ed358e7de",
-  "preparedAt": "2026-12-04T09:35:08.047Z"
+  "buildManifestSha256": "d05e9d10298468d441207cb9c7f19fb1a3182dc3a3887d5e2fee59cc656ae2e5",
+  "artifactSha256": "93e00bcdb8648cad752c0a911dc84fdb087b950a737eea6bd3ff6945319fec0f",
+  "sourceBuildManifestSha256": "142965a575524ec3372ee614ed6011a691fd0d50156f00aac6ad810a82780706",
+  "preparedAt": "2026-12-04T09:41:44.902Z"
 }

@@ -4,7 +4,7 @@
 
 Page: https://dikini.github.io/ash/study/  
 Authority: website-guidance  
-Source revision: 97d49ea7ce7e071873c09434a744638e6b77e422
+Source revision: e1661f12287a0a13e1d9c281c4af55945d6110d8
 
 Ash-doc provides the lessons, examples, and worked cases hosted here. Each site build renders the configured ash-doc revision.
 

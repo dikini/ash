@@ -4,7 +4,7 @@
 
 Page: https://dikini.github.io/ash/diaries/  
 Authority: website-guidance  
-Source revision: 97d49ea7ce7e071873c09434a744638e6b77e422
+Source revision: e1661f12287a0a13e1d9c281c4af55945d6110d8
 
 A place for work in progress: small experiments, design questions, implementation detours, and the thinking behind the changes. Entries describe a moment in development; an idea here may change as the work continues.
 

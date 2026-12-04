@@ -4,7 +4,7 @@
 
 Page: https://dikini.github.io/ash/discover/  
 Authority: website-guidance  
-Source revision: 97d49ea7ce7e071873c09434a744638e6b77e422  
+Source revision: e1661f12287a0a13e1d9c281c4af55945d6110d8  
 Updated: 2026-11-21
 
 Ash starts with functions and nominal data. It adds generics, interfaces, effect rows, and scoped resources. The language is under active development.

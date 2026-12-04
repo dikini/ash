@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T09:33:23.373Z",
+  "generatedAt": "2026-12-04T09:40:03.796Z",
   "site": {
-    "revision": "97d49ea7ce7e071873c09434a744638e6b77e422",
+    "revision": "e1661f12287a0a13e1d9c281c4af55945d6110d8",
     "dirty": false
   },
   "trigger": {
     "event": "manual",
-    "reason": "Publish ELF and modules developer diary"
+    "reason": "Publish Google verification tag on the home page"
   },
   "inputs": {
     "sourceConfigSha256": "b68dc8faff3fc16f316683344a59380e8541ddf074d9d6c39be29360d4d8edb1",
@@ -119,9 +119,9 @@
     "baseUrl": "https://dikini.github.io/ash",
     "pageCount": 364,
     "generatedMarkdownCount": 15,
-    "catalogueSha256": "f3a59e5124952ea29c66d3a0b540b447a582f85faccc9866e00c932dd1d69416",
+    "catalogueSha256": "13b70289ad87ff94dcfe4159aaace9fe60e60c51fd1953c0a5bd9a3e3e10c7be",
     "llmsSha256": "89a3f7a2120877627d5bae6c7075b22004d352e15a9f99ee2187e08e4bdb9f49",
-    "markdownSetSha256": "3cbba9ea1c4f63638917c3ef1d75771671ef94ce1b6b1998abb4901e35fbe5eb"
+    "markdownSetSha256": "d45520923e7bbce7a8042b72a8db1247470229fd1fcfc732b1e183623cb23d40"
   },
   "hosting": {
     "provider": "github-pages",

@@ -4,7 +4,7 @@
 
 Page: https://dikini.github.io/ash/contribute/  
 Authority: website-guidance  
-Source revision: 97d49ea7ce7e071873c09434a744638e6b77e422  
+Source revision: e1661f12287a0a13e1d9c281c4af55945d6110d8  
 Updated: 2026-10-18
 
 Ash benefits from careful questions as much as implementation work. Begin with the current behavior, make the uncertainty concrete, and keep claims proportional to the evidence.

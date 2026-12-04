@@ -4,7 +4,7 @@
 
 Page: https://dikini.github.io/ash/  
 Authority: website-guidance  
-Source revision: eb268c057262ababb7ef3df54cedee461a2e687d
+Source revision: 97d49ea7ce7e071873c09434a744638e6b77e422
 
 The Ash programming language
 
@@ -182,6 +182,14 @@ Diaries
 
 
 ## Developer diaries
+
+
+
+[4 December 2026 ### ELF executables and modules in Ash Building a Linux x86-64 executable with LLVM and reusing checked Core and native modules.](/ash/diaries/elf-executables-and-modules/)
+
+By [Vlado](https://github.com/dikini)
+
+
 
 
 

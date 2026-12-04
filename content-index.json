@@ -17,7 +17,7 @@
       "type": "WebPage",
       "source": {
         "kind": "website",
-        "revision": "eb268c057262ababb7ef3df54cedee461a2e687d",
+        "revision": "97d49ea7ce7e071873c09434a744638e6b77e422",
         "dirty": false,
         "path": "src/pages/index.astro",
         "sha256": "2fb2e195197da3a8d122c9e5d7d9a86ea5b2e9e9442b96c8786a41265dc9073f"
@@ -25,7 +25,7 @@
       "url": "/ash/",
       "canonical": "https://dikini.github.io/ash/",
       "markdown": "/ash/index.md",
-      "markdownSha256": "6f74ab6660386d37a3ade6b46bb59d069f3715cace09aec12c53f419a62de23c"
+      "markdownSha256": "cef16c58c797ed9ee53203bac4f58559d7b3832c3a0ebf94706a8389247ef89e"
     },
     {
       "title": "Contribute to Ash",
@@ -47,7 +47,7 @@
       "type": "WebPage",
       "source": {
         "kind": "website",
-        "revision": "eb268c057262ababb7ef3df54cedee461a2e687d",
+        "revision": "97d49ea7ce7e071873c09434a744638e6b77e422",
         "dirty": false,
         "path": "content/contribute.md",
         "sha256": "fabf1bc8893400c90e52fccc7c30604c9ac934c7f9ea402fe6a57e1cc2c90b1c"
@@ -55,7 +55,7 @@
       "url": "/ash/contribute/",
       "canonical": "https://dikini.github.io/ash/contribute/",
       "markdown": "/ash/contribute/index.md",
-      "markdownSha256": "8f91f403b7ace15a5188dd4fb4c2115c23a58dcd8f350a673887e44e6f241b34"
+      "markdownSha256": "6eabe8d38cdb07e59a9bfe8f1cba30bdd4141cd7ed02ee3190565b9910db0022"
     },
     {
       "title": "Developer diaries",
@@ -70,7 +70,7 @@
       "type": "WebPage",
       "source": {
         "kind": "website",
-        "revision": "eb268c057262ababb7ef3df54cedee461a2e687d",
+        "revision": "97d49ea7ce7e071873c09434a744638e6b77e422",
         "dirty": false,
         "path": "src/pages/diaries/index.astro",
         "sha256": "fb1b154aa780c73374417b22698b8a586b64c80eb8d2d102b2270bc8f3fee6b1"
@@ -78,7 +78,50 @@
       "url": "/ash/diaries/",
       "canonical": "https://dikini.github.io/ash/diaries/",
       "markdown": "/ash/diaries/index.md",
-      "markdownSha256": "f857a5544631877293400022ea7258af1e1467437539d92e4ec1c76b69efb912"
+      "markdownSha256": "f0f462b924c5ab581d40b646b3d1a57debd7d2df103a21029e92d780c4f6d7b1"
+    },
+    {
+      "title": "ELF executables and modules in Ash",
+      "description": "Building a Linux x86-64 executable with LLVM and reusing checked Core and native modules.",
+      "authors": [
+        {
+          "name": "Vlado"
+        }
+      ],
+      "published": "2026-12-04",
+      "updated": "2026-12-04",
+      "tags": [],
+      "related": [],
+      "language": "en",
+      "sourceMetadata": {
+        "title": "ELF executables and modules in Ash",
+        "description": "Building a Linux x86-64 executable with LLVM and reusing checked Core and native modules.",
+        "author": "Vlado",
+        "author_uri": "https://github.com/dikini",
+        "draft": false,
+        "published": "2026-12-04",
+        "updated": "2026-12-04",
+        "topics": [
+          "compilation",
+          "modules"
+        ],
+        "section": "Developer Diaries",
+        "route": "diaries/elf-executables-and-modules"
+      },
+      "section": "Developer Diaries",
+      "authority": "website-guidance",
+      "type": "Article",
+      "source": {
+        "kind": "website",
+        "revision": "97d49ea7ce7e071873c09434a744638e6b77e422",
+        "dirty": false,
+        "path": "content/diaries/elf-executables-and-modules.md",
+        "sha256": "31d4c43ac34c56465cb798ec61f8bd40c4afbd1ef5141a1de2993ede97fedf7d"
+      },
+      "url": "/ash/diaries/elf-executables-and-modules/",
+      "canonical": "https://dikini.github.io/ash/diaries/elf-executables-and-modules/",
+      "markdown": "/ash/diaries/elf-executables-and-modules/index.md",
+      "markdownSha256": "b8bd3acded17a350797956a982df54278586011a4d4d5b7b434fdb6bfd21b799"
     },
     {
       "title": "Exploring verification in Ash",
@@ -113,7 +156,7 @@
       "type": "Article",
       "source": {
         "kind": "website",
-        "revision": "eb268c057262ababb7ef3df54cedee461a2e687d",
+        "revision": "97d49ea7ce7e071873c09434a744638e6b77e422",
         "dirty": false,
         "path": "content/diaries/exploring-verification.md",
         "sha256": "6b0730debf7ccca8a3de01c26f100a4f6df20f44927faa2ba6b9c9ebf069e5fc"
@@ -121,7 +164,7 @@
       "url": "/ash/diaries/exploring-verification/",
       "canonical": "https://dikini.github.io/ash/diaries/exploring-verification/",
       "markdown": "/ash/diaries/exploring-verification/index.md",
-      "markdownSha256": "b2dc44841c501fe6ff515d46db64743edc12b71ab5e458c22b8997c948412a09"
+      "markdownSha256": "669afcba2dc62023812b66e61c5ca8fc39468a17d06accb6f45c2799994e9fbf"
     },
     {
       "title": "Working on FFI in Ash",
@@ -156,7 +199,7 @@
       "type": "Article",
       "source": {
         "kind": "website",
-        "revision": "eb268c057262ababb7ef3df54cedee461a2e687d",
+        "revision": "97d49ea7ce7e071873c09434a744638e6b77e422",
         "dirty": false,
         "path": "content/diaries/working-on-ffi.md",
         "sha256": "58b061d4037f4e03089630d71887e2f802dce1986eda76012a7808343b64f25b"
@@ -164,7 +207,7 @@
       "url": "/ash/diaries/working-on-ffi/",
       "canonical": "https://dikini.github.io/ash/diaries/working-on-ffi/",
       "markdown": "/ash/diaries/working-on-ffi/index.md",
-      "markdownSha256": "1dfae859d2a6cacba4cbdcd17ebf20a93774d6914b57ac95977cd725beef19b5"
+      "markdownSha256": "ff22423e05f47bf984c84a6ff7a6fc30a4ba684d759fa21d75d183fdb057ad5d"
     },
     {
       "title": "Meet Ash",
@@ -186,7 +229,7 @@
       "type": "WebPage",
       "source": {
         "kind": "website",
-        "revision": "eb268c057262ababb7ef3df54cedee461a2e687d",
+        "revision": "97d49ea7ce7e071873c09434a744638e6b77e422",
         "dirty": false,
         "path": "content/discover.md",
         "sha256": "316af74b2e30cdf31a8cc9af426866388b264054cdf0f60b7e7f1fa446daa5d1"
@@ -194,7 +237,7 @@
       "url": "/ash/discover/",
       "canonical": "https://dikini.github.io/ash/discover/",
       "markdown": "/ash/discover/index.md",
-      "markdownSha256": "c9fbcfedfe068e1804706f21d538ceb1aaef04dbf047cffcc08dd41e24ce3444"
+      "markdownSha256": "60c8f0b6dfbfdf25e5cda30a6138c2ed2baa69c50d179904713b137bdd38fe40"
     },
     {
       "title": "Documentation",
@@ -216,7 +259,7 @@
       "type": "WebPage",
       "source": {
         "kind": "website",
-        "revision": "eb268c057262ababb7ef3df54cedee461a2e687d",
+        "revision": "97d49ea7ce7e071873c09434a744638e6b77e422",
         "dirty": false,
         "path": "content/docs.md",
         "sha256": "f4073a03798c08310d5186708bf068290ddfea77d34588b0162f49119d2b03d1"
@@ -224,7 +267,7 @@
       "url": "/ash/docs/",
       "canonical": "https://dikini.github.io/ash/docs/",
       "markdown": "/ash/docs/index.md",
-      "markdownSha256": "4b747f157c3ce92c6cffbdfaf2e6abf71fc8f1b1fdff657859918f3af9efd64f"
+      "markdownSha256": "3823d9cbb5dd9de76a4d8883a3853611dbdc4e52cade687bdd048aee35b2cbe0"
     },
     {
       "title": "Architectural decisions",
@@ -8038,7 +8081,7 @@
       "type": "WebPage",
       "source": {
         "kind": "website",
-        "revision": "eb268c057262ababb7ef3df54cedee461a2e687d",
+        "revision": "97d49ea7ce7e071873c09434a744638e6b77e422",
         "dirty": false,
         "path": "content/docs/install.md",
         "sha256": "4182c31e9d5d241cfc725a486aed34cffab74e1de79ddfb9f808ffafb2ae6f89"
@@ -8046,7 +8089,7 @@
       "url": "/ash/docs/install/",
       "canonical": "https://dikini.github.io/ash/docs/install/",
       "markdown": "/ash/docs/install/index.md",
-      "markdownSha256": "5696119f1057bf5b9b2fe4d7c280fe683d7a803953a6416b4cf3e394dbddb79b"
+      "markdownSha256": "db8097f46e7438749f26e91dba82524b23ae72292293ab0a6cc2d03e335b8f5a"
     },
     {
       "title": "Ash Tools",
@@ -8118,7 +8161,7 @@
       "type": "WebPage",
       "source": {
         "kind": "website",
-        "revision": "eb268c057262ababb7ef3df54cedee461a2e687d",
+        "revision": "97d49ea7ce7e071873c09434a744638e6b77e422",
         "dirty": false,
         "path": "content/learn.md",
         "sha256": "319db38bb0d504948f45773eecca258d6df1382dcc79b382c53c13092a615bea"
@@ -8126,7 +8169,7 @@
       "url": "/ash/learn/",
       "canonical": "https://dikini.github.io/ash/learn/",
       "markdown": "/ash/learn/index.md",
-      "markdownSha256": "99e3f11eb7fd373b029d3f6d6dbf5499f6d85ac991cffd038b4e5a0a164b1fe2"
+      "markdownSha256": "00eab7c7b6910690767ba29d10c99b42a061ba468d1c9cf13da13562d1ad3d34"
     },
     {
       "title": "A short tour of Ash",
@@ -8141,7 +8184,7 @@
       "type": "WebPage",
       "source": {
         "kind": "website",
-        "revision": "eb268c057262ababb7ef3df54cedee461a2e687d",
+        "revision": "97d49ea7ce7e071873c09434a744638e6b77e422",
         "dirty": false,
         "path": "src/pages/learn/tour.astro",
         "sha256": "d8ff37528cf4f0cf889e3440a8e3c55d4e7d1d81e97ac8966ee092430a18dcee"
@@ -8149,7 +8192,7 @@
       "url": "/ash/learn/tour/",
       "canonical": "https://dikini.github.io/ash/learn/tour/",
       "markdown": "/ash/learn/tour/index.md",
-      "markdownSha256": "3a44ece4e114e32bb37ee05c48d8bbfc21f95af2e5922ff4f22f56dcc95b5794"
+      "markdownSha256": "23bd9b2afcf072a9f48582903b6fba37857dbbfc8682bf1c6ac1cc5a823a410a"
     },
     {
       "title": "Ash Specification",
@@ -8371,7 +8414,7 @@
       "type": "WebPage",
       "source": {
         "kind": "website",
-        "revision": "eb268c057262ababb7ef3df54cedee461a2e687d",
+        "revision": "97d49ea7ce7e071873c09434a744638e6b77e422",
         "dirty": false,
         "path": "content/status.md",
         "sha256": "d4305f4162d0de7fea7aeede7e584b205fd6d7f2b4b7f5c10ab7f93d10a70a1e"
@@ -8379,7 +8422,7 @@
       "url": "/ash/status/",
       "canonical": "https://dikini.github.io/ash/status/",
       "markdown": "/ash/status/index.md",
-      "markdownSha256": "95d011abf84d83aa26df30082cd59bfbe00f2c1626538be3e410cd68bf196a50"
+      "markdownSha256": "8d48c672d76f7ecf87a3bf5445e299e533a80ba3aea7d023281f73afa128d094"
     },
     {
       "title": "Take time to understand the program",
@@ -8394,7 +8437,7 @@
       "type": "WebPage",
       "source": {
         "kind": "website",
-        "revision": "eb268c057262ababb7ef3df54cedee461a2e687d",
+        "revision": "97d49ea7ce7e071873c09434a744638e6b77e422",
         "dirty": false,
         "path": "src/pages/study/index.astro",
         "sha256": "c8412b206025927a5bf3757a562a25159eef41fa7832f5ea121d474f7c8b179d"
@@ -8402,7 +8445,7 @@
       "url": "/ash/study/",
       "canonical": "https://dikini.github.io/ash/study/",
       "markdown": "/ash/study/index.md",
-      "markdownSha256": "029aaf8b4c950ce89184113a4382f112231f474b25d344e3133838f30feb1d2e"
+      "markdownSha256": "453440f9c58ca10dbbb52358abb560eef7b81439743bb75bd80e1cd6181d7842"
     },
     {
       "title": "Ash documentation",
@@ -10364,7 +10407,7 @@
       "type": "WebPage",
       "source": {
         "kind": "website",
-        "revision": "eb268c057262ababb7ef3df54cedee461a2e687d",
+        "revision": "97d49ea7ce7e071873c09434a744638e6b77e422",
         "dirty": false,
         "path": "src/pages/updates/index.astro",
         "sha256": "77d2f14236f969eeedc15be05dd52c9834d850aaf1a01151358c3e04dcefbec4"
@@ -10372,7 +10415,7 @@
       "url": "/ash/updates/",
       "canonical": "https://dikini.github.io/ash/updates/",
       "markdown": "/ash/updates/index.md",
-      "markdownSha256": "f3c097ebc7e3124557fcad46f4389c29fda992cb924de8f66adf21be5e7f5754"
+      "markdownSha256": "5c2f5a27786e8f5f8e63b5859890efe2b7ce66a4829d614c217160cdc96e0e7e"
     },
     {
       "title": "A public home for an evolving language",
@@ -10394,7 +10437,7 @@
       "type": "Article",
       "source": {
         "kind": "website",
-        "revision": "eb268c057262ababb7ef3df54cedee461a2e687d",
+        "revision": "97d49ea7ce7e071873c09434a744638e6b77e422",
         "dirty": false,
         "path": "content/updates/first-version.md",
         "sha256": "89f17c8582ca5f544491c75a58e0995997ff75fcea9c6d0e7a6c9ae4ebc65d03"
@@ -10402,7 +10445,7 @@
       "url": "/ash/updates/first-version/",
       "canonical": "https://dikini.github.io/ash/updates/first-version/",
       "markdown": "/ash/updates/first-version/index.md",
-      "markdownSha256": "60921eb498ae7ce48b6c6db19c81f726713e36f59f42bcc863eb98a4e7a752a4"
+      "markdownSha256": "6864320a041b223fd25c71540856ba4cfb2d1d172d00653a8b63a95a7eeebcd8"
     }
   ]
 }

@@ -4,7 +4,7 @@
 
 Page: https://dikini.github.io/ash/learn/tour/  
 Authority: website-guidance  
-Source revision: eb268c057262ababb7ef3df54cedee461a2e687d
+Source revision: 97d49ea7ce7e071873c09434a744638e6b77e422
 
 This tour assumes you have written programs before. New to programming? Start with the [guided learning route](/ash/learn/#new-to-programming).
 

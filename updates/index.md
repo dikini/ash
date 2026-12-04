@@ -4,7 +4,7 @@
 
 Page: https://dikini.github.io/ash/updates/  
 Authority: website-guidance  
-Source revision: eb268c057262ababb7ef3df54cedee461a2e687d
+Source revision: 97d49ea7ce7e071873c09434a744638e6b77e422
 
 These are dated accounts of the project. For what the language supports now, read [language status](/ash/status/).
 

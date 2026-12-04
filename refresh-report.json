@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "completedAt": "2026-11-21T10:24:57.950Z",
+  "completedAt": "2026-12-04T09:34:59.971Z",
   "event": "manual",
-  "reason": "Publish website update",
+  "reason": "Publish ELF and modules developer diary",
   "checks": [
     "check",
     "build",
@@ -10,8 +10,8 @@
     "test:browser",
     "prepare:pages"
   ],
-  "buildManifestSha256": "0f9e05b00c05e1a59bbfef9466c32025717709d94531b9b718572e20627e9b09",
-  "artifactSha256": "f2d635937eb19cb98d7c63b1636610d6072581e86c736cdda3c54eb4d82c783b",
-  "sourceBuildManifestSha256": "7600594d9d5df033574ede1b4a4ea1c49dda1800a39ac9b0a9c330b33826ced2",
-  "preparedAt": "2026-11-21T10:25:05.027Z"
+  "buildManifestSha256": "415d53c3e0787df489c211d9e533f7c59ce6404153208029415d37b1cad06e91",
+  "artifactSha256": "e00c6e95a975380abc3ffc5fc13e8c6e711d6268454d34cf60566d66b775a8fe",
+  "sourceBuildManifestSha256": "7f5b4f81d15e0de147fc72614f19a7af57c7ab26c5c38cff73e3570ed358e7de",
+  "preparedAt": "2026-12-04T09:35:08.047Z"
 }

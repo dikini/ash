@@ -4,7 +4,7 @@
 
 Page: https://dikini.github.io/ash/updates/first-version/  
 Authority: website-guidance  
-Source revision: eb268c057262ababb7ef3df54cedee461a2e687d  
+Source revision: 97d49ea7ce7e071873c09434a744638e6b77e422  
 Updated: 2026-10-18
 
 This first local website version establishes a public-facing structure for Ash: a concise introduction, runnable tour programs, practical documentation entry points, language status, and routes for learning and contribution.

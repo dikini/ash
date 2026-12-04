@@ -4,7 +4,7 @@
 
 Page: https://dikini.github.io/ash/docs/  
 Authority: website-guidance  
-Source revision: eb268c057262ababb7ef3df54cedee461a2e687d  
+Source revision: 97d49ea7ce7e071873c09434a744638e6b77e422  
 Updated: 2026-11-21
 
 Use these entry points to move from an introduction to a working program or a precise language rule.

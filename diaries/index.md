@@ -4,7 +4,7 @@
 
 Page: https://dikini.github.io/ash/diaries/  
 Authority: website-guidance  
-Source revision: eb268c057262ababb7ef3df54cedee461a2e687d
+Source revision: 97d49ea7ce7e071873c09434a744638e6b77e422
 
 A place for work in progress: small experiments, design questions, implementation detours, and the thinking behind the changes. Entries describe a moment in development; an idea here may change as the work continues.
 
@@ -13,6 +13,18 @@ A place for work in progress: small experiments, design questions, implementatio
 For releases and project milestones, read [Updates](/ash/updates/). For implemented capabilities and limitations, use [language status](/ash/status/).
 
 
+
+
+
+4 December 2026
+
+## [ELF executables and modules in Ash](/ash/diaries/elf-executables-and-modules/)
+
+
+
+Building a Linux x86-64 executable with LLVM and reusing checked Core and native modules.
+
+By [Vlado](https://github.com/dikini) · [Read the diary →](/ash/diaries/elf-executables-and-modules/)
 
 
 

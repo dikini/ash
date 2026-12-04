@@ -4,7 +4,7 @@
 
 Page: https://dikini.github.io/ash/study/  
 Authority: website-guidance  
-Source revision: eb268c057262ababb7ef3df54cedee461a2e687d
+Source revision: 97d49ea7ce7e071873c09434a744638e6b77e422
 
 Ash-doc provides the lessons, examples, and worked cases hosted here. Each site build renders the configured ash-doc revision.
 
@@ -16,7 +16,7 @@ These 68 lessons target Ash [ash-eff-base](https://github.com/dikini/ash-lang/tr
 
 
 
-Documentation source [54455c8](https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11). Retrieved 21 November 2026.
+Documentation source [54455c8](https://github.com/dikini/ash-doc/tree/54455c88bc20e647604b4408a359a64e2105da11). Retrieved 4 December 2026.
 
 
 

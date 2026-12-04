@@ -4,7 +4,7 @@
 
 Page: https://dikini.github.io/ash/learn/  
 Authority: website-guidance  
-Source revision: eb268c057262ababb7ef3df54cedee461a2e687d  
+Source revision: 97d49ea7ce7e071873c09434a744638e6b77e422  
 Updated: 2026-11-21
 
 Different readers arrive with different questions. Start with the route that matches yours, then follow the examples into deeper material.

@@ -4,7 +4,7 @@
 
 Page: https://dikini.github.io/ash/diaries/working-on-ffi/  
 Authority: website-guidance  
-Source revision: eb268c057262ababb7ef3df54cedee461a2e687d  
+Source revision: 97d49ea7ce7e071873c09434a744638e6b77e422  
 Published: 2026-10-29  
 Updated: 2026-10-29  
 Authors: Vlado

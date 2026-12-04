@@ -4,7 +4,7 @@
 
 Page: https://dikini.github.io/ash/status/  
 Authority: website-guidance  
-Source revision: eb268c057262ababb7ef3df54cedee461a2e687d  
+Source revision: 97d49ea7ce7e071873c09434a744638e6b77e422  
 Updated: 2026-11-21
 
 Ash is an evolving language with an executable implementation and a normative specification. This page records a reviewed snapshot.
